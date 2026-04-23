@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.17.0 (TeX Live 2023/Debian)  (format=lualatex 2025.5.9)  16 APR 2026 16:05
+This is LuaHBTeX, Version 1.17.0 (TeX Live 2023/Debian)  (format=lualatex 2025.5.9)  23 APR 2026 15:41
  restricted system commands enabled.
 **main.tex
 (./main.tex
@@ -1925,6 +1925,9 @@ Package tocbasic Info: Using my definition of `\numberline' on input line 47.
 Package tocbasic Info: Using my definition of `\numberline' on input line 47.
 Package tocbasic Info: Using my definition of `\numberline' on input line 47.
 Package tocbasic Info: Using my definition of `\numberline' on input line 47.
+Package tocbasic Info: Using my definition of `\numberline' on input line 47.
+Package tocbasic Info: Using my definition of `\numberline' on input line 47.
+Package tocbasic Info: Using my definition of `\numberline' on input line 47.
 
 Package fancyhdr Warning: \headheight is too small (15.0pt): 
 (fancyhdr)                Make it at least 23.11996pt, for example:
@@ -1965,6 +1968,11 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
 
 [4]
+Overfull \hbox (1.04128pt too wide) in paragraph at lines 28--29
+[] \TU/Roboto(0)/m/n/10.95 : Taille 󰁻 (re-pré-sente des in-di-vi-dus de 
+󰁻 à 󰃴.󰃷 m en moyenne) 
+ []
+
 
 Package fancyhdr Warning: \headheight is too small (15.0pt): 
 (fancyhdr)                Make it at least 23.11996pt, for example:
@@ -1973,7 +1981,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
 
-[5]) (./rules/mouvement.tex
+[5]
 
 Package fancyhdr Warning: \headheight is too small (15.0pt): 
 (fancyhdr)                Make it at least 23.11996pt, for example:
@@ -1982,7 +1990,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
 
-[6]
+[6]) (./rules/mouvement.tex
 
 Package fancyhdr Warning: \headheight is too small (15.0pt): 
 (fancyhdr)                Make it at least 23.11996pt, for example:
@@ -2000,7 +2008,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
 
-[8]) (./rules/combat.tex) (./rules/regles_spe.tex
+[8]) (./rules/combat.tex
 
 Package fancyhdr Warning: \headheight is too small (15.0pt): 
 (fancyhdr)                Make it at least 23.11996pt, for example:
@@ -2009,7 +2017,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
 
-[9]) (./rules/scenars.tex) (./rules/competition.tex) (./generique/contexte.tex) (./generique/Notes_conception.tex
+[9]) (./rules/regles_spe.tex
 
 Package fancyhdr Warning: \headheight is too small (15.0pt): 
 (fancyhdr)                Make it at least 23.11996pt, for example:
@@ -2018,7 +2026,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
 
-[10]
+[10]) (./rules/scenars.tex) (./rules/competition.tex)
 
 Package fancyhdr Warning: \headheight is too small (15.0pt): 
 (fancyhdr)                Make it at least 23.11996pt, for example:
@@ -2027,7 +2035,16 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
 
-[11]
+[11] (./generique/contexte.tex) (./generique/Notes_conception.tex
+
+Package fancyhdr Warning: \headheight is too small (15.0pt): 
+(fancyhdr)                Make it at least 23.11996pt, for example:
+(fancyhdr)                \setlength{\headheight}{23.11996pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
+
+[12]
 Underfull \hbox (badness 10000) in paragraph at lines 38--40
 
  []
@@ -2051,7 +2068,16 @@ Underfull \hbox (badness 10000) in paragraph at lines 50--51
 
  []
 
-) (./generique/archetypes.tex (./generique/archetypes/infanterie/inf_ligne.tex
+) (./generique/archetypes.tex
+
+Package fancyhdr Warning: \headheight is too small (15.0pt): 
+(fancyhdr)                Make it at least 23.11996pt, for example:
+(fancyhdr)                \setlength{\headheight}{23.11996pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
+
+[13] (./generique/archetypes/infanterie/inf_ligne.tex
 > Step: init table outer spec.
 > Step: parse table options.
 > Step: split table.
@@ -2140,15 +2166,7 @@ LaTeX Font Info:    Font shape `TU/Roboto(0)/m/it' will be
 > Step: execute table commands.
 > Step: calculate cell and line sizes.
 > Step: build the whole table.
-
-Package fancyhdr Warning: \headheight is too small (15.0pt): 
-(fancyhdr)                Make it at least 23.11996pt, for example:
-(fancyhdr)                \setlength{\headheight}{23.11996pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
-
-[12]) (./generique/archetypes/infanterie/inf_berserkers.tex
+) (./generique/archetypes/infanterie/inf_berserkers.tex
 > Step: init table outer spec.
 > Step: parse table options.
 > Step: split table.
@@ -2223,7 +2241,15 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 > Step: execute table commands.
 > Step: calculate cell and line sizes.
 > Step: build the whole table.
-) (./generique/archetypes/infanterie/inf_tir_lourd.tex
+
+Package fancyhdr Warning: \headheight is too small (15.0pt): 
+(fancyhdr)                Make it at least 23.11996pt, for example:
+(fancyhdr)                \setlength{\headheight}{23.11996pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
+
+[14]) (./generique/archetypes/infanterie/inf_tir_lourd.tex
 > Step: init table outer spec.
 > Step: parse table options.
 > Step: split table.
@@ -2273,15 +2299,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 > Step: execute table commands.
 > Step: calculate cell and line sizes.
 > Step: build the whole table.
-
-Package fancyhdr Warning: \headheight is too small (15.0pt): 
-(fancyhdr)                Make it at least 23.11996pt, for example:
-(fancyhdr)                \setlength{\headheight}{23.11996pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
-
-[13]) (./generique/archetypes/cavalerie/cav_standard.tex
+) (./generique/archetypes/cavalerie/cav_standard.tex
 > Step: init table outer spec.
 > Step: parse table options.
 > Step: split table.
@@ -2331,7 +2349,15 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 > Step: execute table commands.
 > Step: calculate cell and line sizes.
 > Step: build the whole table.
-) (./generique/archetypes/cavalerie/cav_legere.tex
+
+Package fancyhdr Warning: \headheight is too small (15.0pt): 
+(fancyhdr)                Make it at least 23.11996pt, for example:
+(fancyhdr)                \setlength{\headheight}{23.11996pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
+
+[15]) (./generique/archetypes/cavalerie/cav_legere.tex
 > Step: init table outer spec.
 > Step: parse table options.
 > Step: split table.
@@ -2381,15 +2407,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 > Step: execute table commands.
 > Step: calculate cell and line sizes.
 > Step: build the whole table.
-
-Package fancyhdr Warning: \headheight is too small (15.0pt): 
-(fancyhdr)                Make it at least 23.11996pt, for example:
-(fancyhdr)                \setlength{\headheight}{23.11996pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
-
-[14]) (./generique/archetypes/infanterie_monstrueuse/inf_monstre_base.tex
+) (./generique/archetypes/infanterie_monstrueuse/inf_monstre_base.tex
 > Step: init table outer spec.
 > Step: parse table options.
 > Step: split table.
@@ -2439,32 +2457,6 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 > Step: execute table commands.
 > Step: calculate cell and line sizes.
 > Step: build the whole table.
-) (./generique/archetypes/cavalerie_monstrueuse/cav_monstre_base.tex
-> Step: init table outer spec.
-> Step: parse table options.
-> Step: split table.
-> Step: init table inner spec.
-> Step: parse table inner spec.
-> Step: execute table commands.
-> Step: calculate cell and line sizes.
-> Step: build the whole table.
-> Step: init table outer spec.
-> Step: parse table options.
-> Step: split table.
-> Step: init table inner spec.
-> Step: parse table inner spec.
-> Step: execute table commands.
-> Step: calculate cell and line sizes.
-> Step: build the whole table.
-> Step: init table outer spec.
-> Step: parse table options.
-> Step: split table.
-> Step: init table inner spec.
-> Step: parse table inner spec.
-> Step: execute table commands.
-> Step: calculate cell and line sizes.
-> Step: build the whole table.
-)
 
 Package fancyhdr Warning: \headheight is too small (15.0pt): 
 (fancyhdr)                Make it at least 23.11996pt, for example:
@@ -2473,7 +2465,32 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
 
-[15] (./generique/archetypes/Monstres/monstre.tex
+[16]) (./generique/archetypes/cavalerie_monstrueuse/cav_monstre_base.tex
+> Step: init table outer spec.
+> Step: parse table options.
+> Step: split table.
+> Step: init table inner spec.
+> Step: parse table inner spec.
+> Step: execute table commands.
+> Step: calculate cell and line sizes.
+> Step: build the whole table.
+> Step: init table outer spec.
+> Step: parse table options.
+> Step: split table.
+> Step: init table inner spec.
+> Step: parse table inner spec.
+> Step: execute table commands.
+> Step: calculate cell and line sizes.
+> Step: build the whole table.
+> Step: init table outer spec.
+> Step: parse table options.
+> Step: split table.
+> Step: init table inner spec.
+> Step: parse table inner spec.
+> Step: execute table commands.
+> Step: calculate cell and line sizes.
+> Step: build the whole table.
+) (./generique/archetypes/Monstres/monstre.tex
 > Step: init table outer spec.
 > Step: parse table options.
 > Step: split table.
@@ -2523,8 +2540,26 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 > Step: execute table commands.
 > Step: calculate cell and line sizes.
 > Step: build the whole table.
-)) (./factions/univers.tex) (./factions/royaumes_nains.tex) (./factions/La_conf
-ederation.tex (./factions/La_confederation/brigades.tex
+)
+
+Package fancyhdr Warning: \headheight is too small (15.0pt): 
+(fancyhdr)                Make it at least 23.11996pt, for example:
+(fancyhdr)                \setlength{\headheight}{23.11996pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
+
+[17])
+
+Package fancyhdr Warning: \headheight is too small (15.0pt): 
+(fancyhdr)                Make it at least 23.11996pt, for example:
+(fancyhdr)                \setlength{\headheight}{23.11996pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
+
+[18] (./factions/univers.tex) (./factions/royaumes_nains.tex) (./factions/La_co
+nfederation.tex (./factions/La_confederation/brigades.tex
 > Step: init table outer spec.
 > Step: parse table options.
 > Step: split table.
@@ -2574,15 +2609,7 @@ ederation.tex (./factions/La_confederation/brigades.tex
 > Step: execute table commands.
 > Step: calculate cell and line sizes.
 > Step: build the whole table.
-
-Package fancyhdr Warning: \headheight is too small (15.0pt): 
-(fancyhdr)                Make it at least 23.11996pt, for example:
-(fancyhdr)                \setlength{\headheight}{23.11996pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
-
-[16]) (./factions/La_confederation/franc_tireurs.tex
+) (./factions/La_confederation/franc_tireurs.tex
 > Step: init table outer spec.
 > Step: parse table options.
 > Step: split table.
@@ -2657,7 +2684,6 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 > Step: execute table commands.
 > Step: calculate cell and line sizes.
 > Step: build the whole table.
-)
 
 Package fancyhdr Warning: \headheight is too small (15.0pt): 
 (fancyhdr)                Make it at least 23.11996pt, for example:
@@ -2666,7 +2692,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
 
-[17] (./factions/La_confederation/foreuses_meca.tex
+[19]) (./factions/La_confederation/foreuses_meca.tex
 > Step: init table outer spec.
 > Step: parse table options.
 > Step: split table.
@@ -2716,7 +2742,16 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 > Step: execute table commands.
 > Step: calculate cell and line sizes.
 > Step: build the whole table.
-) (./factions/La_confederation/Artilleurs.tex
+)
+
+Package fancyhdr Warning: \headheight is too small (15.0pt): 
+(fancyhdr)                Make it at least 23.11996pt, for example:
+(fancyhdr)                \setlength{\headheight}{23.11996pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
+
+[20] (./factions/La_confederation/Artilleurs.tex
 > Step: init table outer spec.
 > Step: parse table options.
 > Step: split table.
@@ -2750,16 +2785,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
 
-[18]
-
-Package fancyhdr Warning: \headheight is too small (15.0pt): 
-(fancyhdr)                Make it at least 23.11996pt, for example:
-(fancyhdr)                \setlength{\headheight}{23.11996pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
-
-[19] (./aux/main.aux)
+[21] (./aux/main.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
@@ -2769,14 +2795,14 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 )
 
 Here is how much of LuaTeX's memory you used:
- 41796 strings out of 476553
- 305230,5906145 words of node,token memory allocated
- 5414 words of node memory still in use:
-   6 hlist, 1 vlist, 1 rule, 1 local_par, 325 glue, 3 kern, 2 penalty, 1 margin_
-kern, 4 glyph, 1139 attribute, 66 glue_spec, 164 attribute_list, 2 write nodes
-   avail lists: 1:17,2:44749,3:1591,4:1129,5:553,6:407,7:11688,8:68,9:6605,10:63
-,11:488
- 62568 multiletter control sequences out of 65536+600000
+ 41804 strings out of 476553
+ 244175,5906145 words of node,token memory allocated
+ 5808 words of node memory still in use:
+   6 hlist, 1 vlist, 1 rule, 1 local_par, 347 glue, 3 kern, 2 penalty, 1 margin_
+kern, 4 glyph, 1244 attribute, 66 glue_spec, 179 attribute_list, 2 write nodes
+   avail lists: 1:16,2:38629,3:1891,4:1162,5:658,6:345,7:9907,8:68,9:5541,10:63,
+11:490
+ 62571 multiletter control sequences out of 65536+600000
  92 fonts using 13582903 bytes
  115i,12n,118p,10919b,1116s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/opentype/public/fontawesome5/FontAwesome5Fr
@@ -2787,10 +2813,10 @@ to-Italic.otf></usr/share/texlive/texmf-dist/fonts/opentype/google/roboto/Roboto
 fb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr
 /share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/t
 exlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb>
-Output written on main.pdf (19 pages, 133779 bytes).
+Output written on main.pdf (21 pages, 138058 bytes).
 
-PDF statistics: 517 PDF objects out of 1000 (max. 8388607)
- 475 compressed objects within 5 object streams
- 113 named destinations out of 1000 (max. 131072)
- 576 words of extra memory for PDF output out of 10000 (max. 100000000)
+PDF statistics: 541 PDF objects out of 1000 (max. 8388607)
+ 497 compressed objects within 5 object streams
+ 118 named destinations out of 1000 (max. 131072)
+ 600 words of extra memory for PDF output out of 10000 (max. 100000000)
 

@@ -1,4 +1,4 @@
-PWD /media/bruno/4163C59D78ED1A3B1/Personal/REGIMENT/Regiment_dev/Latex
+PWD /media/bruno/4163C59D78ED1A3B1/Personal/REGIMENT/Regiment/Latex
 INPUT /var/lib/texmf/web2c/luahbtex/lualatex.fmt
 INPUT ./main.tex
 OUTPUT aux/main.log

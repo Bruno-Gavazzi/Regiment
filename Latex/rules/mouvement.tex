@@ -1,5 +1,5 @@
 \section{Phase de Mouvement}
-La guerre se gagne par le positionnement. Dans REGIMENT, le mouvement est régi par des Ordres que vous donnez à vos unités. Chaque ordre offre un compromis entre distance, flexibilité (pivots) et capacité à combattre ensuite.
+La guerre se gagne par le positionnement. Dans \textbf{REGIMENT}, le mouvement est régi par des Ordres que vous donnez à vos unités. Chaque ordre offre un compromis entre distance, flexibilité (pivots) et capacité à combattre ensuite.
 
 	\subsection{Bases du Mouvement}
 	\begin{description}
@@ -7,7 +7,7 @@ La guerre se gagne par le positionnement. Dans REGIMENT, le mouvement est régi 
 		\item [Le socle :] les unités se déplacent en gardant leur socle réctangulaire, les mouvements se mesurent depuis la position initiale vers la finale (avant vers avant ou arrière vers arrière, on n'additionne pas la taille du socle au mouvement)
 		\item [Pivots :] un pivot est une rotation de maximum 90\degres ~de l'unité sur son centre. Un pivot peut toujours être réalisé si la position finale du pivot est libre (c'est à dire qu'on peut pivoter à travers un ennemi ou un décors sans problème, les soldats savent se réorganiser sans rester absolument rectangulaires)
 		\item [Ordres :] lors de la phase, choisissez un ordre pour chaque unité, vous ne pouvez pas combiner les ordres
-		\item [Interpénetration :] tant que la position finale est libre, vos unités peuvent se traverser SAUF dans le cas d'une charge. 
+		\item [Interpénetration :] tant que la position finale est libre, vos unités peuvent se traverser SAUF dans le cas d'une charge. Les unités ennemies quant à elles ne peuvent jamais être traversées (sauf le cas particulier du pivot cité ci-dessus).
 	\end{description}
 	
 	\subsection{Les Ordres }
@@ -23,15 +23,17 @@ La guerre se gagne par le positionnement. Dans REGIMENT, le mouvement est régi 
 		L'unité qui ne se déplace pas peut effectuer une rotation sur son centre jusqu'à 360\degres.
 		\subsubsection{Charge}
 		L'unité fonce vers une unité ennemie pour l'engager et la combattre. Le détail de la procédure est donné ci-après.
+		\subsubsection{Combattre}
+		Une unité déjà engagée au début de son tour peut Combattre contre n'importe quelle unité avec laquelle elle est engagée, soit en ne bougeant pas, soit en se recentrant sur les ennemis attaquant sur l'une de ses faces.
 	
 	\subsection{La charge}
 	Si une unité ennemie est visible, à portée de 2xM, et contactable dans la face visée avec un mouvement ne contenant qu'un seul pivot (peu importe la distance parcourue), alors elle est chargeable.
 		\subsubsection{Face visée}
 		La face visée est par défaut celle associée à l'arc de votre cible dans laquelle votre point de référence se trouve.
 		\subsubsection{Contact}
-		Le contact est réalisé quand la face avant de votre unité peut toucher la face visée ou ses coins ou que les coins de la face avant de votre unité peuvent toucher la face visée
+		Le contact est réalisé quand la face avant de votre unité peut toucher la face visée ou ses coins ou que les coins de la face avant de votre unité peuvent toucher la face visée.
 		\subsubsection{Engagement}
-		Votre unité est ensuite alignée avec la face visée et centrée au maximum sur celle ci, les deux unités sont alors dites \textbf{engagées}
+		Votre unité est ensuite alignée avec la face visée au point de contact de l'étape précédente et centrée au maximum sur celle ci, les deux unités sont alors dites \textbf{engagées}. Si l'unité ne peut pas être alignée en recouvrant le point de contact la charge n'est pas possible.
 	
 	\subsection{Multicharges}
 	Il est possible de charger une unité ennemie simultanément avec plusieurs de vos unités. Dans ce cas, la procédure est la suivante :
