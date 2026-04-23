@@ -1,0 +1,73 @@
+% ============================================================
+% PREAMBLE — REGIMENT
+% Chargement des packages qui vont bien
+% ============================================================
+
+\documentclass[a4paper,11pt, openany]{scrartcl} % KOMA-Script
+
+% --- LANGUE & ENCODAGE ---
+\usepackage[french]{babel}
+%\usepackage[utf8]{inputenc}
+%\usepackage[T1]{fontenc}
+
+% --- ENCODAGE & POLICES (LuaLaTeX) ---
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+
+% --- MISE EN PAGE ---
+\usepackage{geometry}
+\geometry{
+	a4paper,
+	left=2.5cm,
+	right=2.5cm,
+	top=3cm,
+	bottom=2.5cm,
+	headheight=15pt
+}
+
+\usepackage{parskip} % paragraphes modernes
+\usepackage{fancyhdr}
+
+
+% --- TABLEAUX ---
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx,tabularray}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+% --- MULTICOLONNES ---
+\usepackage{multicol}
+
+% --- TITRES ---
+\usepackage{titlesec}
+\usepackage{titletoc}
+
+% --- TIKZ & DESSINS ---
+\usepackage{tikz}
+\usetikzlibrary{calc,positioning}
+\usepackage{fontawesome5} %icones
+
+% --- BOITES & ENCARTS ---
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable,xparse,hooks}
+
+% ============================================================
+% IMPORT DES STYLES (couleurs, polices, mise en page, cartes)
+% ============================================================
+
+\input{styles/colors.tex}
+\input{styles/fonts.tex}
+\input{styles/layout.tex}
+\input{styles/boxes.tex}
+\input{styles/unitprofiles.tex}
+%\input{styles/cards.tex}
+
+% --- HYPERLIENS ---
+\usepackage{hyperref}
+\hypersetup{
+	colorlinks=true,
+	linkcolor=regimentred,
+	urlcolor=regimentaccent,
+	pdftitle={REGIMENT Rulebook},
+	pdfauthor={Bruno Gavazzi}
+}

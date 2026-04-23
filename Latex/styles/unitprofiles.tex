@@ -1,0 +1,62 @@
+\pgfkeys{
+	/unitprofile/.is family, /unitprofile,
+	type/.estore in=\UPtype,
+	m/.estore in=\UPm,
+	t/.estore in=\UPt,
+	c/.estore in=\UPc,
+	d/.estore in=\UPd,
+	att_reg/.estore in=\UPattreg,
+	mrl_reg/.estore in=\UPmrlreg,
+	pts_reg/.estore in=\UPptsreg,
+	att_sqd/.estore in=\UPattsqd,
+	mrl_sqd/.estore in=\UPmrlsqd,
+	pts_sqd/.estore in=\UPptssqd,
+	options/.estore in=\UPoptions,
+	capacities/.estore in=\UPcapacities,
+}
+
+\NewDocumentCommand{\UnitProfile}{m}{%
+	\pgfkeys{/unitprofile, #1}%
+	
+	\begin{unitbox}
+		\begin{tblr}{
+				mode=math:false,
+				colspec = {Q[l,text] Q[c,text] Q[c,text] Q[c,text] Q[c,text] Q[c,text] Q[c,text] Q[c,text]},
+				column{1} = {fg = regimentred, font = \small\itshape},
+				column{2-8} = {font = \small},
+				cell{1}{2-8} = {bg=regimentaccent!80,fg=regimentlight,font=\small},
+				cell{1}{1} = {halign = l, font = \Large\bfseries}
+			}
+			\UPtype &
+			M \faIcon{running} &
+			T \faIcon{crosshairs} &
+			C \faIcon{fist-raised} &
+			D \faIcon{shield-alt} &
+			Att \faIcon{bolt} &
+			Mor \faIcon{flag} &
+			Pts \faIcon{tag} \\
+			
+			\UPtype \hfill Régiment &
+			\UPm & \UPt & \UPc & \UPd &
+			\UPattreg & \UPmrlreg & \UPptsreg \\
+			
+			\IfValueT{\UPattsqd}{
+				Escouade & & & & &
+				\UPattsqd & \UPmrlsqd & \UPptssqd \\
+			}
+			
+			\hline
+		\end{tblr}
+		
+		\begin{tblr}{
+				mode=math:false,
+				colspec = {Q[l,text] Q[l,text] | Q[l,text] Q[l,text]},
+				cells = {font=\footnotesize},
+				column{1} = {fg = regimentred, font = \footnotesize\bfseries},
+				column{3} = {fg = regimentred, font = \footnotesize\bfseries}
+			}
+			Options & \UPoptions &
+			Capacités & \UPcapacities
+		\end{tblr}
+	\end{unitbox}
+}

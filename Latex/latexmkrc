@@ -1,0 +1,6 @@
+$pdf_mode = 0;
+$pdflatex = 'lualatex -interaction=nonstopmode -synctex=1 %O %S';
+$latex    = 'lualatex -interaction=nonstopmode -synctex=1 %O %S';
+$lualatex = 'lualatex -interaction=nonstopmode -synctex=1 %O %S';
+
+$aux_dir = "aux";

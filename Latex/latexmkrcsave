@@ -1,0 +1,12 @@
+$pdflatex = 'lualatex -synctex=1 -interaction=nonstopmode %.tex';
+$latex = 'lualatex -synctex=1 -interaction=nonstopmode %.tex';
+$lualatex = 'lualatex -synctex=1 -interaction=nonstopmode %.tex';
+$aux_dir = "aux";
+#$aux_dir = "build/aux";
+
+#$hook_post_run = sub {
+#    my $pdf = "build/main.pdf";
+#    if (-e $pdf) {
+#        system("cp", $pdf, "main.pdf");
+#    }
+#};

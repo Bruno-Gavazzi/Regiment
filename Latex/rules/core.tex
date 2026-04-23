@@ -1,0 +1,65 @@
+\section{Le Cœur du Système}
+Ce chapitre définit les règles fondamentales qui régissent toutes les actions dans \textbf{REGIMENT}. Avant de déplacer la moindre figurine, il est essentiel de comprendre comment le jeu résout les actions et quelles sont les caractéristiques de vos unités.
+
+	\subsection{Les unités : Définitions}
+	Dans \textbf{REGIMENT}, les unités se battent sous la forme de formations, représentés par une emprise sur la table que l'on nomme socle d'unité. A vous de remplir cette emprise avec vos figurines individuelles préférées ou sous la forme d'un diorama unique. Il n'y a pas de nombre de figurine obligatoire, mais l'unité doit être lisible au premier coup d'oeil (des lanciers ne sont pas des cavaliers). Gardez à l'esprit qu'il est de bon ton que votre socle d'unité apparaisse rempli tout en évitant de déborder des bords du socle d'unité : celles ci devront être mises en position socle à socle lors du jeu. Gardez à l'esprit que le socle représente la zone de contrôle de l'unité et ne s'arrête pas à la limite des pieds/sabots/patounes.
+
+		\subsubsection{Dimensions}
+		Le jeu est conçu avec comme emprise de base le rectangle de 150 mm de côté et de 100 mm de profondeur. On peut donc y mettre jusqu'à 6 figurines soclées en 25 mm de front sur 4 rangs). Mais le jeu se veut le moins restrictif possible. Si vous possèdez des unités plus petites (par exemple 100 x 80) nous recommandons de les placer sur des socles d'unité à la bonne taille (par exemple en mdf ou en carton). Mais si cela n'est pas voulu ou possible ne vous focalisez pas trop sur cet aspect pour le moment, même chose si vos socles sont légèrement trop gros ou trop petits. L'essentiel est de pouvoir jouer avec vos figurines. Les différentes dimensions de référence sont
+		
+		\subsubsection{Tailles}
+		Afin de déterminer qui voit qui et les couverts potentiels, les unités ont une valeur de Taille qui dépend de leur type.
+		
+		\subsubsection{Faces et arcs}
+		Chaque unité à 4 faces : avant, arrière, flanc droit et flanc gauche, et un arc associé qui est déterminé par des lignes partant à 45\degres ~de chacun des quatres coins.
+
+		\subsubsection{Point de référence}
+		Il est recommendé de marquer le milieu de la face avant, appelé aussi le point de référence (ou du chef de l'unité), qui est importante pour savoir ce que peut ou ne peut pas faire l'unité.
+
+	\subsection{Les unités : Profils}
+	Chaque unité possède un profil comprenant six caractéristiques principales.
+	\begin{description}
+		\item [Mouvement (M) :]Représente la vitesse de déplacement en formation de vos unités.
+		\item [Tir (T):]Représente la précision de l'unité à distance.
+		\item [Combat (C):]Représente la compétence de l'unité au corps à corps. 
+		\item [Défense (D):]Représente la protection de l'unité.
+		\item [Attaques (Att) :]Représente le volume de feu ou la densité de combat de l'unité.
+		\item [Moral (Mrl):]Représente la cohésion, la discipline et la volonté de combattre de l'unité.
+	\end{description}
+	
+	\subsection{Les unités : types}
+	Les différentes unités sont classées en différents types, qui définissent notamment leurs dimensions
+
+	\subsection{La Séquence de Jeu}
+	REGIMENT utilise un système de tour complet (I Go, You Go). Un joueur active toutes ses unités et effectue toutes ses actions, puis c'est au tour de l'adversaire. Il n'y a aucune réaction possible pendant le tour adverse (pas de tir de défense, pas de combat immédiat), vous serez assez bien occupés à réflechir à vos prochaines actions.
+	Un tour de joueur se décompose strictement dans l'ordre suivant :
+	\begin{enumerate}
+		\item Phase de \textbf{Mouvement} : Le joueur active ses unités une par une en leur assignant un ordre (avancer, charger, etc.) et en effectuant le déplacement correspondant.
+		\item Phase de \textbf{Tir} : Le joueur résout les tirs de toutes ses unités en capacité de tirer.
+		\item Phase de \textbf{Combat} : Le joueur résout tous les combats de ses unités en capacité de se battre au corps à corps.
+	\end{enumerate}
+
+	\subsection{La Résolution des Actions}
+	Que ce soit pour un Tir ou un Combat, la résolution suit toujours la même procédure en deux étapes.
+	
+		\subsubsection{\'Etape 1 : Toucher}
+		Lorsqu'une unité attaque, lancez un nombre de D6 égal à sa caractéristique Attaque (A). Comparez chaque dé à la caractéristique compétente de l'attaquant : Combat (C) pour le corps à corps et Tir (T) pour la distance. Chaque dé égal ou supérieur à la caractéristique est un succès, c'est une \textbf{Touche}
+		
+		\subsubsection{\'Etape 2 : Blesser}
+		Pour chaque dé ayant réussi l'étape 1 (les Touches), relancer les pour tenter de convertir ces touches en blessures. Comparez ce nouveau résultat à la caractéristique de Défense (D) de la cible. Chaque dé égal ou supérieur à la caractéristique est un succès, c'est une \textbf{Blessure}.
+		
+		\subsubsection{\'Etape 3 : Test de Moral}
+		Le Moral est la ressource vitale des régiments. À chaque fois que vous infligez une ou plusieurs blessures à une unité (en Phase de Tir ou de Combat), ces dernières, qui peuvent s'accumuler sur plusieurs tours, doivent être comptabilisées par votre opposant (par un dé dédié, un papier, des tokens...). En fin de phase de Tir et à la fin de chaque combat faite un test de Moral pour chaque unité à qui vous avez infligez au moins une Blessure. Pour cela, lancer 2D6 et additionnez leur total aux nombres de blessures de l'unité, si le résultat est égal ou strictement supérieur à la valeur de Moral de l'unité, c'est un succès : l'unité est détruite et est immédiatement retirée de la table (elle est en déroute ou a été anéantie). Si le total est inférieur au Moral, l'unité tient bon et continu à se battre.
+
+	\subsection{Modificateurs}
+	Une unité peut sous certaines conditions bénéficier de modificateurs (+X ou -X), dans ce cas on ajoute (ou soustrait) la valeur X au résultat de chaque dé lancé. Par exemple un modificateur de +1 pour toucher signifie que tous les résultats de 2 comptent comme des 3, de 3 comme des 4 etc.. Cependant tout résultat de 1 naturel (avant application des modificateurs) est toujours considéré comme un échec, et tout résultat de 6 naturel est considéré comme un succès.
+	
+	\subsection{Lignes de vue}
+	Pendant la partie, il faut parfois savoir ce que l'unité peut voir (pour tirer ou taper dessus), pour cela, on considère qu'une unité peut en voir une autre si elle remplie les deux conditions suivantes :
+	\begin{enumerate}
+		\item l'unité cible se trouve, même partiellement, dans l'arc avant de votre unité
+		\item on peut tracer une ligne ininterrompue entre le point de référence de l'unité et n'importe quel point du socle de sa cible
+	\end{enumerate}
+	
+	\subsection{Portée}
+	Pendant la partie, il faut parfois savoir si une unité est à portée (pour tirer ou lui taper dessus), pour cela, on mesure la distance la plus courte entre les deux socles, si celle si est égale ou inférieure à la valeur de portée, l'unité est à portée.

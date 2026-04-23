@@ -1,0 +1,83 @@
+% ============================================================
+% REGIMENT — Livre de Règles
+% Document principal
+% ============================================================
+
+\input{preamble.tex}
+
+\begin{document}
+	
+	% ------------------------------------------------------------
+	% PAGE DE GARDE
+	% ------------------------------------------------------------
+	\begin{titlepage}
+		\centering
+		\vspace*{2cm}
+		
+		{\color{regimentred}\rule{\linewidth}{2mm}\par}
+		\vspace{1cm}
+		
+		{\Huge\bfseries\sffamily REGIMENT\par}
+		\vspace{0.5cm}
+		
+		{\Large\itshape Le Jeu de Batailles Régimentaires\par}
+		\vspace{1.5cm}
+		
+		{\color{regimentdark}\rule{\linewidth}{1mm}\par}
+		\vspace{2cm}
+		
+		{\Large\bfseries Version 0.1\par}
+		\vfill
+		
+		{\large Bruno "BrG" Gavazzi\par}
+		\vspace{1cm}
+		
+		{\color{regimentaccent}\today\par}
+		\vspace{2cm}
+		
+		{\color{regimentred}\rule{\linewidth}{2mm}\par}
+		
+		\thispagestyle{empty}
+	\end{titlepage}
+	
+	% ------------------------------------------------------------
+	% TABLE DES MATIÈRES
+	% ------------------------------------------------------------
+	
+	\tocincols
+	\newpage
+	
+	\input{intro.tex}
+	
+	% ------------------------------------------------------------
+	% Parti 1 - Règles
+	% ------------------------------------------------------------
+	\part{Les Règles du Jeu}
+	
+	\input{rules/core.tex}
+	\input{rules/mouvement.tex}
+	\input{rules/tir.tex}
+	\input{rules/combat.tex}
+	\input{rules/regles_spe.tex}
+	\input{rules/scenars.tex}
+	\input{rules/competition.tex}
+	
+	% ------------------------------------------------------------
+	% UNITÉS (narratif + profil généré)
+	% ------------------------------------------------------------
+	
+	\part{Jeu Générique}
+	
+	\input{generique/contexte.tex}
+	\input{generique/Notes_conception.tex}
+	\input{generique/archetypes.tex}
+	
+	\part{Cadre de Jeu - Listes d'armée}
+	\input{factions/univers.tex}
+	\input{factions/royaumes_nains.tex}
+	\input{factions/La_confederation.tex}
+	
+	% ------------------------------------------------------------
+	% FIN DU DOCUMENT
+	% ------------------------------------------------------------
+\end{document}

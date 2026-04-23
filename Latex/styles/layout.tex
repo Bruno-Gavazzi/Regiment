@@ -1,0 +1,74 @@
+% ============================================================
+% LAYOUT — REGIMENT
+% Mise en page, en-têtes, pieds de page, titres
+% ============================================================
+
+% --- EN-TÊTES & PIEDS DE PAGE ---
+\pagestyle{fancy}
+\fancyhf{}
+
+% En-tête gauche : titre du jeu
+\fancyhead[L]{\textcolor{regimentred}{\bfseries REGIMENT}}
+
+% En-tête droite : numéro de page
+\fancyhead[R]{\thepage}
+
+% Ligne d’en-tête personnalisée
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{%
+	\hbox to\headwidth{%
+		\color{regimentred}\leaders\hrule height \headrulewidth\hfill%
+	}%
+}
+
+% --- TITRES (KOMA-Script + Titlesec) ---
+
+% Style des PARTIES
+\titleformat{\part}[display]
+{\normalfont\Huge\bfseries\color{regimentred}}
+{\partname~\thepart}
+{0pt}
+{\Huge}
+
+\titlespacing*{\part}{0pt}{3.5ex}{2.3ex}
+
+% Style des SECTIONS
+\titleformat{\section}
+{\normalfont\Huge\bfseries\color{regimentred}}
+{\thesection}
+{1em}
+{}
+
+\titlespacing*{\section}{0pt}{3.5ex plus 1ex minus .2ex}{2.3ex plus .2ex}
+
+% Style des SOUS-SECTIONS
+\titleformat{\subsection}
+{\normalfont\Large\bfseries\color{regimentdark}}
+{\thesubsection}
+{1em}
+{}
+
+\titlespacing*{\subsection}{0pt}{3.25ex plus 1ex minus .2ex}{1.5ex plus .2ex}
+
+% Style des SOUS-SOUS-SECTIONS
+\titleformat{\subsubsection}
+{\normalfont\normalsize\bfseries\color{regimentdark}}
+{}
+{0em}
+{}
+[\vspace{-2mm}]
+
+\titlespacing*{\subsubsection}{0pt}{2.5ex plus 1ex minus .2ex}{1.0ex plus .2ex}
+
+% --- TABLE DES MATIÈRES ---
+\usepackage{etoc}
+
+% Titre de la ToC
+\etocsettocstyle{\section*{Table des Matières}}{\par}
+
+% Commande pour ToC en deux colonnes
+\newcommand{\tocincols}{%
+	\begin{multicols}{2}
+		\tableofcontents
+	\end{multicols}
+}
