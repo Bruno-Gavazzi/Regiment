@@ -1,2 +1,51 @@
 \section{Jeu compétitif}
-\textcolor{red}{todo}
+Cette section présente une proposition de structure pour le jeu organisé et les tournois. Elle repose sur la philosophie de REGIMENT : la victoire par la manœuvre tactique et le contrôle du terrain.
+
+\subsection{Chronométrage}
+L'utilisation d'une horloge d'échec ou une application équivalente par table est fortement recommandée. Chaque joueur a un capital de temps en début de partie (par exemple une heure), et passe le relai à son adversaire à la fin de chacun de ses tours de jeu. L'horloge est lancée par le joueur qui se déploie en second, après la pose de sa première unité (chaque joueur peut donc placer sa première unité avant que le temps soit décompté). Si un joueur utilise tout son temps alloué avant d'avoir fini la partie, il finit le mouvement, le tir ou le combat de l'unité pour laquelle il était en train de réaliser son action, et ce jusqu'à effectuer le test de moral de l'adversaire le cas échéant.
+
+\subsection{Score}
+Le résultat de chaque partie est converti en \textbf{Points de Match (PM)}. Les joueurs se répartissent 20 points en fonction du différentiel de points de scénario (PS) avec un léger bonus/malus à la différence d'attrition. L'idée est de graduer la victoire en fonction de la qualité de réalisation du scenario en limitant les pertes relatives.
+
+\subsubsection{Étape 1 : Points de scénario}
+\begin{center}
+	\begin{tabular}{|c|c|l|}
+		\hline
+		\textbf{Différence de PS} & \textbf{Score (Gagnant / Perdant)} & \textbf{Type de Victoire} \\ \hline
+		0 & 10 / 10 & Égalité parfaite \\ \hline
+		1 & 13 / 7 & Victoire mineure \\ \hline
+		2 & 14 / 6 & Victoire tactique \\ \hline
+		3 & 15 / 5 & Victoire majeure \\ \hline
+		4 & 17 / 3 & Domination \\ \hline
+		5 & 19 / 1 & Écrasement stratégique \\ \hline
+	\end{tabular}
+\end{center}
+
+\subsubsection{Étape 2 : Attrition}
+Afin de refléter l'état des forces en présence sans alourdir le temps de jeu par des calculs de points d'armée fastidieux, \textbf{REGIMENT} utilise le \textbf{Différentiel de Puissance d'unité (PU)}.
+
+\begin{itemize}
+	\item Chaque joueur calcule la somme de la \textbf{PU} de ses unités survivantes sur la table.
+	\item Si un joueur possède une avance strictement supérieur à \textbf{8 de PU} (l'équivalent de plus de deux Régiments complet d'écart) par rapport à son adversaire, on applique un modificateur de \textbf{+1} au score du match calculé à l'étape une et -1 à son opposant. Si aucun des opposants ne dépasse ce seuil, aucun modificateur n'est appliqué
+\end{itemize}
+
+\subsubsection{Départage des égalités (Tie-breaking)}
+En cas d'égalité de Points de Match au classement général d'un tournoi, les joueurs sont départagés selon l'ordre de priorité suivant :
+\begin{enumerate}
+	\item Somme cumulée des \textbf{Points de Scénario} (PS) marqués sur l'ensemble du tournoi.
+	\item Somme cumulée de la \textbf{Puissance d'Unité} (PU) survivante sur l'ensemble du tournoi.
+	\item Résultat de la confrontation directe (si applicable).
+\end{enumerate}
+
+\subsection{Nombre de rondes et pairing}
+\subsubsection{Nombre de rondes}
+Pour éviter d'avoir deux vainqueurs ne s'étant pas affrontés en fin de tournoi, il est recommandé pour un tournoi en $n$ rondes de ne pas dépasser $2^n$ participants (c'est à dire 8 joueurs pour 3 rondes, 16 pour 4, 32 pour 5 ou encore 64 pour 6).
+
+\subsubsection{Pairing - rondes suisses}
+Lors du tournoi, appliquez le principe de la ronde suisse : s'oppose lors d'une ronde le premier avec le deuxième du classement général, puis troisième avec le 4ème, etc. Si deux opposants se sont déjà affrontés, passez au suivant dans le classement (par exemple si 1 et 2 se sont déjà affronté alors 1 affronte 3 et 2 affronte 4). 
+
+\subsubsection{Pairing - première ronde}
+La ronde suisse est un outil puissant pour départager les joueurs, mais est très sensible au pairing de la première ronde. Évitez au maximum un premier pairing aléatoire (excepté en cas de niveau de jeu très homogène). L'idéal est de se référer à un classement global (sur l'année, ELO, etc.) afin de faire soit un pairing suisse comme les rondes suivante mais sur ce classement (réduit au maximum le biais de premier pairing mais rend la première partie comme la plus dure), ou divisez le classement en deux "poules" de niveau, les premiers de chaque poule s'affronte et ainsi de suite (par exemple pour 12 personnes le 1 affronte le 7, le 2 le 8, etc.)
+
+
+

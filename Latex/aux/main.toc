@@ -51,26 +51,35 @@
 \contentsline {section}{\numberline {6}Capacités}{10}{section.6}%
 \contentsline {section}{\numberline {7}Scenarios}{11}{section.7}%
 \contentsline {section}{\numberline {8}Jeu compétitif}{11}{section.8}%
-\contentsline {part}{II\hspace {1em}Jeu Générique}{12}{part.2}%
-\contentsline {section}{\numberline {9}Contexte}{12}{section.9}%
-\contentsline {section}{\numberline {10}Notes de conception}{12}{section.10}%
-\contentsline {subsection}{\numberline {10.1}Caracteristiques}{12}{subsection.10.1}%
-\contentsline {subsection}{\numberline {10.2}Armes}{12}{subsection.10.2}%
-\contentsline {subsection}{\numberline {10.3}Types d'unités}{13}{subsection.10.3}%
-\contentsline {subsection}{\numberline {10.4}Coût en point}{13}{subsection.10.4}%
-\contentsline {section}{\numberline {11}Archétypes}{14}{section.11}%
-\contentsline {subsection}{\numberline {11.1}Infanterie}{14}{subsection.11.1}%
-\contentsline {subsection}{\numberline {11.2}Cavalerie}{16}{subsection.11.2}%
-\contentsline {subsection}{\numberline {11.3}Infanterie Monstrueuse}{17}{subsection.11.3}%
-\contentsline {subsection}{\numberline {11.4}Cavalerie Monstrueuse}{17}{subsection.11.4}%
-\contentsline {subsection}{\numberline {11.5}Monstres}{17}{subsection.11.5}%
-\contentsline {subsection}{\numberline {11.6}Machines de guerre}{18}{subsection.11.6}%
-\contentsline {part}{III\hspace {1em}Cadre de Jeu - Listes d'armée}{19}{part.3}%
-\contentsline {section}{\numberline {12}La Confédération}{19}{section.12}%
-\contentsline {subsection}{\numberline {12.1}Infanterie}{19}{subsection.12.1}%
-\contentsline {subsection}{\numberline {12.2}Cavalerie}{20}{subsection.12.2}%
-\contentsline {subsection}{\numberline {12.3}Infanterie monstrueuse}{20}{subsection.12.3}%
-\contentsline {subsection}{\numberline {12.4}Monstres}{20}{subsection.12.4}%
-\contentsline {subsection}{\numberline {12.5}Machines de guerre}{21}{subsection.12.5}%
-\contentsline {subsection}{\numberline {12.6}Héros}{21}{subsection.12.6}%
+\contentsline {subsection}{\numberline {8.1}Chronométrage}{11}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Score}{11}{subsection.8.2}%
+\contentsline {subsubsection}{\numberline {8.2.1}Étape 1 : Points de scénario}{11}{subsubsection.8.2.1}%
+\contentsline {subsubsection}{\numberline {8.2.2}Étape 2 : Attrition}{12}{subsubsection.8.2.2}%
+\contentsline {subsubsection}{\numberline {8.2.3}Départage des égalités (Tie-breaking)}{12}{subsubsection.8.2.3}%
+\contentsline {subsection}{\numberline {8.3}Nombre de rondes et pairing}{12}{subsection.8.3}%
+\contentsline {subsubsection}{\numberline {8.3.1}Nombre de rondes}{12}{subsubsection.8.3.1}%
+\contentsline {subsubsection}{\numberline {8.3.2}Pairing - rondes suisses}{12}{subsubsection.8.3.2}%
+\contentsline {subsubsection}{\numberline {8.3.3}Pairing - première ronde}{12}{subsubsection.8.3.3}%
+\contentsline {part}{II\hspace {1em}Jeu Générique}{13}{part.2}%
+\contentsline {section}{\numberline {9}Contexte}{13}{section.9}%
+\contentsline {section}{\numberline {10}Notes de conception}{13}{section.10}%
+\contentsline {subsection}{\numberline {10.1}Caracteristiques}{13}{subsection.10.1}%
+\contentsline {subsection}{\numberline {10.2}Armes}{13}{subsection.10.2}%
+\contentsline {subsection}{\numberline {10.3}Types d'unités}{14}{subsection.10.3}%
+\contentsline {subsection}{\numberline {10.4}Coût en point}{14}{subsection.10.4}%
+\contentsline {section}{\numberline {11}Archétypes}{15}{section.11}%
+\contentsline {subsection}{\numberline {11.1}Infanterie}{15}{subsection.11.1}%
+\contentsline {subsection}{\numberline {11.2}Cavalerie}{17}{subsection.11.2}%
+\contentsline {subsection}{\numberline {11.3}Infanterie Monstrueuse}{18}{subsection.11.3}%
+\contentsline {subsection}{\numberline {11.4}Cavalerie Monstrueuse}{18}{subsection.11.4}%
+\contentsline {subsection}{\numberline {11.5}Monstres}{18}{subsection.11.5}%
+\contentsline {subsection}{\numberline {11.6}Machines de guerre}{19}{subsection.11.6}%
+\contentsline {part}{III\hspace {1em}Cadre de Jeu - Listes d'armée}{20}{part.3}%
+\contentsline {section}{\numberline {12}La Confédération}{20}{section.12}%
+\contentsline {subsection}{\numberline {12.1}Infanterie}{20}{subsection.12.1}%
+\contentsline {subsection}{\numberline {12.2}Cavalerie}{21}{subsection.12.2}%
+\contentsline {subsection}{\numberline {12.3}Infanterie monstrueuse}{21}{subsection.12.3}%
+\contentsline {subsection}{\numberline {12.4}Monstres}{21}{subsection.12.4}%
+\contentsline {subsection}{\numberline {12.5}Machines de guerre}{22}{subsection.12.5}%
+\contentsline {subsection}{\numberline {12.6}Héros}{22}{subsection.12.6}%
 \contentsfinish 
