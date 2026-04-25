@@ -43,7 +43,7 @@ Ce chapitre définit les règles fondamentales qui régissent toutes les actions
 		\end{description}
 		
 		\subsubsection{Puissance d'unité}
-		Chaque unité posséde une capacité plus ou moins importante d'occupation du terrain. Cette valeur est importante pour déterminer qui contrôle quoi lors des scénario. Plus elle est élevée plus la capacité est importante. La valeur est déterminée par la dimension du socle.
+		Chaque unité possède une capacité plus ou moins importante d'occupation du terrain. Cette valeur est importante pour déterminer qui contrôle quoi lors des scénario. Plus elle est élevée plus la capacité est importante. La valeur est déterminée par la dimension du socle.
 		\begin{description}
 			\item [Régiment :] Puissance de 4.
 			\item [Escouade :] Puissance de 2.
@@ -52,12 +52,37 @@ Ce chapitre définit les règles fondamentales qui régissent toutes les actions
 		\end{description}
 		
 		\subsubsection{Individuels}
-		Il existe également dans \textbf{REGIMENT} un type d'unité spécial que l'on nomme \textbf{Individuels} : ces unités n'ont pas de dimension ou de taille définie, elles ne peuvent qu'être attachée à une unité pour lui donner des bonus. Pour représenter cela le socle de l'individuel doit être collé à l'unité rejointe. Le socle de l'individuel ne compte que comme un témoin de présence et n'affecte pas les lignes de vue ou les déplacements.
+		Il existe également dans \textbf{REGIMENT} un type d'unité spécial que l'on nomme \textbf{Individuels} : ces unités n'ont pas de dimension ou de taille définie, elles ne peuvent qu'être attachées à une unité ayant une valeur de mouvement inférieur ou égale à la leur. 
+		\begin{description}
+			\item[Placement]: le socle de l'Individuel doit être collé à l'unité rejointe et ne compte que comme un témoin de présence sans affecter les lignes de vue ou les déplacements
+			\item[Transfert]: si l'unité à laquelle un Individuel est attaché n'a pas effectué de mouvement ce tour-ci (l'ordre Rotation est autorisé) et qu'elle n'est pas engagée, l'Individuel peut rejoindre une autre unité alliée non engagée à moins de 2x sa propre valeur de mouvement.
+			\item[Destruction]: Si l'unité rejointe est détruite, l'Individuel est immédiatement retiré de la table avec elle.
+		\end{description}
+
+
+
+	\subsection{Les Terrains}
+	Les terrains influencent la stratégie en modifiant les lignes de vue, les déplacements et les combats. \textbf{REGIMENT} utilise trois type de terrains : difficiles, infranchissables, et surélevés. Pour une bataille sur table de 6x4 (183x122 cm), il est recommandé de placer 1 à 3 terrains de chaque type sur la table. Les descriptions des effets des différents terrains présentés ci-après abordent des notions décrites dans les sections suivantes
+	\subsubsection{Difficiles}
+	Forêts, marais, ruines, ces zones ralentissent les armées et offrent une protection contre les tirs et les charges
+	\begin{description}
+		\item[Mouvement]: toute unité dont le socle touche ou traverse un terrain difficile voit sa valeur de mouvement réduite de 2 jusqu'à un minimum de 4. La marche forcée (voir Phase de mouvement) est impossible à travers un terrain difficile
+		\item[Lignes de vue]: On considère que les unités dont le point de référence est dans un terrain difficile peuvent ignorer ce terrain pour tracer une ligne de vue sur l'ennemi (elle peut voir à travers), mais pas pour la détermination du couvert (les obstacles sont toujours là)
+		\item[Couvert]: les terrains difficiles donnent un couvert à toute les unités ayant une taille inférieure ou égale à la taille du couvert +1
+		\item[Combat]: Toute unité qui touche un terrain difficile lors d'une charge (durant le mouvement, ou la position finale) perd toute capacité d'Impact
+	\end{description}
+	Ces terrains peuvent avoir une taille variable pour déterminer les lignes de vue au travers et les couverts : Forêts Taille 6, ruines/cultures taille 1, marais/champ labouré taille 0 
+	
+		\subsubsection{Infranchissables}
+	Ces éléments bloquent totalement le passage et les lignes de vue (gros rocher, statue, bâtiment)
+	
+	\subsubsection{Surélevés} 
+	les terrains surélevés ont une taille de 2, n'affectent pas le mouvement, et confèrent un bonus de deux en taille aux unités majoritairement dessus. On considère que les unités dont le point de référence est dans un terrain surélevé peuvent ignorer ce terrain pour tracer une ligne de vue sur l'ennemi, mais pas pour la détermination du couvert.
 	
 
 
 	\subsection{La Séquence de Jeu}
-	\textbf{REGIMENT} utilise un système de tour complet (I Go, You Go). Un joueur active toutes ses unités et effectue toutes ses actions, puis c'est au tour de l'adversaire. Il n'y a aucune réaction possible pendant le tour adverse (pas de tir de défense, pas de combat immédiat), vous serez assez bien occupés à réflechir à vos prochaines actions.
+	\textbf{REGIMENT} utilise un système de tour complet (I Go, You Go). Un joueur active toutes ses unités et effectue toutes ses actions, puis c'est au tour de l'adversaire. Il n'y a aucune réaction possible pendant le tour adverse (pas de tir de défense, pas de combat immédiat), vous serez assez bien occupés à réfléchir à vos prochaines actions.
 	Un tour de joueur se décompose strictement dans l'ordre suivant :
 	\begin{enumerate}
 		\item Phase de \textbf{Mouvement} : Le joueur active ses unités une par une en leur assignant un ordre (avancer, charger, etc.) et en effectuant le déplacement correspondant.
