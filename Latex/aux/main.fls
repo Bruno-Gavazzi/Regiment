@@ -336,6 +336,13 @@ INPUT ./generique/archetypes/infanterie_monstrueuse/inf_monstre_elite.tex
 INPUT ./generique/archetypes/cavalerie_monstrueuse/cav_monstre_base.tex
 INPUT ./generique/archetypes/Monstres/monstre.tex
 INPUT ./generique/archetypes/machines/canon.tex
+INPUT ./generique/archetypes/Heros/hero_inf.tex
+INPUT ./generique/archetypes/Heros/hero_cav.tex
+INPUT ./generique/archetypes/Heros/hero_monstre.tex
+INPUT ./generique/archetypes/Heros/hero_cav_monstre.tex
+INPUT ./generique/archetypes/Individuels/Individuel_capitaine.tex
+INPUT ./generique/archetypes/Individuels/Individuel_general.tex
+INPUT ./generique/archetypes/Individuels/Individuel_gdbanniere.tex
 INPUT ./factions/univers.tex
 INPUT ./factions/royaumes_nains.tex
 INPUT ./factions/La_confederation.tex
