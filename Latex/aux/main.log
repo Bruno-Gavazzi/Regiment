@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.17.0 (TeX Live 2023/Debian)  (format=lualatex 2025.5.9)  26 APR 2026 14:13
+This is LuaHBTeX, Version 1.17.0 (TeX Live 2023/Debian)  (format=lualatex 2025.5.9)  1 MAY 2026 14:58
  restricted system commands enabled.
 **main.tex
 (./main.tex
@@ -1831,6 +1831,8 @@ LaTeX Font Info:    Font shape `TU/Roboto(0)/b/n' will be
 (Font)              scaled to size 14.4pt on input line 29.
 LaTeX Font Info:    Font shape `TU/Roboto(0)/m/n' will be
 (Font)              scaled to size 12.0pt on input line 32.
+LaTeX Font Info:    Font shape `TU/Roboto(0)/m/n' will be
+(Font)              scaled to size 7.11742pt on input line 35.
 [1
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}]
@@ -1943,7 +1945,6 @@ Package tocbasic Info: Using my definition of `\numberline' on input line 47.
 Package tocbasic Info: Using my definition of `\numberline' on input line 47.
 Package tocbasic Info: Using my definition of `\numberline' on input line 47.
 Package tocbasic Info: Using my definition of `\numberline' on input line 47.
-Package tocbasic Info: Using my definition of `\numberline' on input line 47.
 
 Package fancyhdr Warning: \headheight is too small (15.0pt): 
 (fancyhdr)                Make it at least 23.11996pt, for example:
@@ -1953,8 +1954,6 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
 
 [2]
-Package tocbasic Info: Using my definition of `\numberline' on input line 47.
-Package tocbasic Info: Using my definition of `\numberline' on input line 47.
 Package tocbasic Info: Using my definition of `\numberline' on input line 47.
 Package tocbasic Info: Using my definition of `\numberline' on input line 47.
 Package tocbasic Info: Using my definition of `\numberline' on input line 47.
@@ -1991,6 +1990,10 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
 
 [4]
+LaTeX Font Info:    Font shape `TU/Roboto(0)/m/n' will be
+(Font)              scaled to size 8.0pt on input line 8.
+LaTeX Font Info:    Font shape `TU/Roboto(0)/m/n' will be
+(Font)              scaled to size 9.0pt on input line 8.
 
 Package fancyhdr Warning: \headheight is too small (15.0pt): 
 (fancyhdr)                Make it at least 23.11996pt, for example:
@@ -2022,7 +2025,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
 
-[7]) (./rules/mouvement.tex
+[7]
 
 Package fancyhdr Warning: \headheight is too small (15.0pt): 
 (fancyhdr)                Make it at least 23.11996pt, for example:
@@ -2031,7 +2034,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
 
-[8]
+[8]) (./rules/manoeuvre.tex
 
 Package fancyhdr Warning: \headheight is too small (15.0pt): 
 (fancyhdr)                Make it at least 23.11996pt, for example:
@@ -2040,7 +2043,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
 
-[9]) (./rules/tir.tex
+[9]
 
 Package fancyhdr Warning: \headheight is too small (15.0pt): 
 (fancyhdr)                Make it at least 23.11996pt, for example:
@@ -2049,7 +2052,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
 
-[10]) (./rules/combat.tex
+[10]) (./rules/resolution.tex
 
 Package fancyhdr Warning: \headheight is too small (15.0pt): 
 (fancyhdr)                Make it at least 23.11996pt, for example:
@@ -2136,7 +2139,16 @@ Underfull \hbox (badness 10000) in paragraph at lines 50--51
 
  []
 
-) (./generique/archetypes.tex (./generique/archetypes/infanterie/inf_ligne.tex
+) (./generique/archetypes.tex
+
+Package fancyhdr Warning: \headheight is too small (15.0pt): 
+(fancyhdr)                Make it at least 23.11996pt, for example:
+(fancyhdr)                \setlength{\headheight}{23.11996pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
+
+[18] (./generique/archetypes/infanterie/inf_ligne.tex
 > Step: init table outer spec.
 > Step: parse table options.
 > Step: split table.
@@ -2160,8 +2172,6 @@ LaTeX Font Info:    Font shape `TU/Roboto(0)/m/it' will be
 > Step: parse table inner spec.
 > Step: execute table commands.
 > Step: calculate cell and line sizes.
-LaTeX Font Info:    Font shape `TU/Roboto(0)/m/n' will be
-(Font)              scaled to size 9.0pt on input line 52.
 LaTeX Font Info:    Font shape `TU/Roboto(0)/b/n' will be
 (Font)              scaled to size 9.0pt on input line 52.
 > Step: build the whole table.
@@ -2200,15 +2210,7 @@ LaTeX Font Info:    Font shape `TU/Roboto(0)/m/it' will be
 > Step: execute table commands.
 > Step: calculate cell and line sizes.
 > Step: build the whole table.
-
-Package fancyhdr Warning: \headheight is too small (15.0pt): 
-(fancyhdr)                Make it at least 23.11996pt, for example:
-(fancyhdr)                \setlength{\headheight}{23.11996pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
-
-[18]) (./generique/archetypes/infanterie/inf_lanciers.tex
+) (./generique/archetypes/infanterie/inf_lanciers.tex
 > Step: init table outer spec.
 > Step: parse table options.
 > Step: split table.
@@ -3046,16 +3048,16 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 )
 
 Here is how much of LuaTeX's memory you used:
- 42003 strings out of 476553
- 244165,7087374 words of node,token memory allocated
- 7130 words of node memory still in use:
-   6 hlist, 1 vlist, 1 rule, 1 local_par, 423 glue, 3 kern, 2 penalty, 1 margin_
-kern, 4 glyph, 1587 attribute, 66 glue_spec, 228 attribute_list, 2 write, 1 pdf_
+ 42010 strings out of 476553
+ 244175,7087374 words of node,token memory allocated
+ 7394 words of node memory still in use:
+   6 hlist, 1 vlist, 1 rule, 1 local_par, 431 glue, 3 kern, 2 penalty, 1 margin_
+kern, 4 glyph, 1678 attribute, 66 glue_spec, 241 attribute_list, 2 write, 1 pdf_
 action nodes
-   avail lists: 1:14,2:38629,3:1388,4:966,5:535,6:344,7:10291,8:68,9:5529,10:63,
-11:526
- 62696 multiletter control sequences out of 65536+600000
- 92 fonts using 13582903 bytes
+   avail lists: 1:15,2:38629,3:1359,4:976,5:531,6:345,7:10291,8:68,9:5543,10:63,
+11:591
+ 62704 multiletter control sequences out of 65536+600000
+ 94 fonts using 13984199 bytes
  115i,12n,118p,10919b,1116s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/opentype/public/fontawesome5/FontAwesome5Fr
 ee-Solid-900.otf></usr/share/texlive/texmf-dist/fonts/opentype/google/roboto/Rob
@@ -3065,10 +3067,10 @@ to-Italic.otf></usr/share/texlive/texmf-dist/fonts/opentype/google/roboto/Roboto
 fb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr
 /share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/t
 exlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb>
-Output written on main.pdf (27 pages, 160005 bytes).
+Output written on main.pdf (27 pages, 165437 bytes).
 
-PDF statistics: 688 PDF objects out of 1000 (max. 8388607)
- 636 compressed objects within 7 object streams
- 150 named destinations out of 1000 (max. 131072)
- 784 words of extra memory for PDF output out of 10000 (max. 100000000)
+PDF statistics: 704 PDF objects out of 1000 (max. 8388607)
+ 652 compressed objects within 7 object streams
+ 155 named destinations out of 1000 (max. 131072)
+ 760 words of extra memory for PDF output out of 10000 (max. 100000000)
 

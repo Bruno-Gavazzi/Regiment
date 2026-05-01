@@ -5,11 +5,11 @@
 \contentsline {subsection}{\numberline {1.2}Les piliers du jeu}{4}{subsection.1.2}%
 \contentsline {subsection}{\numberline {1.3}L'Esprit de REGIMENT}{4}{subsection.1.3}%
 \contentsline {part}{I\hspace {1em}Les Règles du Jeu}{5}{part.1}%
-\contentsline {section}{\numberline {2}Le Cœur du Système}{5}{section.2}%
+\contentsline {section}{\numberline {2}Le Cœur de REGIMENT}{5}{section.2}%
 \contentsline {subsection}{\numberline {2.1}Les unités : Définitions}{5}{subsection.2.1}%
 \contentsline {subsubsection}{\numberline {2.1.1}Dimensions}{5}{subsubsection.2.1.1}%
 \contentsline {subsubsection}{\numberline {2.1.2}Point de référence}{5}{subsubsection.2.1.2}%
-\contentsline {subsubsection}{\numberline {2.1.3}Faces et arcs}{5}{subsubsection.2.1.3}%
+\contentsline {subsubsection}{\numberline {2.1.3}Faces et arcs}{6}{subsubsection.2.1.3}%
 \contentsline {subsubsection}{\numberline {2.1.4}Types}{6}{subsubsection.2.1.4}%
 \contentsline {subsubsection}{\numberline {2.1.5}Tailles}{6}{subsubsection.2.1.5}%
 \contentsline {subsection}{\numberline {2.2}Profils}{6}{subsection.2.2}%
@@ -19,81 +19,78 @@
 \contentsline {subsubsection}{\numberline {2.3.1}Difficiles}{7}{subsubsection.2.3.1}%
 \contentsline {subsubsection}{\numberline {2.3.2}Infranchissables}{7}{subsubsection.2.3.2}%
 \contentsline {subsubsection}{\numberline {2.3.3}Surélevés}{7}{subsubsection.2.3.3}%
-\contentsline {subsection}{\numberline {2.4}La Séquence de Jeu}{7}{subsection.2.4}%
+\contentsline {subsection}{\numberline {2.4}La Séquence de Jeu}{8}{subsection.2.4}%
 \contentsline {subsection}{\numberline {2.5}La Résolution des Actions}{8}{subsection.2.5}%
 \contentsline {subsubsection}{\numberline {2.5.1}\'Etape 1 : Toucher}{8}{subsubsection.2.5.1}%
 \contentsline {subsubsection}{\numberline {2.5.2}\'Etape 2 : Blesser}{8}{subsubsection.2.5.2}%
 \contentsline {subsubsection}{\numberline {2.5.3}\'Etape 3 : Test de Moral}{8}{subsubsection.2.5.3}%
-\contentsline {subsection}{\numberline {2.6}Modificateurs}{8}{subsection.2.6}%
-\contentsline {subsection}{\numberline {2.7}Lignes de vue}{8}{subsection.2.7}%
-\contentsline {subsection}{\numberline {2.8}Portée}{8}{subsection.2.8}%
-\contentsline {section}{\numberline {3}Phase de Mouvement}{9}{section.3}%
-\contentsline {subsection}{\numberline {3.1}Bases du Mouvement}{9}{subsection.3.1}%
-\contentsline {subsection}{\numberline {3.2}Les Ordres }{9}{subsection.3.2}%
-\contentsline {subsubsection}{\numberline {3.2.1}Avance}{9}{subsubsection.3.2.1}%
-\contentsline {subsubsection}{\numberline {3.2.2}Pas de côté}{9}{subsubsection.3.2.2}%
-\contentsline {subsubsection}{\numberline {3.2.3}Repli}{9}{subsubsection.3.2.3}%
-\contentsline {subsubsection}{\numberline {3.2.4}Marche Forcée}{9}{subsubsection.3.2.4}%
-\contentsline {subsubsection}{\numberline {3.2.5}Rotation}{9}{subsubsection.3.2.5}%
-\contentsline {subsubsection}{\numberline {3.2.6}Charge}{9}{subsubsection.3.2.6}%
-\contentsline {subsubsection}{\numberline {3.2.7}Combattre}{10}{subsubsection.3.2.7}%
+\contentsline {subsection}{\numberline {2.6}Modificateurs}{9}{subsection.2.6}%
+\contentsline {subsection}{\numberline {2.7}Lignes de vue}{9}{subsection.2.7}%
+\contentsline {subsection}{\numberline {2.8}Portée}{9}{subsection.2.8}%
+\contentsline {subsubsection}{\numberline {2.8.1}Portée des tirs}{9}{subsubsection.2.8.1}%
+\contentsline {section}{\numberline {3}Phase de Manœuvre}{9}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Bases des Manœuvres}{9}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Les Ordres }{10}{subsection.3.2}%
+\contentsline {subsubsection}{\numberline {3.2.1}Avance}{10}{subsubsection.3.2.1}%
+\contentsline {subsubsection}{\numberline {3.2.2}Pas de côté}{10}{subsubsection.3.2.2}%
+\contentsline {subsubsection}{\numberline {3.2.3}Repli}{10}{subsubsection.3.2.3}%
+\contentsline {subsubsection}{\numberline {3.2.4}Marche Forcée}{10}{subsubsection.3.2.4}%
+\contentsline {subsubsection}{\numberline {3.2.5}Rotation}{10}{subsubsection.3.2.5}%
+\contentsline {subsubsection}{\numberline {3.2.6}Charge}{10}{subsubsection.3.2.6}%
+\contentsline {subsubsection}{\numberline {3.2.7}Contre-attaque}{10}{subsubsection.3.2.7}%
 \contentsline {subsection}{\numberline {3.3}La charge}{10}{subsection.3.3}%
 \contentsline {subsubsection}{\numberline {3.3.1}Face visée}{10}{subsubsection.3.3.1}%
-\contentsline {subsubsection}{\numberline {3.3.2}Contact}{10}{subsubsection.3.3.2}%
-\contentsline {subsubsection}{\numberline {3.3.3}Engagement}{10}{subsubsection.3.3.3}%
-\contentsline {subsection}{\numberline {3.4}Multicharges}{10}{subsection.3.4}%
-\contentsline {subsection}{\numberline {3.5}Unités engagées}{10}{subsection.3.5}%
-\contentsline {section}{\numberline {4}Phase de Tir}{10}{section.4}%
-\contentsline {subsection}{\numberline {4.1}Portée des tirs}{11}{subsection.4.1}%
-\contentsline {subsection}{\numberline {4.2}Séquence de Tir}{11}{subsection.4.2}%
-\contentsline {subsection}{\numberline {4.3}Modificateurs}{11}{subsection.4.3}%
-\contentsline {subsubsection}{\numberline {4.3.1}Couverts}{11}{subsubsection.4.3.1}%
-\contentsline {section}{\numberline {5}Phase de Combat}{11}{section.5}%
-\contentsline {subsection}{\numberline {5.1}Séquence de Combat}{11}{subsection.5.1}%
-\contentsline {subsection}{\numberline {5.2}Bonus de flanc et arrière}{12}{subsection.5.2}%
-\contentsline {subsection}{\numberline {5.3}Regroupement post combat}{12}{subsection.5.3}%
-\contentsline {section}{\numberline {6}Capacités}{12}{section.6}%
-\contentsline {section}{\numberline {7}Scenarios de Bataille}{13}{section.7}%
-\contentsline {subsection}{\numberline {7.1}Règles Générales des Scénarios}{13}{subsection.7.1}%
-\contentsline {subsection}{\numberline {7.2}Scénario 1 : Percée}{13}{subsection.7.2}%
-\contentsline {subsection}{\numberline {7.3}Scénario 2 : Points d'appui}{13}{subsection.7.3}%
-\contentsline {subsection}{\numberline {7.4}Scénario 3 : Reliques}{13}{subsection.7.4}%
-\contentsline {subsection}{\numberline {7.5}Scénario 4 : Ligne de front}{14}{subsection.7.5}%
-\contentsline {subsection}{\numberline {7.6}Scénario 5 : Domination}{14}{subsection.7.6}%
-\contentsline {subsection}{\numberline {7.7}Scénario 6 : Contrôle}{14}{subsection.7.7}%
-\contentsline {section}{\numberline {8}Jeu compétitif}{14}{section.8}%
-\contentsline {subsection}{\numberline {8.1}Chronométrage}{14}{subsection.8.1}%
-\contentsline {subsection}{\numberline {8.2}Score}{15}{subsection.8.2}%
-\contentsline {subsubsection}{\numberline {8.2.1}Étape 1 : Points de scénario}{15}{subsubsection.8.2.1}%
-\contentsline {subsubsection}{\numberline {8.2.2}Étape 2 : Attrition}{15}{subsubsection.8.2.2}%
-\contentsline {subsubsection}{\numberline {8.2.3}Départage des égalités (Tie-breaking)}{15}{subsubsection.8.2.3}%
-\contentsline {subsection}{\numberline {8.3}Nombre de rondes et pairing}{15}{subsection.8.3}%
-\contentsline {subsubsection}{\numberline {8.3.1}Nombre de rondes}{15}{subsubsection.8.3.1}%
-\contentsline {subsubsection}{\numberline {8.3.2}Pairing - rondes suisses}{15}{subsubsection.8.3.2}%
-\contentsline {subsubsection}{\numberline {8.3.3}Pairing - première ronde}{16}{subsubsection.8.3.3}%
+\contentsline {subsubsection}{\numberline {3.3.2}Contact}{11}{subsubsection.3.3.2}%
+\contentsline {subsubsection}{\numberline {3.3.3}Engagement}{11}{subsubsection.3.3.3}%
+\contentsline {subsection}{\numberline {3.4}Multicharges}{11}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.5}Désignation des cibles}{11}{subsection.3.5}%
+\contentsline {section}{\numberline {4}Phase de Résolution}{11}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Combat}{11}{subsection.4.1}%
+\contentsline {subsubsection}{\numberline {4.1.1}Au tir}{11}{subsubsection.4.1.1}%
+\contentsline {subsubsection}{\numberline {4.1.2}En mêlée}{12}{subsubsection.4.1.2}%
+\contentsline {subsection}{\numberline {4.2}Test de moral}{12}{subsection.4.2}%
+\contentsline {section}{\numberline {5}Capacités}{12}{section.5}%
+\contentsline {section}{\numberline {6}Scenarios de Bataille}{13}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Règles Générales des Scénarios}{13}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Scénario 1 : Percée}{13}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Scénario 2 : Points d'appui}{13}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}Scénario 3 : Reliques}{14}{subsection.6.4}%
+\contentsline {subsection}{\numberline {6.5}Scénario 4 : Ligne de front}{14}{subsection.6.5}%
+\contentsline {subsection}{\numberline {6.6}Scénario 5 : Domination}{14}{subsection.6.6}%
+\contentsline {subsection}{\numberline {6.7}Scénario 6 : Contrôle}{14}{subsection.6.7}%
+\contentsline {section}{\numberline {7}Jeu compétitif}{15}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Chronométrage}{15}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Score}{15}{subsection.7.2}%
+\contentsline {subsubsection}{\numberline {7.2.1}Étape 1 : Points de scénario}{15}{subsubsection.7.2.1}%
+\contentsline {subsubsection}{\numberline {7.2.2}Étape 2 : Attrition}{15}{subsubsection.7.2.2}%
+\contentsline {subsubsection}{\numberline {7.2.3}Départage des égalités (Tie-breaking)}{15}{subsubsection.7.2.3}%
+\contentsline {subsection}{\numberline {7.3}Nombre de rondes et pairing}{16}{subsection.7.3}%
+\contentsline {subsubsection}{\numberline {7.3.1}Nombre de rondes}{16}{subsubsection.7.3.1}%
+\contentsline {subsubsection}{\numberline {7.3.2}Pairing - rondes suisses}{16}{subsubsection.7.3.2}%
+\contentsline {subsubsection}{\numberline {7.3.3}Pairing - première ronde}{16}{subsubsection.7.3.3}%
 \contentsline {part}{II\hspace {1em}Jeu Générique}{17}{part.2}%
-\contentsline {section}{\numberline {9}Notes de conception}{17}{section.9}%
-\contentsline {subsection}{\numberline {9.1}Caracteristiques}{17}{subsection.9.1}%
-\contentsline {subsection}{\numberline {9.2}Armes}{17}{subsection.9.2}%
-\contentsline {subsection}{\numberline {9.3}Types d'unités}{18}{subsection.9.3}%
-\contentsline {subsection}{\numberline {9.4}Coût en point}{18}{subsection.9.4}%
-\contentsline {section}{\numberline {10}Archétypes}{18}{section.10}%
-\contentsline {subsection}{\numberline {10.1}Infanterie}{19}{subsection.10.1}%
-\contentsline {subsection}{\numberline {10.2}Cavalerie}{21}{subsection.10.2}%
-\contentsline {subsection}{\numberline {10.3}Infanterie Monstrueuse}{22}{subsection.10.3}%
-\contentsline {subsection}{\numberline {10.4}Cavalerie Monstrueuse}{22}{subsection.10.4}%
-\contentsline {subsection}{\numberline {10.5}Titan}{22}{subsection.10.5}%
-\contentsline {subsection}{\numberline {10.6}Machines de guerre}{23}{subsection.10.6}%
-\contentsline {subsection}{\numberline {10.7}Héros}{23}{subsection.10.7}%
-\contentsline {subsection}{\numberline {10.8}Individuels}{24}{subsection.10.8}%
+\contentsline {section}{\numberline {8}Notes de conception}{17}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Caracteristiques}{17}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Armes}{17}{subsection.8.2}%
+\contentsline {subsection}{\numberline {8.3}Types d'unités}{18}{subsection.8.3}%
+\contentsline {subsection}{\numberline {8.4}Coût en point}{18}{subsection.8.4}%
+\contentsline {section}{\numberline {9}Archétypes}{19}{section.9}%
+\contentsline {subsection}{\numberline {9.1}Infanterie}{19}{subsection.9.1}%
+\contentsline {subsection}{\numberline {9.2}Cavalerie}{21}{subsection.9.2}%
+\contentsline {subsection}{\numberline {9.3}Infanterie Monstrueuse}{22}{subsection.9.3}%
+\contentsline {subsection}{\numberline {9.4}Cavalerie Monstrueuse}{22}{subsection.9.4}%
+\contentsline {subsection}{\numberline {9.5}Titan}{22}{subsection.9.5}%
+\contentsline {subsection}{\numberline {9.6}Machines de guerre}{23}{subsection.9.6}%
+\contentsline {subsection}{\numberline {9.7}Héros}{23}{subsection.9.7}%
+\contentsline {subsection}{\numberline {9.8}Individuels}{24}{subsection.9.8}%
 \contentsline {part}{III\hspace {1em}Cadre de Jeu - Listes d'armée}{25}{part.3}%
-\contentsline {section}{\numberline {11}La Confédération}{25}{section.11}%
-\contentsline {subsection}{\numberline {11.1}Descriptif}{25}{subsection.11.1}%
-\contentsline {subsection}{\numberline {11.2}Profils}{25}{subsection.11.2}%
-\contentsline {subsubsection}{\numberline {11.2.1}Infanterie}{25}{subsubsection.11.2.1}%
-\contentsline {subsubsection}{\numberline {11.2.2}Cavalerie}{26}{subsubsection.11.2.2}%
-\contentsline {subsubsection}{\numberline {11.2.3}Infanterie monstrueuse}{26}{subsubsection.11.2.3}%
-\contentsline {subsubsection}{\numberline {11.2.4}Titans}{27}{subsubsection.11.2.4}%
-\contentsline {subsubsection}{\numberline {11.2.5}Machines de guerre}{27}{subsubsection.11.2.5}%
-\contentsline {subsubsection}{\numberline {11.2.6}Héros}{27}{subsubsection.11.2.6}%
+\contentsline {section}{\numberline {10}La Confédération}{25}{section.10}%
+\contentsline {subsection}{\numberline {10.1}Descriptif}{25}{subsection.10.1}%
+\contentsline {subsection}{\numberline {10.2}Profils}{25}{subsection.10.2}%
+\contentsline {subsubsection}{\numberline {10.2.1}Infanterie}{25}{subsubsection.10.2.1}%
+\contentsline {subsubsection}{\numberline {10.2.2}Cavalerie}{26}{subsubsection.10.2.2}%
+\contentsline {subsubsection}{\numberline {10.2.3}Infanterie monstrueuse}{26}{subsubsection.10.2.3}%
+\contentsline {subsubsection}{\numberline {10.2.4}Titans}{27}{subsubsection.10.2.4}%
+\contentsline {subsubsection}{\numberline {10.2.5}Machines de guerre}{27}{subsubsection.10.2.5}%
+\contentsline {subsubsection}{\numberline {10.2.6}Héros}{27}{subsubsection.10.2.6}%
 \contentsfinish 

@@ -309,9 +309,8 @@ INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmr8.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmr6.tfm
 INPUT ./intro.tex
 INPUT ./rules/core.tex
-INPUT ./rules/mouvement.tex
-INPUT ./rules/tir.tex
-INPUT ./rules/combat.tex
+INPUT ./rules/manoeuvre.tex
+INPUT ./rules/resolution.tex
 INPUT ./rules/regles_spe.tex
 INPUT ./rules/scenars.tex
 INPUT ./rules/competition.tex
