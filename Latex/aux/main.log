@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.17.0 (TeX Live 2023/Debian)  (format=lualatex 2025.5.9)  1 MAY 2026 14:58
+This is LuaHBTeX, Version 1.17.0 (TeX Live 2023/Debian)  (format=lualatex 2025.5.9)  2 MAY 2026 13:31
  restricted system commands enabled.
 **main.tex
 (./main.tex
@@ -87,12 +87,6 @@ xmf-dist/tex/latex/koma-script/typearea.sty
 Package: typearea 2023/07/07 v3.41 KOMA-Script package (type area)
 \ta@bcor=\skip49
 \ta@div=\count185
-Package typearea Info: You've used standard option `a4paper'.
-(typearea)             This is correct!
-(typearea)             Internally I'm using `paper=a4'.
-(typearea)             If you'd like to set the option with \KOMAoptions,
-(typearea)             you'd have to use `paper=a4' there
-(typearea)             instead of `a4paper', too.
 \ta@hblk=\skip50
 \ta@vblk=\skip51
 \ta@temp=\skip52
@@ -1623,7 +1617,7 @@ LaTeX Font Info:    Font shape `TU/Roboto(0)/m/n' will be
 (Font)              scaled to size 10.95pt on input line 8.
 
 LaTeX Warning: Unused global option(s):
-    [openany].
+    [apaper,openany].
 
 (./aux/main.aux)
 \openout1 = main.aux
@@ -1831,8 +1825,6 @@ LaTeX Font Info:    Font shape `TU/Roboto(0)/b/n' will be
 (Font)              scaled to size 14.4pt on input line 29.
 LaTeX Font Info:    Font shape `TU/Roboto(0)/m/n' will be
 (Font)              scaled to size 12.0pt on input line 32.
-LaTeX Font Info:    Font shape `TU/Roboto(0)/m/n' will be
-(Font)              scaled to size 7.11742pt on input line 35.
 [1
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}]
@@ -2079,7 +2071,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
 
-[13]) (./rules/competition.tex
+[13]
 
 Package fancyhdr Warning: \headheight is too small (15.0pt): 
 (fancyhdr)                Make it at least 23.11996pt, for example:
@@ -2088,7 +2080,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
 
-[14]
+[14]) (./rules/competition.tex
 
 Package fancyhdr Warning: \headheight is too small (15.0pt): 
 (fancyhdr)                Make it at least 23.11996pt, for example:
@@ -3048,16 +3040,16 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 )
 
 Here is how much of LuaTeX's memory you used:
- 42010 strings out of 476553
+ 42007 strings out of 476553
  244175,7087374 words of node,token memory allocated
- 7394 words of node memory still in use:
-   6 hlist, 1 vlist, 1 rule, 1 local_par, 431 glue, 3 kern, 2 penalty, 1 margin_
-kern, 4 glyph, 1678 attribute, 66 glue_spec, 241 attribute_list, 2 write, 1 pdf_
+ 7417 words of node memory still in use:
+   6 hlist, 1 vlist, 1 rule, 1 local_par, 432 glue, 3 kern, 2 penalty, 1 margin_
+kern, 4 glyph, 1685 attribute, 66 glue_spec, 242 attribute_list, 2 write, 1 pdf_
 action nodes
-   avail lists: 1:15,2:38629,3:1359,4:976,5:531,6:345,7:10291,8:68,9:5543,10:63,
+   avail lists: 1:14,2:38629,3:1359,4:976,5:530,6:345,7:10291,8:68,9:5543,10:63,
 11:591
- 62704 multiletter control sequences out of 65536+600000
- 94 fonts using 13984199 bytes
+ 62700 multiletter control sequences out of 65536+600000
+ 93 fonts using 13783551 bytes
  115i,12n,118p,10919b,1116s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/opentype/public/fontawesome5/FontAwesome5Fr
 ee-Solid-900.otf></usr/share/texlive/texmf-dist/fonts/opentype/google/roboto/Rob
@@ -3067,10 +3059,10 @@ to-Italic.otf></usr/share/texlive/texmf-dist/fonts/opentype/google/roboto/Roboto
 fb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr
 /share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/t
 exlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb>
-Output written on main.pdf (27 pages, 165437 bytes).
+Output written on main.pdf (27 pages, 166004 bytes).
 
-PDF statistics: 704 PDF objects out of 1000 (max. 8388607)
- 652 compressed objects within 7 object streams
- 155 named destinations out of 1000 (max. 131072)
+PDF statistics: 706 PDF objects out of 1000 (max. 8388607)
+ 654 compressed objects within 7 object streams
+ 156 named destinations out of 1000 (max. 131072)
  760 words of extra memory for PDF output out of 10000 (max. 100000000)
 

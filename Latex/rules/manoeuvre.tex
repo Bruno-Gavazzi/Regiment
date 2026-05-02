@@ -5,7 +5,7 @@ La guerre se gagne par le positionnement. Dans \textbf{REGIMENT}, la manœuvre e
 	\begin{description}
 		\item [Valeur de Mouvement :] Chaque unité possède une caractéristique de mouvement (M) exprimée en pouces (")
 		\item [Le socle :] les unités se déplacent en gardant leur socle rectangulaire, les mouvements se mesurent depuis la position initiale vers la finale (avant vers avant ou arrière vers arrière, on n'additionne pas la taille du socle au mouvement)
-		\item [Pivots :] un pivot est une rotation de maximum 90\degres ~de l'unité sur son centre. Un pivot peut toujours être réalisé si la position finale du pivot est libre (c'est à dire qu'on peut pivoter à travers un ennemi ou un décors sans problème, les soldats savent se réorganiser sans rester absolument rectangulaires)
+		\item [Pivots :] un pivot est une rotation de maximum 90\degres ~de l'unité sur l'un des coins de son \textit{socle d'unité}. Un pivot peut toujours être réalisé si la position finale du pivot est libre (c'est à dire qu'on peut pivoter à travers un ennemi ou un décors sans problème, les soldats savent se réorganiser sans rester absolument rectangulaires). En fonction de l'ordre donné, le pivot peut être restreint à certains coins seulement (par exemple coins avant ou arrière)\footnote{Le pivot est pensé ici pour pouvoir être réalisé le plus proprement possible sans sorte de compas ou d'autres instruments. Le pivot sur le centre a été éliminé du fait de l'impossibilité de son application rigoureuse en cours de jeu, contrairement au pivot sur le coin qui peut facilement être marqué.} 
 		\item [Ordres :] lors de la phase, choisissez un ordre pour chaque unité, vous ne pouvez pas combiner les ordres
 		\item [Interpénetration :] tant que la position finale est libre, vos unités peuvent se traverser SAUF dans le cas d'une charge. Les unités ennemies quant à elles ne peuvent jamais être traversées (sauf le cas particulier du pivot cité ci-dessus).
 		
@@ -13,22 +13,22 @@ La guerre se gagne par le positionnement. Dans \textbf{REGIMENT}, la manœuvre e
 	
 	\subsection{Les Ordres }
 		\subsubsection{Avance}
-		L'unité se déplace vers l'avant jusqu'à M pouces avec maximum 2 pivots.
+		L'unité se déplace vers l'avant jusqu'à M pouces avec maximum 1 pivot sur l'un des coins avants.
 		\subsubsection{Pas de côté}
-		L'unité se déplace vers la droite ou la gauche jusqu'à M pouces avec maximum 1 pivot.
+		L'unité se déplace vers la droite ou la gauche jusqu'à M pouces avec maximum 1 pivot sur l'un des coins arrières.
 		\subsubsection{Repli}
-		L'unité se déplace vers l'arrière jusqu'à M/2 pouces avec maximum 1 pivot. L'unité subit également un malus de -1 pour toucher au Tir pendant ce tour
+		L'unité se déplace vers l'arrière jusqu'à M/2 pouces avec maximum 1 pivot sur l'un des coins arrières. L'unité subit également un malus de -1 pour toucher au Tir pendant ce tour
 		\subsubsection{Marche Forcée}
 		L'unité se déplace vers l'avant jusqu'à 2xM pouces, sans possibilité de pivot. L'unité ne peut pas tirer ce tour ci.
 		\subsubsection{Rotation}
-		L'unité qui ne se déplace pas peut effectuer une rotation sur son centre jusqu'à 360\degres.
+		L'unité qui ne se déplace pas peut effectuer une rotation sur n'importe le quel de ses coins jusqu'à 360\degres.
 		\subsubsection{Charge}
 		L'unité fonce vers une unité ennemie pour l'engager et la combattre. Le détail de la procédure est donné ci-après. Une unité engagée au début de son tour ne peut pas recevoir d'ordre de charge.
 		\subsubsection{Contre-attaque}
 		Une unité déjà engagée au début de son tour peut déclarer une contre attaque contre n'importe quel ennemi engagé sur n'importe laquelle de ses faces. L'unité doit alors être centrée au maximum que possible sur le ou les ennemis de la face concernée \footnote{Le but n'est pas de rendre les combat "gluants", mais qu'après la charge le combat puisse continuer de façon fluide}
 	
 	\subsection{La charge}
-	Si une unité ennemie est visible, à portée de 2xM, et contactable dans la face visée avec un mouvement ne contenant qu'un seul pivot (peu importe la distance parcourue), alors elle est chargeable.
+	Si une unité ennemie est visible, à portée de 2xM, et contactable dans la face visée avec un mouvement ne contenant qu'un seul pivot sur l'un des coins avant de votre unité (peu importe la distance parcourue), alors elle est chargeable.
 		\subsubsection{Face visée}
 		La face visée est par défaut celle associée à l'arc de votre cible dans laquelle votre point de référence se trouve.
 		\subsubsection{Contact}

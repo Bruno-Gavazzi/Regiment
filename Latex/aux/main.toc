@@ -38,22 +38,22 @@
 \contentsline {subsubsection}{\numberline {3.2.5}Rotation}{10}{subsubsection.3.2.5}%
 \contentsline {subsubsection}{\numberline {3.2.6}Charge}{10}{subsubsection.3.2.6}%
 \contentsline {subsubsection}{\numberline {3.2.7}Contre-attaque}{10}{subsubsection.3.2.7}%
-\contentsline {subsection}{\numberline {3.3}La charge}{10}{subsection.3.3}%
-\contentsline {subsubsection}{\numberline {3.3.1}Face visée}{10}{subsubsection.3.3.1}%
+\contentsline {subsection}{\numberline {3.3}La charge}{11}{subsection.3.3}%
+\contentsline {subsubsection}{\numberline {3.3.1}Face visée}{11}{subsubsection.3.3.1}%
 \contentsline {subsubsection}{\numberline {3.3.2}Contact}{11}{subsubsection.3.3.2}%
 \contentsline {subsubsection}{\numberline {3.3.3}Engagement}{11}{subsubsection.3.3.3}%
 \contentsline {subsection}{\numberline {3.4}Multicharges}{11}{subsection.3.4}%
 \contentsline {subsection}{\numberline {3.5}Désignation des cibles}{11}{subsection.3.5}%
 \contentsline {section}{\numberline {4}Phase de Résolution}{11}{section.4}%
 \contentsline {subsection}{\numberline {4.1}Combat}{11}{subsection.4.1}%
-\contentsline {subsubsection}{\numberline {4.1.1}Au tir}{11}{subsubsection.4.1.1}%
+\contentsline {subsubsection}{\numberline {4.1.1}Au tir}{12}{subsubsection.4.1.1}%
 \contentsline {subsubsection}{\numberline {4.1.2}En mêlée}{12}{subsubsection.4.1.2}%
 \contentsline {subsection}{\numberline {4.2}Test de moral}{12}{subsection.4.2}%
 \contentsline {section}{\numberline {5}Capacités}{12}{section.5}%
 \contentsline {section}{\numberline {6}Scenarios de Bataille}{13}{section.6}%
 \contentsline {subsection}{\numberline {6.1}Règles Générales des Scénarios}{13}{subsection.6.1}%
-\contentsline {subsection}{\numberline {6.2}Scénario 1 : Percée}{13}{subsection.6.2}%
-\contentsline {subsection}{\numberline {6.3}Scénario 2 : Points d'appui}{13}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.2}Scénario 1 : Percée}{14}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Scénario 2 : Points d'appui}{14}{subsection.6.3}%
 \contentsline {subsection}{\numberline {6.4}Scénario 3 : Reliques}{14}{subsection.6.4}%
 \contentsline {subsection}{\numberline {6.5}Scénario 4 : Ligne de front}{14}{subsection.6.5}%
 \contentsline {subsection}{\numberline {6.6}Scénario 5 : Domination}{14}{subsection.6.6}%
@@ -63,7 +63,7 @@
 \contentsline {subsection}{\numberline {7.2}Score}{15}{subsection.7.2}%
 \contentsline {subsubsection}{\numberline {7.2.1}Étape 1 : Points de scénario}{15}{subsubsection.7.2.1}%
 \contentsline {subsubsection}{\numberline {7.2.2}Étape 2 : Attrition}{15}{subsubsection.7.2.2}%
-\contentsline {subsubsection}{\numberline {7.2.3}Départage des égalités (Tie-breaking)}{15}{subsubsection.7.2.3}%
+\contentsline {subsubsection}{\numberline {7.2.3}Départage des égalités (Tie-breaking)}{16}{subsubsection.7.2.3}%
 \contentsline {subsection}{\numberline {7.3}Nombre de rondes et pairing}{16}{subsection.7.3}%
 \contentsline {subsubsection}{\numberline {7.3.1}Nombre de rondes}{16}{subsubsection.7.3.1}%
 \contentsline {subsubsection}{\numberline {7.3.2}Pairing - rondes suisses}{16}{subsubsection.7.3.2}%

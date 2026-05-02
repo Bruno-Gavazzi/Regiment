@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1777640282.20766 "main.tex" "main.pdf" "main" 1777640301.86732 0
+["pdflatex"] 1777721486.91963 "main.tex" "main.pdf" "main" 1777721506.00262 0
   "/home/bruno/.texlive2023/texmf-var/luatex-cache/generic/fonts/otl/fontawesome5brands-regular-400.luc" 1775809592.83629 180110 862a38923d4cbd29b95c8a8e770df062 ""
   "/home/bruno/.texlive2023/texmf-var/luatex-cache/generic/fonts/otl/fontawesome5free-solid-900.luc" 1775809592.75829 380935 f79b1e098743f1cfaa6243e0cd4978e3 ""
   "/home/bruno/.texlive2023/texmf-var/luatex-cache/generic/fonts/otl/lmroman10-bold.luc" 1761925884.9136 128392 cc9893d1631ce94f31c1896bb041be89 ""
@@ -285,9 +285,9 @@
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1746779548.62466 5472669 54eaf61a88b6b7896ebd0dac973cb29c ""
   "/var/lib/texmf/tex/generic/config/language.dat" 1746779550.29799 5334 dce0cfc8fcf02ce27d5a867c43e2e792 ""
   "/var/lib/texmf/web2c/luahbtex/lualatex.fmt" 1746779598 12241389 6ff0499c34850540ed7c4dae69400c4a ""
-  "aux/main.aux" 1777640301.20181 40317 2ab6900f7833a0ecfccce5e48a8666f3 "pdflatex"
-  "aux/main.out" 1777640284.08777 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
-  "aux/main.toc" 1777640301.22481 8079 f1cfe4809a46e3a3e4c6d51e23d09d1d "pdflatex"
+  "aux/main.aux" 1777721505.49089 40317 58ee602747ccf3ec452adaaaff4b8f7b "pdflatex"
+  "aux/main.out" 1777721488.78885 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+  "aux/main.toc" 1777721505.50789 8079 d3de28d339c34ae61b057c3a602397f2 "pdflatex"
   "factions/La_confederation.tex" 1777203207.43305 665 2493ad9dbe6f53977aaab36e413c7fc1 ""
   "factions/La_confederation/Artilleurs.tex" 1776951958.39191 1195 2ee03d5dba95157ccb130a37ad9ecc35 ""
   "factions/La_confederation/Foreuse.tex" 1777203179.18603 1164 6b77c1259e9fc655b84776952c7b4fe7 ""
@@ -328,10 +328,10 @@
   "generique/contexte.tex" 1777154029.44695 368 58146ba31929a1c23d2b99ad3ae41156 ""
   "intro.tex" 1775732059.8164 3097 5e520b5eaf2c075fefbf026e8227cbf4 ""
   "main.tex" 1777639331.78232 2126 fbc13eaa0a9f5c1355f48780353d0e85 ""
-  "preamble.tex" 1776201963.98506 1660 5d891b2674ad94fb37cf5e8fc61e2328 ""
+  "preamble.tex" 1777721479.53983 1659 f9418f2938beb6b052f1f3214c3613f3 ""
   "rules/competition.tex" 1777122009.72871 4498 5ef8f46d80561a53492a39ebac1efe92 ""
   "rules/core.tex" 1777638366.1398 15474 3f5815db4d0cd355088133f3bc1b0a28 ""
-  "rules/manoeuvre.tex" 1777638370.18582 4756 6fbc8f442be7530e2e576818b132a0c6 ""
+  "rules/manoeuvre.tex" 1777721041.67376 5387 889760899de12a290be0f2b740e84de1 ""
   "rules/regles_spe.tex" 1777640026.82818 2716 7a93fc742babb0896e0242e649915891 ""
   "rules/resolution.tex" 1777639322.29832 2643 27b9833cbc3ed411fbe2a5d29625b15d ""
   "rules/scenars.tex" 1777640257.3047 4653 d27582c1310c88c3cff68ac57719ea22 ""
