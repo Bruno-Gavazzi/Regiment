@@ -17,7 +17,12 @@ Ce chapitre définit les règles fondamentales qui régissent toutes les actions
 		Il est recommandé de marquer le milieu de la face avant, appelé aussi le \textit{point de référence} (ou du chef de l'unité), qui est importante pour savoir ce que peut ou ne peut pas faire l'unité.
 		
 		\subsubsection{Faces et arcs}
-		Chaque unité à 4 faces : avant, arrière, flanc droit et flanc gauche, et un arc associé qui est déterminé par des lignes partant à 45\degres ~de chacun des quatre coins.
+		Chaque unité à 4 faces : avant, arrière, flanc droit et flanc gauche, et un arc associé qui est délimité en traçant les lignes de prolongement de chaque face :
+		\begin{description}
+			\item[Arc avant:] Délimité par la ligne avant.
+			\item[Arcs flancs:] Délimités à la fois pas la ligne avant et par la ligne du flanc associé.
+			\item[Arc arrière] Délimité la ligne arrière et les lignes de flanc.
+		\end{description}
 		
 		\subsubsection{Types}
 		Il existe plusieurs types d'unité dans \textbf{REGIMENT} : \textit{Infanterie}, \textit{Cavalerie}, \textit{Infanterie Monstrueuse}, \textit{Cavalerie Monstrueuse}, \textit{Titans}, \textit{Machines de Guerre} (et un type d'unité spéciale: \textit{Individuels}). Le type détermine l'archétype de base (par exemple l'infanterie a plus d'attaque mais moins de force que l'infanterie monstrueuse), et la Taille de l'unité (voir ci-après).
@@ -67,10 +72,10 @@ Ce chapitre définit les règles fondamentales qui régissent toutes les actions
 	\subsubsection{Difficiles}
 	Forêts, marais, ruines, ces zones ralentissent les armées et offrent une protection contre les tirs et les charges
 	\begin{description}
-		\item[Mouvement]: toute unité dont le socle touche ou traverse un terrain difficile voit sa valeur de mouvement réduite de 2 jusqu'à un minimum de 4. La marche forcée (voir Phase de mouvement) est impossible à travers un terrain difficile
+		\item[Mouvement]: toute unité dont le socle touche ou traverse un terrain difficile voit sa valeur de mouvement réduite de 2 jusqu'à un minimum de 4. La course (voir Phase de mouvement) est impossible à travers un terrain difficile
 		\item[Lignes de vue]: On considère que les unités dont le point de référence est dans un terrain difficile peuvent ignorer ce terrain pour tracer une ligne de vue sur l'ennemi (elle peut voir à travers), mais pas pour la détermination du couvert (les obstacles sont toujours là)
 		\item[Couvert]: les terrains difficiles donnent un couvert à toute les unités ayant une taille inférieure ou égale à la taille du couvert +1 dont la majorité du \textit{socle d'unité} est dans le terrain.
-		\item[Combat]: Toute unité qui touche un terrain difficile lors d'une charge (durant le mouvement, ou la position finale) perd toute capacité d'Impact
+		\item[Combat]: Toute unité qui fini son mouvement en contact avec un terrain difficile perd toute capacité d'Impact
 	\end{description}
 	Ces terrains peuvent avoir une taille variable pour déterminer les lignes de vue au travers et les couverts : Forêts Taille 6, ruines/cultures taille 1, marais/champ labouré taille 0 
 	
@@ -90,17 +95,17 @@ Ce chapitre définit les règles fondamentales qui régissent toutes les actions
 		\item Phase de \textbf{Résolution} : Le joueur résout tous les combats à distance et en mêlée annoncé lors de la phase précédente, puis teste le moral des unités adverses.
 	\end{enumerate}
 
-	\subsection{La Résolution des Actions}
-	Que ce soit pour un Tir ou un Combat, la résolution suit toujours la même procédure en deux étapes.
-	
-		\subsubsection{\'Etape 1 : Toucher}
-		Lorsqu'une unité attaque, lancez un nombre de D6 égal à sa caractéristique Attaque (A). Comparez chaque dé à la caractéristique compétente de l'attaquant : Combat (C) pour le corps à corps et Tir (T) pour la distance. Chaque dé égal ou supérieur à la caractéristique est un succès, c'est une \textbf{Touche}
-		
-		\subsubsection{\'Etape 2 : Blesser}
-		Pour chaque dé ayant réussi l'étape 1 (les Touches), relancer les pour tenter de convertir ces touches en blessures. Comparez ce nouveau résultat à la caractéristique de Défense (D) de la cible. Chaque dé égal ou supérieur à la caractéristique est un succès, c'est une \textbf{Blessure}. Ces dernières doivent être comptabilisées par votre opposant (par un dé dédié, un papier, des tokens...) et s'accumulent chaque tour tant que l'unité n'est pas \textit{mise en déroute}.
-		
-		\subsubsection{\'Etape 3 : Test de Moral}
-		Le \textit{Moral} est la ressource vitale des régiments. Après avoir résolu tous les combats pendant la phase de résolution, effectuez un test de moral pour chacune des unités ayant subit au moins une blessure durant le tour. Pour cela, lancer 2D6 et additionnez leur total au nombre total de blessures accumulées par l'unité. Si le résultat est égal ou strictement supérieur à la valeur de Moral de l'unité, c'est un succès : l'unité est \textit{mise en déroute} et est immédiatement retirée de la table (elle est en déroute ou a été anéantie). Si le total est inférieur au \textit{Moral}, l'unité tient bon et continu à se battre. Si le total de blessures dépasse la valeur de Moral de l'unité, celle ci est automatiquement mise en déroute sans effectuer de test\footnote{probabmement à modifier pour introduire un effet different entre test raté au tir (choqué?) et en melée, avec le cas de l'autokill dans tous les cas}.
+%	\subsection{La Résolution des Actions}
+%	Que ce soit pour un Tir ou un Combat, la résolution suit toujours la même procédure en deux étapes.
+%	
+%		\subsubsection{\'Etape 1 : Toucher}
+%		Lorsqu'une unité attaque, lancez un nombre de D6 égal à sa caractéristique Attaque (A). Comparez chaque dé à la caractéristique compétente de l'attaquant : Combat (C) pour le corps à corps et Tir (T) pour la distance. Chaque dé égal ou supérieur à la caractéristique est un succès, c'est une \textbf{Touche}
+%		
+%		\subsubsection{\'Etape 2 : Blesser}
+%		Pour chaque dé ayant réussi l'étape 1 (les Touches), relancer les pour tenter de convertir ces touches en blessures. Comparez ce nouveau résultat à la caractéristique de Défense (D) de la cible. Chaque dé égal ou supérieur à la caractéristique est un succès, c'est une \textbf{Blessure}. Ces dernières doivent être comptabilisées par votre opposant (par un dé dédié, un papier, des tokens...) et s'accumulent chaque tour tant que l'unité n'est pas \textit{mise en déroute}.
+%		
+%		\subsubsection{\'Etape 3 : Test de Moral}
+%		Le \textit{Moral} est la ressource vitale des régiments. Après avoir résolu tous les combats pendant la phase de résolution, effectuez un test de moral pour chacune des unités ayant subit au moins une blessure durant le tour. Pour cela, lancer 2D6 et additionnez leur total au nombre total de blessures accumulées par l'unité. Si le résultat est égal ou strictement supérieur à la valeur de Moral de l'unité, c'est un succès : l'unité est \textit{mise en déroute} et est immédiatement retirée de la table (elle est en déroute ou a été anéantie). Si le total est inférieur au \textit{Moral}, l'unité tient bon et continu à se battre. Si le total de blessures dépasse la valeur de Moral de l'unité, celle ci est automatiquement mise en déroute sans effectuer de test\footnote{probabmement à modifier pour introduire un effet different entre test raté au tir (choqué?) et en melée, avec le cas de l'autokill dans tous les cas}.
 
 	\subsection{Modificateurs}
 	Une unité peut sous certaines conditions bénéficier de modificateurs (+X ou -X), dans ce cas on ajoute (ou soustrait) la valeur X au résultat de chaque dé lancé. Par exemple un modificateur de +1 pour toucher signifie que tous les résultats de 2 comptent comme des 3, de 3 comme des 4 etc.. Cependant tout résultat de 1 naturel (avant application des modificateurs) est toujours considéré comme un échec, et tout résultat de 6 naturel est considéré comme un succès.

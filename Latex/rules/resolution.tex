@@ -1,34 +1,51 @@
 \section{Phase de Résolution}
-La phase de Résolution représente les échanges de projectiles et le choc des lignes. Pour chacune de vos unités avec une cible déclarée en fin de phase de manœuvre, effectuer la résolution des combats (Tir ou Mêlée). Une fois tous les combats résolus, effectuez les tests de moral.
+La phase de Résolution représente les échanges de projectiles et le choc des lignes. Pour chacune de vos unités avec une cible déclarée en fin de phase de manœuvre, effectuer la résolution des \textit{Combats} (Tir ou Mêlée). Une fois tous les \textit{Combats} résolus, effectuez la résolution du \textit{Moral}.
 
-	\subsection{Combat}
-	Que ce soit en mêlée ou au tir, effectuer la résolution Toucher->Blesser, en tenant compte des éléments suivants
-	\subsubsection{Au tir} 
-	les modificateurs suivants s'appliquent aux jets de dé pour toucher, cumulativement si nécessaire :
-	\begin{description}
-		\item -1 si la cible se trouve à plus de la portée efficace (tout en étant à portée)
-		\item -1 si l'unité a effectué un repli
-		\item -1 si la cible est à couvert
-	\end{description}
+
+	\subsection{La Résolution des \textit{Attaques}}
+Que ce soit en \textit{Mêlée} ou au \textit{Tir}, la résolution suit toujours la même procédure en deux étapes.
+
+		\subsubsection{\'Etape 1 : Toucher}
+		Lorsqu'une unité attaque, lancez un nombre de D6 égal à sa caractéristique Attaque (A). Comparez chaque dé à la caractéristique compétente de l'attaquant : Combat (C) pour la mêlée et Tir (T) pour la distance. Chaque dé égal ou supérieur à la caractéristique est un succès, c'est une \textbf{Touche}
+
+		\subsubsection{\'Etape 2 : Blesser}
+		Pour chaque dé ayant réussi l'étape 1 (les Touches), relancer les pour tenter de convertir ces touches en blessures. Comparez ce nouveau résultat à la caractéristique de Défense (D) de la cible. Chaque dé égal ou supérieur à la caractéristique est un succès, c'est une \textbf{Blessure}. Ces dernières doivent être comptabilisées par votre opposant (par un dé dédié, un papier, des tokens...) et s'accumulent chaque tour tant que l'unité n'est pas \textit{mise en déroute}.
+
+		\subsection{Modificateurs}
+		Que ce soit en \textit{Mêlée} ou au \textit{Tir}, effectuer la résolution Toucher->Blesser, en tenant compte des éléments suivants
+		\subsubsection{Au \textit{Tir}} 
+		les modificateurs suivants s'appliquent aux jets de dé pour toucher, cumulativement si nécessaire :
+		\begin{description}
+			\item -1 si la cible se trouve à plus de la portée efficace (tout en étant à \textit{Portée})
+			\item -1 si l'unité a effectué un repli
+			\item -1 si la cible est à couvert
+		\end{description}
+		
+		Une unité est considérée à couvert :
+		\begin{enumerate}
+			\item si depuis le point de référence de votre unité la moitié ou plus de la face visée de votre cible est obstruée par une pièce de terrain ou une autre unité (amie ou ennemie).
+			\item ou si le socle d'unité de votre cible se trouve à majorité dans un terrain difficile de taille supérieure ou égale à la taille de l'unité -1 (par exemple une unité taille 3 est à couvert dans un terrain difficile de taille 2 ou plus)
+		\end{enumerate}
+		
+		\subsubsection{En \textit{Mêlée}}
+		Les attaques de flanc et d'arrière sont dévastatrices dans \textbf{REGIMENT} et donnent les bonus suivant :
+		\begin{description}
+			\item [Flancs :] Modificateur de +1 pour toucher, chaque blessure infligée pendant la résolution compte double (comme 2 blessures)
+			\item [Arrière :] Modificateur de +1 pour toucher, chaque blessure infligée pendant la résolution compte triple (comme 3 blessures)
+		\end{description}
+
 	
-	Une unité est considérée à couvert :
-	\begin{enumerate}
-		\item si depuis le point de référence de votre unité la moitié ou plus de la face visée de votre cible est obstruée par une pièce de terrain ou une autre unité (amie ou ennemie).
-		\item ou si le socle d'unité de votre cible se trouve à majorité dans un terrain difficile de taille supérieure ou égale à la taille de l'unité -1 (par exemple une unité taille 3 est à couvert dans un terrain difficile de taille 2 ou plus)
-	\end{enumerate}
+	\subsection{La Résolution du \textit{Moral}}
+	Le \textit{Moral} est la ressource vitale des régiments. Après avoir résolu toutes les \textit{Attaques} sur toutes les unités cibles, effectuez un test de moral pour chacune des unités ayant subit au moins une \textit{blessure} durant le tour. L'ordre importe peu, tous les événements de cette phase sont considérés comme simultanés. Cela signifie que si une unité bénéficie d'un bonus donné par une autre unité (par exemple \textit{Inspiration}), elle bénéficie de ce bonus même si l'unité lui donnant est retirée du jeu.
+		
+		\subsubsection{Le Test}
+		Pour effectuer le test, lancer 4D6, retirez le dé au plus haut résultat et le dé au plus bas résultat et additionnez le total des deux autres au nombre total de \textit{blessures} accumulées par l'unité. Si ce résultat est supérieur ou égal à la valeur de \textit{Moral} de l'unité, celle ci est immédiatement retirée de la table (elle est en déroute ou a été anéantie). Si le total est inférieur au \textit{Moral}, l'unité tient bon et continu à se battre. 
 	
-	\subsubsection{En mêlée}
-	Les attaques de flanc et d'arrière sont dévastatrices dans \textbf{REGIMENT} et donnent les bonus suivant :
-	\begin{description}
-		\item [Flancs :] Modificateur de +1 pour toucher, chaque blessure infligée pendant la résolution compte double (comme 2 blessures)
-		\item [Arrière :] Modificateur de +1 pour toucher, chaque blessure infligée pendant la résolution compte triple (comme 3 blessures)
-	\end{description}
-	
-	\subsection{Test de moral}
-	Une fois tous les combats résolus, effectuez un test de moral pour chacune des unités ayant subit au moins une \textit{blessure} pendant la résolution. Les unités \textit{mises en déroute} sont retirées. L'ordre importe peu, tous les événements de cette phase sont considérés comme simultanés. Cela signifie que si une unité bénéficie d'un bonus donné par une autre unité (par exemple \textit{Inspiration}), elle bénéficie de ce bonus même si l'unité lui donnant est mise en déroute.\\
-	Si la mise en déroute à été réalisée suite à un combat en mêlée, la ou les unités attaquantes peuvent effectuer un des regroupements post-combat suivant
-	\begin{description}
-		\item Avance d'1D6
-		\item Pas de côté ou Repli d'1D3 (lancer 1D6, sur 1-2 = 1 ; 3-4 = 2 ; 5-6 = 3)
-		\item Rotation
-	\end{description}
+		\subsubsection{Reformation post-combat}
+		Si l'unité est retirée suite à une mêlée, la ou les unités attaquantes peuvent effectuer un des regroupements post-combat suivant:
+		\begin{description}
+			\item [Avance] d'1D6
+			\item [Pas de côté ou Repli] d'1D3 (lancer 1D6, sur 1-2 = 1 ; 3-4 = 2 ; 5-6 = 3)
+			\item [Rotation]
+		\end{description}
+
