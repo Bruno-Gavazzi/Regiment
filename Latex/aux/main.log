@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.17.0 (TeX Live 2023/Debian)  (format=lualatex 2025.5.9)  10 MAY 2026 17:28
+This is LuaHBTeX, Version 1.17.0 (TeX Live 2023/Debian)  (format=lualatex 2025.5.9)  11 MAY 2026 15:45
  restricted system commands enabled.
 **main.tex
 (./main.tex
@@ -1990,7 +1990,13 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
 
 [5]
-Overfull \hbox (1.04128pt too wide) in paragraph at lines 33--34
+<assets/arcs_ptref.png, id=222, 332.2011pt x 151.2852pt>
+File: assets/arcs_ptref.png Graphic file (type png)
+<use assets/arcs_ptref.png>
+Package luatex.def Info: assets/arcs_ptref.png  used on input line 29.
+(luatex.def)             Requested size: 332.20027pt x 151.28482pt.
+
+Overfull \hbox (1.04128pt too wide) in paragraph at lines 39--40
 [] \TU/Roboto(0)/m/n/10.95 : Taille 󰁻 (re-pré-sente des in-di-vi-dus de 
 󰁻 à 󰃴.󰃷 m en moyenne) 
  []
@@ -2003,7 +2009,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
 
-[6]
+[6<./assets/arcs_ptref.png>]
 
 Package fancyhdr Warning: \headheight is too small (15.0pt): 
 (fancyhdr)                Make it at least 23.11996pt, for example:
@@ -2012,7 +2018,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
 
-[7]) (./rules/manoeuvre.tex
+[7]
 
 Package fancyhdr Warning: \headheight is too small (15.0pt): 
 (fancyhdr)                Make it at least 23.11996pt, for example:
@@ -2021,7 +2027,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
 
-[8]
+[8]) (./rules/manoeuvre.tex
 
 Package fancyhdr Warning: \headheight is too small (15.0pt): 
 (fancyhdr)                Make it at least 23.11996pt, for example:
@@ -2052,7 +2058,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
 
-[11]) (./rules/regles_spe.tex) (./rules/scenars.tex
+[11]) (./rules/regles_spe.tex
 
 Package fancyhdr Warning: \headheight is too small (15.0pt): 
 (fancyhdr)                Make it at least 23.11996pt, for example:
@@ -2061,7 +2067,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
 
-[12]
+[12]) (./rules/scenars.tex
 
 Package fancyhdr Warning: \headheight is too small (15.0pt): 
 (fancyhdr)                Make it at least 23.11996pt, for example:
@@ -3039,15 +3045,15 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 )
 
 Here is how much of LuaTeX's memory you used:
- 41999 strings out of 476553
+ 42011 strings out of 476553
  244174,7087374 words of node,token memory allocated
  7251 words of node memory still in use:
    6 hlist, 1 vlist, 1 rule, 1 local_par, 422 glue, 3 kern, 2 penalty, 1 margin_
 kern, 4 glyph, 1643 attribute, 66 glue_spec, 236 attribute_list, 2 write, 1 pdf_
 action nodes
-   avail lists: 1:14,2:38629,3:1343,4:976,5:522,6:345,7:10291,8:68,9:5543,10:63,
-11:539
- 62700 multiletter control sequences out of 65536+600000
+   avail lists: 1:12,2:38629,3:1344,4:976,5:522,6:345,7:10291,8:68,9:5543,10:63,
+11:559
+ 62709 multiletter control sequences out of 65536+600000
  95 fonts using 14184847 bytes
  115i,12n,118p,10919b,1116s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/opentype/public/fontawesome5/FontAwesome5Fr
@@ -3059,10 +3065,10 @@ to-Bold.otf></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10
 .pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></u
 sr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share
 /texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb>
-Output written on main.pdf (27 pages, 167507 bytes).
+Output written on main.pdf (27 pages, 198674 bytes).
 
-PDF statistics: 687 PDF objects out of 1000 (max. 8388607)
- 632 compressed objects within 7 object streams
+PDF statistics: 688 PDF objects out of 1000 (max. 8388607)
+ 631 compressed objects within 7 object streams
  148 named destinations out of 1000 (max. 131072)
  728 words of extra memory for PDF output out of 10000 (max. 100000000)
 

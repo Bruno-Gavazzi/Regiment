@@ -24,6 +24,12 @@ Ce chapitre définit les règles fondamentales qui régissent toutes les actions
 			\item[Arc arrière] Délimité la ligne arrière et les lignes de flanc.
 		\end{description}
 		
+		\begin{figure}[!h]
+			\centering
+			\includegraphics{assets/arcs_ptref.png}
+			%\caption{Schéma des arcs et du point de référence de l'unité représenté par l'emprise bleue}
+		\end{figure}
+		
 		\subsubsection{Types}
 		Il existe plusieurs types d'unité dans \textbf{REGIMENT} : \textit{Infanterie}, \textit{Cavalerie}, \textit{Infanterie Monstrueuse}, \textit{Cavalerie Monstrueuse}, \textit{Titans}, \textit{Machines de Guerre} (et un type d'unité spéciale: \textit{Individuels}). Le type détermine l'archétype de base (par exemple l'infanterie a plus d'attaque mais moins de force que l'infanterie monstrueuse), et la Taille de l'unité (voir ci-après).
 		
@@ -114,11 +120,11 @@ Ce chapitre définit les règles fondamentales qui régissent toutes les actions
 	Pendant la partie, il faut parfois savoir ce que l'unité peut voir (pour tirer ou taper dessus), pour cela, on considère qu'une unité peut en voir une autre si elle remplie les deux conditions suivantes\footnote{à harmoniser entre distance et ligne de vue, il faut trouver une solution d'homogeneisation, à partir du point qui arrange c'est le plus facile à mesurer (mesurer depuis le point de reference c'est pas pratique, mais du coup comment déterminer les couverts? peut être garder quand même le point de reference ce qui permet de ne pas avantager les socles plus larges non plus?)} :
 	\begin{enumerate}
 		\item l'unité cible se trouve, même partiellement, dans l'arc avant de votre unité
-		\item on peut tracer une ligne ininterrompue entre le point de référence de l'unité et n'importe quel point du socle de sa cible, ou qui ne passe que part des éléments de taille strictement inférieure à l'unité ou sa cible.
+		\item on peut tracer une ligne ininterrompue entre n'importe quel point de la face avant de votre unité et n'importe quel point du socle de sa cible, ou qui ne passe que part des éléments de taille strictement inférieure à l'unité ou sa cible.
 	\end{enumerate}
 	
 	\subsection{Portée}
 	Pendant la partie, il faut parfois savoir si une unité est à portée (pour tirer ou lui taper dessus), pour cela, on mesure la distance la plus courte entre les deux socles, si celle si est égale ou inférieure à la valeur de portée, l'unité est à portée.
 	
-		\subsubsection{Portée des tirs}
+		\subsubsection{Portée X/Y}
 			Différents types d'attaques à distance vont avoir différentes portées, précisées dans le profil de l'unité. Dans tous les cas la portées est exprimée en deux valeurs X/Y, X étant la valeur de portée efficace, Y la valeur maximale. Par exemple un arc a une portée de 12/24 ce qui signifie une portée efficace de 12" et une portée maximale de 24".
