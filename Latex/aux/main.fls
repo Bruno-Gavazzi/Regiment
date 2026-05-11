@@ -312,6 +312,8 @@ INPUT ./rules/core.tex
 INPUT ./assets/arcs_ptref.png
 INPUT ./assets/arcs_ptref.png
 INPUT ./rules/manoeuvre.tex
+INPUT ./assets/engagement.png
+INPUT ./assets/engagement.png
 INPUT ./rules/resolution.tex
 INPUT ./rules/regles_spe.tex
 INPUT ./rules/scenars.tex

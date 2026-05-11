@@ -12,18 +12,16 @@ La guerre se gagne par le positionnement. Dans \textbf{REGIMENT}, la manœuvre e
 	\end{description}
 	
 	\subsection{Les Ordres }
-		\subsubsection{Tenir}
-		L'unité ne bouge pas, elle tient sa position.
-		\subsubsection{Avance}
-		L'unité se déplace vers l'avant jusqu'à M pouces avec maximum 1 pivot sur coin avant.
-		\subsubsection{Pas de côté}
-		L'unité se déplace vers la droite ou la gauche jusqu'à M/2 pouces avec maximum 1 pivot sur coin avant.
-		\subsubsection{Repli}
-		L'unité se déplace vers l'arrière jusqu'à M/2 pouces avec maximum 1 pivot sur coin arrière. L'unité subit également un malus de -1 pour toucher au Tir pendant ce tour
-		\subsubsection{Course}
-		L'unité se déplace vers l'avant jusqu'à 2xM pouces avec maximum 1 pivot sur coin avant. L'unité ne peut pas tirer ce tour ci.
-		\subsubsection{Rotation}
-		L'unité qui ne se déplace pas peut effectuer une rotation sur n'importe le quel de ses coins jusqu'à 360\degres.
+	\begin{description}
+		\item[Tenir :] L'unité ne bouge pas, elle tient sa position.
+		\item[Avance :] L'unité se déplace vers l'avant jusqu'à M pouces avec maximum 1 pivot sur coin avant.
+		\item[Course :] L'unité se déplace vers l'avant jusqu'à 2xM pouces avec maximum 1 pivot sur coin avant. L'unité ne peut pas tirer ce tour ci.
+		\item[Pas de côté :] L'unité se déplace vers la droite ou la gauche jusqu'à M/2 pouces avec maximum 1 pivot sur coin avant.
+		\item[Repli: ] L'unité se déplace vers l'arrière jusqu'à M/2 pouces avec maximum 1 pivot sur coin arrière. L'unité subit également un malus de -1 pour toucher au Tir pendant ce tour
+				\item[Rotation :] L'unité qui ne se déplace pas peut effectuer une rotation sur n'importe le quel de ses coins jusqu'à 360\degres.
+	\end{description}
+
+		
 		
 		%%on teste d'enlever ces notions
 %		\subsubsection{Charge}
@@ -32,7 +30,13 @@ La guerre se gagne par le positionnement. Dans \textbf{REGIMENT}, la manœuvre e
 %		Une unité déjà engagée au début de son tour peut déclarer une contre attaque contre n'importe quel ennemi engagé sur n'importe laquelle de ses faces. L'unité doit alors être centrée au maximum que possible sur le ou les ennemis de la face concernée \footnote{Le but n'est pas de rendre les combat "gluants", mais qu'après la charge le combat puisse continuer de façon fluide}
 	
 	\subsection{L'Engagement}
-	Une fois les mouvements effectués. Vos unités \textit{engagent} automatiquement les unités ennemies dont au moins une partie du socle est située perpendiculairement à 1" ou moins de la face avant de votre unité. Les unités ennemies sont alors dites \textit{engagées} sur une de leurs faces. La face engagée est toujours celle ou se situe le point de référence de l'unité qui \textit{engage}. Il est toujours possible de quitter la zone d'engagement d'un adversaire avec un ordre, mais pour cela vous devez subir automatiquement un nombre de touches égales à la capacité d'\textit{Att} de la ou les unité(s) dont vous quittez l'engagement .Vous effectuez donc vous même sur votre propre unité un test pour blesser du nombre d'attaques de votre adversaire, en suivant une procédure similaire à la résolution des attaques décrite dans la description de la phase de résolution.
+	Une fois les mouvements effectués. Vos unités \textit{engagent} automatiquement les unités ennemies dont au moins une partie du socle est située perpendiculairement à 1" ou moins de la face avant de votre unité. On parle de \textit{zone d'engagement}. Les unités ennemies sont alors dites \textit{engagées} sur une de leurs faces. La face engagée est toujours celle ou se situe le point de référence de l'unité qui \textit{engage}. Il est toujours possible de quitter la \textit{zone d'engagement} d'un adversaire avec un ordre, mais pour cela vous devez subir automatiquement un nombre de touches égales à la capacité d'\textit{Att} de la ou les unité(s) dont vous quittez l'engagement. Vous effectuez donc vous même sur votre propre unité un test pour blesser du nombre d'attaques de votre adversaire, en suivant une procédure similaire à la résolution des attaques décrite dans la description de la phase de résolution.
+	
+	\begin{figure}[!h]
+		\centering
+		\includegraphics{assets/engagement.png}
+		\caption{Représentation de la zone d'engagement, à droite l'unité bleue engage l'unité rouge (qui elle n'engage pas l'unité bleue)}
+	\end{figure}
 	
 
 	

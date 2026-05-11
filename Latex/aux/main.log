@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.17.0 (TeX Live 2023/Debian)  (format=lualatex 2025.5.9)  11 MAY 2026 15:45
+This is LuaHBTeX, Version 1.17.0 (TeX Live 2023/Debian)  (format=lualatex 2025.5.9)  11 MAY 2026 16:13
  restricted system commands enabled.
 **main.tex
 (./main.tex
@@ -1880,12 +1880,6 @@ Package tocbasic Info: Using my definition of `\numberline' on input line 47.
 Package tocbasic Info: Using my definition of `\numberline' on input line 47.
 Package tocbasic Info: Using my definition of `\numberline' on input line 47.
 Package tocbasic Info: Using my definition of `\numberline' on input line 47.
-Package tocbasic Info: Using my definition of `\numberline' on input line 47.
-Package tocbasic Info: Using my definition of `\numberline' on input line 47.
-Package tocbasic Info: Using my definition of `\numberline' on input line 47.
-Package tocbasic Info: Using my definition of `\numberline' on input line 47.
-Package tocbasic Info: Using my definition of `\numberline' on input line 47.
-Package tocbasic Info: Using my definition of `\numberline' on input line 47.
 LaTeX Font Info:    Font shape `TU/Roboto(0)/m/it' will be
 (Font)              scaled to size 10.95pt on input line 47.
 Package tocbasic Info: Using my definition of `\numberline' on input line 47.
@@ -1938,6 +1932,11 @@ Package tocbasic Info: Using my definition of `\numberline' on input line 47.
 Package tocbasic Info: Using my definition of `\numberline' on input line 47.
 Package tocbasic Info: Using my definition of `\numberline' on input line 47.
 Package tocbasic Info: Using my definition of `\numberline' on input line 47.
+Package tocbasic Info: Using my definition of `\numberline' on input line 47.
+Package tocbasic Info: Using my definition of `\numberline' on input line 47.
+
+Overfull \vbox (1.1185pt too high) has occurred while \output is active []
+
 
 Package fancyhdr Warning: \headheight is too small (15.0pt): 
 (fancyhdr)                Make it at least 23.11996pt, for example:
@@ -1946,18 +1945,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
 
-[2]
-Package tocbasic Info: Using my definition of `\numberline' on input line 47.
-Package tocbasic Info: Using my definition of `\numberline' on input line 47.
-
-Package fancyhdr Warning: \headheight is too small (15.0pt): 
-(fancyhdr)                Make it at least 23.11996pt, for example:
-(fancyhdr)                \setlength{\headheight}{23.11996pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
-
-[3] (./intro.tex
+[2] (./intro.tex
 Underfull \hbox (badness 10000) in paragraph at lines 21--24
 
  []
@@ -1976,7 +1964,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
 
-[4]
+[3]
 LaTeX Font Info:    Font shape `TU/Roboto(0)/m/n' will be
 (Font)              scaled to size 8.0pt on input line 8.
 LaTeX Font Info:    Font shape `TU/Roboto(0)/m/n' will be
@@ -1989,12 +1977,14 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
 
-[5]
-<assets/arcs_ptref.png, id=222, 332.2011pt x 151.2852pt>
+[4]
+<assets/arcs_ptref.png, id=205, 332.2011pt x 151.2852pt>
 File: assets/arcs_ptref.png Graphic file (type png)
 <use assets/arcs_ptref.png>
 Package luatex.def Info: assets/arcs_ptref.png  used on input line 29.
 (luatex.def)             Requested size: 332.20027pt x 151.28482pt.
+LaTeX Font Info:    Font shape `TU/Roboto(0)/m/sc' will be
+(Font)              scaled to size 10.95pt on input line 30.
 
 Overfull \hbox (1.04128pt too wide) in paragraph at lines 39--40
 [] \TU/Roboto(0)/m/n/10.95 : Taille 󰁻 (re-pré-sente des in-di-vi-dus de 
@@ -2009,7 +1999,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
 
-[6<./assets/arcs_ptref.png>]
+[5<./assets/arcs_ptref.png>]
 
 Package fancyhdr Warning: \headheight is too small (15.0pt): 
 (fancyhdr)                Make it at least 23.11996pt, for example:
@@ -2018,7 +2008,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
 
-[7]
+[6]
 
 Package fancyhdr Warning: \headheight is too small (15.0pt): 
 (fancyhdr)                Make it at least 23.11996pt, for example:
@@ -2027,7 +2017,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
 
-[8]) (./rules/manoeuvre.tex
+[7]) (./rules/manoeuvre.tex
 
 Package fancyhdr Warning: \headheight is too small (15.0pt): 
 (fancyhdr)                Make it at least 23.11996pt, for example:
@@ -2036,18 +2026,23 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
 
-[9]) (./rules/resolution.tex
+[8]
+<assets/engagement.png, id=243, 332.2011pt x 181.3977pt>
+File: assets/engagement.png Graphic file (type png)
+<use assets/engagement.png>
+Package luatex.def Info: assets/engagement.png  used on input line 37.
+(luatex.def)             Requested size: 332.20027pt x 181.39725pt.
+
+Package fancyhdr Warning: \headheight is too small (15.0pt): 
+(fancyhdr)                Make it at least 23.11996pt, for example:
+(fancyhdr)                \setlength{\headheight}{23.11996pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
+
+[9<./assets/engagement.png>]) (./rules/resolution.tex
 LaTeX Font Info:    Font shape `TU/Roboto(0)/b/it' will be
 (Font)              scaled to size 14.4pt on input line 5.
-
-Package fancyhdr Warning: \headheight is too small (15.0pt): 
-(fancyhdr)                Make it at least 23.11996pt, for example:
-(fancyhdr)                \setlength{\headheight}{23.11996pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
-
-[10]
 LaTeX Font Info:    Font shape `TU/Roboto(0)/b/it' will be
 (Font)              scaled to size 10.95pt on input line 16.
 
@@ -2058,7 +2053,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
 
-[11]) (./rules/regles_spe.tex
+[10]) (./rules/regles_spe.tex
 
 Package fancyhdr Warning: \headheight is too small (15.0pt): 
 (fancyhdr)                Make it at least 23.11996pt, for example:
@@ -2067,7 +2062,16 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
 
-[12]) (./rules/scenars.tex
+[11]) (./rules/scenars.tex
+
+Package fancyhdr Warning: \headheight is too small (15.0pt): 
+(fancyhdr)                Make it at least 23.11996pt, for example:
+(fancyhdr)                \setlength{\headheight}{23.11996pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
+
+[12]
 
 Package fancyhdr Warning: \headheight is too small (15.0pt): 
 (fancyhdr)                Make it at least 23.11996pt, for example:
@@ -2085,7 +2089,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
 
-[14]
+[14])
 
 Package fancyhdr Warning: \headheight is too small (15.0pt): 
 (fancyhdr)                Make it at least 23.11996pt, for example:
@@ -2094,7 +2098,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
 
-[15])
+[15] (./generique/contexte.tex) (./generique/Notes_conception.tex
 
 Package fancyhdr Warning: \headheight is too small (15.0pt): 
 (fancyhdr)                Make it at least 23.11996pt, for example:
@@ -2103,16 +2107,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
 
-[16] (./generique/contexte.tex) (./generique/Notes_conception.tex
-
-Package fancyhdr Warning: \headheight is too small (15.0pt): 
-(fancyhdr)                Make it at least 23.11996pt, for example:
-(fancyhdr)                \setlength{\headheight}{23.11996pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
-
-[17]
+[16]
 Underfull \hbox (badness 10000) in paragraph at lines 38--40
 
  []
@@ -2145,7 +2140,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
 
-[18] (./generique/archetypes/infanterie/inf_ligne.tex
+[17] (./generique/archetypes/infanterie/inf_ligne.tex
 > Step: init table outer spec.
 > Step: parse table options.
 > Step: split table.
@@ -2315,7 +2310,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
 
-[19]) (./generique/archetypes/infanterie/inf_tir_lourd.tex
+[18]) (./generique/archetypes/infanterie/inf_tir_lourd.tex
 > Step: init table outer spec.
 > Step: parse table options.
 > Step: split table.
@@ -2423,7 +2418,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
 
-[20]) (./generique/archetypes/cavalerie/cav_legere.tex
+[19]) (./generique/archetypes/cavalerie/cav_legere.tex
 > Step: init table outer spec.
 > Step: parse table options.
 > Step: split table.
@@ -2531,7 +2526,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
 
-[21]) (./generique/archetypes/cavalerie_monstrueuse/cav_monstre_base.tex
+[20]) (./generique/archetypes/cavalerie_monstrueuse/cav_monstre_base.tex
 > Step: init table outer spec.
 > Step: parse table options.
 > Step: split table.
@@ -2615,7 +2610,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
 
-[22] (./generique/archetypes/Heros/hero_inf.tex
+[21] (./generique/archetypes/Heros/hero_inf.tex
 > Step: init table outer spec.
 > Step: parse table options.
 > Step: split table.
@@ -2773,7 +2768,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
 
-[23]) (./generique/archetypes/Individuels/Individuel_gdbanniere.tex
+[22]) (./generique/archetypes/Individuels/Individuel_gdbanniere.tex
 > Step: init table outer spec.
 > Step: parse table options.
 > Step: split table.
@@ -2807,7 +2802,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
 
-[24] (./factions/univers.tex) (./factions/royaumes_nains.tex) (./factions/La_co
+[23] (./factions/univers.tex) (./factions/royaumes_nains.tex) (./factions/La_co
 nfederation.tex (./factions/La_confederation/brigades.tex
 > Step: init table outer spec.
 > Step: parse table options.
@@ -2892,7 +2887,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
 
-[25] (./factions/La_confederation/brise_lignes_montes.tex
+[24] (./factions/La_confederation/brise_lignes_montes.tex
 > Step: init table outer spec.
 > Step: parse table options.
 > Step: split table.
@@ -3001,7 +2996,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
 
-[26] (./factions/La_confederation/Artilleurs.tex
+[25] (./factions/La_confederation/Artilleurs.tex
 > Step: init table outer spec.
 > Step: parse table options.
 > Step: split table.
@@ -3035,7 +3030,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
 
-[27] (./aux/main.aux)
+[26] (./aux/main.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
@@ -3045,16 +3040,16 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 )
 
 Here is how much of LuaTeX's memory you used:
- 42011 strings out of 476553
- 244174,7087374 words of node,token memory allocated
- 7251 words of node memory still in use:
-   6 hlist, 1 vlist, 1 rule, 1 local_par, 422 glue, 3 kern, 2 penalty, 1 margin_
-kern, 4 glyph, 1643 attribute, 66 glue_spec, 236 attribute_list, 2 write, 1 pdf_
+ 42014 strings out of 476553
+ 244175,7087374 words of node,token memory allocated
+ 7424 words of node memory still in use:
+   6 hlist, 1 vlist, 1 rule, 1 local_par, 433 glue, 3 kern, 2 penalty, 1 margin_
+kern, 4 glyph, 1685 attribute, 66 glue_spec, 242 attribute_list, 2 write, 1 pdf_
 action nodes
-   avail lists: 1:12,2:38629,3:1344,4:976,5:522,6:345,7:10291,8:68,9:5543,10:63,
-11:559
- 62709 multiletter control sequences out of 65536+600000
- 95 fonts using 14184847 bytes
+   avail lists: 1:15,2:38629,3:2175,4:1301,5:812,6:376,7:10324,8:68,9:5543,10:63
+,11:595
+ 62714 multiletter control sequences out of 65536+600000
+ 96 fonts using 14385559 bytes
  115i,12n,118p,10919b,1116s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/opentype/public/fontawesome5/FontAwesome5Fr
 ee-Solid-900.otf></usr/share/texlive/texmf-dist/fonts/opentype/google/roboto/Rob
@@ -3065,10 +3060,10 @@ to-Bold.otf></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10
 .pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></u
 sr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share
 /texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb>
-Output written on main.pdf (27 pages, 198674 bytes).
+Output written on main.pdf (26 pages, 266601 bytes).
 
-PDF statistics: 688 PDF objects out of 1000 (max. 8388607)
- 631 compressed objects within 7 object streams
- 148 named destinations out of 1000 (max. 131072)
- 728 words of extra memory for PDF output out of 10000 (max. 100000000)
+PDF statistics: 656 PDF objects out of 1000 (max. 8388607)
+ 599 compressed objects within 6 object streams
+ 143 named destinations out of 1000 (max. 131072)
+ 680 words of extra memory for PDF output out of 10000 (max. 100000000)
 
