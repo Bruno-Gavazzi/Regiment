@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.17.0 (TeX Live 2023/Debian)  (format=lualatex 2025.5.9)  11 MAY 2026 16:13
+This is LuaHBTeX, Version 1.17.0 (TeX Live 2023/Debian)  (format=lualatex 2025.5.9)  18 MAY 2026 14:39
  restricted system commands enabled.
 **main.tex
 (./main.tex
@@ -2027,7 +2027,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-8.11996pt}.
 
 [8]
-<assets/engagement.png, id=243, 332.2011pt x 181.3977pt>
+<assets/engagement.png, id=244, 332.2011pt x 181.3977pt>
 File: assets/engagement.png Graphic file (type png)
 <use assets/engagement.png>
 Package luatex.def Info: assets/engagement.png  used on input line 37.
@@ -3040,13 +3040,13 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 )
 
 Here is how much of LuaTeX's memory you used:
- 42014 strings out of 476553
+ 42015 strings out of 476553
  244175,7087374 words of node,token memory allocated
- 7424 words of node memory still in use:
-   6 hlist, 1 vlist, 1 rule, 1 local_par, 433 glue, 3 kern, 2 penalty, 1 margin_
-kern, 4 glyph, 1685 attribute, 66 glue_spec, 242 attribute_list, 2 write, 1 pdf_
+ 7463 words of node memory still in use:
+   6 hlist, 1 vlist, 1 rule, 1 local_par, 434 glue, 3 kern, 2 penalty, 1 margin_
+kern, 4 glyph, 1699 attribute, 66 glue_spec, 244 attribute_list, 2 write, 1 pdf_
 action nodes
-   avail lists: 1:15,2:38629,3:2175,4:1301,5:812,6:376,7:10324,8:68,9:5543,10:63
+   avail lists: 1:15,2:38629,3:2175,4:1301,5:812,6:376,7:10323,8:68,9:5543,10:63
 ,11:595
  62714 multiletter control sequences out of 65536+600000
  96 fonts using 14385559 bytes
@@ -3060,10 +3060,10 @@ to-Bold.otf></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10
 .pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></u
 sr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share
 /texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb>
-Output written on main.pdf (26 pages, 266601 bytes).
+Output written on main.pdf (26 pages, 267242 bytes).
 
-PDF statistics: 656 PDF objects out of 1000 (max. 8388607)
- 599 compressed objects within 6 object streams
- 143 named destinations out of 1000 (max. 131072)
+PDF statistics: 660 PDF objects out of 1000 (max. 8388607)
+ 602 compressed objects within 7 object streams
+ 144 named destinations out of 1000 (max. 131072)
  680 words of extra memory for PDF output out of 10000 (max. 100000000)
 
