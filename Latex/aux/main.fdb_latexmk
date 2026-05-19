@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1779218950.29524 "main.tex" "main.pdf" "main" 1779218971.64377 0
+["pdflatex"] 1779219173.97944 "main.tex" "main.pdf" "main" 1779219193.82587 0
   "/home/bruno/.texlive2023/texmf-var/luatex-cache/generic/fonts/otl/fontawesome5brands-regular-400.luc" 1775809592.83629 180110 862a38923d4cbd29b95c8a8e770df062 ""
   "/home/bruno/.texlive2023/texmf-var/luatex-cache/generic/fonts/otl/fontawesome5free-solid-900.luc" 1775809592.75829 380935 f79b1e098743f1cfaa6243e0cd4978e3 ""
   "/home/bruno/.texlive2023/texmf-var/luatex-cache/generic/fonts/otl/lmroman10-bold.luc" 1761925884.9136 128392 cc9893d1631ce94f31c1896bb041be89 ""
@@ -288,9 +288,9 @@
   "/var/lib/texmf/web2c/luahbtex/lualatex.fmt" 1746779598 12241389 6ff0499c34850540ed7c4dae69400c4a ""
   "assets/arcs_ptref.png" 1778506859.98509 43035 4bbea3bed14a45c54ff794fe79c6ed3d ""
   "assets/engagement.png" 1778508309.24132 95224 9bbfc2bcab212d1db2f7d122ea97610f ""
-  "aux/main.aux" 1779218971.02565 37676 7ac4a916824127ac7b0c08820d8f1240 "pdflatex"
-  "aux/main.out" 1779218952.1796 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
-  "aux/main.toc" 1779218971.04465 7377 9345995c48486007a6effcb6c12e96a6 "pdflatex"
+  "aux/main.aux" 1779219193.15416 37676 7ac4a916824127ac7b0c08820d8f1240 "pdflatex"
+  "aux/main.out" 1779219175.82812 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+  "aux/main.toc" 1779219193.17516 7377 9345995c48486007a6effcb6c12e96a6 "pdflatex"
   "factions/La_confederation.tex" 1777203207.43305 665 2493ad9dbe6f53977aaab36e413c7fc1 ""
   "factions/La_confederation/Artilleurs.tex" 1776951958.39191 1195 2ee03d5dba95157ccb130a37ad9ecc35 ""
   "factions/La_confederation/Foreuse.tex" 1777203179.18603 1164 6b77c1259e9fc655b84776952c7b4fe7 ""
@@ -330,7 +330,7 @@
   "generique/archetypes/machines/canon.tex" 1776951936.70387 1187 106ace20872f4a35ae62f584ebecd23d ""
   "generique/contexte.tex" 1777154029.44695 368 58146ba31929a1c23d2b99ad3ae41156 ""
   "intro.tex" 1775732059.8164 3097 5e520b5eaf2c075fefbf026e8227cbf4 ""
-  "main.tex" 1778426888.45487 2128 bc9dd56500d701a4cda657c6b061e008 ""
+  "main.tex" 1779219173.85511 2128 2bab06cb4d55254cbd78f6b354b91309 ""
   "preamble.tex" 1777721479.53983 1659 f9418f2938beb6b052f1f3214c3613f3 ""
   "rules/competition.tex" 1777122009.72871 4498 5ef8f46d80561a53492a39ebac1efe92 ""
   "rules/core.tex" 1779218007.35642 15827 95cba6150532fbce3ac74462f1898dd4 ""
