@@ -39,7 +39,14 @@ Que ce soit en \textit{Mêlée} ou au \textit{Tir}, la résolution suit toujours
 	Le \textit{Moral} est la ressource vitale des régiments. Après avoir résolu toutes les \textit{Attaques} sur toutes les unités cibles, effectuez un test de moral pour chacune des unités ayant subit au moins une \textit{blessure} durant le tour. L'ordre importe peu, tous les événements de cette phase sont considérés comme simultanés. Cela signifie que si une unité bénéficie d'un bonus donné par une autre unité (par exemple \textit{Inspiration}), elle bénéficie de ce bonus même si l'unité lui donnant est retirée du jeu.
 		
 		\subsubsection{Le Test}
-		Pour effectuer le test, lancer 4D6, retirez le dé au plus haut résultat et le dé au plus bas résultat et additionnez le total des deux autres au nombre total de \textit{blessures} accumulées par l'unité. Si ce résultat est supérieur ou égal à la valeur de \textit{Moral} de l'unité, celle ci est immédiatement retirée de la table (elle est en déroute ou a été anéantie). Si le total est inférieur au \textit{Moral}, l'unité tient bon et continu à se battre. 
+		Pour effectuer le test :
+		\begin{enumerate}
+			\item  Lancez 2D6 et additionnez le total au nombre total de \textit{blessures} accumulées par l'unité. Si ce résultat est strictement inférieur à la valeur de \textit{Moral} de l'unité, c'est un échec et l'unité tient bon, arrêtez vous là. Si le résultat est égal ou supérieur à la valeur de \textit{Moral}, c'est un succès et l'unité est \textit{Choquée}.
+			\item Si l'unité est \textit{Choquée}, refaite un deuxième test de façon similaire. En cas de second succès, l'unité est immédiatement retirée de la table (elle est en déroute ou anéantie). Si le second jet est un échec, l'unité reste choqué jusqu'à la fin de son prochain tour.
+		\end{enumerate}
+		
+		\subsubsection{Unité \textit{Choquée}}
+		Une unité \textit{Choquée} voit sa caractéristique d'\textit{Attaques} divisée par 2 (arrondi à l'inférieur), devient infranchissable par les unités amies et ne peut effectuer d'autre action que d'attaquer les unités avec lesquelles elle est éventuellement engagée. 
 	
 		\subsubsection{Reformation post-combat}
 		Si l'unité est retirée suite à une mêlée, la ou les unités attaquantes n'étant plus engagées peuvent effectuer un des regroupements post-combat suivant:
