@@ -1,0 +1,107 @@
+#import "../template.typ": regle-cle
+
+= Le Cœur de REGIMENT <core>
+
+Ce chapitre définit les règles fondamentales qui régissent toutes les actions dans *REGIMENT*. Avant de déplacer la moindre figurine, il est essentiel de comprendre comment le jeu résout les actions et quelles sont les caractéristiques de vos unités.
+
+== Les unités : Définitions
+
+Dans *REGIMENT*, les unités se battent sous la forme de formations, représentées par une emprise sur la table que l'on nomme _socle d'unité_. À vous de remplir cette emprise avec vos figurines individuelles préférées ou sous la forme d'un diorama unique. Il n'y a pas de nombre de figurines obligatoire, mais l'unité doit être lisible au premier coup d'œil (des lanciers ne sont pas des cavaliers). Gardez à l'esprit qu'il est de bon ton que votre socle d'unité apparaisse rempli tout en évitant de déborder des bords du socle : celles-ci devront être mises en position socle à socle lors du jeu. Le socle représente la zone de contrôle de l'unité et ne s'arrête pas à la limite physique des pieds, sabots ou patounes.
+
+=== Dimensions
+Le jeu est conçu avec 4 différentes tailles de _socle d'unité_ en fonction du type d'unité. Si vous possédez des unités à emprise plus petite que demandé, nous recommandons de les placer sur des *socles d'unité* à la bonne taille (en MDF ou en carton) #footnote[Intention : chaque taille de socle est un multiple de la brique de base de 50x50, avec 3 tailles de front et 2 de profondeurs différentes pour éviter les astuces de multi-charges. Cela permet aussi de construire une unité grâce à des briques de 50mm interchangeables. Avec la logique de zone d'engagement, cette contrainte est plus souple.]. L'essentiel est de pouvoir jouer avec vos figurines. Les différentes dimensions de référence sont :
+
+- *Régiment* : Socle rectangulaire de *150x100 mm* (Largeur x Profondeur). C'est la taille d'unité de référence, pouvant accueillir jusqu'à 24 piétons, 12 cavaliers ou 6 monstres.
+- *Escouade* : Socle rectangulaire de *150x50 mm* (Largeur x Profondeur), représentant une unité de taille réduite. De façon pratique, un régiment peut être constitué de deux Escouades placées au contact l'une derrière l'autre.
+- *Large* : Socle carré de *100x100 mm*. Il s'agit en général des Titans individuels (géants, mammouths, etc.) ou des machines de guerre.
+- *Unique* : Socle carré de *50x50 mm*. Il s'agit en général d'un héros avec ou sans sa suite, ou monté.
+
+=== Point de référence
+Il est recommandé de marquer le milieu de la face avant, appelé aussi le _*point de référence*_ (ou repère du chef de l'unité), qui est crucial pour déterminer ce que l'unité peut voir ou faire.
+
+=== Faces et arcs
+Chaque unité a 4 faces : avant, arrière, flanc droit et flanc gauche. Son arc associé est délimité en traçant les lignes de prolongement de chaque face :
+
+- *Arc avant* : Délimité par la ligne de la face avant.
+- *Arcs de flanc* : Délimités à la fois par la ligne avant et par la ligne du flanc associé.
+- *Arc arrière* : Délimité par la ligne arrière et les lignes de flanc.
+
+#figure(
+  image("../../assets/arcs_ptref.png", width: 90%),
+  caption: [Représentation des arcs et du point de référence d'une unité (bleue)]
+)
+
+=== Types
+Il existe plusieurs types d'unités dans *REGIMENT* : _*Infanterie*_, _*Cavalerie*_, _*Infanterie Monstrueuse*_, _*Cavalerie Monstrueuse*_, _*Titans*_ et _*Machines de Guerre*_ (ainsi qu'un type d'unité spéciale : les _*Individuels*_). Le type détermine l'archétype de base (par exemple, l'infanterie a plus d'attaques mais moins de force que l'infanterie monstrueuse) et sa _*Taille*_.
+
+=== Tailles
+Afin de déterminer qui voit qui et les couverts potentiels, les unités ont une valeur de _*Taille*_ qui dépend de leur type :
+- *Taille 1* : Infanterie et Machines de guerre (individus de 1 à 2,5 m en moyenne).
+- *Taille 2* : Cavalerie et Infanterie Monstrueuse (individus de 2,5 à 3 m).
+- *Taille 3* : Cavalerie Monstrueuse (individus de 3 à 4 m).
+- *Taille 4* : Titans (individus de plus de 4 m).
+
+== Profils
+
+Chaque unité possède un profil comprenant six caractéristiques principales :
+
+- *Mouvement (M)* : Représente la vitesse de déplacement en formation de vos unités.
+- *Tir (T)* : Représente la précision de l'unité à distance.
+- *Combat (C)* : Représente la compétence de l'unité au corps à corps.
+- *Défense (D)* : Représente la protection et la robustesse de l'unité.
+- *Attaques (Att)* : Représente le volume de feu ou la densité de combat de l'unité.
+- *Moral (Mrl)* : Représente la cohésion, la discipline et la volonté de combattre de l'unité (exprimé sous forme de seuil, ex: 15+).
+
+=== Puissance d'unité (PU)
+Chaque unité possède une capacité plus ou moins importante d'occupation du terrain, essentielle pour déterminer le contrôle des objectifs lors des scénarios. Cette valeur est fixe et déterminée par la dimension du socle :
+- *Régiment* : Puissance de 4.
+- *Escouade* : Puissance de 2.
+- *Large* : Puissance de 2.
+- *Unique* : Puissance de 1.
+
+=== Individuels
+Les _*Individuels*_ sont un type d'unité spécial : ils n'ont pas de dimension ou de taille fixe mais doivent avoir un _*socle d'unité*_ significativement différent du socle de _*Unique*_ (50x50) #footnote[Le but est d'avoir des unités qui ne peuvent pas être confondues avec le bloc standard de 50x50. Sont acceptés les socles carrés de 40x40 mm ou moins, les socles rectangulaires de 50x25 mm ou moins, et les socles circulaires ou ovales.]. 
+
+Ces unités ne peuvent être qu'adjointes à une unité ayant une valeur de mouvement inférieure ou égale à la leur. Une unité ne peut accueillir qu'un seul *_Individuel_* à la fois.
+
+- *Placement* : Le socle de l'_*Individuel*_ doit être collé à l'unité rejointe et ne compte que comme un témoin de présence, sans affecter les lignes de vue ou les déplacements.
+- *Effets* : Un _*Individuel*_ transmet ses capacités (comme _*Inspiration*_) à l'unité à laquelle il est adjoint jusqu'à ce qu'il la quitte.
+- *Transfert* : Si l'unité à laquelle un *_Individuel_* est attaché n'a pas effectué de mouvement ce tour-ci (l'ordre de Rotation est autorisé) et qu'elle n'est pas engagée, l'*_Individuel_* peut rejoindre une autre unité alliée non engagée à moins de 2x sa propre valeur de mouvement. Un *_Individuel_* ne peut effectuer qu'un seul transfert par tour.
+- *Destruction* : Si l'unité rejointe est détruite, l'*_Individuel_* est immédiatement retiré de la table avec elle.
+
+== Les Terrains
+
+Les terrains influencent la stratégie en modifiant les lignes de vue, les déplacements et les combats. *REGIMENT* utilise trois types de terrains. Pour une bataille sur table standard de 6x4 pieds (183x122 cm), il est recommandé de placer 1 à 3 terrains de chaque type.
+
+=== Difficiles
+Forêts (Taille 6), ruines/cultures (Taille 1) ou marais/champs labourés (Taille 0). Ces zones ralentissent les armées et offrent une protection.
+- *Mouvement* : Toute unité dont le socle touche ou traverse un terrain difficile voit sa valeur de mouvement réduite à une valeur fixe de 4.
+- *Lignes de vue* : Une unité dont le point de référence est dans un terrain difficile peut ignorer ce terrain pour tracer une ligne de vue (elle voit au-travers), mais pas pour la détermination du couvert.
+- *Couvert* : Ils confèrent un couvert à toutes les unités ayant une taille inférieure ou égale à la taille du couvert +1, à condition que la majorité de leur socle s'y trouve.
+- *Combat* : Toute unité qui finit son mouvement au contact d'un terrain difficile perd toute capacité d'_Impact_.
+
+=== Infranchissables
+Gros rochers, statues, bâtiments. Ces éléments bloquent totalement le passage et les lignes de vue.
+
+=== Surélevés
+Les collines ou plateaux ont une taille de 2, n'affectent pas le mouvement, et confèrent un bonus de +2 en taille aux unités majoritairement positionnées dessus. Les unités sur un terrain surélevé ignorent ce terrain pour tracer leurs lignes de vue. Contrairement aux terrains difficiles, un terrain surélevé ne confère jamais de couvert.
+
+== La Séquence de Jeu
+
+*REGIMENT* utilise un système de tour complet alterné (I Go, You Go) #footnote[Ce système permet une gestion rigoureuse et équilibrée du temps limité en tournoi. L'adversaire doit en profiter pour anticiper ses propres actions.]. Il n'y a aucune réaction possible pendant le tour adverse (pas de tir de contre-charge, pas de combat immédiat). 
+
+Un tour de joueur se décompose strictement dans l'ordre suivant #footnote[Ce découpage oblige à annoncer toutes les intentions avant de résoudre le moindre dé, évitant le micromanagement tactique lié aux résultats immédiats.] :
++ Phase de *Manœuvre* : Le joueur active ses unités une par une pour leur assigner un ordre de mouvement (_avancer_, _repli_, etc.), effectue le déplacement et désigne les cibles de ses attaques.
++ Phase de *Résolution* : Le joueur résout tous les combats à distance et en mêlée annoncés, puis applique les tests de stress.
+
+
+== Modificateurs
+Si une unité bénéficie d'un modificateur (+X ou -X), ajoutez ou soustrayez cette valeur au résultat de chaque dé. Un 1 naturel est toujours un échec critique, et un 6 naturel est toujours une réussite critique, peu importent les modificateurs.
+
+== Lignes de vue
+Une unité peut en voir une autre si elle remplit deux conditions :
++ L'unité cible se trouve, même partiellement, dans l'arc avant de l'unité.
++ On peut tracer une ligne continue entre n'importe quel point de la face avant de votre unité et n'importe quel point du socle de la cible, sans qu'elle ne soit coupée par un élément de taille égale ou supérieure à votre unité et à la cible.
+
+== Portée
+Mesurez la distance la plus courte entre les deux socles. Les attaques à distance ont une portée exprimée en deux valeurs *X/Y* (Portée Efficace / Portée Maximale). Par exemple, une portée de 12/24" signifie que l'attaque est pleinement efficace jusqu'à 12", et possible mais avec malus jusqu'à 24".
