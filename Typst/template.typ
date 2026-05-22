@@ -113,9 +113,9 @@
   "Infiltration": "Peut se déployer après la phase de déploiement initiale, n'importe où sur la table, à plus de 12\" de toute unité ennemie.",
   
   // --- RÈGLES À OPTIONS ---
-  "Portée": (opts) => [Peut faire une attaque à distance jusqu'à #opts.at("max") pouces, avec un malus de -1 si la distance est supérieure à #opts.at("eff") pouces.],
+  "Portée": (opts) => [Peut faire une attaque à distance jusqu'à #opts.at("max") pouces, avec un malus de -1 pour toucher si la distance est supérieure à #opts.at("eff") pouces.],
   
-  "Précision": (opts) => [Relance de tous les 1 naturels pour toucher dans le cadre de #opts.at("val"), le nouveau résultat est conservé.],
+  "Précision": (opts) => [Relance de tous les 1 naturels pour toucher#if opts.at("type", default: none) != none [ (#opts.at("type") seulement)] else [], le nouveau résultat est conservé.],
   
   "Force": (opts) => [
     Bonus de #opts.at("val") aux dés lors du jet pour blesser les adversaires#if opts.at("type", default: none) != none [ lors des attaques de #opts.at("type")].
@@ -123,7 +123,13 @@
   
   "Impact": (opts) => [Bonus de #opts.at("val") aux dés lors du jet pour blesser les adversaires. Annulé si l'unité est dans un terrain difficile ou a débuté son tour engagée.],
   
-  "Inspiration": (opts) => [Pour chaque test de moral contre les unités à #opts.at("val")\" et moins, appliquez un malus de -1 à chaque dé.]
+  "Inspiration": (opts) => [
+    #let cible = opts.at("cible", default: none)
+    #if cible == "soi-même" [
+      Pour chaque test de moral contre cette unité, retenez les deux dés les plus bas à la place des dés médians
+    ] else [
+    Pour chaque test de moral contre les unités à #opts.at("val")\" et moins, retenez les deux dés les plus bas à la place des dés médians]
+  ],
 )
 
 // ==========================================
@@ -137,6 +143,7 @@
   esc-att: none, esc-mrl: none, esc-pts: none,
   lrg-att: none, lrg-mrl: none, lrg-pts: none,
   unq-att: none, unq-mrl: none, unq-pts: none,
+  ind-pts: none,
   capacites: (),     
   options: [],
   description: ""
@@ -146,10 +153,11 @@
   let cc-gris-cadre = rgb("#d8d8d8")
   let cc-gris-fond = regimentgray
 
-  let affichage-taille = if type.contains("Infanterie Monstrueuse") or type.contains("Cavalerie") { "TAILLE 2" }
-    else if type.contains("Cavalerie Monstrueuse") { "TAILLE 3" }
+  let affichage-taille = if type.contains("Cavalerie Monstrueuse") { "TAILLE 3" }
+    else if type.contains("Infanterie Monstrueuse") or type.contains("Cavalerie") { "TAILLE 2" }
     else if type.contains("Titan") { "TAILLE 4" }
     else if type.contains("Infanterie") or type.contains("Machine") { "TAILLE 1" }
+    else if type.contains("Individuel") {""}
     else { "TAILLE 1" }
 
   v(0pt) // Réduit l'espace avant le bloc
@@ -243,10 +251,11 @@
         text(size: 0.75em, weight: "bold", fill: regimentred)[FORMAT],
         [▭ #text(size: 0.75em, weight: "bold")[SOCLE]],
         [⚡ #text(size: 0.75em, weight: "bold")[PU]],
-        [🎲 #text(size: 0.75em, weight: "bold")[ATT]],
-        [🏳️ #text(size: 0.75em, weight: "bold")[MOR]],
+        [🎲 #text(size: 0.75em, weight: "bold")[ATTAQUES]],
+        [🏳️ #text(size: 0.75em, weight: "bold")[MORAL]],
         [💰 #text(size: 0.75em, weight: "bold")[COÛT]],
         
+        ..if ind-pts != none {(text(weight: "bold", size: 0.85em)[Individuel], "<40x40", "", "", "", text(weight: "bold")[#ind-pts pts])} else { () },
         ..if reg-att != none {(text(weight: "bold", size: 0.85em)[Régiment], "150x100", "4", reg-att, reg-mrl, text(weight: "bold")[#reg-pts pts])} else { () },
         ..if esc-att != none {(text(weight: "bold", size: 0.85em)[Escouade], "150x50", "2", esc-att, esc-mrl, text(weight: "bold")[#esc-pts pts])} else { () },
         ..if lrg-att != none {(text(weight: "bold", size: 0.85em)[Large], "100x100", "2", lrg-att, lrg-mrl, text(weight: "bold")[#lrg-pts pts])} else { () },
@@ -288,8 +297,12 @@
                     let v-max = opts.at("max", default: none)
                     let v-type = opts.at("type", default: none)
                     let v-val = opts.at("val", default: none)
+                    let v-cible = opts.at("cible", default: none)
                     
-                    if v-eff != none and v-max != none {
+                    if v-cible == "soi-même"{
+                      nom-cap = cle + " (" + str(v-cible) + ")"
+                    }
+                    else if v-eff != none and v-max != none {
                       nom-cap = cle + " (" + str(v-eff) + "/" + str(v-max) + ")"
                     } else if v-type != none and v-val != none {
                       nom-cap = cle + " (" + str(v-val) + " - " + str(v-type) + ")"

@@ -19,7 +19,7 @@
   #line(length: 100%, stroke: 1mm + rgb("222222"))
   #v(1.5fr)
   
-  #text(size: 14pt, weight: "bold")[Version 0.1.3]
+  #text(size: 14pt, weight: "bold")[Version 0.1.4]
   
   #v(2fr)
   
@@ -37,7 +37,19 @@
 // ------------------------------------------------------------
 // TABLE DES MATIÈRES (toc)
 // ------------------------------------------------------------
-#outline(title: "Table des Matières", indent: 1.5em, depth: 3)
+#show outline.entry: it => {
+  v(0.3em) // Un petit espacement vertical pour respirer
+  text(fill: rgb("222222"), weight: "medium")[#it]
+}
+
+// 2. Affichage de la Table des matières sur 2 colonnes
+#columns(2, gutter: 20pt)[
+  #outline(
+    title: text(fill: rgb("990000"), size: 18pt, weight: "bold")[Table des Matières],
+    depth: 3, // Adapte selon le niveau de titres que tu veux afficher
+    indent: 1.5em
+  )
+]
 
 #pagebreak()
 
@@ -73,4 +85,4 @@
 
 //#include "factions/univers.typ"
 //#include "factions/royaumes_nains.typ"
-//#include "factions/La_confederation.typ"
+#include "factions/La_confederation.typ"
