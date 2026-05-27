@@ -1,0 +1,6 @@
+[workspace]
+members = [
+    "regiment_core",
+    "regiment_cli"
+]
+resolver = "2"
