@@ -1,0 +1,17 @@
+[unite]
+nom = "Milice"
+type_unite = "Infanterie"
+mouvement = "10"
+tir = ""
+combat = "5"
+defense = "3"
+capacites = []
+options = ["Armures lourdes"]
+description = "Les milices sont levées en temps de crise pour grossir les rangs, et manque l'expérience des soldats de métier"
+formats = ["Régiment", "Troupe"]
+
+regiment_attaques = "16"
+regiment_moral = "15"
+
+troupe_attaques = "12"
+troupe_moral = "11"

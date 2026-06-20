@@ -61,7 +61,7 @@ pub fn calcul_points(
         });
 
         let a_precision = a_precision_generale || a_precision_melee;
-        let multiplicateur_precision = (7.0 / 6.0).powi(a_precision as i32);
+        let multiplicateur_precision = (7.0_f64 / 6.0).powi(a_precision as i32);
 
         chance_toucher_melee = chance_toucher_melee_brute * multiplicateur_precision;
     }
@@ -85,7 +85,7 @@ pub fn calcul_points(
         });
 
         let a_precision = a_precision_generale || a_precision_tir;
-        let multiplicateur_precision_tir = (7.0 / 6.0).powi(a_precision as i32);
+        let multiplicateur_precision_tir = (7.0_f64 / 6.0).powi(a_precision as i32);
 
         chance_toucher_tir = chance_toucher_tir_brute * multiplicateur_precision_tir;
     }
@@ -201,7 +201,7 @@ pub fn calcul_points(
         etalon_somme_blessures += (7.0 - seuil_blesser_etalon) / 6.0;
     }
     let etalon_chance_blesser_moyenne = etalon_somme_blessures / 5.0;
-    let letalite_etalon_brute = etalon_attaques * etalon_chance_toucher * etalon_chance_blesser_moyenne;
+    let letalite_etalon_brute = (etalon_attaques as f64) * etalon_chance_toucher * etalon_chance_blesser_moyenne;
     let multiplicateur_etalon = 50.0/letalite_etalon_brute;
 
     // Calcul du Facteur Offensif global (f_o)
@@ -227,11 +227,11 @@ pub fn calcul_points(
         let mut a_endurant = false;
 
         if let Some(ref liste_caps) = capacites {
-            for cap in liste_caps {
-                if cap == "Phalange" {
+            for (nom, _, _) in liste_caps.iter() {
+                if *nom == "Phalange" {
                     bonus_defense_capacites += 0.5;
                 }
-                if cap == "Endurant" {
+                if *nom == "Endurant" {
                     a_endurant = true;
                 }
             }
@@ -239,19 +239,10 @@ pub fn calcul_points(
 
         // précalcul de proba des somme des dés médians(4D6)
         // Distribution sur les 1296 combinaisons de 4D6
-        let mut occurrences_medians = [0.0; 13];
-        for d1 in 1..=6 {
-            for d2 in 1..=6 {
-                for d3 in 1..=6 {
-                    for d4 in 1..=6 {
-                        let mut des = [d1, d2, d3, d4];
-                        des.sort();
-                        let somme_mediane = des[1] + des[2];
-                        occurrences_medians[somme_mediane as usize] += 1.0;
-                    }
-                }
-            }
-        }
+        // Index représente la somme médiane (de 2 à 12)
+        let occurrences_medians: [f64; 13] = [
+            0.0, 0.0, 1.0, 4.0, 19.0, 52.0, 126.0, 204.0, 271.0, 276.0, 214.0, 110.0, 19.0
+        ]; // j'ai remplacé mes boucles dans des boucles de l'enfer pour mettre les valeurs à la main
 
         // résilience d'une unité
         let mut esperance_blessures = 0.0;
@@ -273,7 +264,7 @@ pub fn calcul_points(
             let p = chance_passer_defense;
             // Ton équation exacte : P - 1/6 + 1/6*P
             // Le .max(0.01) est une sécurité au cas où l'unité serait théoriquement intouchable
-            chance_passer_defense = (p - (1.0 / 6.0) + ((1.0 / 6.0) * p));
+            chance_passer_defense = p - (1.0 / 6.0) + ((1.0 / 6.0) * p);
         }
         let f_d_brut = esperance_blessures / chance_passer_defense;
         
@@ -283,7 +274,7 @@ pub fn calcul_points(
         let etalon_moral = 15;
         
         let mut esperance_blessures_etalon = 0.0;
-        for b in 0..=etalon_moral {
+        for b in 0..= (etalon_moral + 1) {
             let seuil_max_des = etalon_moral - b;
             let mut chance_survie = 0.0;
             for somme_des in 2..=12 {
@@ -304,6 +295,111 @@ pub fn calcul_points(
         
     }
 
-    // Provisoire pour que le code compile en retournant un u32
-    0
+    // ==========================================
+    // 4. FACTEUR INSPIRATION (f_inspiration) 
+    // ==========================================
+        let mut f_inspiration = 0.0;
+
+            for (nom, valeur, _) in liste_caps.iter() {
+                if *nom == "Inspiration" {
+                    match valeur {
+                        // Si la valeur est présente (Inspiration(6), Inspiration(9), etc.)
+                        Some(portee) => {
+                            if *portee == 6 {
+                                f_inspiration += 60.0;
+                            } else if *portee == 9 {
+                                f_inspiration += 75.0;
+                            } else if *portee == 12 {
+                                f_inspiration += 90.0;
+                            } else {
+                                // Sécurité/Formule générique au cas où tu crées un Inspiration(3) ou (15) plus tard
+                                // Base de 60 points pour 6 pouces, +/- 5 points par pouce d'écart
+                                f_inspiration += 60.0 + (*portee as f64 - 6.0) * 5.0;
+                            }
+                        }
+                        // Si aucune valeur n'est spécifiée (Inspiration pour soi-même)
+                        None => {
+                            f_inspiration += 15.0;
+                        }
+                    }
+                }
+            }
+
+    // Calcul du cout
+    let cout_brut = f_m * (f_o + f_d + f_inspiration);
+    let cout_final = (cout_brut / 5.0).round() * 5.0;
+
+    cout_final as u32
+}
+
+// test
+#[cfg(test)]
+mod tests {
+    // On importe la fonction calcul_points du module parent
+    use super::*;
+
+    #[test]
+    fn test_profil_basique() {
+        // Un profil standard sans capacités spéciales (Mouvement 10, Pas de tir, Combat 4+, Def 4+, 16 Attaques, Moral 15)
+        // C'est exactement la config de ton étalon ! Il devrait valoir environ 100 points
+        // (Car Facteur Mouvement = 1.0, Facteur Offensif = 50, Facteur Défensif = 50)
+        let cout = calcul_points(
+            10,         // mouvement
+            None,       // tir
+            Some(4),    // combat
+            Some(4),    // defense
+            Some(16),   // attaques
+            Some(15),   // moral
+            None        // capacites
+        );
+        
+        println!("Coût profil étalon : {} points", cout);
+        assert_eq!(cout, 100); // On vérifie qu'il fait bien 100 points
+    }
+
+    #[test]
+        fn test_inspiration() {
+            // On reprend notre étalon (qui vaut 100 points à la base)
+            // Et on lui ajoute Inspiration(6) -> doit ajouter 60 points -> Total 160 points
+            let liste_capacites = [
+                ("Inspiration", Some(6), None),
+            ];
+
+            let cout = calcul_points(
+                10, None, Some(4), Some(4), Some(16), Some(15),
+                Some(&liste_capacites[..])
+            );
+            
+            println!("Coût unité avec Inspiration(6) : {} points", cout);
+            assert_eq!(cout, 160);
+        }
+            
+    #[test]
+    fn test_profil_rapide_et_endurant() {
+        // Une unité d'élite : Mouvement 14 (gros bonus), Combat 3+, Défense 3+, 20 Attaques, Moral 16 + Règle "Endurant"
+        let liste_capacites = [
+            ("Endurant", None, None),
+        ];
+
+        let cout = calcul_points(
+            14,
+            None,
+            Some(3),
+            Some(3),
+            Some(20),
+            Some(16),
+            Some(&liste_capacites)
+        );
+        
+        println!("Coût unité élite Endurante : {} points", cout);
+        // Le test réussira tant que le calcul ne panique pas
+        assert!(cout > 100, "Une unité d'élite rapide doit coûter plus cher que l'étalon !");
+    }
+
+    #[test]
+    #[should_panic(expected = "Erreur fatale : La valeur de Défense")]
+    fn test_securite_defense_invalide() {
+        // Ce test vérifie que ton code plante bien (panic) si on lui donne une valeur interdite (ici Défense 7+)
+        calcul_points(10, None, Some(4), Some(7), Some(10), Some(10), None);
+    }
 }

@@ -76,7 +76,7 @@
 
 #include "generique/contexte.typ"
 #include "generique/Notes_conception.typ"
-#include "generique/archetypes.typ"
+//#include "generique/archetypes.typ"
 
 // ------------------------------------------------------------
 // FACTIONS
@@ -85,4 +85,4 @@
 
 //#include "factions/univers.typ"
 //#include "factions/royaumes_nains.typ"
-#include "factions/La_confederation.typ"
+//#include "factions/La_confederation.typ"

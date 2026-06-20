@@ -1,0 +1,17 @@
+[unite]
+nom = "Infanterie de ligne"
+type_unite = "Infanterie"
+mouvement = "10"
+tir = ""
+combat = "4"
+defense = "3"
+capacites = []
+options = ["Armures lourdes","Vétérans"]
+description = "Des soldats bien entrainés et motivés, équipé d'armures lourdes et boucliers, ainsi que d'une arme de corps à corps, prêt à tenir la ligne!"
+formats = ["Régiment", "Troupe"]
+
+regiment_attaques = "16"
+regiment_moral = "15"
+
+troupe_attaques = "12"
+troupe_moral = "11"
