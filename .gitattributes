@@ -1,4 +1,6 @@
-*.typ linguist-documentation=false linguist-detectable=true
+*.typ linguist-language=Typst
+*.typ linguist-documentation=false
+*.typ linguist-detectable=true
 *.pdf linguist-vendored=true
 *.PDF linguist-vendored=true
 target/**/* linguist-vendored=true
