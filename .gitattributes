@@ -1,3 +1,4 @@
 *.typ linguist-documentation=false linguist-detectable=true
 *.pdf linguist-vendored=true
-target/* linguist-vendored=true
+*.PDF linguist-vendored=true
+target/**/* linguist-vendored=true
