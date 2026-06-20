@@ -1,0 +1,17 @@
+[package]
+name = "generateur_profils"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# Lien vers le calculateur
+regiment_core = { path = "../regiment_core" }
+
+# pour lire les toml d'unités
+toml = "0.8"
+
+# pour décoder les toml
+serde = { version = "1.0", features = ["derive"] }
+
+# Pour scanner recursivement
+walkdir = "2.5"

@@ -10,23 +10,23 @@
   #v(1fr)
   #line(length: 100%, stroke: 2mm + rgb("990000"))
   #v(0.5cm)
-  
+
   #text(size: 38pt, weight: "bold", font: "Liberation Sans")[REGIMENT]
   #v(0.2cm)
   #text(size: 14pt, style: "italic")[Le Jeu de Batailles Régimentaires]
   #v(0.5cm)
-  
+
   #line(length: 100%, stroke: 1mm + rgb("222222"))
   #v(1.5fr)
-  
+
   #text(size: 14pt, weight: "bold")[Version 0.1.4]
-  
+
   #v(2fr)
-  
+
   #text(size: 12pt)[Bruno "BrG" Gavazzi]
   #v(0.3cm)
   #text(fill: rgb("b8860b"), weight: "bold")[#date-français()]
-  
+
   #v(1fr)
   #line(length: 100%, stroke: 2mm + rgb("990000"))
   #v(1fr)

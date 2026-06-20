@@ -1,6 +1,6 @@
 [workspace]
 members = [
     "regiment_core",
-    "regiment_cli"
+    "generateur_profils"
 ]
 resolver = "2"

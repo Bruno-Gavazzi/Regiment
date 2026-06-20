@@ -1,9 +1,0 @@
-[package]
-name = "regiment_cli"
-version = "0.1.0"
-edition = "2021"
-
-[dependencies]
-regiment_core = { path = "../regiment_core" }
-clap = { version = "4.0", features = ["derive"] }
-walkdir = "2.4"
