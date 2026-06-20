@@ -1,7 +1,10 @@
-REGIMENT, le jeu de batailles régimentaires, 
+## REGIMENT, le jeu de batailles régimentaires
 
-- /Factions => là ou il y aura les data pour les profils d'unité (le jour ou j'automatise)
-- /Latex => document de travail, main.pdf est l'output le plus à jour
-- /Scripts => là ou il y aura le calculateur, un jour, pour le moment c'est juste un tableur ods et on fait les profils un par un à la main
+- /assets => ressources graphiques
+- /Factions => là ou il y aura les data input pour les profils d'unité (le jour ou j'automatise), en .toml
+- /generateur_profil => lit /faction, et utilise /regiment_core pour calculer les points et créer automatiquement les .typ dans /typst, en rust
+- /regiment_core => le calculateur de points, en rust
+- /Typst => document de travail pdf, main.pdf est l'output le plus à jour
+- /Scripts => deprecated
 
 
