@@ -1,0 +1,17 @@
+[unite]
+nom = "Berserkers"
+type_unite = "Infanterie"
+mouvement = "12"
+tir = ""
+combat = "4"
+defense = "2"
+capacites = ["Impact (1)"]
+options = []
+description = "Forces d’assaut/berserkers se jettant dans la mêlée, sacrifiant la défense pour l’attaque et l’impact"
+formats = ["Régiment", "Troupe"]
+
+regiment_attaques = "26"
+regiment_moral = "13"
+
+troupe_attaques = "20"
+troupe_moral = "9"

@@ -1,0 +1,17 @@
+[unite]
+nom = "Infanterie de Tir"
+type_unite = "Infanterie"
+mouvement = "10"
+tir = "4"
+combat = "5"
+defense = "2"
+capacites = ["Portée (12)"]
+options = ["Armures lourdes"]
+description = "Archers, arbalétriers, toute unité avec arme de tir à distance à rechargement rapide, portant une armure légère"
+formats = ["Régiment", "Troupe"]
+
+regiment_attaques = "20"
+regiment_moral = "13"
+
+troupe_attaques = "15"
+troupe_moral = "9"

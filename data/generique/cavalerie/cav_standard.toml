@@ -1,0 +1,17 @@
+[unite]
+nom = "Cavalerie"
+type_unite = "Cavalerie"
+mouvement = "16"
+tir = ""
+combat = "4"
+defense = "3"
+capacites = ["Impact (1)"]
+options = ["Lances de cavalerie"]
+description = "L’infanterie montée, armure lourde, bouclier, le stéréotype du cavalier cherchant à utiliser son impact"
+formats = ["Régiment", "Troupe"]
+
+regiment_attaques = "18"
+regiment_moral = "13"
+
+troupe_attaques = "13"
+troupe_moral = "9"

@@ -1,0 +1,17 @@
+[unite]
+nom = "Infanterie à arme à deux mains"
+type_unite = "Infanterie"
+mouvement = "10"
+tir = ""
+combat = "4"
+defense = "2"
+capacites = ["Dévastateur (Mêlée)"]
+options = ["Vétérans"]
+description = "Des soldats du rang, ayant remplacé leur bouclier par une arme lourde à deux mains (épée, hache, marteau...)"
+formats = ["Régiment", "Troupe"]
+
+regiment_attaques = "20"
+regiment_moral = "13"
+
+troupe_attaques = "15"
+troupe_moral = "9"

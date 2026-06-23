@@ -7,10 +7,10 @@ La phase de Résolution représente les échanges de projectiles et le choc des 
 Que ce soit en _*Mêlée*_ ou au _*Tir*_, la résolution suit toujours la même procédure en deux étapes.
 
 === Étape 1 : Toucher
-Lorsqu'une unité attaque, lancez un nombre de D6 égal à sa caractéristique Attaque (A). Comparez chaque dé à la caractéristique compétente de l'attaquant : Combat (C) pour la mêlée et Tir (T) pour la distance. Chaque dé égal ou supérieur à la caractéristique est un succès, c'est une *Touche*.
+Lorsqu'une unité attaque, lancez un nombre de D6 égal à sa caractéristique Attaque (A). Comparez chaque dé à la caractéristique compétente de l'attaquant : Combat (C) pour la mêlée et Tir (T) pour la distance. Chaque dé égal ou supérieur à la caractéristique est un succès, c'est une *_Touche_*.
 
 === Étape 2 : Blesser
-Pour chaque dé ayant réussi l'étape 1 (les Touches), relancez-les pour tenter de convertir ces touches en blessures. Comparez ce nouveau résultat à la caractéristique de Défense (D) de la cible. Chaque dé égal ou supérieur à la caractéristique est un succès, c'est une *Blessure*. Ces dernières doivent être comptabilisées par votre opposant (par un dé dédié, un papier, des tokens...) et s'accumulent chaque tour tant que l'unité n'est pas retirée de la table.
+Les *_Touches_* obtenues à l'étape 1 sont divisées par la caractéristique de *_Défense_* de la cible pour obtenir les *_Blessures_*. Pour cela, rassemblez les dés ayant réussi l'étape 1 en groupes de la taille de la défense de la cible (par exemple contre une cible Défense 3, groupez les dés 3 par 3), chaque groupe complet est une *_Blessure_*, les dés résiduels (qui ne constituent pas un groupe complet) sont perdus. Les *_Blessures_* doivent être comptabilisées par votre opposant (par un dé dédié, un papier, des tokens...) et s'accumulent chaque tour tant que l'unité n'est pas retirée de la table.
 
 == Modificateurs
 

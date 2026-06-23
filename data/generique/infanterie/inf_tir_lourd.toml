@@ -1,0 +1,17 @@
+[unite]
+nom = "Infanterie de Tir Lourd"
+type_unite = "Infanterie"
+mouvement = "10"
+tir = "4"
+combat = "5"
+defense = "2"
+capacites = ["Portée (12)", "Puissant (1,Tir)","Rechargement"]
+options = ["Armures lourdes"]
+description = "Arbalète lourde (manivelle), fusil, tout ce qui demande du temps à recharger"
+formats = ["Régiment", "Troupe"]
+
+regiment_attaques = "20"
+regiment_moral = "13"
+
+troupe_attaques = "15"
+troupe_moral = "9"

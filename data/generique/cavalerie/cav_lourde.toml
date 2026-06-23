@@ -1,0 +1,17 @@
+[unite]
+nom = "Cavalerie Lourde"
+type_unite = "Cavalerie"
+mouvement = "14"
+tir = ""
+combat = "3"
+defense = "4"
+capacites = ["Impact (2)"]
+options = []
+description = "Le chevalier lourd en armure lourde, avec un cheval en armure, même pas peur"
+formats = ["Régiment", "Troupe"]
+
+regiment_attaques = "18"
+regiment_moral = "13"
+
+troupe_attaques = "13"
+troupe_moral = "9"

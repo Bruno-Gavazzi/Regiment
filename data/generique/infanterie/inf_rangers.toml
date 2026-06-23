@@ -1,0 +1,17 @@
+[unite]
+nom = "Rangers"
+type_unite = "Infanterie"
+mouvement = "12"
+tir = "4"
+combat = "4"
+defense = "2"
+capacites = ["Infiltration","Portée (12)"]
+options = []
+description = "Votre avant-garde/espions/infiltrateur, polyvalents, rapides, équipés d’une arme de tir légère (arc, arbalète) et d’une arme de corps à corps, ainsi que d'une armure légère"
+formats = ["Régiment", "Troupe"]
+
+regiment_attaques = "20"
+regiment_moral = "13"
+
+troupe_attaques = "15"
+troupe_moral = "9"

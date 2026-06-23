@@ -19,7 +19,7 @@
   #line(length: 100%, stroke: 1mm + rgb("222222"))
   #v(1.5fr)
 
-  #text(size: 14pt, weight: "bold")[Version 0.1.4]
+  #text(size: 14pt, weight: "bold")[Version 0.1.5]
 
   #v(2fr)
 
@@ -46,7 +46,7 @@
 #columns(2, gutter: 20pt)[
   #outline(
     title: text(fill: rgb("990000"), size: 18pt, weight: "bold")[Table des Matières],
-    depth: 3, // Adapte selon le niveau de titres que tu veux afficher
+    depth: 3, // niveau de titre
     indent: 1.5em
   )
 ]
@@ -68,7 +68,6 @@
 #include "rules/regles_spe.typ"
 #include "rules/scenars.typ"
 #include "rules/competition.typ"
-
 // ------------------------------------------------------------
 // UNITÉS (narratif + profil généré)
 // ------------------------------------------------------------
@@ -76,7 +75,8 @@
 
 #include "generique/contexte.typ"
 #include "generique/Notes_conception.typ"
-//#include "generique/archetypes.typ"
+#include "generique/archetypes.typ"
+
 
 // ------------------------------------------------------------
 // FACTIONS

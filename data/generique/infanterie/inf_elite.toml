@@ -1,0 +1,17 @@
+[unite]
+nom = "Infanterie d'élite"
+type_unite = "Infanterie"
+mouvement = "10"
+tir = ""
+combat = "3"
+defense = "4"
+capacites = []
+options = []
+description = "Le top du top, la crème de la crème, l’élite de l’élite. Dotés d'armure lourdes et d'armes de qualité, et du meilleur entrainement."
+formats = ["Régiment", "Troupe"]
+
+regiment_attaques = "20"
+regiment_moral = "14"
+
+troupe_attaques = "15"
+troupe_moral = "10"

@@ -50,7 +50,7 @@ Chaque unité possède un profil comprenant six caractéristiques principales :
 - *Combat (C)* : Représente la compétence de l'unité au corps à corps.
 - *Défense (D)* : Représente la protection et la robustesse de l'unité.
 - *Attaques (Att)* : Représente le volume de feu ou la densité de combat de l'unité.
-- *Moral (Mrl)* : Représente la cohésion, la discipline et la volonté de combattre de l'unité (exprimé sous forme de seuil, ex: 15+).
+- *Moral (Mrl)* : Représente la cohésion, la discipline et la volonté de combattre de l'unité (exprimé sous forme de seuil, ex: 13).
 
 === Puissance d'unité (PU)
 Chaque unité possède une capacité plus ou moins importante d'occupation du terrain, essentielle pour déterminer le contrôle des objectifs lors des scénarios. Cette valeur est fixe et déterminée par la dimension du socle :
@@ -75,7 +75,7 @@ Les terrains influencent la stratégie en modifiant les lignes de vue, les dépl
 
 === Difficiles
 Forêts (Taille 6), ruines/cultures (Taille 1) ou marais/champs labourés (Taille 0). Ces zones ralentissent les armées et offrent une protection.
-- *Mouvement* : Toute unité dont le socle touche ou traverse un terrain difficile voit sa valeur de mouvement réduite à une valeur fixe de 4.
+- *Mouvement* : Toute unité dont le socle touche ou traverse un terrain difficile voit sa valeur de mouvement réduite à une valeur fixe de 8.
 - *Lignes de vue* : Une unité dont le point de référence est dans un terrain difficile peut ignorer ce terrain pour tracer une ligne de vue (elle voit au-travers), mais pas pour la détermination du couvert.
 - *Couvert* : Ils confèrent un couvert à toutes les unités ayant une taille inférieure ou égale à la taille du couvert +1, à condition que la majorité de leur socle s'y trouve.
 - *Combat* : Toute unité qui finit son mouvement au contact d'un terrain difficile perd toute capacité d'_Impact_.
@@ -92,11 +92,11 @@ Les collines ou plateaux ont une taille de 2, n'affectent pas le mouvement, et c
 
 Un tour de joueur se décompose strictement dans l'ordre suivant #footnote[Ce découpage oblige à annoncer toutes les intentions avant de résoudre le moindre dé, évitant le micromanagement tactique lié aux résultats immédiats.] :
 + Phase de *Manœuvre* : Le joueur active ses unités une par une pour leur assigner un ordre de mouvement (_avancer_, _repli_, etc.), effectue le déplacement et désigne les cibles de ses attaques.
-+ Phase de *Résolution* : Le joueur résout tous les combats à distance et en mêlée annoncés, puis applique les tests de stress.
++ Phase de *Résolution* : Le joueur résout tous les combats à distance et en mêlée annoncés, puis applique les tests de moral.
 
 
 == Modificateurs
-Si une unité bénéficie d'un modificateur (+X ou -X), ajoutez ou soustrayez cette valeur au résultat de chaque dé. Un 1 naturel est toujours un échec critique, et un 6 naturel est toujours une réussite critique, peu importent les modificateurs.
+Si une unité bénéficie d'un modificateur (bonus ou malus), ajoutez ou soustrayez cette valeur à la caractéristique ou dés du jet concernés. Les malus et bonus sont toujours cumulatifs sauf précision contraire.
 
 == Lignes de vue
 Une unité peut en voir une autre si elle remplit deux conditions :
@@ -104,4 +104,4 @@ Une unité peut en voir une autre si elle remplit deux conditions :
 + On peut tracer une ligne continue entre n'importe quel point de la face avant de votre unité et n'importe quel point du socle de la cible, sans qu'elle ne soit coupée par un élément de taille égale ou supérieure à votre unité et à la cible.
 
 == Portée
-Mesurez la distance la plus courte entre les deux socles. Les attaques à distance ont une portée exprimée en deux valeurs *X/Y* (Portée Efficace / Portée Maximale). Par exemple, une portée de 12/24" signifie que l'attaque est pleinement efficace jusqu'à 12", et possible mais avec malus jusqu'à 24".
+Mesurez la distance la plus courte entre les deux socles. Les attaques à distance ont une portée exprimée en une valeur *X* qui correspond à la portée efficace à laquelle l'unité peut tirer sans malus. L'unité peut également tirer à portée 2X avec un malus de 1 et 3X avec un malus de 2. Par exemple une unité avec une portée 12 et un Tir à 4+ peut tirer à 12" sur 4+, 24" sur 5+ et 36" sur 6+. Si la capacité de Tir avec malus dépasse 6+ c'est un échec automatique. 
