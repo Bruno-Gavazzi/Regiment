@@ -13,31 +13,32 @@
 #include "infanterie/inf_rangers.typ"
 
 == Cavalerie
-//#include "archetypes/cavalerie/cav_standard.typ"
-//#include "archetypes/cavalerie/cav_lourde.typ"
-//#include "archetypes/cavalerie/cav_legere.typ"
-//#include "archetypes/cavalerie/cav_legere_tir.typ"
+#include "cavalerie/cav_standard.typ"
+#include "cavalerie/cav_lourde.typ"
+#include "cavalerie/cav_legere.typ"
+#include "cavalerie/cav_legere_tir.typ"
 
 == Infanterie Monstrueuse
-//#include "archetypes/infanterie_monstrueuse/inf_monstre_base.typ"
-//#include "archetypes/infanterie_monstrueuse/inf_monstre_elite.typ"
+#include "infanterie_monstrueuse/inf_monstre_base.typ"
+#include "infanterie_monstrueuse/inf_monstre_elite.typ"
+#include "infanterie_monstrueuse/inf_monstre_elite_2mains.typ"
 
 == Cavalerie Monstrueuse
-//#include "archetypes/cavalerie_monstrueuse/cav_monstre_base.typ"
+#include "cavalerie_monstrueuse/cavalerie_monstrueuse.typ"
 
 == Titan
-//#include "archetypes/Titan/titan.typ"
+#include "Titan/titan.typ"
 
 == Machines de guerre
-//#include "archetypes/machines/canon.typ"
+#include "machines/canon.typ"
 
 == Héros
-//#include "archetypes/heros/hero_pied.typ"
-//#include "archetypes/heros/hero_cav.typ"
-//#include "archetypes/heros/hero_monstre.typ"
-//#include "archetypes/heros/hero_cav_monstre.typ"
+#include "heros/hero_pied.typ"
+#include "heros/hero_cav.typ"
+#include "heros/hero_monstre.typ"
+#include "heros/hero_cav_monstre.typ"
 
 == Individuels
-//#include "archetypes/individuels/capitaine.typ"
-//#include "archetypes/individuels/general.typ"
-//#include "archetypes/individuels/grd_banniere.typ"
+#include "individuels/capitaine.typ"
+#include "individuels/general.typ"
+#include "individuels/grd_banniere.typ"

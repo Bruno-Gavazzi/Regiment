@@ -1,0 +1,17 @@
+[unite]
+nom = "Monstres standards"
+type_unite = "Infanterie monstrueuse"
+mouvement = "12"
+tir = ""
+combat = "4"
+defense = "2"
+capacites = ["Puissant (1)"]
+options = ["Armures lourdes","Vétérans"]
+description = "Minotaures, ogres, troll ou autres gros machin, avec arme à ”une” main, et une armure légère (ou carapace)"
+formats = ["Régiment", "Troupe"]
+
+regiment_attaques = "15"
+regiment_moral = "12"
+
+troupe_attaques = "11"
+troupe_moral = "8"

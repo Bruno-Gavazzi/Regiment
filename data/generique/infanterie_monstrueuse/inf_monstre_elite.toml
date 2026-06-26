@@ -1,0 +1,17 @@
+[unite]
+nom = "Monstres élite"
+type_unite = "Infanterie monstrueuse"
+mouvement = "12"
+tir = ""
+combat = "3"
+defense = "5"
+capacites = ["Puissant (1)"]
+options = []
+description = "Qui a mis les ogres en harnois plein?"
+formats = ["Régiment", "Troupe"]
+
+regiment_attaques = "15"
+regiment_moral = "12"
+
+troupe_attaques = "11"
+troupe_moral = "8"

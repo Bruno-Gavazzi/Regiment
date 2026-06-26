@@ -58,8 +58,8 @@ fn extraire_option_u32(valeur: &str) -> Option<u32> {
     }
 }
 
-// Renvoie le combat, la défense modifiée et le texte explicatif (ex: "+1 défense")
-fn appliquer_une_option(option: &str, mut cbt: Option<u32>, mut dfn: Option<u32>) -> (Option<u32>, Option<u32>, i32, String) {
+// Renvoie le mouvement, combat, défense modifiée, bonus d'impact éventuel et le texte explicatif
+fn appliquer_une_option(option: &str, mut mvt: u32, mut cbt: Option<u32>, mut dfn: Option<u32>) -> (u32, Option<u32>, Option<u32>, i32, String) {
     let mut modificateur = String::new();
     let mut bonus_impact = 0;
     
@@ -84,9 +84,13 @@ fn appliquer_une_option(option: &str, mut cbt: Option<u32>, mut dfn: Option<u32>
             bonus_impact = 1;
             modificateur = "+1 impact".to_string();
         }
+        "Monter sur destrier" => {
+            mvt = 16;
+            modificateur = "Mouvement 16\"".to_string();
+        }
         _ => {}
     }
-    (cbt, dfn, bonus_impact, modificateur)
+    (mvt, cbt, dfn, bonus_impact, modificateur)
 }
 
 struct UniteChargee {
@@ -252,9 +256,11 @@ fn main() {
         }
 
         // 5. INDIVIDUEL
-        if let Some(pts_str) = &unite.individuel_attaques {
-            let att = extraire_option_u32(pts_str);
-            let mrl = extraire_option_u32(unite.individuel_moral.as_deref().unwrap_or(""));
+        if unite.formats.contains(&"Individuel".to_string()) {
+            // Un individuel n'a pas d'attaques ni de moral de combat, on passe des valeurs neutres (None ou Some(0))
+            let att = None;
+            let mrl = None;
+            
             let pts = calcul_points(mvt, tir, cbt_de_base, dfn_de_base, att, mrl, Some(&caps_pour_calculateur[..]));
             
             bloc_formats_typst.push_str(&format!("  ind-pts: \"{}\",\n", pts));
@@ -290,7 +296,8 @@ fn main() {
         if !unite.options.is_empty() {
             t.push_str("  options: [\n");
             for opt in &unite.options {
-                let (cbt_mod, dfn_mod, bonus_impact, texte_mod) = appliquer_une_option(opt, cbt_de_base, dfn_de_base);
+                // On passe le mvt d'origine et on récupère le mvt_mod
+                let (mvt_mod, cbt_mod, dfn_mod, bonus_impact, texte_mod) = appliquer_une_option(opt, mvt, cbt_de_base, dfn_de_base);
                 
                 // Si l'option donne un bonus d'impact, on crée une liste de capacités temporaire pour le calcul
                 let mut caps_temporaires = caps_pour_calculateur.clone();
@@ -316,8 +323,8 @@ fn main() {
                 let mut l_formats = Vec::new();
 
                 for (nom_format, att, mrl, pts_base) in &formats_actifs {
-                    // On passe caps_temporaires au lieu de caps_pour_calculateur
-                    let pts_opt = calcul_points(mvt, tir, cbt_mod, dfn_mod, *att, *mrl, Some(&caps_temporaires[..]));
+                    // On passe mvt_mod à la place de mvt
+                    let pts_opt = calcul_points(mvt_mod, tir, cbt_mod, dfn_mod, *att, *mrl, Some(&caps_temporaires[..]));
                     let diff = pts_opt as i32 - *pts_base as i32;
                     
                     l_couts.push(format!("{}", diff));

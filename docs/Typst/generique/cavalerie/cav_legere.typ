@@ -5,7 +5,7 @@
   nom: "Cavalerie légère",
   "Cavalerie",
   m: "18", t: "", c: "4", d: "1",
-  trp-att: "13", trp-mrl: "9", trp-pts: "60",
+  trp-att: "12", trp-mrl: "9", trp-pts: "55",
   reg-att: "18", reg-mrl: "13", reg-pts: "100",
   capacites: (
     ("Impact", (val: 1)),

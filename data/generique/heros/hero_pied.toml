@@ -1,0 +1,15 @@
+[unite]
+nom = "Héro à pied"
+type_unite = "Infanterie"
+mouvement = "10"
+tir = ""
+combat = "3"
+defense = "4"
+capacites = ["Coup Précis","Inspiration (6)"]
+options = []
+description = ""
+formats = ["Unique"]
+
+unique_attaques = "5"
+unique_moral = "10"
+

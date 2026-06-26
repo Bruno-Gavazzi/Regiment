@@ -1,0 +1,11 @@
+[unite]
+nom = "Grande Bannière"
+type_unite = "Individuel"
+mouvement = "10"
+tir = ""
+combat = ""
+defense = ""
+capacites = ["Inspiration (12)"]
+options = ["Monter sur destrier"]
+description = ""
+formats = ["Individuel"]

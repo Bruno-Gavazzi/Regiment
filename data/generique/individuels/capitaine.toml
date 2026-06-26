@@ -1,0 +1,11 @@
+[unite]
+nom = "Capitaine"
+type_unite = "Individuel"
+mouvement = "10"
+tir = ""
+combat = ""
+defense = ""
+capacites = ["Inspiration (6)"]
+options = ["Monter sur destrier"]
+description = ""
+formats = ["Individuel"]

@@ -1,0 +1,15 @@
+[unite]
+nom = "Héro monté sur monstre"
+type_unite = "Cavalerie monstrueuse"
+mouvement = "16"
+tir = ""
+combat = "3"
+defense = "5"
+capacites = ["Coup Précis","Impact (2)","Inspiration (6)","Puissant (1)"]
+options = []
+description = ""
+formats = ["Unique"]
+
+unique_attaques = "5"
+unique_moral = "10"
+

@@ -1,0 +1,14 @@
+[unite]
+nom = "Titan"
+type_unite = "Titan"
+mouvement = "12"
+tir = ""
+combat = "4"
+defense = "5"
+capacites = ["Puissant (4)","Dévastateur"]
+options = ["Armures lourdes"]
+description = "Géant, golem ou autre gros patapouf"
+formats = ["Large"]
+
+large_attaques = "12"
+large_moral = "16"

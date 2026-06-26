@@ -1,0 +1,14 @@
+[unite]
+nom = "Canon"
+type_unite = "Machine de guerre"
+mouvement = "8"
+tir = "4"
+combat = ""
+defense = "1"
+capacites = ["Puissant (4)","Dévastateur","Portée (24)","Rechargement"]
+options = []
+description = "BOOM!"
+formats = ["Large"]
+
+large_attaques = "6"
+large_moral = "8"
