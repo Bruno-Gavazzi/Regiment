@@ -91,8 +91,8 @@
   },
   
   "Dévastateur": (opts) => [
-    Chaque blessure infligée par cette unité est multipliée par 2 #if opts.at("type", default: none) != none [ lors des attaques de #opts.at("type")].
-  ],
+    Après avoir divisé les touches par la Défense adverse pour obtenir des blessures #if opts.at("type", default: none) != none [lors des attaques de #opts.at("type")] else [lors de la phase offensive], gagnez une touche supplémentaire par blessure obtenue (à diviser ensuite par la Défense). Intervient avant _Coup Précis_.
+    ],
   
   "Puissant": (opts) => [
     Réduit le seuil de Défense de la cible de #opts.at("val") jusqu'à un minimum de 1#if opts.at("type", default: none) != none [ lors des attaques de #opts.at("type")].

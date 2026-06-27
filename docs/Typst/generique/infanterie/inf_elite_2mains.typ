@@ -5,8 +5,8 @@
   nom: "Infanterie d'élite à arme à deux mains",
   "Infanterie",
   m: "10", t: "", c: "3", d: "3",
-  trp-att: "15", trp-mrl: "10", trp-pts: "125",
-  reg-att: "20", reg-mrl: "14", reg-pts: "190",
+  trp-att: "15", trp-mrl: "10", trp-pts: "95",
+  reg-att: "20", reg-mrl: "14", reg-pts: "155",
   capacites: (
     "Dévastateur",
   ),

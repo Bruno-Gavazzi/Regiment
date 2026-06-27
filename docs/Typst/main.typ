@@ -19,7 +19,7 @@
   #line(length: 100%, stroke: 1mm + rgb("222222"))
   #v(1.5fr)
 
-  #text(size: 14pt, weight: "bold")[Version 0.2.0]
+  #text(size: 14pt, weight: "bold")[Version 0.2.1]
 
   #v(2fr)
 

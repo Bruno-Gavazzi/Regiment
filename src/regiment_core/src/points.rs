@@ -57,25 +57,31 @@ pub fn calcul_points(
     // Initialisation des modificateurs d'armes
     let mut valeur_puissant_melee = 0.0;
     let mut valeur_puissant_tir = 0.0;
-    let mut valeur_devastateur_melee = 1.0; // Multiplicateur par défaut (x1)
-    let mut valeur_devastateur_tir = 1.0;
+    let mut a_devastateur_melee = false; 
+    let mut a_devastateur_tir = false;
     let mut valeur_impact = 0.0;
     
     let a_coup_precis = liste_caps.iter().any(|(nom, _, _)| *nom == "Coup Précis");
 
     for (nom, valeur, qual) in liste_caps {
-        let valide_melee = qual.is_none() || qual.map(|q| q == "mêlée").unwrap_or(false);
-        let valide_tir = qual.is_none() || qual.map(|q| q == "tir").unwrap_or(false);
+        let nom_nettoye = nom.trim().to_lowercase();
+        let qual_nettoye = qual.map(|q| q.trim().to_lowercase());
 
-        if *nom == "Puissant" {
+        let valide_melee = qual_nettoye.is_none() 
+            || qual_nettoye.as_deref() == Some("mêlée");
+
+        let valide_tir = qual_nettoye.is_none() 
+            || qual_nettoye.as_deref() == Some("tir");
+
+        if nom_nettoye == "puissant" {
             if valide_melee { if let Some(val) = valeur { valeur_puissant_melee = *val as f64; } }
             if valide_tir { if let Some(val) = valeur { valeur_puissant_tir = *val as f64; } }
         }
-        if *nom == "Dévastateur" {
-            if valide_melee { valeur_devastateur_melee = 2.0; }
-            if valide_tir { valeur_devastateur_tir = 2.0; }
+        if nom_nettoye == "dévastateur" {
+            if valide_melee { a_devastateur_melee = true; }
+            if valide_tir { a_devastateur_tir = true; }
         }
-        if *nom == "Impact" {
+        if nom_nettoye == "impact" {
             if let Some(val) = valeur { valeur_impact = *val as f64; }
         }
     }
@@ -92,13 +98,18 @@ pub fn calcul_points(
         for def_adverse in 1..=6 {
             let def_effective = (def_adverse as f64 - modificateur_seuil_melee).max(1.0);
             
+            // Calcul du multiplicateur dévastateur dynamique f(def)
+            let mut multiplicateur_devastateur = 1.0;
+            if a_devastateur_melee {
+                multiplicateur_devastateur += 1.0 / def_effective;
+            }
+
             // Dégâts de base divisés par le seuil, multipliés par l'effet Dévastateur
-            let mut blessures_par_touche = (1.0 / def_effective) * valeur_devastateur_melee;
+            let mut blessures_par_touche = (1.0 / def_effective) * multiplicateur_devastateur;
             
-            // Application linéaire de Coup Précis (vaut +0.5 blessure contre Def 2, +0.75 contre Def 4...)
+            // Application linéaire de Coup Précis
             if a_coup_precis && def_effective > 1.0 && touches_moyennes > 0.0 {
                 let esperance_blessure_bonus = (def_effective - 1.0) / def_effective;
-                // On la convertit en apport par touche
                 blessures_par_touche += esperance_blessure_bonus / touches_moyennes;
             }
 
@@ -112,7 +123,13 @@ pub fn calcul_points(
         
         for def_adverse in 1..=6 {
             let def_effective = (def_adverse as f64 - valeur_puissant_tir).max(1.0);
-            let mut blessures_par_touche = (1.0 / def_effective) * valeur_devastateur_tir;
+
+            let mut multiplicateur_devastateur = 1.0;
+            if a_devastateur_tir {
+                multiplicateur_devastateur += 1.0 / def_effective;
+            }
+
+            let mut blessures_par_touche = (1.0 / def_effective) * multiplicateur_devastateur;
             
             if a_coup_precis && def_effective > 1.0 && touches_moyennes_tir > 0.0 {
                 let esperance_blessure_bonus = (def_effective - 1.0) / def_effective;
@@ -252,7 +269,6 @@ mod tests {
 
     #[test]
     fn test_unite_elfique_coup_precis() {
-        // Un régiment d'Elfe agile : Moins d'attaques (16 au lieu de 20), CC 3+, mais possède Coup Précis
         let liste_capacites = [("Coup Précis", None, None)];
         let cout = calcul_points(10, None, Some(4), Some(3), Some(20), Some(13), Some(&liste_capacites));
         println!("Coût de l'unité avec Coup Précis : {} points", cout);
@@ -261,10 +277,9 @@ mod tests {
 
     #[test]
     fn test_monstre_puissant_et_devastateur() {
-        // Un grand monstre : peu d'attaques (6), touche bien (3+), ignore l'armure (Puissant 2) et double ses dégâts (Dévastateur 2)
         let liste_capacites = [
             ("Puissant", Some(2), None),
-            ("Dévastateur", Some(2), None),
+            ("Dévastateur", None, None),
         ];
         let cout = calcul_points(12, None, Some(3), Some(4), Some(6), Some(15), Some(&liste_capacites));
         println!("Coût du monstre Dévastateur : {} points", cout);

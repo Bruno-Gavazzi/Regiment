@@ -11,7 +11,7 @@
     "Dévastateur",
   ),
   options: [
-    - Armures lourdes (+1 défense) pour +30 pts (Large)
+    - Armures lourdes (+1 défense) pour +25 pts (Large)
   ],
   description: "Géant, golem ou autre gros patapouf"
 )
