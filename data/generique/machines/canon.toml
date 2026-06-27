@@ -10,5 +10,5 @@ options = []
 description = "BOOM!"
 formats = ["Large"]
 
-large_attaques = "6"
+large_attaques = "5"
 large_moral = "8"

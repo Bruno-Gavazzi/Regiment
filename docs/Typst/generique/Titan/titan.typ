@@ -5,7 +5,7 @@
   nom: "Titan",
   "Titan",
   m: "12", t: "", c: "4", d: "5",
-  lrg-att: "12", lrg-mrl: "16", lrg-pts: "320",
+  lrg-att: "6", lrg-mrl: "16", lrg-pts: "230",
   capacites: (
     ("Puissant", (val: 4)),
     "Dévastateur",

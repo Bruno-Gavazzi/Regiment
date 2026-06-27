@@ -10,5 +10,5 @@ options = ["Armures lourdes"]
 description = "Géant, golem ou autre gros patapouf"
 formats = ["Large"]
 
-large_attaques = "12"
+large_attaques = "6"
 large_moral = "16"

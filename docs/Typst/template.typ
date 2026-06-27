@@ -186,7 +186,14 @@
             line(angle: 90deg, length: 10pt, stroke: 0.5pt + gray.lighten(50%)),
             
             grid(columns: (auto, auto, auto), gutter: 3pt, align: center + horizon,
-              text(baseline: -1pt)[⚔️], text(size: 0.75em, fill: gray.darken(30%), weight: "medium")[*COMBAT :*], text(weight: "bold", fill: cc-bleu)[#c+]
+              text(baseline: -1pt)[⚔️], text(size: 0.75em, fill: gray.darken(30%), weight: "medium")[*COMBAT :*], 
+              text(weight: "bold", fill: cc-bleu)[
+                #if c == "-" or c == "" or c == none [
+                  #text(weight: "bold")[-]
+                ] else [
+                #c+                
+                ]
+              ]
             ),
             line(angle: 90deg, length: 10pt, stroke: 0.5pt + gray.lighten(50%)),
             
