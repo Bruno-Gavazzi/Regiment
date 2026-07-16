@@ -1,0 +1,12 @@
+﻿0.2.3 => 0.3.0
+
+- changement des tailles de socles (150 de front vers 125 pour inf et cav ; 100x100 vers 75x75
+- correction d’erreur de taille d’unité dans les profils pour les trucs monstrueux
+- changement du nombre d’att des troupes pour les rendre moins efficaces
+- ajout d’une taxe sur le format troupe pour éviter l’effet d’aubaine de multiplication des poses
+- changement de la PU en fonction du type
+
+To do
+- changement moral sur 3d6 – text done, code todo
+- ajustement profils en fonction
+- changement regles mouvement notamment pivot

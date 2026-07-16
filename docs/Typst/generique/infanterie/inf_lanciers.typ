@@ -5,7 +5,7 @@
   nom: "Lanciers",
   "Infanterie",
   m: "10", t: "", c: "4", d: "2",
-  trp-att: "15", trp-mrl: "9", trp-pts: "50",
+  trp-att: "12", trp-mrl: "9", trp-pts: "60",
   reg-att: "20", reg-mrl: "13", reg-pts: "90",
   capacites: (
     "Phalange",

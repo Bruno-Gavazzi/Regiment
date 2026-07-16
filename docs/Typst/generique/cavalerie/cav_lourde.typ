@@ -5,8 +5,8 @@
   nom: "Cavalerie Lourde",
   "Cavalerie",
   m: "14", t: "", c: "3", d: "4",
-  trp-att: "12", trp-mrl: "9", trp-pts: "95",
-  reg-att: "18", reg-mrl: "13", reg-pts: "190",
+  trp-att: "9", trp-mrl: "9", trp-pts: "105",
+  reg-att: "16", reg-mrl: "13", reg-pts: "175",
   capacites: (
     ("Impact", (val: 2)),
   ),

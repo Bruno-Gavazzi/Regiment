@@ -14,7 +14,7 @@ Le jeu est conçu avec différentes tailles de *_socle d'unité_* qui définisse
 - *Régiment* : Socle rectangulaire de *125x100 mm* (Largeur x Profondeur). C'est la taille d'unité de référence.
 - *Troupe* : Socle rectangulaire de *125x50 mm* (Largeur x Profondeur), représentant une unité de taille réduite. De façon pratique, un *_Régiment_* peut être constitué de deux *_Troupes_* placées au contact l'une derrière l'autre.
 - *Régiment (Monstres)* : Socle rectangulaire de *150x100 mm* (Largeur x Profondeur).
-- *Troupe (Monstres)* : Socle rectangulaire de *125x100 mm*
+- *Troupe (Monstres)* : Socle rectangulaire de *150x100 mm*
 - *Large* : Socle carré de *75x75 mm*. Il s'agit en général des Titans individuels (géants, mammouths, etc.) ou des machines de guerre.
 - *Unique* : Socle carré de *50x50 mm*. Il s'agit en général d'un héros avec ou sans sa suite, ou monté.
 
@@ -55,11 +55,10 @@ Chaque unité possède un profil comprenant six caractéristiques principales :
 - *Moral (Mrl)* : Représente la cohésion, la discipline et la volonté de combattre de l'unité (exprimé sous forme de seuil, ex: 13).
 
 === Puissance d'unité (PU)
-Chaque unité possède une capacité plus ou moins importante d'occupation du terrain, essentielle pour déterminer le contrôle des objectifs lors des scénarios. Cette valeur est fixe et déterminée par la dimension du socle :
-- *Régiment* : Puissance de 4.
-- *Escouade* : Puissance de 2.
-- *Large* : Puissance de 2.
-- *Unique* : Puissance de 1.
+Chaque unité possède une capacité plus ou moins importante d'occupation du terrain, essentielle pour déterminer le contrôle des objectifs lors des scénarios. Cette valeur est fixe et déterminée par la dimension du socle ou type d'unité :
+- *Régiment* : Puissance de 3.
+- *Titan* : Puissance de 2.
+- *Troupe*, *Unique* et *Machine de guerre* : Puissance de 1.
 
 === Individuels
 Les _*Individuels*_ sont un type d'unité spécial : ils n'ont pas de dimension ou de taille fixe mais doivent avoir un _*socle d'unité*_ significativement différent du socle de _*Unique*_ (50x50) #footnote[Le but est d'avoir des unités qui ne peuvent pas être confondues avec le bloc standard de 50x50. Sont acceptés les socles carrés de 40x40 mm ou moins, les socles rectangulaires de 50x25 mm ou moins, et les socles circulaires ou ovales.].

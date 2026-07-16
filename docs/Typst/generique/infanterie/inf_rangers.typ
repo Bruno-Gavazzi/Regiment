@@ -5,7 +5,7 @@
   nom: "Rangers",
   "Infanterie",
   m: "12", t: "4", c: "4", d: "2",
-  trp-att: "15", trp-mrl: "9", trp-pts: "115",
+  trp-att: "12", trp-mrl: "9", trp-pts: "125",
   reg-att: "20", reg-mrl: "13", reg-pts: "175",
   capacites: (
     "Infiltration",

@@ -13,7 +13,7 @@ use regiment_core::points::calcul_points;
 #[derive(Debug, Deserialize, Clone)]
 pub struct FicheUnite {
     pub nom: String,
-    pub type_unite: String, 
+    pub type_unite: String,
     pub mouvement: String,
     pub tir: String,
     pub combat: String,
@@ -22,20 +22,20 @@ pub struct FicheUnite {
     pub capacites: Vec<String>,
     pub options: Vec<String>,
     pub formats: Vec<String>,
-    
+
     // Formats configurables (Boutons ON/OFF)
     pub troupe_attaques: Option<String>,
     pub troupe_moral: Option<String>,
-    
+
     pub regiment_attaques: Option<String>,
     pub regiment_moral: Option<String>,
-    
+
     pub large_attaques: Option<String>,
     pub large_moral: Option<String>,
-    
+
     pub unique_attaques: Option<String>,
     pub unique_moral: Option<String>,
-    
+
     pub individuel_attaques: Option<String>,
     pub individuel_moral: Option<String>,
 }
@@ -59,25 +59,30 @@ fn extraire_option_u32(valeur: &str) -> Option<u32> {
 }
 
 // Renvoie le mouvement, combat, défense modifiée, bonus d'impact éventuel et le texte explicatif
-fn appliquer_une_option(option: &str, mut mvt: u32, mut cbt: Option<u32>, mut dfn: Option<u32>) -> (u32, Option<u32>, Option<u32>, i32, String) {
+fn appliquer_une_option(
+    option: &str,
+    mut mvt: u32,
+    mut cbt: Option<u32>,
+    mut dfn: Option<u32>,
+) -> (u32, Option<u32>, Option<u32>, i32, String) {
     let mut modificateur = String::new();
     let mut bonus_impact = 0;
-    
+
     match option.trim() {
         "Vétérans" => {
-            if let Some(valeur) = cbt { 
-                if valeur > 2 { 
-                    cbt = Some(valeur - 1); 
+            if let Some(valeur) = cbt {
+                if valeur > 2 {
+                    cbt = Some(valeur - 1);
                     modificateur = "-1 combat".to_string();
-                } 
+                }
             }
         }
         "Boucliers" | "Armures lourdes" => {
-            if let Some(valeur) = dfn { 
-                if valeur < 6 { 
-                    dfn = Some(valeur + 1); 
+            if let Some(valeur) = dfn {
+                if valeur < 6 {
+                    dfn = Some(valeur + 1);
                     modificateur = "+1 défense".to_string();
-                } 
+                }
             }
         }
         "Lances de cavalerie" => {
@@ -103,7 +108,10 @@ fn charger_toutes_les_unites<P: AsRef<Path>>(dossier_racine: P) -> Vec<UniteChar
     let racine = dossier_racine.as_ref();
     println!("🔍 Scan complet du dossier : {:?}", racine);
 
-    if let Ok(entries) = WalkDir::new(racine).into_iter().collect::<Result<Vec<_>, _>>() {
+    if let Ok(entries) = WalkDir::new(racine)
+        .into_iter()
+        .collect::<Result<Vec<_>, _>>()
+    {
         for entree in entries {
             let chemin = entree.path();
             if chemin.is_file() && chemin.extension().map_or(false, |ext| ext == "toml") {
@@ -127,9 +135,10 @@ fn charger_toutes_les_unites<P: AsRef<Path>>(dossier_racine: P) -> Vec<UniteChar
 // MAIN & EXPORTATEUR ARBORESCENT ORDONNÉ
 // =====================================================================
 fn main() {
+    const TAXE_TROUPE: f64 = 1.3333;
     let dossier_source = "data";
     let dossier_destination_racine = Path::new("docs/Typst");
-    
+
     let toutes_les_unites = charger_toutes_les_unites(dossier_source);
 
     println!("\n=======================================================");
@@ -138,7 +147,7 @@ fn main() {
 
     for item in toutes_les_unites.iter() {
         let unite = &item.fiche;
-        
+
         let mut chemin_cible = dossier_destination_racine.join(&item.chemin_relatif);
         chemin_cible.set_extension("typ");
 
@@ -155,33 +164,39 @@ fn main() {
         let dfn_de_base = extraire_option_u32(&unite.defense);
 
         let caps_intermediaires = {
-            unite.capacites.iter().map(|c| {
-                let cap_trim = c.trim();
-                if let (Some(idx_ouvrir), Some(idx_fermer)) = (cap_trim.find('('), cap_trim.find(')')) {
-                    let nom = cap_trim[..idx_ouvrir].trim().to_string();
-                    let contenu = cap_trim[idx_ouvrir + 1..idx_fermer].trim();
-                    
-                    // Si le contenu contient une virgule (ex: "1,Tir" ou "1, Tir")
-                    if contenu.contains(',') {
-                        let mut parties = contenu.split(',');
-                        let p1 = parties.next().unwrap_or("").trim();
-                        let p2 = parties.next().unwrap_or("").trim().to_lowercase(); // "Tir" devient "tir"
-                        
-                        let val = p1.parse::<u32>().ok();
-                        let qual = if p2.is_empty() { None } else { Some(p2) };
-                        (nom, val, qual)
-                    } else {
-                        // Logique d'origine s'il n'y a pas de virgule (ex: "12" ou "soi-même")
-                        if let Ok(chiffre) = contenu.parse::<u32>() { 
-                            (nom, Some(chiffre), None) 
-                        } else { 
-                            (nom, None, Some(contenu.to_string())) 
+            unite
+                .capacites
+                .iter()
+                .map(|c| {
+                    let cap_trim = c.trim();
+                    if let (Some(idx_ouvrir), Some(idx_fermer)) =
+                        (cap_trim.find('('), cap_trim.find(')'))
+                    {
+                        let nom = cap_trim[..idx_ouvrir].trim().to_string();
+                        let contenu = cap_trim[idx_ouvrir + 1..idx_fermer].trim();
+
+                        // Si le contenu contient une virgule (ex: "1,Tir" ou "1, Tir")
+                        if contenu.contains(',') {
+                            let mut parties = contenu.split(',');
+                            let p1 = parties.next().unwrap_or("").trim();
+                            let p2 = parties.next().unwrap_or("").trim().to_lowercase(); // "Tir" devient "tir"
+
+                            let val = p1.parse::<u32>().ok();
+                            let qual = if p2.is_empty() { None } else { Some(p2) };
+                            (nom, val, qual)
+                        } else {
+                            // Logique d'origine s'il n'y a pas de virgule (ex: "12" ou "soi-même")
+                            if let Ok(chiffre) = contenu.parse::<u32>() {
+                                (nom, Some(chiffre), None)
+                            } else {
+                                (nom, None, Some(contenu.to_string()))
+                            }
                         }
+                    } else {
+                        (cap_trim.to_string(), None, None)
                     }
-                } else { 
-                    (cap_trim.to_string(), None, None) 
-                }
-            }).collect::<Vec<_>>()
+                })
+                .collect::<Vec<_>>()
         };
 
         let caps_pour_calculateur: Vec<(&str, Option<u32>, Option<&str>)> = caps_intermediaires
@@ -192,12 +207,14 @@ fn main() {
         let mut t = String::new();
         t.push_str("// Fichier généré automatiquement par le moteur de règles REGIMENT\n");
         t.push_str("#import \"../../template.typ\": profil_unite\n\n");
-        
+
         t.push_str("#profil_unite(\n");
         t.push_str(&format!("  nom: \"{}\",\n", unite.nom));
         t.push_str(&format!("  \"{}\",\n", unite.type_unite));
-        t.push_str(&format!("  m: \"{}\", t: \"{}\", c: \"{}\", d: \"{}\",\n", 
-            unite.mouvement, unite.tir, unite.combat, unite.defense));
+        t.push_str(&format!(
+            "  m: \"{}\", t: \"{}\", c: \"{}\", d: \"{}\",\n",
+            unite.mouvement, unite.tir, unite.combat, unite.defense
+        ));
 
         // Vecteur pour stocker les formats actifs (ordonnés pour les options)
         let mut formats_actifs = Vec::new();
@@ -207,52 +224,114 @@ fn main() {
         if let Some(att_str) = &unite.troupe_attaques {
             let att = extraire_option_u32(att_str);
             let mrl = extraire_option_u32(unite.troupe_moral.as_deref().unwrap_or(""));
-            let pts = calcul_points(mvt, tir, cbt_de_base, dfn_de_base, att, mrl, Some(&caps_pour_calculateur[..]));
-            
-            bloc_formats_typst.push_str(&format!("  trp-att: \"{}\", trp-mrl: \"{}\", trp-pts: \"{}\",\n", 
-                att_str, unite.troupe_moral.as_deref().unwrap_or("-"), pts));
+            let pts_bruts = calcul_points(
+                mvt,
+                tir,
+                cbt_de_base,
+                dfn_de_base,
+                att,
+                mrl,
+                Some(&caps_pour_calculateur[..]),
+            );
+            let pts_taxes_bruts = pts_bruts as f64 * TAXE_TROUPE;
+            let pts = ((pts_taxes_bruts / 5.0).round() * 5.0) as u32;
+
+            bloc_formats_typst.push_str(&format!(
+                "  trp-att: \"{}\", trp-mrl: \"{}\", trp-pts: \"{}\",\n",
+                att_str,
+                unite.troupe_moral.as_deref().unwrap_or("-"),
+                pts
+            ));
             formats_actifs.push(("Troupe", att, mrl, pts));
-            
-            println!("   -> Format Troupe     | Base : \x1b[1;32m{} pts\x1b[0m", pts);
+
+            println!(
+                "   -> Format Troupe     | Base : \x1b[1;32m{} pts\x1b[0m",
+                pts
+            );
         }
 
         // 2. RÉGIMENT (Placé juste après la Troupe)
         if let Some(att_str) = &unite.regiment_attaques {
             let att = extraire_option_u32(att_str);
             let mrl = extraire_option_u32(unite.regiment_moral.as_deref().unwrap_or(""));
-            let pts = calcul_points(mvt, tir, cbt_de_base, dfn_de_base, att, mrl, Some(&caps_pour_calculateur[..]));
-            
-            bloc_formats_typst.push_str(&format!("  reg-att: \"{}\", reg-mrl: \"{}\", reg-pts: \"{}\",\n", 
-                att_str, unite.regiment_moral.as_deref().unwrap_or("-"), pts));
+            let pts = calcul_points(
+                mvt,
+                tir,
+                cbt_de_base,
+                dfn_de_base,
+                att,
+                mrl,
+                Some(&caps_pour_calculateur[..]),
+            );
+
+            bloc_formats_typst.push_str(&format!(
+                "  reg-att: \"{}\", reg-mrl: \"{}\", reg-pts: \"{}\",\n",
+                att_str,
+                unite.regiment_moral.as_deref().unwrap_or("-"),
+                pts
+            ));
             formats_actifs.push(("Régiment", att, mrl, pts));
-            
-            println!("   -> Format Régiment   | Base : \x1b[1;32m{} pts\x1b[0m", pts);
+
+            println!(
+                "   -> Format Régiment   | Base : \x1b[1;32m{} pts\x1b[0m",
+                pts
+            );
         }
 
         // 3. LARGE
         if let Some(att_str) = &unite.large_attaques {
             let att = extraire_option_u32(att_str);
             let mrl = extraire_option_u32(unite.large_moral.as_deref().unwrap_or(""));
-            let pts = calcul_points(mvt, tir, cbt_de_base, dfn_de_base, att, mrl, Some(&caps_pour_calculateur[..]));
-            
-            bloc_formats_typst.push_str(&format!("  lrg-att: \"{}\", lrg-mrl: \"{}\", lrg-pts: \"{}\",\n", 
-                att_str, unite.large_moral.as_deref().unwrap_or("-"), pts));
+            let pts = calcul_points(
+                mvt,
+                tir,
+                cbt_de_base,
+                dfn_de_base,
+                att,
+                mrl,
+                Some(&caps_pour_calculateur[..]),
+            );
+
+            bloc_formats_typst.push_str(&format!(
+                "  lrg-att: \"{}\", lrg-mrl: \"{}\", lrg-pts: \"{}\",\n",
+                att_str,
+                unite.large_moral.as_deref().unwrap_or("-"),
+                pts
+            ));
             formats_actifs.push(("Large", att, mrl, pts));
-            
-            println!("   -> Format Large      | Base : \x1b[1;32m{} pts\x1b[0m", pts);
+
+            println!(
+                "   -> Format Large      | Base : \x1b[1;32m{} pts\x1b[0m",
+                pts
+            );
         }
 
         // 4. UNIQUE
         if let Some(att_str) = &unite.unique_attaques {
             let att = extraire_option_u32(att_str);
             let mrl = extraire_option_u32(unite.unique_moral.as_deref().unwrap_or(""));
-            let pts = calcul_points(mvt, tir, cbt_de_base, dfn_de_base, att, mrl, Some(&caps_pour_calculateur[..]));
-            
-            bloc_formats_typst.push_str(&format!("  unq-att: \"{}\", unq-mrl: \"{}\", unq-pts: \"{}\",\n", 
-                att_str, unite.unique_moral.as_deref().unwrap_or("-"), pts));
+            let pts = calcul_points(
+                mvt,
+                tir,
+                cbt_de_base,
+                dfn_de_base,
+                att,
+                mrl,
+                Some(&caps_pour_calculateur[..]),
+            );
+
+            bloc_formats_typst.push_str(&format!(
+                "  unq-att: \"{}\", unq-mrl: \"{}\", unq-pts: \"{}\",\n",
+                att_str,
+                unite.unique_moral.as_deref().unwrap_or("-"),
+                pts
+            ));
             formats_actifs.push(("Unique", att, mrl, pts));
-            
-            println!("   -> Format Unique     | Base : \x1b[1;32m{} pts\x1b[0m", pts);
+
+            println!(
+                "   -> Format Unique     | Base : \x1b[1;32m{} pts\x1b[0m",
+                pts
+            );
         }
 
         // 5. INDIVIDUEL
@@ -260,13 +339,24 @@ fn main() {
             // Un individuel n'a pas d'attaques ni de moral de combat, on passe des valeurs neutres (None ou Some(0))
             let att = None;
             let mrl = None;
-            
-            let pts = calcul_points(mvt, tir, cbt_de_base, dfn_de_base, att, mrl, Some(&caps_pour_calculateur[..]));
-            
+
+            let pts = calcul_points(
+                mvt,
+                tir,
+                cbt_de_base,
+                dfn_de_base,
+                att,
+                mrl,
+                Some(&caps_pour_calculateur[..]),
+            );
+
             bloc_formats_typst.push_str(&format!("  ind-pts: \"{}\",\n", pts));
             formats_actifs.push(("Individuel", att, mrl, pts));
-            
-            println!("   -> Format Individuel | Base : \x1b[1;32m{} pts\x1b[0m", pts);
+
+            println!(
+                "   -> Format Individuel | Base : \x1b[1;32m{} pts\x1b[0m",
+                pts
+            );
         }
 
         // On injecte les variables de formats calculées dans le bon ordre
@@ -281,10 +371,12 @@ fn main() {
                 t.push_str(&format!("    (\"{}\", (", nom));
                 if let Some(v) = val {
                     // C'est désormais uniforme : toutes les règles à valeur unique passent via "val"
-                    t.push_str(&format!("val: {}", v)); 
+                    t.push_str(&format!("val: {}", v));
                 }
                 if let Some(q) = qual {
-                    if val.is_some() { t.push_str(", "); }
+                    if val.is_some() {
+                        t.push_str(", ");
+                    }
                     t.push_str(&format!("type: \"{}\"", q));
                 }
                 t.push_str(")),\n");
@@ -297,12 +389,13 @@ fn main() {
             t.push_str("  options: [\n");
             for opt in &unite.options {
                 // On passe le mvt d'origine et on récupère le mvt_mod
-                let (mvt_mod, cbt_mod, dfn_mod, bonus_impact, texte_mod) = appliquer_une_option(opt, mvt, cbt_de_base, dfn_de_base);
-                
+                let (mvt_mod, cbt_mod, dfn_mod, bonus_impact, texte_mod) =
+                    appliquer_une_option(opt, mvt, cbt_de_base, dfn_de_base);
+
                 // Si l'option donne un bonus d'impact, on crée une liste de capacités temporaire pour le calcul
                 let mut caps_temporaires = caps_pour_calculateur.clone();
                 let extension_impact; // Garder la string en vie dans le scope
-                
+
                 if bonus_impact > 0 {
                     // On vérifie si l'unité a déjà Impact, sinon on le rajoute
                     let mut trouve = false;
@@ -322,18 +415,50 @@ fn main() {
                 let mut l_couts = Vec::new();
                 let mut l_formats = Vec::new();
 
-                for (nom_format, att, mrl, pts_base) in &formats_actifs {
-                    // On passe mvt_mod à la place de mvt
-                    let pts_opt = calcul_points(mvt_mod, tir, cbt_mod, dfn_mod, *att, *mrl, Some(&caps_temporaires[..]));
-                    let diff = pts_opt as i32 - *pts_base as i32;
-                    
+                for (nom_format, att, mrl, _) in &formats_actifs {
+                    // 1. Calcul du coût de l'option brut (sans taxe ni arrondi)
+                    let pts_opt_bruts = calcul_points(
+                        mvt_mod,
+                        tir,
+                        cbt_mod,
+                        dfn_mod,
+                        *att,
+                        *mrl,
+                        Some(&caps_temporaires[..]),
+                    );
+
+                    // 2. Récupération du coût de base brut correspondant au format (sans taxe ni arrondi)
+                    let pts_base_bruts = calcul_points(
+                        mvt,
+                        tir,
+                        cbt_de_base,
+                        dfn_de_base,
+                        *att,
+                        *mrl,
+                        Some(&caps_pour_calculateur[..]),
+                    );
+
+                    // 3. Calcul de la différence brute
+                    let diff_brute = pts_opt_bruts as i32 - pts_base_bruts as i32;
+
+                    // 4. Application de la taxe de 33% uniquement à la Troupe, puis arrondi à 5 pour TOUS les formats
+                    let diff = if *nom_format == "Troupe" {
+                        let diff_taxee = diff_brute as f64 * TAXE_TROUPE;
+                        ((diff_taxee / 5.0).round() * 5.0) as i32
+                    } else {
+                        ((diff_brute as f64 / 5.0).round() * 5.0) as i32
+                    };
+
                     l_couts.push(format!("{}", diff));
                     l_formats.push(nom_format.to_string());
                 }
 
                 let string_couts = l_couts.join("/");
                 let string_formats = l_formats.join("/");
-                let ligne_option = format!("{} ({}) pour +{} pts ({})", opt, texte_mod, string_couts, string_formats);
+                let ligne_option = format!(
+                    "{} ({}) pour +{} pts ({})",
+                    opt, texte_mod, string_couts, string_formats
+                );
 
                 t.push_str(&format!("    - {}\n", ligne_option));
                 println!("     + Option: \x1b[1;36m{}\x1b[0m", ligne_option);
@@ -342,7 +467,10 @@ fn main() {
         }
 
         // DESCRIPTION
-        t.push_str(&format!("  description: \"{}\"\n", unite.description.replace("\"", "\\\"")));
+        t.push_str(&format!(
+            "  description: \"{}\"\n",
+            unite.description.replace("\"", "\\\"")
+        ));
         t.push_str(")\n");
 
         // Écriture du fichier .typ (écrase le précédent)

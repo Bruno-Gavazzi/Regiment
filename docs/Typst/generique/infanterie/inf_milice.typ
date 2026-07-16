@@ -5,7 +5,7 @@
   nom: "Milice",
   "Infanterie",
   m: "10", t: "", c: "5", d: "2",
-  trp-att: "15", trp-mrl: "9", trp-pts: "35",
+  trp-att: "12", trp-mrl: "9", trp-pts: "40",
   reg-att: "20", reg-mrl: "13", reg-pts: "65",
   capacites: (
   ),

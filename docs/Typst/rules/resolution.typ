@@ -33,13 +33,14 @@ Les attaques de flanc et d'arrière sont dévastatrices dans *REGIMENT* et donne
 
 == La Résolution du _Moral_
 
-Le _*Moral*_ est la ressource vitale des régiments. Après avoir résolu toutes les _*Attaques*_ sur toutes les unités cibles, effectuez un test de moral pour chacune des unités ayant subi au moins une _*blessure*_ durant le tour. 
+Le _*Moral*_ est la ressource vitale des régiments. Après avoir résolu toutes les _*Attaques*_ sur toutes les unités cibles, effectuez un test de moral pour chacune des unités ayant subi au moins une _*blessure*_ durant le tour.
 
 L'ordre importe peu, tous les événements de cette phase sont considérés comme simultanés. Cela signifie que si une unité bénéficie d'un bonus donné par une autre unité, elle bénéficie de ce bonus même si l'unité lui donnant est retirée du jeu.
 
 === Le Test
 + Si le nombre de _*Blessures*_ accumulées dépasse la valeur de *_Moral_*, l'unité est automatiquement retirée sans jet de dés.
-+ Sinon, lancez 4D6, retirez les deux dés extrêmes (le maximum et le minimum) pour ne garder que les deux dés médians et additionnez leur valeurs au nombre de _*Blessures*_ accumulées par l'unité. Si ce résultat est inférieur à la valeur de _*Moral*_ de l'unité, elle tient bon. Si le résultat est supérieur, elle est retirée du jeu. Si le résultat est égal à la valeur de _*Moral*_, l'unité est _*Choquée*_ (voir ci-après).
++ Sinon, lancez 3D6, retirez les deux dés extrêmes (le maximum et le minimum) pour ne garder que le dé médian et additionnez sa valeur au nombre de _*Blessures*_ accumulées par l'unité. Si ce résultat est inférieur à la valeur de _*Moral*_ de l'unité, elle tient bon. Si le résultat est supérieur, elle est retirée du jeu. Si le résultat est égal à la valeur de _*Moral*_, l'unité est _*Choquée*_ (voir ci-après).
+Certaines règles et effets peuvent modifier cette résolution : en cas de test avec *_Avantage_*, gardez le dé au résultat le plus bas plutôt que le dé médian lors du test. Inversement, en cas de test avec *_Désavantage_*, ne gardez que le dé au résultat le plus haut.
 
 
 === Unité _Choquée_
@@ -50,4 +51,3 @@ Si l'unité est retirée suite à une mêlée, la ou les unités attaquantes n'�
 - *Avance* : d'1D6.
 - *Pas de côté* ou *Repli* : d'1D3 (lancer 1D6, sur 1-2 = 1 ; 3-4 = 2 ; 5-6 = 3).
 - *Rotation* : de l'unité.
-

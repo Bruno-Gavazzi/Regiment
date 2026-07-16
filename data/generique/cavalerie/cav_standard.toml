@@ -10,8 +10,8 @@ options = ["Lances de cavalerie"]
 description = "L’infanterie montée, armure lourde, bouclier, le stéréotype du cavalier cherchant à utiliser son impact"
 formats = ["Régiment", "Troupe"]
 
-regiment_attaques = "18"
+regiment_attaques = "16"
 regiment_moral = "13"
 
-troupe_attaques = "12"
+troupe_attaques = "9"
 troupe_moral = "9"

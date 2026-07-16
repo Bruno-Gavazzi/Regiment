@@ -5,8 +5,8 @@
   nom: "Cavalerie légère de tir",
   "Cavalerie",
   m: "18", t: "", c: "4", d: "1",
-  trp-att: "12", trp-mrl: "9", trp-pts: "55",
-  reg-att: "18", reg-mrl: "13", reg-pts: "100",
+  trp-att: "9", trp-mrl: "9", trp-pts: "60",
+  reg-att: "16", reg-mrl: "13", reg-pts: "90",
   capacites: (
     ("Impact", (val: 1)),
     ("Portée", (val: 12)),

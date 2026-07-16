@@ -10,8 +10,8 @@ options = []
 description = "Forces d’assaut/berserkers se jettant dans la mêlée, sacrifiant la défense pour l’attaque et l’impact"
 formats = ["Régiment", "Troupe"]
 
-regiment_attaques = "26"
+regiment_attaques = "25"
 regiment_moral = "13"
 
-troupe_attaques = "20"
+troupe_attaques = "15"
 troupe_moral = "9"

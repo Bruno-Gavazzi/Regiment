@@ -5,8 +5,8 @@
   nom: "Monstres élite à armes à deux mains",
   "Infanterie Monstrueuse",
   m: "12", t: "", c: "3", d: "4",
-  trp-att: "11", trp-mrl: "8", trp-pts: "115",
-  reg-att: "15", reg-mrl: "12", reg-pts: "195",
+  trp-att: "8", trp-mrl: "8", trp-pts: "115",
+  reg-att: "14", reg-mrl: "12", reg-pts: "190",
   capacites: (
     "Dévastateur",
     ("Puissant", (val: 1)),

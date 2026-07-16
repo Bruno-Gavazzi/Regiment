@@ -13,5 +13,5 @@ formats = ["Régiment", "Troupe"]
 regiment_attaques = "20"
 regiment_moral = "14"
 
-troupe_attaques = "15"
+troupe_attaques = "12"
 troupe_moral = "10"

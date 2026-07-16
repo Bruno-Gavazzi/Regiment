@@ -5,7 +5,7 @@
   nom: "Infanterie d'élite",
   "Infanterie",
   m: "10", t: "", c: "3", d: "4",
-  trp-att: "15", trp-mrl: "10", trp-pts: "80",
+  trp-att: "12", trp-mrl: "10", trp-pts: "95",
   reg-att: "20", reg-mrl: "14", reg-pts: "145",
   capacites: (
   ),

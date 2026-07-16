@@ -102,9 +102,9 @@
   "Inspiration": (opts) => [
     #let cible = opts.at("cible", default: none)
     #if cible == "soi-même" [
-      Pour chaque test de moral contre cette unité, retenez les deux dés les plus bas à la place des dés médians.
+      Chaque test de moral contre cette unité doit être effectué avec avantage (retenez le dé le plus bas à la place du dé médian).
     ] else [
-      Pour chaque test de moral contre les unités à #opts.at("val")\" et moins, retenez les deux dés les plus bas à la place des dés médians.
+      Chaque test de moral contre cette unité et celles de son camps à #opts.at("val")\" et moins doit être effectué avec avantage (retenez le dé le plus bas à la place du dé médian).
     ]
   ],
 )
@@ -225,9 +225,12 @@
 
 
         ..if ind-pts != none {(text(weight: "bold", size: 0.85em)[Individuel], "<40 x 40", "", "", "", text(weight: "bold")[#ind-pts pts])} else { () },
-        ..if trp-att != none {(text(weight: "bold", size: 0.85em)[Troupe], socle-trp, "2", trp-att, trp-mrl, text(weight: "bold")[#trp-pts pts])} else { () },
-        ..if reg-att != none {(text(weight: "bold", size: 0.85em)[Régiment], socle-reg, "4", reg-att, reg-mrl, text(weight: "bold")[#reg-pts pts])} else { () },
-        ..if lrg-att != none {(text(weight: "bold", size: 0.85em)[Large], "75 x 75", "2", lrg-att, lrg-mrl, text(weight: "bold")[#lrg-pts pts])} else { () },
+        ..if trp-att != none {(text(weight: "bold", size: 0.85em)[Troupe], socle-trp, "1", trp-att, trp-mrl, text(weight: "bold")[#trp-pts pts])} else { () },
+        ..if reg-att != none {(text(weight: "bold", size: 0.85em)[Régiment], socle-reg, "3", reg-att, reg-mrl, text(weight: "bold")[#reg-pts pts])} else { () },
+        ..if lrg-att != none {
+          let lrg-pu = if type.contains("Titan") { "2" } else if type.contains("Machine") { "1" } else { "2" }
+          (text(weight: "bold", size: 0.85em)[Large], "75 x 75", lrg-pu, lrg-att, lrg-mrl, text(weight: "bold")[#lrg-pts pts])
+        } else { () },
         ..if unq-att != none {(text(weight: "bold", size: 0.85em)[Unique], "50 x 50", "1", unq-att, unq-mrl, text(weight: "bold")[#unq-pts pts])} else { () }
       )
 

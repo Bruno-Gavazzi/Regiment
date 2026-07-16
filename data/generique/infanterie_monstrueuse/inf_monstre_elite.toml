@@ -10,8 +10,8 @@ options = []
 description = "Qui a mis les ogres en harnois plein?"
 formats = ["Régiment", "Troupe"]
 
-regiment_attaques = "15"
+regiment_attaques = "14"
 regiment_moral = "12"
 
-troupe_attaques = "11"
+troupe_attaques = "8"
 troupe_moral = "8"
