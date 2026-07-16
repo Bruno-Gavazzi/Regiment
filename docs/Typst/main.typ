@@ -1,11 +1,9 @@
-#import "template.typ": rules_layout, part-page, regle-cle, date-français
+#import "template.typ": rules_layout, part-page, regle-cle, date-français, regiment-version
 
 // Application du layout global
 #show: rules_layout
 
-// ------------------------------------------------------------
-// PAGE DE GARDE (titlepage)
-// ------------------------------------------------------------
+// Page de garde
 #align(center)[
   #v(1fr)
   #line(length: 100%, stroke: 2mm + rgb("990000"))
@@ -19,7 +17,7 @@
   #line(length: 100%, stroke: 1mm + rgb("222222"))
   #v(1.5fr)
 
-  #text(size: 14pt, weight: "bold")[Version 0.2.1]
+  #text(size: 14pt, weight: "bold")[Version #regiment-version]
 
   #v(2fr)
 
@@ -34,15 +32,14 @@
 
 #pagebreak()
 
-// ------------------------------------------------------------
-// TABLE DES MATIÈRES (toc)
-// ------------------------------------------------------------
+
+// TABLE DES MATIÈRES
 #show outline.entry: it => {
   v(0.3em) // Un petit espacement vertical pour respirer
   text(fill: rgb("222222"), weight: "medium")[#it]
 }
 
-// 2. Affichage de la Table des matières sur 2 colonnes
+//Affichage de la Table des matières sur 2 colonnes
 #columns(2, gutter: 20pt)[
   #outline(
     title: text(fill: rgb("990000"), size: 18pt, weight: "bold")[Table des Matières],
@@ -53,36 +50,27 @@
 
 #pagebreak()
 
-// Inclusions des fichiers de la racine
+// Introduction
 #include "intro.typ"
 
-// ------------------------------------------------------------
-// Partie 1 - Règles
-// ------------------------------------------------------------
+// Partie 1 les règles
 #part-page("Les Règles du Jeu")
-
-// On prépare les inclusions pour ton sous-dossier "rules"
 #include "rules/core.typ"
 #include "rules/manoeuvre.typ"
 #include "rules/resolution.typ"
 #include "rules/regles_spe.typ"
 #include "rules/scenars.typ"
 #include "rules/competition.typ"
-// ------------------------------------------------------------
-// UNITÉS (narratif + profil généré)
-// ------------------------------------------------------------
-#part-page("Jeu Générique")
 
+//Partie 2 jeu générique/archetypes
+#part-page("Jeu Générique")
 #include "generique/contexte.typ"
 #include "generique/Notes_conception.typ"
 #include "generique/archetypes.typ"
 
-
-// ------------------------------------------------------------
-// FACTIONS
-// ------------------------------------------------------------
+//partie 3 Amara la puissance
 #part-page("Cadre de Jeu - Listes d'armée")
 
-//#include "factions/univers.typ"
+#include "factions/univers.typ"
 //#include "factions/royaumes_nains.typ"
 //#include "factions/La_confederation.typ"

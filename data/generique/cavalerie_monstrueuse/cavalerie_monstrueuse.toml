@@ -1,6 +1,6 @@
 [unite]
 nom = "Cavalerie monstrueuse"
-type_unite = "Cavalerie monstrueuse"
+type_unite = "Cavalerie Monstrueuse"
 mouvement = "16"
 tir = ""
 combat = "4"

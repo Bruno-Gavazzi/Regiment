@@ -3,7 +3,7 @@
 
 #profil_unite(
   nom: "Monstres standards",
-  "Infanterie monstrueuse",
+  "Infanterie Monstrueuse",
   m: "12", t: "", c: "4", d: "2",
   trp-att: "11", trp-mrl: "8", trp-pts: "50",
   reg-att: "15", reg-mrl: "12", reg-pts: "90",

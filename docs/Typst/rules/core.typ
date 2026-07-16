@@ -6,14 +6,16 @@ Ce chapitre définit les règles fondamentales qui régissent toutes les actions
 
 == Les unités : Définitions
 
-Dans *REGIMENT*, les unités se battent sous la forme de formations, représentées par une emprise sur la table que l'on nomme _socle d'unité_. À vous de remplir cette emprise avec vos figurines individuelles préférées ou sous la forme d'un diorama unique. Il n'y a pas de nombre de figurines obligatoire, mais l'unité doit être lisible au premier coup d'œil (des lanciers ne sont pas des cavaliers). Gardez à l'esprit qu'il est de bon ton que votre socle d'unité apparaisse rempli tout en évitant de déborder des bords du socle : celles-ci devront être mises en position socle à socle lors du jeu. Le socle représente la zone de contrôle de l'unité et ne s'arrête pas à la limite physique des pieds, sabots ou patounes.
+Dans *REGIMENT*, les unités se battent sous la forme de formations, représentées par une emprise sur la table que l'on nomme *_socle d'unité_*. À vous de remplir cette emprise avec vos figurines individuelles préférées ou sous la forme d'un diorama unique. Il n'y a pas de nombre de figurines obligatoire, mais l'unité doit être lisible au premier coup d'œil (des lanciers ne sont pas des cavaliers). Gardez à l'esprit qu'il est de bon ton que votre socle d'unité apparaisse rempli tout en évitant de déborder des bords du socle : celles-ci devront être mises en position socle à socle lors du jeu. Le socle représente la zone de contrôle de l'unité et ne s'arrête pas à la limite physique des pieds, sabots ou patounes.
 
 === Dimensions
-Le jeu est conçu avec 4 différentes tailles de _socle d'unité_ en fonction du type d'unité. Si vous possédez des unités à emprise plus petite que demandé, nous recommandons de les placer sur des *socles d'unité* à la bonne taille (en MDF ou en carton) #footnote[Intention : chaque taille de socle est un multiple de la brique de base de 50x50, avec 3 tailles de front et 2 de profondeurs différentes pour éviter les astuces de multi-charges. Cela permet aussi de construire une unité grâce à des briques de 50mm interchangeables. Avec la logique de zone d'engagement, cette contrainte est plus souple.]. L'essentiel est de pouvoir jouer avec vos figurines. Les différentes dimensions de référence sont :
+Le jeu est conçu avec différentes tailles de *_socle d'unité_* qui définissent leur empreinte au sol zone d'influence. Si vous possédez des unités à emprise plus petite que demandé, nous recommandons de les placer sur des *_socles d'unité_* à la bonne taille (en MDF ou en carton). L'essentiel est de pouvoir jouer avec vos figurines. Les différentes dimensions de référence sont :
 
-- *Régiment* : Socle rectangulaire de *150x100 mm* (Largeur x Profondeur). C'est la taille d'unité de référence, pouvant accueillir jusqu'à 24 piétons, 12 cavaliers ou 6 monstres.
-- *Escouade* : Socle rectangulaire de *150x50 mm* (Largeur x Profondeur), représentant une unité de taille réduite. De façon pratique, un régiment peut être constitué de deux Escouades placées au contact l'une derrière l'autre.
-- *Large* : Socle carré de *100x100 mm*. Il s'agit en général des Titans individuels (géants, mammouths, etc.) ou des machines de guerre.
+- *Régiment* : Socle rectangulaire de *125x100 mm* (Largeur x Profondeur). C'est la taille d'unité de référence.
+- *Troupe* : Socle rectangulaire de *125x50 mm* (Largeur x Profondeur), représentant une unité de taille réduite. De façon pratique, un *_Régiment_* peut être constitué de deux *_Troupes_* placées au contact l'une derrière l'autre.
+- *Régiment (Monstres)* : Socle rectangulaire de *150x100 mm* (Largeur x Profondeur).
+- *Troupe (Monstres)* : Socle rectangulaire de *125x100 mm*
+- *Large* : Socle carré de *75x75 mm*. Il s'agit en général des Titans individuels (géants, mammouths, etc.) ou des machines de guerre.
 - *Unique* : Socle carré de *50x50 mm*. Il s'agit en général d'un héros avec ou sans sa suite, ou monté.
 
 === Point de référence
@@ -60,7 +62,7 @@ Chaque unité possède une capacité plus ou moins importante d'occupation du te
 - *Unique* : Puissance de 1.
 
 === Individuels
-Les _*Individuels*_ sont un type d'unité spécial : ils n'ont pas de dimension ou de taille fixe mais doivent avoir un _*socle d'unité*_ significativement différent du socle de _*Unique*_ (50x50) #footnote[Le but est d'avoir des unités qui ne peuvent pas être confondues avec le bloc standard de 50x50. Sont acceptés les socles carrés de 40x40 mm ou moins, les socles rectangulaires de 50x25 mm ou moins, et les socles circulaires ou ovales.]. 
+Les _*Individuels*_ sont un type d'unité spécial : ils n'ont pas de dimension ou de taille fixe mais doivent avoir un _*socle d'unité*_ significativement différent du socle de _*Unique*_ (50x50) #footnote[Le but est d'avoir des unités qui ne peuvent pas être confondues avec le bloc standard de 50x50. Sont acceptés les socles carrés de 40x40 mm ou moins, les socles rectangulaires de 50x25 mm ou moins, et les socles circulaires ou ovales.].
 
 Ces unités ne peuvent être qu'adjointes à une unité ayant une valeur de mouvement inférieure ou égale à la leur. Une unité ne peut accueillir qu'un seul *_Individuel_* à la fois.
 
@@ -88,7 +90,7 @@ Les collines ou plateaux ont une taille de 2, n'affectent pas le mouvement, et c
 
 == La Séquence de Jeu
 
-*REGIMENT* utilise un système de tour complet alterné (I Go, You Go) #footnote[Ce système permet une gestion rigoureuse et équilibrée du temps limité en tournoi. L'adversaire doit en profiter pour anticiper ses propres actions.]. Il n'y a aucune réaction possible pendant le tour adverse (pas de tir de contre-charge, pas de combat immédiat). 
+*REGIMENT* utilise un système de tour complet alterné (I Go, You Go) #footnote[Ce système permet une gestion rigoureuse et équilibrée du temps limité en tournoi. L'adversaire doit en profiter pour anticiper ses propres actions.]. Il n'y a aucune réaction possible pendant le tour adverse (pas de tir de contre-charge, pas de combat immédiat).
 
 Un tour de joueur se décompose strictement dans l'ordre suivant #footnote[Ce découpage oblige à annoncer toutes les intentions avant de résoudre le moindre dé, évitant le micromanagement tactique lié aux résultats immédiats.] :
 + Phase de *Manœuvre* : Le joueur active ses unités une par une pour leur assigner un ordre de mouvement (_avancer_, _repli_, etc.), effectue le déplacement et désigne les cibles de ses attaques.
@@ -104,4 +106,4 @@ Une unité peut en voir une autre si elle remplit deux conditions :
 + On peut tracer une ligne continue entre n'importe quel point de la face avant de votre unité et n'importe quel point du socle de la cible, sans qu'elle ne soit coupée par un élément de taille égale ou supérieure à votre unité et à la cible.
 
 == Portée
-Mesurez la distance la plus courte entre les deux socles. Les attaques à distance ont une portée exprimée en une valeur *X* qui correspond à la portée efficace à laquelle l'unité peut tirer sans malus. L'unité peut également tirer à portée 2X avec un malus de 1 et 3X avec un malus de 2. Par exemple une unité avec une portée 12 et un Tir à 4+ peut tirer à 12" sur 4+, 24" sur 5+ et 36" sur 6+. Si la capacité de Tir avec malus dépasse 6+ c'est un échec automatique. 
+Mesurez la distance la plus courte entre les deux socles. Les attaques à distance ont une portée exprimée en une valeur *X* qui correspond à la portée efficace à laquelle l'unité peut tirer sans malus. L'unité peut également tirer à portée 2X avec un malus de 1 et 3X avec un malus de 2. Par exemple une unité avec une portée 12 et un Tir à 4+ peut tirer à 12" sur 4+, 24" sur 5+ et 36" sur 6+. Si la capacité de Tir avec malus dépasse 6+ c'est un échec automatique.
