@@ -1,6 +1,6 @@
 [unite]
 nom = "Monstres élite à armes à deux mains"
-type_unite = "Infanterie monstrueuse"
+type_unite = "Infanterie Monstrueuse"
 mouvement = "12"
 tir = ""
 combat = "3"

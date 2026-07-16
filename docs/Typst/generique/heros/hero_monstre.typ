@@ -3,7 +3,7 @@
 
 #profil_unite(
   nom: "Héro monstre",
-  "Infanterie monstrueuse",
+  "Infanterie Monstrueuse",
   m: "12", t: "", c: "3", d: "5",
   unq-att: "5", unq-mrl: "10", unq-pts: "145",
   capacites: (

@@ -2,7 +2,7 @@
 #import "../../template.typ": profil_unite
 
 #profil_unite(
-  nom: "Cavalerie Monstrueuse",
+  nom: "Cavalerie monstrueuse",
   "Cavalerie Monstrueuse",
   m: "16", t: "", c: "4", d: "5",
   trp-att: "11", trp-mrl: "8", trp-pts: "105",
