@@ -1,5 +1,5 @@
 // VERSION
-#let regiment-version = "0.2.3"
+#let regiment-version = "0.3.0"
 
 // Couleurs
 #let regimentred = rgb("990000")
@@ -90,7 +90,7 @@
   },
 
   "Dévastateur": (opts) => [
-    Après avoir divisé les touches par la Défense adverse pour obtenir des blessures #if opts.at("type", default: none) != none [lors des attaques de #opts.at("type")] else [lors de la phase offensive], gagnez une touche supplémentaire par blessure obtenue (à diviser ensuite par la Défense). Intervient avant _Coup Précis_.
+    Après avoir divisé les touches par la Défense adverse pour obtenir des blessures #if opts.at("type", default: none) != none [lors des attaques de #opts.at("type")] else [lors de la phase offensive], gagnez une touche supplémentaire par blessure obtenue (à diviser ensuite par la Défense). Ne s'applique pas aux nouvelles blessures obtenues. Intervient avant _Coup Précis_.
     ],
 
   "Puissant": (opts) => [

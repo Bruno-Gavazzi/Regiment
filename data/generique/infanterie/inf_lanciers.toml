@@ -7,7 +7,7 @@ combat = "4"
 defense = "2"
 capacites = ["Phalange"]
 options = ["Boucliers","Vétérans"]
-description = "Des soldats du rang, équipés de lances hache, marteau..."
+description = "Des soldats du rang, équipés de lances"
 formats = ["Régiment", "Troupe"]
 
 regiment_attaques = "20"

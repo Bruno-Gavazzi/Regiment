@@ -14,5 +14,5 @@
     - Boucliers (+1 défense) pour +5/20 pts (Troupe/Régiment)
     - Vétérans (-1 combat) pour +15/20 pts (Troupe/Régiment)
   ],
-  description: "Des soldats du rang, équipés de lances hache, marteau..."
+  description: "Des soldats du rang, équipés de lances"
 )

@@ -25,7 +25,7 @@ Avant de choisir le bord de table, placez un objectif au centre de la table, pui
 == Scénario 3 : Reliques
 Avant de choisir le bord de table, placez un objectif au centre de la table, puis les joueurs placent à tour de rôle les objectifs restants jusqu'à un total de 5 (en comptant l'objectif central). Les objectifs doivent être impérativement placés à plus de 12" d'un autre objectif et plus de 4" d'un terrain infranchissable ou bord de table.
 
-À la fin de chacun de vos tours, si vous contrôlez un objectif vous le ramassez automatiquement (donnez-le à une des unités qui participe au contrôle). Une unité portant ainsi un objectif voit son mouvement d'_Avance_ limité à M pouces (et non 2xM). Une unité non engagée peut poser un jeton objectif en contact avec son socle avant de recevoir un ordre de mouvement. Vous ne pouvez récupérer un objectif porté qu'en tuant l'unité la portant (l'objectif est alors transféré à l'une des unités attaquantes). Une unité ne peut porter qu'un seul objectif. À la fin de la partie comptez un point de scénario par objectif porté par vos unités.
+À la fin de chacun de vos tours, si vous contrôlez un objectif vous le ramassez automatiquement (donnez-le à une des unités qui participe au contrôle). Une unité portant ainsi un objectif voit son mouvement d'_Avance_ limité à M/2 pouces (et non M). Une unité non engagée peut poser un jeton objectif en contact avec son socle avant de recevoir un ordre de mouvement. Vous ne pouvez récupérer un objectif porté qu'en tuant l'unité la portant (l'objectif est alors transféré à l'une des unités attaquantes). Une unité ne peut porter qu'un seul objectif. À la fin de la partie comptez un point de scénario par objectif porté par vos unités.
 
 #align(center)[_Sécurisez ces artefacts !_]
 

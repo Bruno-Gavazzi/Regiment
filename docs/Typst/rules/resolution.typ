@@ -44,10 +44,10 @@ Certaines règles et effets peuvent modifier cette résolution : en cas de test 
 
 
 === Unité _Choquée_
-Une unité _*Choquée*_ voit sa caractéristique d'_*Attaques*_ divisée par 2 (arrondi à l'inférieur), devient infranchissable par les unités amies et ne peut effectuer d'autre action que d'attaquer les unités avec lesquelles elle est éventuellement engagée.
+Une unité _*Choquée*_ voit sa caractéristique d'_*Attaques*_ divisée par 2 (arrondi à l'inférieur), devient infranchissable par les unités amies et ne peut effectuer d'autre action que d'attaquer les unités avec lesquelles elle est éventuellement engagée. Une unité perd son statut *_choquée_* à la fin de son propre tour.
 
 === Reformation post-combat
-Si l'unité est retirée suite à une mêlée, la ou les unités attaquantes n'étant plus engagées peuvent effectuer un des regroupements post-combat suivants :
+Si l'unité est retirée suite à une mêlée, la ou les unités attaquantes n'étant plus engagée(s) peuvent effectuer un des regroupements post-combat suivants :
 - *Avance* : d'1D6.
 - *Pas de côté* ou *Repli* : d'1D3 (lancer 1D6, sur 1-2 = 1 ; 3-4 = 2 ; 5-6 = 3).
-- *Rotation* : de l'unité.
+- *Pivot* : de l'unité (maximum 90° sur le point de leader).

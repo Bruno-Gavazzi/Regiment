@@ -5,8 +5,7 @@
 - changement du nombre d’att des troupes pour les rendre moins efficaces
 - ajout d’une taxe sur le format troupe pour éviter l’effet d’aubaine de multiplication des poses
 - changement de la PU en fonction du type
-
-To do
-- changement moral sur 3d6 – text done, code todo
-- ajustement profils en fonction
+- changement moral sur 3d6 et ajustement des profils et des couts en fonction
+- changement de l’attaque d’opportunité en un test de moral avec désavantage pour éviter de devoir connaitre les profils de l'adversaire
 - changement regles mouvement notamment pivot
+- harmonisation des profils (plus personne à def 1 de base)

@@ -14,7 +14,7 @@ Le jeu est conçu avec différentes tailles de *_socle d'unité_* qui définisse
 - *Régiment* : Socle rectangulaire de *125x100 mm* (Largeur x Profondeur). C'est la taille d'unité de référence.
 - *Troupe* : Socle rectangulaire de *125x50 mm* (Largeur x Profondeur), représentant une unité de taille réduite. De façon pratique, un *_Régiment_* peut être constitué de deux *_Troupes_* placées au contact l'une derrière l'autre.
 - *Régiment (Monstres)* : Socle rectangulaire de *150x100 mm* (Largeur x Profondeur).
-- *Troupe (Monstres)* : Socle rectangulaire de *150x100 mm*
+- *Troupe (Monstres)* : Socle rectangulaire de *150x50 mm*
 - *Large* : Socle carré de *75x75 mm*. Il s'agit en général des Titans individuels (géants, mammouths, etc.) ou des machines de guerre.
 - *Unique* : Socle carré de *50x50 mm*. Il s'agit en général d'un héros avec ou sans sa suite, ou monté.
 
@@ -52,7 +52,7 @@ Chaque unité possède un profil comprenant six caractéristiques principales :
 - *Combat (C)* : Représente la compétence de l'unité au corps à corps.
 - *Défense (D)* : Représente la protection et la robustesse de l'unité.
 - *Attaques (Att)* : Représente le volume de feu ou la densité de combat de l'unité.
-- *Moral (Mrl)* : Représente la cohésion, la discipline et la volonté de combattre de l'unité (exprimé sous forme de seuil, ex: 13).
+- *Moral (Mrl)* : Représente la cohésion, la discipline et la volonté de combattre de l'unité (exprimé sous forme de seuil, ex: 10).
 
 === Puissance d'unité (PU)
 Chaque unité possède une capacité plus ou moins importante d'occupation du terrain, essentielle pour déterminer le contrôle des objectifs lors des scénarios. Cette valeur est fixe et déterminée par la dimension du socle ou type d'unité :
@@ -61,13 +61,13 @@ Chaque unité possède une capacité plus ou moins importante d'occupation du te
 - *Troupe*, *Unique* et *Machine de guerre* : Puissance de 1.
 
 === Individuels
-Les _*Individuels*_ sont un type d'unité spécial : ils n'ont pas de dimension ou de taille fixe mais doivent avoir un _*socle d'unité*_ significativement différent du socle de _*Unique*_ (50x50) #footnote[Le but est d'avoir des unités qui ne peuvent pas être confondues avec le bloc standard de 50x50. Sont acceptés les socles carrés de 40x40 mm ou moins, les socles rectangulaires de 50x25 mm ou moins, et les socles circulaires ou ovales.].
+Les _*Individuels*_ sont un type spécial d'unité : ils n'ont pas de dimension ou de taille fixe mais doivent avoir un _*socle d'unité*_ significativement différent du socle de _*Unique*_ (50x50). Par exemple un socle carré de moins de 40x40 mm, un socle rectangulaire de 50x25 ou encore un socle circulaire ou ovale.
 
-Ces unités ne peuvent être qu'adjointes à une unité ayant une valeur de mouvement inférieure ou égale à la leur. Une unité ne peut accueillir qu'un seul *_Individuel_* à la fois.
+Ces unités doivent être adjointes à d'autres unités non *_Individuel_*. Une unité ne peut accueillir qu'un seul *_Individuel_* à la fois.
 
 - *Placement* : Le socle de l'_*Individuel*_ doit être collé à l'unité rejointe et ne compte que comme un témoin de présence, sans affecter les lignes de vue ou les déplacements.
-- *Effets* : Un _*Individuel*_ transmet ses capacités (comme _*Inspiration*_) à l'unité à laquelle il est adjoint jusqu'à ce qu'il la quitte.
-- *Transfert* : Si l'unité à laquelle un *_Individuel_* est attaché n'a pas effectué de mouvement ce tour-ci (l'ordre de Rotation est autorisé) et qu'elle n'est pas engagée, l'*_Individuel_* peut rejoindre une autre unité alliée non engagée à moins de 2x sa propre valeur de mouvement. Un *_Individuel_* ne peut effectuer qu'un seul transfert par tour.
+- *Effets* : Un _*Individuel*_ transmet ses capacités (comme _*Inspiration*_) à l'unité à laquelle il est adjoint jusqu'à ce qu'il la quitte. Il en est de même avec sa valeur de *_Mouvement_* si et seulement si cette dernière est inférieure à celle de l'unité rejointe.
+- *Transfert* : Si l'unité à laquelle un *_Individuel_* est attaché n'a pas effectué de mouvement ce tour-ci (l'ordre de Rotation est autorisé) et qu'elle n'est pas engagée, l'*_Individuel_* peut rejoindre une autre unité alliée non engagée à moins de sa propre valeur de mouvement (mesurez la distance la plus courte entre les socle). L'unité rejointe ne peut alors plus effectuer de mouvement (hormis éventuelle rotation). Un *_Individuel_* ne peut effectuer qu'un seul transfert par tour.
 - *Destruction* : Si l'unité rejointe est détruite, l'*_Individuel_* est immédiatement retiré de la table avec elle.
 
 == Les Terrains
@@ -79,21 +79,22 @@ Forêts (Taille 6), ruines/cultures (Taille 1) ou marais/champs labourés (Taill
 - *Mouvement* : Toute unité dont le socle touche ou traverse un terrain difficile voit sa valeur de mouvement réduite à une valeur fixe de 8.
 - *Lignes de vue* : Une unité dont le point de référence est dans un terrain difficile peut ignorer ce terrain pour tracer une ligne de vue (elle voit au-travers), mais pas pour la détermination du couvert.
 - *Couvert* : Ils confèrent un couvert à toutes les unités ayant une taille inférieure ou égale à la taille du couvert +1, à condition que la majorité de leur socle s'y trouve.
-- *Combat* : Toute unité qui finit son mouvement au contact d'un terrain difficile perd toute capacité d'_Impact_.
+- *Combat* : Toute unité qui finit son mouvement au contact d'un terrain difficile perd toute capacité d'_Impact_ (voir section *Capacités*).
 
 === Infranchissables
 Gros rochers, statues, bâtiments. Ces éléments bloquent totalement le passage et les lignes de vue.
 
 === Surélevés
-Les collines ou plateaux ont une taille de 2, n'affectent pas le mouvement, et confèrent un bonus de +2 en taille aux unités majoritairement positionnées dessus. Les unités sur un terrain surélevé ignorent ce terrain pour tracer leurs lignes de vue. Contrairement aux terrains difficiles, un terrain surélevé ne confère jamais de couvert.
+Les collines ou plateaux ont une taille de 2, n'affectent pas le mouvement, et confèrent un bonus de +2 en taille aux unités majoritairement positionnées dessus. Les unités sur un terrain surélevé ignorent ce terrain pour tracer leurs lignes de vue. Contrairement aux terrains difficiles, un terrain surélevé ne confère jamais de couvert aux unités dans ce terrain (mais peut en conférer au unités derrières).
 
 == La Séquence de Jeu
 
-*REGIMENT* utilise un système de tour complet alterné (I Go, You Go) #footnote[Ce système permet une gestion rigoureuse et équilibrée du temps limité en tournoi. L'adversaire doit en profiter pour anticiper ses propres actions.]. Il n'y a aucune réaction possible pendant le tour adverse (pas de tir de contre-charge, pas de combat immédiat).
+*REGIMENT* utilise un système de tour complet alterné (I Go, You Go). Cette structure permet une gestion rigoureuse et équilibré du temps de chaque joueur, notamment en tournoi. Le joueur doit profiter du tour de l'adversaire pour anticiper ses propres actions de son prochain tour. Il n'y a aucune réaction possible pendant le tour adverse (pas de tir de contre-charge, pas de combat immédiat).
 
 Un tour de joueur se décompose strictement dans l'ordre suivant #footnote[Ce découpage oblige à annoncer toutes les intentions avant de résoudre le moindre dé, évitant le micromanagement tactique lié aux résultats immédiats.] :
 + Phase de *Manœuvre* : Le joueur active ses unités une par une pour leur assigner un ordre de mouvement (_avancer_, _repli_, etc.), effectue le déplacement et désigne les cibles de ses attaques.
 + Phase de *Résolution* : Le joueur résout tous les combats à distance et en mêlée annoncés, puis applique les tests de moral.
+
 
 
 == Modificateurs
@@ -102,7 +103,7 @@ Si une unité bénéficie d'un modificateur (bonus ou malus), ajoutez ou soustra
 == Lignes de vue
 Une unité peut en voir une autre si elle remplit deux conditions :
 + L'unité cible se trouve, même partiellement, dans l'arc avant de l'unité.
-+ On peut tracer une ligne continue entre n'importe quel point de la face avant de votre unité et n'importe quel point du socle de la cible, sans qu'elle ne soit coupée par un élément de taille égale ou supérieure à votre unité et à la cible.
++ On peut tracer une ligne continue entre le *_point de référence_* de votre unité et n'importe quel point du socle de la cible, sans qu'elle ne soit coupée par un élément de taille égale ou supérieure à votre unité et à la cible.
 
 == Portée
 Mesurez la distance la plus courte entre les deux socles. Les attaques à distance ont une portée exprimée en une valeur *X* qui correspond à la portée efficace à laquelle l'unité peut tirer sans malus. L'unité peut également tirer à portée 2X avec un malus de 1 et 3X avec un malus de 2. Par exemple une unité avec une portée 12 et un Tir à 4+ peut tirer à 12" sur 4+, 24" sur 5+ et 36" sur 6+. Si la capacité de Tir avec malus dépasse 6+ c'est un échec automatique.
