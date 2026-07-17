@@ -11,7 +11,7 @@ description = "Infanterie d'élite ayant troqué son bouclier pour d'énormes ar
 formats = ["Régiment", "Troupe"]
 
 regiment_attaques = "20"
-regiment_moral = "14"
+regiment_moral = "11"
 
 troupe_attaques = "12"
-troupe_moral = "10"
+troupe_moral = "7"

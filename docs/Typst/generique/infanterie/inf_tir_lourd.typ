@@ -5,8 +5,8 @@
   nom: "Infanterie de Tir Lourd",
   "Infanterie",
   m: "10", t: "4", c: "5", d: "2",
-  trp-att: "12", trp-mrl: "9", trp-pts: "105",
-  reg-att: "20", reg-mrl: "13", reg-pts: "145",
+  trp-att: "12", trp-mrl: "6", trp-pts: "115",
+  reg-att: "20", reg-mrl: "10", reg-pts: "145",
   capacites: (
     ("Portée", (val: 12)),
     ("Puissant", (val: 1, type: "tir")),

@@ -5,8 +5,8 @@
   nom: "Monstres élite",
   "Infanterie Monstrueuse",
   m: "12", t: "", c: "3", d: "5",
-  trp-att: "8", trp-mrl: "8", trp-pts: "80",
-  reg-att: "14", reg-mrl: "12", reg-pts: "150",
+  trp-att: "8", trp-mrl: "6", trp-pts: "115",
+  reg-att: "14", reg-mrl: "10", reg-pts: "170",
   capacites: (
     ("Puissant", (val: 1)),
   ),

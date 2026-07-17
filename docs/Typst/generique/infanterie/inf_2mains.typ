@@ -5,8 +5,8 @@
   nom: "Infanterie à arme à deux mains",
   "Infanterie",
   m: "10", t: "", c: "4", d: "2",
-  trp-att: "12", trp-mrl: "9", trp-pts: "75",
-  reg-att: "20", reg-mrl: "13", reg-pts: "105",
+  trp-att: "12", trp-mrl: "6", trp-pts: "80",
+  reg-att: "20", reg-mrl: "10", reg-pts: "105",
   capacites: (
     "Dévastateur",
   ),

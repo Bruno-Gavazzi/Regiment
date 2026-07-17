@@ -5,8 +5,8 @@
   nom: "Berserkers",
   "Infanterie",
   m: "12", t: "", c: "4", d: "2",
-  trp-att: "15", trp-mrl: "9", trp-pts: "80",
-  reg-att: "25", reg-mrl: "13", reg-pts: "120",
+  trp-att: "15", trp-mrl: "6", trp-pts: "85",
+  reg-att: "25", reg-mrl: "10", reg-pts: "120",
   capacites: (
     ("Impact", (val: 1)),
   ),

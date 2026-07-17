@@ -5,7 +5,7 @@
   nom: "Héro monté sur monstre",
   "Cavalerie Monstrueuse",
   m: "16", t: "", c: "3", d: "5",
-  unq-att: "5", unq-mrl: "10", unq-pts: "185",
+  unq-att: "5", unq-mrl: "7", unq-pts: "195",
   capacites: (
     "Coup Précis",
     ("Impact", (val: 2)),

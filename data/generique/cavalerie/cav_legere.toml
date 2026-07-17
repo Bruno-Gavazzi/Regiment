@@ -4,14 +4,14 @@ type_unite = "Cavalerie"
 mouvement = "18"
 tir = ""
 combat = "4"
-defense = "1"
+defense = "2"
 capacites = ["Impact (1)"]
 options = ["Boucliers","Lances de cavalerie"]
 description = "Rapides, légers, harcelant les flancs"
 formats = ["Régiment", "Troupe"]
 
 regiment_attaques = "16"
-regiment_moral = "13"
+regiment_moral = "10"
 
 troupe_attaques = "9"
-troupe_moral = "9"
+troupe_moral = "6"

@@ -11,7 +11,7 @@ description = "C'est un très gros hachoir qu'il a dans les mains là non?"
 formats = ["Régiment", "Troupe"]
 
 regiment_attaques = "14"
-regiment_moral = "12"
+regiment_moral = "10"
 
 troupe_attaques = "8"
-troupe_moral = "8"
+troupe_moral = "6"

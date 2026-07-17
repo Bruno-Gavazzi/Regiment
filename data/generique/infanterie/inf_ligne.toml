@@ -11,7 +11,7 @@ description = "Des soldats bien entrainés et motivés, équipé d'armures lourd
 formats = ["Régiment", "Troupe"]
 
 regiment_attaques = "20"
-regiment_moral = "13"
+regiment_moral = "10"
 
-troupe_attaques = "12"
-troupe_moral = "9"
+troupe_attaques = "10"
+troupe_moral = "6"

@@ -11,7 +11,7 @@ description = "Le chevalier lourd en armure lourde, avec un cheval en armure, m√
 formats = ["R√©giment", "Troupe"]
 
 regiment_attaques = "16"
-regiment_moral = "13"
+regiment_moral = "10"
 
 troupe_attaques = "9"
-troupe_moral = "9"
+troupe_moral = "6"

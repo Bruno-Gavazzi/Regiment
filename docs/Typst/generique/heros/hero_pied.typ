@@ -5,7 +5,7 @@
   nom: "Héro à pied",
   "Infanterie",
   m: "10", t: "", c: "3", d: "4",
-  unq-att: "5", unq-mrl: "10", unq-pts: "115",
+  unq-att: "5", unq-mrl: "7", unq-pts: "125",
   capacites: (
     "Coup Précis",
     ("Inspiration", (val: 6)),

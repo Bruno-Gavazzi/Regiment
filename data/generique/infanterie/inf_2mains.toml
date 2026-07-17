@@ -11,7 +11,7 @@ description = "Des soldats du rang, ayant remplacé leur bouclier par une arme l
 formats = ["Régiment", "Troupe"]
 
 regiment_attaques = "20"
-regiment_moral = "13"
+regiment_moral = "10"
 
 troupe_attaques = "12"
-troupe_moral = "9"
+troupe_moral = "6"

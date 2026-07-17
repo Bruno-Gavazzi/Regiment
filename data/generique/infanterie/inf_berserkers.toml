@@ -11,7 +11,7 @@ description = "Forces d’assaut/berserkers se jettant dans la mêlée, sacrifia
 formats = ["Régiment", "Troupe"]
 
 regiment_attaques = "25"
-regiment_moral = "13"
+regiment_moral = "10"
 
 troupe_attaques = "15"
-troupe_moral = "9"
+troupe_moral = "6"

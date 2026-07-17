@@ -11,5 +11,4 @@ description = ""
 formats = ["Unique"]
 
 unique_attaques = "5"
-unique_moral = "10"
-
+unique_moral = "7"

@@ -5,7 +5,7 @@
   nom: "Héro monté",
   "Cavalerie",
   m: "16", t: "", c: "3", d: "4",
-  unq-att: "5", unq-mrl: "10", unq-pts: "155",
+  unq-att: "5", unq-mrl: "7", unq-pts: "165",
   capacites: (
     "Coup Précis",
     ("Impact", (val: 1)),

@@ -5,8 +5,8 @@
   nom: "Cavalerie monstrueuse",
   "Cavalerie Monstrueuse",
   m: "16", t: "", c: "4", d: "5",
-  trp-att: "8", trp-mrl: "8", trp-pts: "105",
-  reg-att: "14", reg-mrl: "12", reg-pts: "195",
+  trp-att: "8", trp-mrl: "6", trp-pts: "145",
+  reg-att: "14", reg-mrl: "10", reg-pts: "215",
   capacites: (
     ("Puissant", (val: 1)),
     ("Impact", (val: 2)),

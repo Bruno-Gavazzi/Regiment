@@ -11,4 +11,4 @@ description = "Géant, golem ou autre gros patapouf"
 formats = ["Large"]
 
 large_attaques = "6"
-large_moral = "16"
+large_moral = "13"

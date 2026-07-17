@@ -5,8 +5,8 @@
   nom: "Cavalerie",
   "Cavalerie",
   m: "16", t: "", c: "4", d: "3",
-  trp-att: "9", trp-mrl: "9", trp-pts: "75",
-  reg-att: "16", reg-mrl: "13", reg-pts: "125",
+  trp-att: "9", trp-mrl: "6", trp-pts: "85",
+  reg-att: "16", reg-mrl: "10", reg-pts: "125",
   capacites: (
     ("Impact", (val: 1)),
   ),
