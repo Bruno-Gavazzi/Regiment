@@ -1,0 +1,36 @@
+= Le monde d'Amara
+
+*Amara* est un monde ancien, forgé par le temps et les conflits. C'est un univers de luttes, où les civilisations actuelles se bâtissent sur les ruines d'empires déchus et où la science moderne des *Arcanes* tente de dompter les lois physiques du monde.
+
+== Les Arcanes
+Les savants modernes conceptualisent le monde comme régi par trois principes fondamentaux nommés *Arcanes* qui régissent la matière, les énergies, les volontés, la science comme le divin.
+1. *Elementum* : arcane de la matière brute, c'est le principe socle qui matérialise le monde et lui donne sa forme physique. L' *_Elementum_* est la pierre, l'eau, la chair, l'air, le cuir, le bois, la terre et tout ce qui peut être touché et manipulé physiquement.
+2. *Anima* : arcane du mouvement, c'est le principe de l'énergie. L' *_Anima_* est la chaleur, le feu, le vent, la vie et toute force de mouvement et changement qui permet à l'Elementum d'interagir.
+3. *Autem* : arcane de l'esprit, c'est le principe de la conscience. L' *_Autem_* est la volonté qui influence le monde, la décision, la réflexion et la planification. C'est probablement le plus intangible des principe mais également celui qui a le plus d'influence sur les changements du monde. Tout être manifestant des intentions et volontés, propres ou collectives, est une source d'*_Autem_*
+
+== Les Dieux et la Science
+Sur Amara, les divinités sont réelles et nées de l'accumulation et canalisation d'*Autem*. Leur puissance dépend directement du nombre de leurs fidèles. Les différents panthéons se livrent une guerre d'influence, en récompensant leurs croyants par des miracles et interventions directes pour garantir leur source d'*Autem*. Face à cela, la nouvelle science des *Arcanes* émerge, prétendant s'affranchir des dieux pour expliquer et dompter le monde par la logique.
+
+== L'histoire d'Amara
+=== Eveil des dieux
+En des temps immémoriaux, l'accumulation d'*_Autem_* émis par les formes de vie primitives finit par provoquer la naissance d'une nouvelle entité : la déesse primordiale *Maraya*. Tout d'abord seulement contemplative, elle comprit graduellement qu'en consommant l'*_Autem_* émis par la foi des êtres vivants, elle pouvait manipuler l'*_Anima_* pour façonner l'*_Elementum_*. En apprenant à façonner le monde, *Maraya* ouvrit la voie à d'autres divinités qui naquirent des croyances des peuples primitifs, leur offrant ainsi les moyens de bâtir des civilisations.
+
+=== Âge des peuples primordiaux
+Guidées et façonnées par les premières manifestations divines, de grandes civilisations virent le jour. Ce fut l'âge d'or des *Dracopsides*, descendants de sauriens primitifs et maîtres d'une ingénierie du feu, dominants notamment les airs et les terrains montagneux. Dans les régions plus humides s'établirent des communautés de *Naïades*, créatures amphibies défendant farouchement leurs territoires. Enfin, les grandes plaines et forêts virent s'épanouir les *Faunes*. Les divinités primordiales instruisèrent leurs prêtres dans la conduite de rituels densifiant le flux d'*_Autem_* nourrissant leur puissance. Des clans, royaumes et empires naquirent et s'effondrèrent, jusqu'au cataclysme.
+
+=== Âge de l'éclipse
+L'équilibre du monde fût perturbé par la collision d'une comète avec *Amara*, le cataclysme déviant sa trajectoire et l'éloignant du soleil. Les prêtres *Dracopsides* constatèrent une diminution du rayonnement et un refroidissement graduel de la planète, plongeant les peuples dans une inquiétude grandissante avec la diminution de température constante siècle après siècle.
+
+Face à cette crise, les peuples primordiaux s'avérèrent trop affaiblis et désunis pour appliquer le plan de sauvetage de *Maraya*. La déesse se tourna alors vers un jeune peuple discipliné: les *Elfes*, qui sous ses instructions bâtirent un réseau mondial de sites mégalithiques. Une fois achevé, l'ensemble permis de canaliser l'*Autem* à une échelle auparavant inégalée, permettant d'imprimer une volonté à l'*Anima* assez puissant pour modifier la trajectoire d'*Amara* et retrouver peu à peu un climat plus tempéré.
+
+=== Âge de l'harmonie
+Grâce à leur maîtrise du réseau géomantique qu'ils avaient ainsi créé et fort du salut du monde, les *Elfes* s'arrogèrent la primauté sur *Amara*, et ajustèrent la course de la planète pour s'offrir un climat idéal, favorisant leur expansion rapide au détriment des peuples primordiaux affaiblis. Quand *Maraya*, inquiète de leur puissance, apporta son soutien aux anciens peupes, les *Elfes* réagirent en façonnant leur propre panthéon divin reflétant leurs aspirations et soutenant leurs intérêts grâce à leur maîtrise de l'*Autem*.
+
+La domination des *Elfes* s'étendit sur de nombreux siècles, qu'ils qualifièrent d'âge d'or. Cette domination, que les *Elfes* concevait comme ferme et éclairée, permis en effet un essor de culture et de développement sans précédent, au prix d'une soumission quasi totale.
+
+=== Âge des luttes
+Les *Nains*, peuple rude adapté aux conditions hivernales et s'étant fortement étendu pendant l'âge de l'éclipse, trouvèrent refuge dans les montagnes où ils fondèrent leurs royaumes à la suite du changement climatique contrôlé par les *Elfes*. Quand ces derniers, après plusieurs siècles d'expansion, voulure étendre leur hégémonie aux royaumes *Nains*, ces derniers prirent les armes, déclanchant une guerre totale.
+
+Devant la supériorité évidente des *Elfes*, les *Nains* exploitèrent leur science de la matière et parvinrent à ouvrir une faille dans l'*Elementum* lui même, libérant des créatures démoniaques incontrolables contre leurs opposants. Grâce au répis obtenu, les *Nains* entreprirent de façonner à partir du sang démoniaque différentes races plus dociles et contrôlables pour contenir les démons et écraser les *Elfes* : les *Kludges*. Parmi elles, les *Orques*, formidables guerriers obéissants, ravagèrent les colonies *Elfes* les unes après les autres, ce qui permis des soulèvements massif de leurs esclaves *Humains*. Acculés de toute parts, les *Elfes* durent accorder la liberté aux *Humains* et signer la paix. Mais une partie des *Nains*, révoltée par l'usage des des *Démons* et des *Kludges*, migra vers l'Ouest afin de fonder de nouveaux royaumes aux côtés de leurs alliés de circonstances *Humains*.
+
+=== Âge du pacte
