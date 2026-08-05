@@ -1,0 +1,14 @@
+[unite]
+nom = "Artilleurs"
+type_unite = "Machine de guerre"
+mouvement = "10"
+tir = "4"
+combat = ""
+defense = "2"
+capacites = ["Dévastateur","Inspiration","Portée (12)","Puissant (2)"]
+options = []
+description = "BOOM!"
+formats = ["Large"]
+
+large_attaques = "10"
+large_moral = "5"

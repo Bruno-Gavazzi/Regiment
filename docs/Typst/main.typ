@@ -71,6 +71,6 @@
 //partie 3 Amara la puissance
 #part-page("Cadre de Jeu - Listes d'armée")
 
-#include "factions/univers.typ"
-//#include "factions/royaumes_nains.typ"
-//#include "factions/La_confederation.typ"
+#include "Factions/univers.typ"
+#include "Factions/Royaumes_Nains.typ"
+#include "Factions/La_confederation.typ"

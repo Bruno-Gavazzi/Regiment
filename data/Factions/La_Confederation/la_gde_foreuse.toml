@@ -1,0 +1,14 @@
+[unite]
+nom = "La Grande Foreuse"
+type_unite = "Titan"
+mouvement = "12"
+tir = ""
+combat = "4"
+defense = "6"
+capacites = ["Dévastateur","Inspiration","Puissant (3)"]
+options = []
+description = "BRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+formats = ["Large"]
+
+large_attaques = "6"
+large_moral = "13"

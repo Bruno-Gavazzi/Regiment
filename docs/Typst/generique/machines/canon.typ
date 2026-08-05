@@ -5,9 +5,9 @@
   nom: "Canon",
   "Machine de guerre",
   m: "8", t: "4", c: "", d: "1",
-  lrg-att: "5", lrg-mrl: "5", lrg-pts: "110",
+  lrg-att: "5", lrg-mrl: "5", lrg-pts: "105",
   capacites: (
-    ("Puissant", (val: 4)),
+    ("Puissant", (val: 3)),
     "Dévastateur",
     ("Portée", (val: 24)),
     "Rechargement",

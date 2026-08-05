@@ -1,0 +1,17 @@
+[unite]
+nom = "Coureurs des crêtes"
+type_unite = "Cavalerie"
+mouvement = "18"
+tir = ""
+combat = "4"
+defense = "2"
+capacites = ["Impact(2)","Infiltration","Inspiration"]
+options = []
+description = "Issus des services de messagerie de la Confédération, ces cavaliers légers excellent dans la vitesse et leharcèlement. Leur équipement simple leur permet d’intervenir rapidement sur les flancs pour perturber les formations ennemies. Leur rôle n’est pas de briser la ligne, mais de frapper là où l’adversaire est vulnérable avant de disparaître aussi vite qu’ils sont apparus."
+formats = ["Régiment", "Troupe"]
+
+regiment_attaques = "16"
+regiment_moral = "10"
+
+troupe_attaques = "9"
+troupe_moral = "6"

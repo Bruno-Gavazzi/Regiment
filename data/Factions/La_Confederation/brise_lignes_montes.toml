@@ -1,0 +1,17 @@
+[unite]
+nom = "Brise-lignes montés"
+type_unite = "Cavalerie"
+mouvement = "16"
+tir = ""
+combat = "3"
+defense = "2"
+capacites = ["Coup précis","Dévastateur","Impact(1)","Infiltration","Inspiration"]
+options = []
+description = "Les assauts surprise nécessitent parfois rapidité, agilité, et dévaler, c’est dans ces contextes que les brises-lignes utilisent de fidèles montures tout terrain : des béliers. Ce qui est perdu par le jet d’explosif est gagné en impact, et ce toujours dans la surprise."
+formats = ["Régiment", "Troupe"]
+
+regiment_attaques = "16"
+regiment_moral = "10"
+
+troupe_attaques = "9"
+troupe_moral = "6"

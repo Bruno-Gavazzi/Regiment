@@ -101,7 +101,7 @@
 
   "Inspiration": (opts) => [
     #let cible = opts.at("cible", default: none)
-    #if cible == "soi-même" [
+    #if cible == none [
       Chaque test de moral contre cette unité doit être effectué avec avantage (retenez le dé le plus bas à la place du dé médian).
     ] else [
       Chaque test de moral contre cette unité et celles de son camps à #opts.at("val")\" et moins doit être effectué avec avantage (retenez le dé le plus bas à la place du dé médian).
