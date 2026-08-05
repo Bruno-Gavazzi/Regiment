@@ -3,10 +3,10 @@
 *Amara* est un monde ancien, forgé par le temps et les conflits. C'est un univers de luttes, où les civilisations actuelles se bâtissent sur les ruines d'empires déchus et où la science moderne des *Arcanes* tente de dompter les lois physiques du monde.
 
 == Les Arcanes
-Les savants modernes conceptualisent le monde comme régi par trois principes fondamentaux nommés *Arcanes* qui régissent la matière, les énergies, les volontés, la science comme le divin.
+Les savants modernes conceptualisent le monde comme régi par trois principes fondamentaux nommés *Arcanes*, qui régissent la matière, les énergies, les volontés, la science comme le divin.
 1. *Elementum* : arcane de la matière brute, c'est le principe socle qui matérialise le monde et lui donne sa forme physique. L' *_Elementum_* est la pierre, l'eau, la chair, l'air, le cuir, le bois, la terre et tout ce qui peut être touché et manipulé physiquement.
-2. *Anima* : arcane du mouvement, c'est le principe de l'énergie. L' *_Anima_* est la chaleur, le feu, le vent, la vie et toute force de mouvement et changement qui permet à l'Elementum d'interagir.
-3. *Autem* : arcane de l'esprit, c'est le principe de la conscience. L' *_Autem_* est la volonté qui influence le monde, la décision, la réflexion et la planification. C'est probablement le plus intangible des principe mais également celui qui a le plus d'influence sur les changements du monde. Tout être manifestant des intentions et volontés, propres ou collectives, est une source d'*_Autem_*
+2. *Anima* : arcane du mouvement, c'est le principe de l'énergie. L' *_Anima_* est la chaleur, le feu, le vent, la vie et toute force de mouvement et de changement qui permet à l'*Elementum* d'interagir.
+3. *Autem* : arcane de l'esprit, c'est le principe de la conscience. L' *_Autem_* est la volonté qui influence le monde, la décision, la réflexion et la planification. C'est probablement le plus intangible des principe mais également celui qui a le plus d'influence sur les changements du monde. Tout être manifestant des intentions et des volontés, propres ou collectives, est une source d'*_Autem_*
 
 == Les Dieux et la Science
 Sur Amara, les divinités sont réelles et nées de l'accumulation et canalisation d'*Autem*. Leur puissance dépend directement du nombre de leurs fidèles. Les différents panthéons se livrent une guerre d'influence, en récompensant leurs croyants par des miracles et interventions directes pour garantir leur source d'*Autem*. Face à cela, la nouvelle science des *Arcanes* émerge, prétendant s'affranchir des dieux pour expliquer et dompter le monde par la logique.
@@ -34,3 +34,33 @@ Les *Nains*, peuple rude adapté aux conditions hivernales et s'étant fortement
 Devant la supériorité évidente des *Elfes*, les *Nains* exploitèrent leur science de la matière et parvinrent à ouvrir une faille dans l'*Elementum* lui même, libérant des créatures démoniaques incontrolables contre leurs opposants. Grâce au répis obtenu, les *Nains* entreprirent de façonner à partir du sang démoniaque différentes races plus dociles et contrôlables pour contenir les démons et écraser les *Elfes* : les *Kludges*. Parmi elles, les *Orques*, formidables guerriers obéissants, ravagèrent les colonies *Elfes* les unes après les autres, ce qui permis des soulèvements massif de leurs esclaves *Humains*. Acculés de toute parts, les *Elfes* durent accorder la liberté aux *Humains* et signer la paix. Mais une partie des *Nains*, révoltée par l'usage des des *Démons* et des *Kludges*, migra vers l'Ouest afin de fonder de nouveaux royaumes aux côtés de leurs alliés de circonstances *Humains*.
 
 === Âge du pacte
+L'Âge des luttes prend fin avec la signature du *Pacte d'Ephira* entre les *Elfes*, les *Nains* et les *Humains*. Les *Elfes* abandonnèrent alors la majeure partie de leurs territoires, les *Nains* consolidèrent leurs royaumes montagnards, tandis que les *Humains* entreprirent de bâtir leurs propres communautés.
+
+Sur le continent de *Ponanthis*, le royaume d'*Hagia*, guidé par le culte d'un nouveau panthéon, les *dieux hagéens*, devint la première puissance continentale avant de se morceler à la suite de guerres de successions, révoltes internes et assauts extérieurs.
+
+Aujourd'hui, alors que différentes puissances rivalisent sur les ruines de l'empire hagéen, la jeune science des arcanes, héritière des savoirs matérialistes nains et affranchie de la tutelle divine, gagne du terrain, ouvrant la voie vers une nouvelle ère.
+
+== Théatre des opérations : le Ponanthis
+Berceau de l'ancien empire hagéen, le continent de *Ponanthis* est aujourd'hui une mosaïque de peuples, de rivalités, de zones d'influences contestées. L'effondremment de l'hégémonie d'*Hagia* et la montée de la nouvelle sciences des *Arcanes* ont brisé l'ancien ordre religieux et politique.
+
+Le continent se trouve à la croisée des chemins, déchiré entre la foi, les ambitions technologiques, les vestiges de la domination elfique et les menaces venues d'ailleurs.
+
+=== Principales factions et enjeux globaux
+WIP, liste de travail non exhaustive, certaines factions seront faites en priorité (max 6 ou 8?) puis les autres ensuite, toute fusion/regroupement est possible, l'idée est d'avoir des ensemble assez larges pour piocher ce qu'on veut dedans et avoir plein de possibilité, mais assez restreint pour mettre certaines colorations
+
+- Exarchats elfes (Leobanen et Ishtarad, y a t il une justification à séparer?)
+- Théocratie d'Hagéa : paladins, inquisition, anges chasseurs de sorcières, clergé, et autres joyeusetés
+- Empire de Koenigsmark : l'empire rempoté
+- Royaume de Ribeauval : légendes arthurienne, toussaint pas du tout la bretonnie,
+- Républiques (Meerenvald?) et cités Libres (le paradis des arcanistes, condottieres, inventeurs, fortes guildes, on est riche et on a du matos)
+- Royaumes Nains (notamment dol kazad, les nains classiques)
+- La confédération (union révolutionnaire Humains/nains, entité politique de dol akkar, cellules clandestines internationale partout, car c'est la luuuuutte finaaaale)
+- Empire d'Ankhor (les nains capitalistes)
+- Kludges (devons nous les présenter)
+- Clans Dracopsides (piou piou piou salamandres pirates)
+- Voïvodies de Piotrovie (vampires, nécromants et autre gens très frais)
+- Ichorien (culte de la faille? Artécie?)
+- Endrall (les elfes hippies avec leurs copains)
+- quid des naiades et des faunes? une possibilité et de faire un ensemble peuples primordiaux qu'on pioche dedans comme qu'on veut
+- pas de nordiques dans le tas, est ce qu'une possibilité n'est elle pas de les rattacher aux kludges? ou autres
+- What about les iklas, ptet ils aiment venir faire coucou?
