@@ -24,11 +24,11 @@ class ActivitySelector extends HTMLElement {
                 margin: 5px;
                 max-width: 800px;
                 width: stretch;
+                cursor: pointer;
             }
             
             activity-selector button:hover {
                 background-color: lightgray;
-                cursor: pointer;
             }
         </style>
     `;
