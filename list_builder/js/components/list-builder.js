@@ -3,13 +3,25 @@
  */
 class ListBuilder extends HTMLElement {
 
+	activity = undefined;
+
 	constructor() {
 		super();
 
-		document.addEventListener('selectedLanguage', () => {
+		document.addEventListener(Regiment.events.SELECTED_LANGUAGE.name, () => {
 			this.render();
 		});
+
+		document.addEventListener(Regiment.events.SELECTED_ACTIVITY.name, (event) => {
+			this.activity = event.detail.selected_activity;
+			this.render();
+		})
 	}
+
+	static ACTIVITIES = [
+		'BUILD_A_LIST',
+		'CONSULT_RULES',
+	];
 
 	connectedCallback() {
 		this.render();
@@ -21,9 +33,21 @@ class ListBuilder extends HTMLElement {
 			<div>
 				<header-line></header-line>
 				<hr/>
-				<new-army-selector></new-army-selector>
+				${this.activityNode()}
 			</div>
 		`;
+	}
+
+	activityNode() {
+		if (this.activity === undefined) {
+			return '<activity-selector></activity-selector>'
+		} else if (this.activity === 'BUILD_A_LIST') {
+			return '<new-army-selector></new-army-selector>'
+		} else if (this.activity === 'CONSULT_RULES') {
+			return '<rulebook></rulebook>'
+		} else {
+			log.error('unknown activity : ', this.activity);
+		}
 	}
 }
 

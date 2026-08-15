@@ -22,6 +22,8 @@ class NewArmySelector extends HTMLElement {
             padding: 8px 16px;
             border: none;
             margin: 5px;
+            max-width: 800px;
+            width: stretch;
         }
         
         new-army-selector button:hover {

@@ -1,5 +1,4 @@
 class LanguageSelector extends HTMLElement {
-
     static LANGUAGES = [
         { code: 'fr', label: 'FR' },
         { code: 'en', label: 'EN' }
@@ -8,6 +7,8 @@ class LanguageSelector extends HTMLElement {
     static getLanguage() {
         return localStorage.getItem('selectedLanguage') || 'fr';
     }
+
+    _selected;
 
     constructor() {
         super();
@@ -18,20 +19,20 @@ class LanguageSelector extends HTMLElement {
         this.render();
     }
 
-    get selected() {
-        return this._selected;
-    }
-
     set selected(langCode) {
         if (this._selected !== langCode) {
             this._selected = langCode;
-            localStorage.setItem('selectedLanguage', langCode);
+            this.setLanguage(langCode);
             this.render();
-            this.dispatchEvent(new CustomEvent('selectedLanguage', {
+            this.dispatchEvent(new CustomEvent(Regiment.events.SELECTED_LANGUAGE.name, {
                 bubbles: true,
                 composed: true
             }));
         }
+    }
+
+    setLanguage(langCode) {
+        localStorage.setItem('selectedLanguage', langCode);
     }
 
     static style = `
