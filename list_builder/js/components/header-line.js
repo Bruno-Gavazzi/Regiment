@@ -17,6 +17,7 @@ class HeaderLine extends HTMLElement {
 
         header-line .gameTitle {
             font-size: xxx-large;
+            cursor: pointer;
         }
     </style>
     `;
@@ -26,6 +27,16 @@ class HeaderLine extends HTMLElement {
         <span class="gameTitle">${Regiment.gameTitle()}</span>
         <language-selector></language-selector>
         `;
+
+        this.querySelector('.gameTitle').addEventListener('click', (e) => {
+            this.dispatchEvent(new CustomEvent(Regiment.events.SELECTED_ACTIVITY.name, {
+                bubbles: true,
+                composed: true,
+                detail: {
+                    selected_activity: undefined
+                }
+            }));
+        })
     }
 }
 
