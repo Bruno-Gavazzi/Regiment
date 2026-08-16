@@ -1,7 +1,7 @@
 /**
  * Main component of the application. It will contain the whole application, and orchestrate top level changes of activity, if any.
  */
-class ListBuilder extends HTMLElement {
+class CompanionApp extends HTMLElement {
 
 	activity = undefined;
 
@@ -51,4 +51,4 @@ class ListBuilder extends HTMLElement {
 	}
 }
 
-customElements.define('list-builder', ListBuilder);
+customElements.define('companion-app', CompanionApp);

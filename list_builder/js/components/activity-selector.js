@@ -34,7 +34,7 @@ class ActivitySelector extends HTMLElement {
     `;
 
     render() {
-        let buttons = ListBuilder.ACTIVITIES.map((activity, index) => `<Button value="${activity}">${Regiment.label("activity-selector", activity)}</Button>`).join('');
+        let buttons = CompanionApp.ACTIVITIES.map((activity, index) => `<Button value="${activity}">${Regiment.label("activity-selector", activity)}</Button>`).join('');
         this.innerHTML = ActivitySelector.style + buttons;
 
         this.querySelectorAll('button').forEach(button => {
