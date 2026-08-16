@@ -14,12 +14,13 @@ class Regiment {
     //  fetch them as JSON, once we would have added a Toml2Json transformation,
     //  or access and parse the toml files directly in js.
     static gameData = {
-        game_title : { 'fr': 'Régiment', 'en': 'Regiment' },
         armies : [
             {
+                id: 'CONFEDERATES',
                 name: { 'fr': 'La Confédération', 'en' : 'The Confederate' }
             },
             {
+                id: 'DWARVEN_KINGDOMS',
                 name: { 'fr': 'Les Royaumes Nains', 'en' : 'The Dwarven Kingdoms' }
             }
         ]
@@ -30,6 +31,7 @@ class Regiment {
      * { 'fr': 'valeur', 'en': 'value' }
      */
     static i18n = {
+        'game_title' : { 'fr': 'Régiment', 'en': 'Regiment' },
         'activity-selector': {
             'SELECT_ACTIVITY' : { 'fr': 'Menu', 'en': 'Menu' },
             'BUILD_A_LIST': {'fr' : 'Construire une liste', 'en' : 'Build a list'},
@@ -41,11 +43,11 @@ class Regiment {
     }
 
     static gameTitle() {
-        return Regiment.#localized(Regiment.gameData.game_title);
+        return Regiment.label('game_title');
     }
 
-    static armiesNames() {
-        return Regiment.gameData.armies.map(army => Regiment.#localized(army.name));
+    static armyList() {
+        return Regiment.gameData.armies.map(army => { return {id: army.id, name: Regiment.#localized(army.name)}; });
     }
 
     static label(...path) {

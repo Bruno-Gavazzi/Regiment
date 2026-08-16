@@ -42,7 +42,7 @@ class CompanionApp extends HTMLElement {
 		if (this.activity === undefined) {
 			return '<activity-selector></activity-selector>'
 		} else if (this.activity === 'BUILD_A_LIST') {
-			return '<new-army-selector></new-army-selector>'
+			return '<list-builder></list-builder>'
 		} else if (this.activity === 'CONSULT_RULES') {
 			return '<rulebook></rulebook>'
 		} else {

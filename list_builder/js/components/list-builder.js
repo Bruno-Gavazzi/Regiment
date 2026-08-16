@@ -1,4 +1,4 @@
-class NewArmySelector extends HTMLElement {
+class ListBuilder extends HTMLElement {
     constructor() {
         super();
     }
@@ -9,13 +9,13 @@ class NewArmySelector extends HTMLElement {
 
     static style = `
     <style>
-        new-army-selector {
+        list-builder {
             display: flex;
             flex-direction: column;
             align-items: center;
         }
     
-        new-army-selector button {
+        list-builder button {
             border-radius: 8px;
             overflow: hidden;
             font-size: large;
@@ -27,20 +27,21 @@ class NewArmySelector extends HTMLElement {
             cursor: pointer;
         }
         
-        new-army-selector button:hover {
+        list-builder button:hover {
             background-color: lightgray;
         }
     </style>
     `;
 
     render() {
-        let armyButtons = Regiment.armiesNames().sort().map(name => `<button>${name}</button>`).join('');
+        let armyButtons = Regiment.armyList().sort((a, b) => a.name.localeCompare(b.name))
+            .map(army => `<button value="${army.id}">${army.name}</button>`).join('');
 
-        this.innerHTML = NewArmySelector.style + `
+        this.innerHTML = ListBuilder.style + `
             <h2>${Regiment.label('new-army-selector', 'title')}</h2>
             ${armyButtons}
         `;
     }
 }
 
-customElements.define('new-army-selector', NewArmySelector);
+customElements.define('list-builder', ListBuilder);
