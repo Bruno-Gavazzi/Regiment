@@ -47,7 +47,7 @@ class Regiment {
     }
 
     static armyList() {
-        return Regiment.gameData.armies.map(army => { return {id: army.id, name: Regiment.#localized(army.name)}; });
+        return Regiment.gameData.armies.map(army => { return {id: army.id, name: Regiment.localized(army.name)}; });
     }
 
     static label(...path) {
@@ -57,14 +57,18 @@ class Regiment {
             if (current !== undefined) current = current[`${elem}`] || undefined;
         }
 
-        return current === undefined ? Regiment.#localizationKey(path) : Regiment.#localized(current);
+        return current === undefined ? Regiment.#localizationKey(path) : Regiment.localized(current);
     }
 
-    static #localized(element) {
+    static localized(element) {
         return element[`${LanguageSelector.getLanguage()}`];
     }
 
     static #localizationKey(path) {
         return '@' + path.join('.') + '@';
+    }
+
+    static army(id) {
+        return Regiment.gameData.armies.find(army => army.id === id);
     }
 }
