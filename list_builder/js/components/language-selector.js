@@ -24,7 +24,7 @@ class LanguageSelector extends HTMLElement {
             this._selected = langCode;
             this.setLanguage(langCode);
             this.render();
-            this.dispatchEvent(new CustomEvent(Regiment.events.SELECTED_LANGUAGE.name, {
+            this.dispatchEvent(new CustomEvent(State.events.SELECTED_LANGUAGE.name, {
                 bubbles: true,
                 composed: true
             }));

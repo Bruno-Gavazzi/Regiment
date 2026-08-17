@@ -4,12 +4,6 @@
  * Works closely with Language Selector to serves data into proper locale.
  **/
 class Regiment {
-    /** List application events that user might trigger. */
-    static events = {
-        SELECTED_LANGUAGE: { name: 'selectedLanguage'},
-        SELECTED_ACTIVITY: { name: 'selectedActivities', detail: {selected_activity: 'the selected activity identifier'}},
-    }
-
     // FIXME : at the moment, data are statically define there. Later, we probably will retrieve them through a dedicated data loader that will either
     //  fetch them as JSON, once we would have added a Toml2Json transformation,
     //  or access and parse the toml files directly in js.

@@ -3,29 +3,21 @@
  */
 class CompanionApp extends HTMLElement {
 
-	activity = undefined;
+	static getInstance() { return document.querySelector('companion-app'); }
+
+	screen = undefined;
 
 	constructor() {
 		super();
 
-		document.addEventListener(Regiment.events.SELECTED_LANGUAGE.name, () => {
+		document.addEventListener(State.events.SELECTED_LANGUAGE.name, () => {
 			// FIXME : Ask underlying components to re-render to preserves their states. Re-rendering at the CompanionApp level would replace child node by a new node.
 			//  This could be done, but, then state must be stored outside of UI. Which In fact might be a better idea... Wanna perform that refactoring later and put back a render here.
 			document.title = Regiment.gameTitle();
 			this.querySelector('header-line').render();
 			this.querySelector('.activityContainer').render();
 		});
-
-		document.addEventListener(Regiment.events.SELECTED_ACTIVITY.name, (event) => {
-			this.activity = event.detail.selected_activity;
-			this.render();
-		})
 	}
-
-	static ACTIVITIES = [
-		'BUILD_A_LIST',
-		'CONSULT_RULES',
-	];
 
 	connectedCallback() {
 		this.render();
@@ -37,21 +29,23 @@ class CompanionApp extends HTMLElement {
 			<div>
 				<header-line></header-line>
 				<hr/>
-				<${this.activityNode()} class="activityContainer"></${this.activityNode()}>
+				<${this.currentScreen()} class="activityContainer"></${this.currentScreen()}>
 			</div>
 		`;
 	}
 
-	activityNode() {
-		if (this.activity === undefined) {
-			return 'activity-selector'
-		} else if (this.activity === 'BUILD_A_LIST') {
-			return 'list-builder'
-		} else if (this.activity === 'CONSULT_RULES') {
-			return 'rulebook'
+	currentScreen() {
+		if (this.screen === undefined) {
+			return 'activity-selector';
 		} else {
-			log.error('unknown activity : ', this.activity);
+			return this.screen;
 		}
+	}
+
+	//FIXME handle that by a monitored dom attribute update
+	navigateTo(screen) {
+		this.screen = screen;
+		this.render();
 	}
 }
 

@@ -39,13 +39,7 @@ class HeaderLine extends HTMLElement {
         `;
 
         this.querySelector('.menu-button').addEventListener('click', (e) => {
-            this.dispatchEvent(new CustomEvent(Regiment.events.SELECTED_ACTIVITY.name, {
-                bubbles: true,
-                composed: true,
-                detail: {
-                    selected_activity: undefined
-                }
-            }));
+            CompanionApp.getInstance().navigateTo()
         })
     }
 }

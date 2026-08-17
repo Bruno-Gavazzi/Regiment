@@ -33,19 +33,22 @@ class ActivitySelector extends HTMLElement {
         </style>
     `;
 
+    /** Top level activities the user can perform. */
+    static ACTIVITIES = ['BUILD_A_LIST', 'CONSULT_RULES'];
+    static ACTIVITIES_SCREENS = {
+        'BUILD_A_LIST': 'list-builder',
+        'CONSULT_RULES': 'rulebook',
+    };
+
     render() {
-        let buttons = CompanionApp.ACTIVITIES.map((activity, index) => `<Button value="${activity}">${Regiment.label("activity-selector", activity)}</Button>`).join('');
+        let buttons = ActivitySelector.ACTIVITIES.map((activity, index) => `<Button value="${activity}">${Regiment.label("activity-selector", activity)}</Button>`).join('');
         this.innerHTML = ActivitySelector.style + buttons;
 
         this.querySelectorAll('button').forEach(button => {
             button.addEventListener('click', () => {
-                this.dispatchEvent(new CustomEvent(Regiment.events.SELECTED_ACTIVITY.name, {
-                    bubbles: true,
-                    composed: true,
-                    detail: {
-                        selected_activity: button.getAttribute('value')
-                    }
-                }));
+                let selectedActivity = button.getAttribute('value');
+                let targetScreen = ActivitySelector.ACTIVITIES_SCREENS[selectedActivity];
+                CompanionApp.getInstance().navigateTo(targetScreen);
             });
         });
     }
