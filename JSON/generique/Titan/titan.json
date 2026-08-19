@@ -1,0 +1,41 @@
+{
+  "nom": "Titan",
+  "type_unite": "Titan",
+  "mouvement": 12,
+  "tir": null,
+  "combat": 4,
+  "defense": 4,
+  "description": "Géant, golem ou autre gros patapouf",
+  "formats": [
+    {
+      "nom": "Large",
+      "attaques": 6,
+      "moral": 13,
+      "points": 185
+    }
+  ],
+  "capacites": [
+    {
+      "nom": "Puissant",
+      "valeur": 3,
+      "qualificateur": null
+    },
+    {
+      "nom": "Dévastateur",
+      "valeur": null,
+      "qualificateur": null
+    }
+  ],
+  "options": [
+    {
+      "nom": "Armures lourdes",
+      "modificateur_texte": "+1 défense",
+      "couts_par_format": [
+        25
+      ],
+      "formats": [
+        "Large"
+      ]
+    }
+  ]
+}

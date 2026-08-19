@@ -1,0 +1,49 @@
+{
+  "nom": "Cavalerie monstrueuse",
+  "type_unite": "Cavalerie Monstrueuse",
+  "mouvement": 16,
+  "tir": null,
+  "combat": 4,
+  "defense": 5,
+  "description": "à dos d’ours, araignées géantes ou autres gros machins",
+  "formats": [
+    {
+      "nom": "Troupe",
+      "attaques": 8,
+      "moral": 6,
+      "points": 145
+    },
+    {
+      "nom": "Régiment",
+      "attaques": 14,
+      "moral": 10,
+      "points": 215
+    }
+  ],
+  "capacites": [
+    {
+      "nom": "Puissant",
+      "valeur": 1,
+      "qualificateur": null
+    },
+    {
+      "nom": "Impact",
+      "valeur": 2,
+      "qualificateur": null
+    }
+  ],
+  "options": [
+    {
+      "nom": "Vétérans",
+      "modificateur_texte": "-1 combat",
+      "couts_par_format": [
+        25,
+        35
+      ],
+      "formats": [
+        "Troupe",
+        "Régiment"
+      ]
+    }
+  ]
+}

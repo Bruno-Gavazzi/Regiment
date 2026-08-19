@@ -1,0 +1,38 @@
+{
+  "nom": "Infanterie de ligne",
+  "type_unite": "Infanterie",
+  "mouvement": 10,
+  "tir": null,
+  "combat": 4,
+  "defense": 3,
+  "description": "Des soldats bien entrainés et motivés, équipé d'armures lourdes et boucliers, ainsi que d'une arme de corps à corps, prêt à tenir la ligne!",
+  "formats": [
+    {
+      "nom": "Troupe",
+      "attaques": 10,
+      "moral": 6,
+      "points": 65
+    },
+    {
+      "nom": "Régiment",
+      "attaques": 20,
+      "moral": 10,
+      "points": 100
+    }
+  ],
+  "capacites": [],
+  "options": [
+    {
+      "nom": "Vétérans",
+      "modificateur_texte": "-1 combat",
+      "couts_par_format": [
+        5,
+        15
+      ],
+      "formats": [
+        "Troupe",
+        "Régiment"
+      ]
+    }
+  ]
+}

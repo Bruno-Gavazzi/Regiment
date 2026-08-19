@@ -1,0 +1,40 @@
+{
+  "nom": "Canon",
+  "type_unite": "Machine de guerre",
+  "mouvement": 8,
+  "tir": 4,
+  "combat": null,
+  "defense": 1,
+  "description": "BOOM!",
+  "formats": [
+    {
+      "nom": "Large",
+      "attaques": 5,
+      "moral": 5,
+      "points": 105
+    }
+  ],
+  "capacites": [
+    {
+      "nom": "Puissant",
+      "valeur": 3,
+      "qualificateur": null
+    },
+    {
+      "nom": "Dévastateur",
+      "valeur": null,
+      "qualificateur": null
+    },
+    {
+      "nom": "Portée",
+      "valeur": 24,
+      "qualificateur": null
+    },
+    {
+      "nom": "Rechargement",
+      "valeur": null,
+      "qualificateur": null
+    }
+  ],
+  "options": []
+}

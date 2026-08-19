@@ -1,0 +1,40 @@
+{
+  "nom": "Héro monté sur monstre",
+  "type_unite": "Cavalerie Monstrueuse",
+  "mouvement": 16,
+  "tir": null,
+  "combat": 3,
+  "defense": 5,
+  "description": "",
+  "formats": [
+    {
+      "nom": "Unique",
+      "attaques": 5,
+      "moral": 7,
+      "points": 195
+    }
+  ],
+  "capacites": [
+    {
+      "nom": "Coup Précis",
+      "valeur": null,
+      "qualificateur": null
+    },
+    {
+      "nom": "Impact",
+      "valeur": 2,
+      "qualificateur": null
+    },
+    {
+      "nom": "Inspiration",
+      "valeur": 6,
+      "qualificateur": null
+    },
+    {
+      "nom": "Puissant",
+      "valeur": 1,
+      "qualificateur": null
+    }
+  ],
+  "options": []
+}

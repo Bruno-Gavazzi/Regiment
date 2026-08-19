@@ -1,4 +1,4 @@
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use std::fs::{self, File};
 use std::io::Write;
 use std::path::{Path, PathBuf};
@@ -43,6 +43,43 @@ pub struct FicheUnite {
 #[derive(Debug, Deserialize)]
 pub struct RacineUniteToml {
     pub unite: FicheUnite,
+}
+
+#[derive(Debug, Serialize)]
+pub struct FormatExportJson {
+    pub nom: String,
+    pub attaques: Option<u32>,
+    pub moral: Option<u32>,
+    pub points: u32,
+}
+
+#[derive(Debug, Serialize)]
+pub struct OptionExportJson {
+    pub nom: String,
+    pub modificateur_texte: String,
+    pub couts_par_format: Vec<i32>,
+    pub formats: Vec<String>,
+}
+
+#[derive(Debug, Serialize)]
+pub struct CapaciteExportJson {
+    pub nom: String,
+    pub valeur: Option<u32>,
+    pub qualificateur: Option<String>,
+}
+
+#[derive(Debug, Serialize)]
+pub struct ProfilUniteJson {
+    pub nom: String,
+    pub type_unite: String,
+    pub mouvement: u32,
+    pub tir: Option<u32>,
+    pub combat: Option<u32>,
+    pub defense: Option<u32>,
+    pub description: String,
+    pub formats: Vec<FormatExportJson>,
+    pub capacites: Vec<CapaciteExportJson>,
+    pub options: Vec<OptionExportJson>,
 }
 
 // =====================================================================
@@ -137,8 +174,8 @@ fn charger_toutes_les_unites<P: AsRef<Path>>(dossier_racine: P) -> Vec<UniteChar
 fn main() {
     const TAXE_TROUPE: f64 = 1.3333;
     let dossier_source = "data";
-    let dossier_destination_racine = Path::new("docs/Typst");
-
+    let dossier_destination_typst = Path::new("docs/Typst");
+    let dossier_destination_json = Path::new("JSON");
     let toutes_les_unites = charger_toutes_les_unites(dossier_source);
 
     println!("\n=======================================================");
@@ -148,15 +185,21 @@ fn main() {
     for item in toutes_les_unites.iter() {
         let unite = &item.fiche;
 
-        let mut chemin_cible = dossier_destination_racine.join(&item.chemin_relatif);
-        chemin_cible.set_extension("typ");
+        let mut chemin_typst = dossier_destination_typst.join(&item.chemin_relatif);
+        chemin_typst.set_extension("typ");
 
-        if let Some(parent) = chemin_cible.parent() {
+        let mut chemin_json = dossier_destination_json.join(&item.chemin_relatif);
+        chemin_json.set_extension("json");
+
+        if let Some(parent) = chemin_typst.parent() {
+            fs::create_dir_all(parent).unwrap();
+        }
+        if let Some(parent) = chemin_json.parent() {
             fs::create_dir_all(parent).unwrap();
         }
 
         println!("\nUnité : {} [{}]", unite.nom, unite.type_unite);
-        println!("  Cible export : {:?}", chemin_cible);
+        println!("  Cible export : {:?}", chemin_typst);
 
         let mvt = extraire_option_u32(&unite.mouvement).unwrap_or(0);
         let tir = extraire_option_u32(&unite.tir);
@@ -204,6 +247,9 @@ fn main() {
             .map(|(nom, val, qual)| (nom.as_str(), *val, qual.as_deref()))
             .collect();
 
+        let mut formats_json = Vec::new();
+        let mut options_json = Vec::new();
+
         let mut t = String::new();
         t.push_str("// Fichier généré automatiquement par le moteur de règles REGIMENT\n");
         t.push_str("#import \"../../template.typ\": profil_unite\n\n");
@@ -243,6 +289,12 @@ fn main() {
                 pts
             ));
             formats_actifs.push(("Troupe", att, mrl, pts));
+            formats_json.push(FormatExportJson {
+                nom: "Troupe".to_string(),
+                attaques: att,
+                moral: mrl,
+                points: pts,
+            });
 
             println!(
                 "   -> Format Troupe     | Base : \x1b[1;32m{} pts\x1b[0m",
@@ -271,6 +323,12 @@ fn main() {
                 pts
             ));
             formats_actifs.push(("Régiment", att, mrl, pts));
+            formats_json.push(FormatExportJson {
+                nom: "Régiment".to_string(),
+                attaques: att,
+                moral: mrl,
+                points: pts,
+            });
 
             println!(
                 "   -> Format Régiment   | Base : \x1b[1;32m{} pts\x1b[0m",
@@ -299,6 +357,12 @@ fn main() {
                 pts
             ));
             formats_actifs.push(("Large", att, mrl, pts));
+            formats_json.push(FormatExportJson {
+                nom: "Large".to_string(),
+                attaques: att,
+                moral: mrl,
+                points: pts,
+            });
 
             println!(
                 "   -> Format Large      | Base : \x1b[1;32m{} pts\x1b[0m",
@@ -327,6 +391,12 @@ fn main() {
                 pts
             ));
             formats_actifs.push(("Unique", att, mrl, pts));
+            formats_json.push(FormatExportJson {
+                nom: "Unique".to_string(),
+                attaques: att,
+                moral: mrl,
+                points: pts,
+            });
 
             println!(
                 "   -> Format Unique     | Base : \x1b[1;32m{} pts\x1b[0m",
@@ -352,6 +422,12 @@ fn main() {
 
             bloc_formats_typst.push_str(&format!("  ind-pts: \"{}\",\n", pts));
             formats_actifs.push(("Individuel", att, mrl, pts));
+            formats_json.push(FormatExportJson {
+                nom: "Individuel".to_string(),
+                attaques: att,
+                moral: mrl,
+                points: pts,
+            });
 
             println!(
                 "   -> Format Individuel | Base : \x1b[1;32m{} pts\x1b[0m",
@@ -364,13 +440,20 @@ fn main() {
 
         // --- FORMATTAGE DES CAPACITÉS COMPLEXES ---
         t.push_str("  capacites: (\n");
+        let mut caps_json = Vec::new();
+
         for (nom, val, qual) in &caps_intermediaires {
+            caps_json.push(CapaciteExportJson {
+                nom: nom.clone(),
+                valeur: *val,
+                qualificateur: qual.clone(),
+            });
+
             if val.is_none() && qual.is_none() {
                 t.push_str(&format!("    \"{}\",\n", nom));
             } else {
                 t.push_str(&format!("    (\"{}\", (", nom));
                 if let Some(v) = val {
-                    // C'est désormais uniforme : toutes les règles à valeur unique passent via "val"
                     t.push_str(&format!("val: {}", v));
                 }
                 if let Some(q) = qual {
@@ -415,6 +498,7 @@ fn main() {
                 let mut l_couts = Vec::new();
                 let mut l_formats = Vec::new();
 
+                let mut couts_num_json = Vec::new();
                 for (nom_format, att, mrl, _) in &formats_actifs {
                     // 1. Calcul du coût de l'option brut (sans taxe ni arrondi)
                     let pts_opt_bruts = calcul_points(
@@ -451,8 +535,14 @@ fn main() {
 
                     l_couts.push(format!("{}", diff));
                     l_formats.push(nom_format.to_string());
+                    couts_num_json.push(diff);
                 }
-
+                options_json.push(OptionExportJson {
+                    nom: opt.clone(),
+                    modificateur_texte: texte_mod.clone(),
+                    couts_par_format: couts_num_json,
+                    formats: l_formats.clone(),
+                });
                 let string_couts = l_couts.join("/");
                 let string_formats = l_formats.join("/");
                 let ligne_option = format!(
@@ -474,8 +564,26 @@ fn main() {
         t.push_str(")\n");
 
         // Écriture du fichier .typ (écrase le précédent)
-        let mut fichier = File::create(&chemin_cible).unwrap();
+        let mut fichier = File::create(&chemin_typst).unwrap();
         fichier.write_all(t.as_bytes()).unwrap();
+
+        // --- écriture des fichiers json
+        let profil_json = ProfilUniteJson {
+            nom: unite.nom.clone(),
+            type_unite: unite.type_unite.clone(),
+            mouvement: mvt,
+            tir,
+            combat: cbt_de_base,
+            defense: dfn_de_base,
+            description: unite.description.clone(),
+            formats: formats_json,
+            capacites: caps_json,
+            options: options_json,
+        };
+
+        let json_str = serde_json::to_string_pretty(&profil_json).unwrap();
+        let mut fichier_json = File::create(&chemin_json).unwrap();
+        fichier_json.write_all(json_str.as_bytes()).unwrap();
     }
 
     println!("\n=======================================================");

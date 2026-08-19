@@ -1,0 +1,31 @@
+{
+  "nom": "Monstres élite",
+  "type_unite": "Infanterie Monstrueuse",
+  "mouvement": 12,
+  "tir": null,
+  "combat": 3,
+  "defense": 5,
+  "description": "Qui a mis les ogres en harnois plein?",
+  "formats": [
+    {
+      "nom": "Troupe",
+      "attaques": 8,
+      "moral": 6,
+      "points": 115
+    },
+    {
+      "nom": "Régiment",
+      "attaques": 14,
+      "moral": 10,
+      "points": 170
+    }
+  ],
+  "capacites": [
+    {
+      "nom": "Puissant",
+      "valeur": 1,
+      "qualificateur": null
+    }
+  ],
+  "options": []
+}

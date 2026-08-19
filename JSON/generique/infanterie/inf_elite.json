@@ -1,0 +1,25 @@
+{
+  "nom": "Infanterie d'élite",
+  "type_unite": "Infanterie",
+  "mouvement": 10,
+  "tir": null,
+  "combat": 3,
+  "defense": 4,
+  "description": "Le top du top, la crème de la crème, l’élite de l’élite. Dotés d'armure lourdes et d'armes de qualité, et du meilleur entrainement.",
+  "formats": [
+    {
+      "nom": "Troupe",
+      "attaques": 12,
+      "moral": 7,
+      "points": 105
+    },
+    {
+      "nom": "Régiment",
+      "attaques": 20,
+      "moral": 11,
+      "points": 140
+    }
+  ],
+  "capacites": [],
+  "options": []
+}
