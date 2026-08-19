@@ -39,7 +39,7 @@ class HeaderLine extends HTMLElement {
         `;
 
         this.querySelector('.menu-button').addEventListener('click', (e) => {
-            CompanionApp.getInstance().navigateTo()
+            CompanionApp.getInstance().navigateTo('activity-selector')
         })
     }
 }

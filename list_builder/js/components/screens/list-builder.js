@@ -3,6 +3,14 @@ class ListBuilder extends HTMLElement {
 
     constructor() {
         super();
+        let armyId = State.getScreenState() && State.getScreenState().hasOwnProperty('selectedArmy') ? State.getScreenState()['selectedArmy'] : '';
+         if (armyId) this.#setArmy(armyId);
+    }
+
+    #setArmy(id) {
+        let army = Regiment.army(id);
+        this.army = army;
+        State.setScreenState('selectedArmy', army.id);
     }
 
     connectedCallback() {
@@ -10,8 +18,10 @@ class ListBuilder extends HTMLElement {
     }
 
     attributeChangedCallback(name, oldValue, newValue) {
-        if (name === 'army_id') {
-            this.army = Regiment.army(newValue);
+        if (name === 'army_id' && newValue !== oldValue) {
+            this.#setArmy(newValue);
+        }
+        if (oldValue !== newValue) {
             this.render();
         }
     }
@@ -43,10 +53,10 @@ class ListBuilder extends HTMLElement {
     `;
 
     render() {
-        if (this.getAttribute('army_id')) {
-            this.renderListBuilder();
-        } else {
+        if (!this.army) {
             this.renderArmySelector();
+        } else {
+            this.renderListBuilder();
         }
     }
 

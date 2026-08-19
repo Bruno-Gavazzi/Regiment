@@ -55,7 +55,7 @@ class Regiment {
     }
 
     static localized(element) {
-        return element[`${LanguageSelector.getLanguage()}`];
+        return element[`${State.getLanguage()}`];
     }
 
     static #localizationKey(path) {

@@ -12,7 +12,7 @@ class LanguageSelector extends HTMLElement {
 
     constructor() {
         super();
-        this._selected = LanguageSelector.getLanguage();
+        this._selected = State.getLanguage();
     }
 
     connectedCallback() {
@@ -22,17 +22,12 @@ class LanguageSelector extends HTMLElement {
     set selected(langCode) {
         if (this._selected !== langCode) {
             this._selected = langCode;
-            this.setLanguage(langCode);
-            this.render();
+            State.setLanguage(langCode);
             this.dispatchEvent(new CustomEvent(State.events.SELECTED_LANGUAGE.name, {
                 bubbles: true,
-                composed: true
+                composed: true,
             }));
         }
-    }
-
-    setLanguage(langCode) {
-        localStorage.setItem('selectedLanguage', langCode);
     }
 
     static style = `
