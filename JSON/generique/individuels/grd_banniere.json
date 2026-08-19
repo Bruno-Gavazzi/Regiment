@@ -1,0 +1,36 @@
+{
+  "nom": "Grande Bannière",
+  "type_unite": "Individuel",
+  "mouvement": 10,
+  "tir": null,
+  "combat": null,
+  "defense": null,
+  "description": "",
+  "formats": [
+    {
+      "nom": "Individuel",
+      "attaques": null,
+      "moral": null,
+      "points": 90
+    }
+  ],
+  "capacites": [
+    {
+      "nom": "Inspiration",
+      "valeur": 12,
+      "qualificateur": null
+    }
+  ],
+  "options": [
+    {
+      "nom": "Monter sur destrier",
+      "modificateur_texte": "Mouvement 16\"",
+      "couts_par_format": [
+        25
+      ],
+      "formats": [
+        "Individuel"
+      ]
+    }
+  ]
+}

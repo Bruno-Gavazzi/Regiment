@@ -1,0 +1,56 @@
+{
+  "nom": "Cavalerie légère",
+  "type_unite": "Cavalerie",
+  "mouvement": 18,
+  "tir": null,
+  "combat": 4,
+  "defense": 2,
+  "description": "Rapides, légers, harcelant les flancs",
+  "formats": [
+    {
+      "nom": "Troupe",
+      "attaques": 9,
+      "moral": 6,
+      "points": 80
+    },
+    {
+      "nom": "Régiment",
+      "attaques": 16,
+      "moral": 10,
+      "points": 115
+    }
+  ],
+  "capacites": [
+    {
+      "nom": "Impact",
+      "valeur": 1,
+      "qualificateur": null
+    }
+  ],
+  "options": [
+    {
+      "nom": "Boucliers",
+      "modificateur_texte": "+1 défense",
+      "couts_par_format": [
+        15,
+        20
+      ],
+      "formats": [
+        "Troupe",
+        "Régiment"
+      ]
+    },
+    {
+      "nom": "Lances de cavalerie",
+      "modificateur_texte": "+1 impact",
+      "couts_par_format": [
+        15,
+        15
+      ],
+      "formats": [
+        "Troupe",
+        "Régiment"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "nom": "Milice",
+  "type_unite": "Infanterie",
+  "mouvement": 10,
+  "tir": null,
+  "combat": 5,
+  "defense": 2,
+  "description": "Les milices sont levées en temps de crise pour grossir les rangs, et manque l'expérience des soldats de métier",
+  "formats": [
+    {
+      "nom": "Troupe",
+      "attaques": 12,
+      "moral": 6,
+      "points": 45
+    },
+    {
+      "nom": "Régiment",
+      "attaques": 20,
+      "moral": 10,
+      "points": 65
+    }
+  ],
+  "capacites": [],
+  "options": [
+    {
+      "nom": "Armures lourdes",
+      "modificateur_texte": "+1 défense",
+      "couts_par_format": [
+        15,
+        20
+      ],
+      "formats": [
+        "Troupe",
+        "Régiment"
+      ]
+    }
+  ]
+}

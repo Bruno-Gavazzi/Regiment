@@ -1,0 +1,36 @@
+{
+  "nom": "Monstres élite à armes à deux mains",
+  "type_unite": "Infanterie Monstrueuse",
+  "mouvement": 12,
+  "tir": null,
+  "combat": 3,
+  "defense": 4,
+  "description": "C'est un très gros hachoir qu'il a dans les mains là non?",
+  "formats": [
+    {
+      "nom": "Troupe",
+      "attaques": 8,
+      "moral": 6,
+      "points": 140
+    },
+    {
+      "nom": "Régiment",
+      "attaques": 14,
+      "moral": 10,
+      "points": 200
+    }
+  ],
+  "capacites": [
+    {
+      "nom": "Dévastateur",
+      "valeur": null,
+      "qualificateur": null
+    },
+    {
+      "nom": "Puissant",
+      "valeur": 1,
+      "qualificateur": null
+    }
+  ],
+  "options": []
+}

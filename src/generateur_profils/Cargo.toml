@@ -13,5 +13,8 @@ toml = "0.8"
 # pour décoder les toml
 serde = { version = "1.0", features = ["derive"] }
 
+# pour générer le JSON
+serde_json = "1.0"
+
 # Pour scanner recursivement
 walkdir = "2.5"

@@ -1,0 +1,38 @@
+{
+  "nom": "Infanterie de ligne",
+  "type_unite": "Infanterie",
+  "mouvement": 10,
+  "tir": null,
+  "combat": 4,
+  "defense": 4,
+  "description": "Les guerriers nains!",
+  "formats": [
+    {
+      "nom": "Troupe",
+      "attaques": 10,
+      "moral": 7,
+      "points": 85
+    },
+    {
+      "nom": "Régiment",
+      "attaques": 20,
+      "moral": 11,
+      "points": 125
+    }
+  ],
+  "capacites": [],
+  "options": [
+    {
+      "nom": "Vétérans",
+      "modificateur_texte": "-1 combat",
+      "couts_par_format": [
+        15,
+        15
+      ],
+      "formats": [
+        "Troupe",
+        "Régiment"
+      ]
+    }
+  ]
+}

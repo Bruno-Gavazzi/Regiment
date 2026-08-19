@@ -1,0 +1,35 @@
+{
+  "nom": "La Grande Foreuse",
+  "type_unite": "Titan",
+  "mouvement": 12,
+  "tir": null,
+  "combat": 4,
+  "defense": 6,
+  "description": "BRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "formats": [
+    {
+      "nom": "Large",
+      "attaques": 6,
+      "moral": 13,
+      "points": 255
+    }
+  ],
+  "capacites": [
+    {
+      "nom": "Dévastateur",
+      "valeur": null,
+      "qualificateur": null
+    },
+    {
+      "nom": "Inspiration",
+      "valeur": null,
+      "qualificateur": null
+    },
+    {
+      "nom": "Puissant",
+      "valeur": 3,
+      "qualificateur": null
+    }
+  ],
+  "options": []
+}

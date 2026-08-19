@@ -1,0 +1,36 @@
+{
+  "nom": "Brigades d'autodéfense",
+  "type_unite": "Infanterie",
+  "mouvement": 10,
+  "tir": null,
+  "combat": 4,
+  "defense": 3,
+  "description": "Tous les volontaires reçoivent un équipement standardisé : armure lourde, lance et bouclier et un entrainement défensif régulier. Ces unités, composées généralement de travailleurs et paysans nains et/ou humains, sont capables de se mobiliser rapidement et d’agir de façon autonome pour la défense de la confédération.",
+  "formats": [
+    {
+      "nom": "Troupe",
+      "attaques": 10,
+      "moral": 6,
+      "points": 85
+    },
+    {
+      "nom": "Régiment",
+      "attaques": 20,
+      "moral": 10,
+      "points": 125
+    }
+  ],
+  "capacites": [
+    {
+      "nom": "Inspiration",
+      "valeur": null,
+      "qualificateur": null
+    },
+    {
+      "nom": "Phalange",
+      "valeur": null,
+      "qualificateur": null
+    }
+  ],
+  "options": []
+}

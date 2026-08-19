@@ -1,0 +1,36 @@
+{
+  "nom": "Capitaine",
+  "type_unite": "Individuel",
+  "mouvement": 10,
+  "tir": null,
+  "combat": null,
+  "defense": null,
+  "description": "",
+  "formats": [
+    {
+      "nom": "Individuel",
+      "attaques": null,
+      "moral": null,
+      "points": 60
+    }
+  ],
+  "capacites": [
+    {
+      "nom": "Inspiration",
+      "valeur": 6,
+      "qualificateur": null
+    }
+  ],
+  "options": [
+    {
+      "nom": "Monter sur destrier",
+      "modificateur_texte": "Mouvement 16\"",
+      "couts_par_format": [
+        20
+      ],
+      "formats": [
+        "Individuel"
+      ]
+    }
+  ]
+}

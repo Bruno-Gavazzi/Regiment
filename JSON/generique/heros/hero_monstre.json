@@ -1,0 +1,35 @@
+{
+  "nom": "Héro monstre",
+  "type_unite": "Infanterie Monstrueuse",
+  "mouvement": 12,
+  "tir": null,
+  "combat": 3,
+  "defense": 5,
+  "description": "",
+  "formats": [
+    {
+      "nom": "Unique",
+      "attaques": 5,
+      "moral": 7,
+      "points": 155
+    }
+  ],
+  "capacites": [
+    {
+      "nom": "Coup Précis",
+      "valeur": null,
+      "qualificateur": null
+    },
+    {
+      "nom": "Inspiration",
+      "valeur": 6,
+      "qualificateur": null
+    },
+    {
+      "nom": "Puissant",
+      "valeur": 1,
+      "qualificateur": null
+    }
+  ],
+  "options": []
+}

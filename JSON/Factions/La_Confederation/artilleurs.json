@@ -1,0 +1,40 @@
+{
+  "nom": "Artilleurs",
+  "type_unite": "Machine de guerre",
+  "mouvement": 10,
+  "tir": 4,
+  "combat": null,
+  "defense": 2,
+  "description": "BOOM!",
+  "formats": [
+    {
+      "nom": "Large",
+      "attaques": 10,
+      "moral": 5,
+      "points": 170
+    }
+  ],
+  "capacites": [
+    {
+      "nom": "Dévastateur",
+      "valeur": null,
+      "qualificateur": null
+    },
+    {
+      "nom": "Inspiration",
+      "valeur": null,
+      "qualificateur": null
+    },
+    {
+      "nom": "Portée",
+      "valeur": 12,
+      "qualificateur": null
+    },
+    {
+      "nom": "Puissant",
+      "valeur": 2,
+      "qualificateur": null
+    }
+  ],
+  "options": []
+}

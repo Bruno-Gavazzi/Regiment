@@ -1,0 +1,46 @@
+{
+  "nom": "Héro monté",
+  "type_unite": "Cavalerie",
+  "mouvement": 16,
+  "tir": null,
+  "combat": 3,
+  "defense": 4,
+  "description": "",
+  "formats": [
+    {
+      "nom": "Unique",
+      "attaques": 5,
+      "moral": 7,
+      "points": 165
+    }
+  ],
+  "capacites": [
+    {
+      "nom": "Coup Précis",
+      "valeur": null,
+      "qualificateur": null
+    },
+    {
+      "nom": "Impact",
+      "valeur": 1,
+      "qualificateur": null
+    },
+    {
+      "nom": "Inspiration",
+      "valeur": 6,
+      "qualificateur": null
+    }
+  ],
+  "options": [
+    {
+      "nom": "Lances de cavalerie",
+      "modificateur_texte": "+1 impact",
+      "couts_par_format": [
+        5
+      ],
+      "formats": [
+        "Unique"
+      ]
+    }
+  ]
+}

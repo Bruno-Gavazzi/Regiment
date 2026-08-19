@@ -1,0 +1,31 @@
+{
+  "nom": "Infanterie d'élite à arme à deux mains",
+  "type_unite": "Infanterie",
+  "mouvement": 10,
+  "tir": null,
+  "combat": 3,
+  "defense": 3,
+  "description": "Infanterie d'élite ayant troqué son bouclier pour d'énormes armes à deux mains.",
+  "formats": [
+    {
+      "nom": "Troupe",
+      "attaques": 12,
+      "moral": 7,
+      "points": 120
+    },
+    {
+      "nom": "Régiment",
+      "attaques": 20,
+      "moral": 11,
+      "points": 155
+    }
+  ],
+  "capacites": [
+    {
+      "nom": "Dévastateur",
+      "valeur": null,
+      "qualificateur": null
+    }
+  ],
+  "options": []
+}
