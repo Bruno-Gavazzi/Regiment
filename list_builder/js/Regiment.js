@@ -8,14 +8,86 @@ class Regiment {
     //  fetch them as JSON, once we would have added a Toml2Json transformation,
     //  or access and parse the toml files directly in js.
     static gameData = {
+        capacities: {
+            devastating: () => {return {
+                name: {
+                    'fr': 'Dévastateur',
+                    'en': 'Devastating'
+                },
+                description: {
+                  'fr':'Ignore le malus lié aux couverts et aux terrains (pas de Couvert au tir et/ou pas de malus au mouvement).',
+                  'en': 'not yet translated'
+                }
+            }},
+            inspiring: () => {return {
+                name: {
+                    'fr': 'Inspiration',
+                    'en': 'Inspiring'
+                },
+                description: {
+                    'fr': 'Chaque test de moral contre les unités de son camps à X pouces et moins (unité porteuse elle-même incluse) doit être réalisé avec <em>Avantage</em>',
+                    'en': 'not yet translated'
+                },
+            }},
+            range: (number) => {return {
+                name: {
+                    'fr': `Portée(${number})`,
+                    'en': `Range(${number})`,
+                },
+                description: {
+                    'fr': `Portée efficace de ${number} pouces. L'unité peut tirer jusqu'à double portée (${number*2}") avec un malus de -1 pour toucher, et jusqu'à triple portée (${number*3}") avec un malus de -2 pour toucher. Si le jet requis dépasse 6+, le tir devient impossible.`,
+                    'en': 'not yet translated'
+                }
+            }},
+            powerfull: (number) => {return {
+                name: {
+                    'fr': `Puissant($number)`,
+                    'en': `Powerful(${number})`,
+                },
+                description: {
+                    'fr': `Réduisez la valeur de <em>Défense<em> de l'unité adverse de ${number} (sans pouvoir descendre en dessous de 1). Peut être accompagné d'un qualificatif d'application (Mêlée ou Tir). En l'absence de qualificatif, s'applique pour tous les jets pour blesser.`,
+                    'en': 'not yet translated'
+                }
+            }}
+        },
         armies : [
             {
                 id: 'CONFEDERATES',
-                name: { 'fr': 'La Confédération', 'en' : 'The Confederate' }
+                name: { 'fr': 'La Confédération', 'en': 'The Confederate' },
+                listEntries: [
+                    {
+                        id: 'ARTILLERY',
+                        name: { 'fr': 'Artilleurs', 'en': 'Artillery' },
+                        type: { 'fr':  'Machine de guerre', 'en': 'War Engine'},
+                        profile: {
+                            speed:   '10',
+                            shoot:   '4',
+                            combat:  '-',
+                            defense: '2',
+                            // capacities: [
+                            //     Regiment.gameData.capacities.devastating(),
+                            //     Regiment.gameData.capacities.inspiring(),
+                            //     Regiment.gameData.capacities.range(12),
+                            //     Regiment.gameData.capacities.powerfull(2)
+                            // ],
+                            sizes: {
+                                'large' : {
+                                    attacks: '10',
+                                    nerve: '5'
+                                }
+                            },
+                            options: [],
+                            description: { 'fr': 'BOOM !', 'en': 'BOOM !'}
+                        }
+                    }
+                ]
             },
             {
                 id: 'DWARVEN_KINGDOMS',
-                name: { 'fr': 'Les Royaumes Nains', 'en' : 'The Dwarven Kingdoms' }
+                name: { 'fr': 'Les Royaumes Nains', 'en' : 'The Dwarven Kingdoms' },
+                listEntries: [
+
+                ]
             }
         ]
     };
