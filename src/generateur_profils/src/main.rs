@@ -4,26 +4,46 @@ use std::io::Write;
 use std::path::{Path, PathBuf};
 use walkdir::WalkDir;
 
-// On importe la fonction de calcul officielle depuis regiment_core
+// On importe la fonction de calcul depuis regiment_core
 use regiment_core::points::calcul_points;
 
 // =====================================================================
-// STRUCTURES DE PARSING UNIVERSELLES
+// Structures
 // =====================================================================
+
+// struct de trad avec implémentation d'un texte de remplacement si inexistant
+#[derive(Debug, Serialize, Deserialize, Clone)]
+pub struct Traduction {
+    pub fr: String,
+    pub en: String,
+}
+
+impl Traduction {
+    pub fn new(fr: String, en: Option<String>) -> Self {
+        Self {
+            en: en.unwrap_or_else(|| "TODO: translation missing".to_string()),
+            fr,
+        }
+    }
+}
+
 #[derive(Debug, Deserialize, Clone)]
 pub struct FicheUnite {
+    // Données fixes
     pub nom: String,
+    pub nom_en: Option<String>,
     pub type_unite: String,
     pub mouvement: String,
     pub tir: String,
     pub combat: String,
     pub defense: String,
     pub description: String,
+    pub description_en: Option<String>,
     pub capacites: Vec<String>,
     pub options: Vec<String>,
     pub formats: Vec<String>,
 
-    // Formats configurables (Boutons ON/OFF)
+    // Données variables en fct type/taille
     pub troupe_attaques: Option<String>,
     pub troupe_moral: Option<String>,
 
@@ -45,6 +65,7 @@ pub struct RacineUniteToml {
     pub unite: FicheUnite,
 }
 
+// Structures pour export Json
 #[derive(Debug, Serialize)]
 pub struct FormatExportJson {
     pub nom: String,
@@ -70,22 +91,21 @@ pub struct CapaciteExportJson {
 
 #[derive(Debug, Serialize)]
 pub struct ProfilUniteJson {
-    pub nom: String,
+    pub nom: Traduction,
     pub type_unite: String,
     pub mouvement: u32,
     pub tir: Option<u32>,
     pub combat: Option<u32>,
     pub defense: Option<u32>,
-    pub description: String,
+    pub description: Traduction,
     pub formats: Vec<FormatExportJson>,
     pub capacites: Vec<CapaciteExportJson>,
     pub options: Vec<OptionExportJson>,
 }
 
 // =====================================================================
-// FONCTIONS UTILITAIRES DE CONVERSION ET LOGIQUE
+// Fonctions utilitaires
 // =====================================================================
-
 fn extraire_option_u32(valeur: &str) -> Option<u32> {
     let nettoye = valeur.trim().replace("+", "").replace("-", "");
     if nettoye.is_empty() {
@@ -169,7 +189,7 @@ fn charger_toutes_les_unites<P: AsRef<Path>>(dossier_racine: P) -> Vec<UniteChar
 }
 
 // =====================================================================
-// MAIN & EXPORTATEUR ARBORESCENT ORDONNÉ
+// Calcul points et exports Typst et json
 // =====================================================================
 fn main() {
     const TAXE_TROUPE: f64 = 1.3333;
@@ -438,7 +458,7 @@ fn main() {
         // On injecte les variables de formats calculées dans le bon ordre
         t.push_str(&bloc_formats_typst);
 
-        // --- FORMATTAGE DES CAPACITÉS COMPLEXES ---
+        // FORMATTAGE DES CAPACITÉS
         t.push_str("  capacites: (\n");
         let mut caps_json = Vec::new();
 
@@ -467,7 +487,7 @@ fn main() {
         }
         t.push_str("  ),\n");
 
-        // --- CONSTRUCTION DE LA LIGNE D'OPTIONS ORDONNÉE ---
+        // Options
         if !unite.options.is_empty() {
             t.push_str("  options: [\n");
             for opt in &unite.options {
@@ -525,7 +545,7 @@ fn main() {
                     // 3. Calcul de la différence brute
                     let diff_brute = pts_opt_bruts as i32 - pts_base_bruts as i32;
 
-                    // 4. Application de la taxe de 33% uniquement à la Troupe, puis arrondi à 5 pour TOUS les formats
+                    // 4. Application de la taxe de Troupe, puis arrondi à 5 pour TOUS les formats
                     let diff = if *nom_format == "Troupe" {
                         let diff_taxee = diff_brute as f64 * TAXE_TROUPE;
                         ((diff_taxee / 5.0).round() * 5.0) as i32
@@ -567,15 +587,15 @@ fn main() {
         let mut fichier = File::create(&chemin_typst).unwrap();
         fichier.write_all(t.as_bytes()).unwrap();
 
-        // --- écriture des fichiers json
+        // écriture des fichiers json
         let profil_json = ProfilUniteJson {
-            nom: unite.nom.clone(),
+            nom: Traduction::new(unite.nom.clone(), unite.nom_en.clone()),
             type_unite: unite.type_unite.clone(),
             mouvement: mvt,
             tir,
             combat: cbt_de_base,
             defense: dfn_de_base,
-            description: unite.description.clone(),
+            description: Traduction::new(unite.description.clone(), unite.description_en.clone()),
             formats: formats_json,
             capacites: caps_json,
             options: options_json,
@@ -587,6 +607,6 @@ fn main() {
     }
 
     println!("\n=======================================================");
-    println!("✅ FICHES EXPORTÉ DANS docs/Typst/ !");
+    println!("✅ FICHES .typ EXPORTÉ DANS docs/Typst/ !");
     println!("=======================================================");
 }

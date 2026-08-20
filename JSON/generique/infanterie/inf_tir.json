@@ -1,11 +1,17 @@
 {
-  "nom": "Infanterie de Tir",
+  "nom": {
+    "fr": "Infanterie de Tir",
+    "en": "TODO: translation missing"
+  },
   "type_unite": "Infanterie",
   "mouvement": 10,
   "tir": 4,
   "combat": 5,
   "defense": 2,
-  "description": "Archers, arbalétriers, toute unité avec arme de tir à distance à rechargement rapide, portant une armure légère",
+  "description": {
+    "fr": "Archers, arbalétriers, toute unité avec arme de tir à distance à rechargement rapide, portant une armure légère",
+    "en": "TODO: translation missing"
+  },
   "formats": [
     {
       "nom": "Troupe",

@@ -1,11 +1,17 @@
 {
-  "nom": "Brise-lignes montés",
+  "nom": {
+    "fr": "Brise-lignes montés",
+    "en": "TODO: translation missing"
+  },
   "type_unite": "Cavalerie",
   "mouvement": 16,
   "tir": null,
   "combat": 3,
   "defense": 2,
-  "description": "Les assauts surprise nécessitent parfois rapidité, agilité, et dévaler, c’est dans ces contextes que les brises-lignes utilisent de fidèles montures tout terrain : des béliers. Ce qui est perdu par le jet d’explosif est gagné en impact, et ce toujours dans la surprise.",
+  "description": {
+    "fr": "Les assauts surprise nécessitent parfois rapidité, agilité, et dévaler, c’est dans ces contextes que les brises-lignes utilisent de fidèles montures tout terrain : des béliers. Ce qui est perdu par le jet d’explosif est gagné en impact, et ce toujours dans la surprise.",
+    "en": "TODO: translation missing"
+  },
   "formats": [
     {
       "nom": "Troupe",

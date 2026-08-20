@@ -1,11 +1,17 @@
 {
-  "nom": "Héro monté",
+  "nom": {
+    "fr": "Héro monté",
+    "en": "TODO: translation missing"
+  },
   "type_unite": "Cavalerie",
   "mouvement": 16,
   "tir": null,
   "combat": 3,
   "defense": 4,
-  "description": "",
+  "description": {
+    "fr": "",
+    "en": "TODO: translation missing"
+  },
   "formats": [
     {
       "nom": "Unique",

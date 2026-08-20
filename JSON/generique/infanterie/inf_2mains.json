@@ -1,11 +1,17 @@
 {
-  "nom": "Infanterie à arme à deux mains",
+  "nom": {
+    "fr": "Infanterie à arme à deux mains",
+    "en": "TODO: translation missing"
+  },
   "type_unite": "Infanterie",
   "mouvement": 10,
   "tir": null,
   "combat": 4,
   "defense": 2,
-  "description": "Des soldats du rang, ayant remplacé leur bouclier par une arme lourde à deux mains (épée, hache, marteau...)",
+  "description": {
+    "fr": "Des soldats du rang, ayant remplacé leur bouclier par une arme lourde à deux mains (épée, hache, marteau...)",
+    "en": "TODO: translation missing"
+  },
   "formats": [
     {
       "nom": "Troupe",

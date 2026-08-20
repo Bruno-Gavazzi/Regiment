@@ -1,11 +1,17 @@
 {
-  "nom": "Monstres standards",
+  "nom": {
+    "fr": "Monstres standards",
+    "en": "TODO: translation missing"
+  },
   "type_unite": "Infanterie Monstrueuse",
   "mouvement": 12,
   "tir": null,
   "combat": 4,
   "defense": 2,
-  "description": "Minotaures, ogres, troll ou autres gros machin, avec arme à ”une” main, et une armure légère (ou carapace)",
+  "description": {
+    "fr": "Minotaures, ogres, troll ou autres gros machin, avec arme à ”une” main, et une armure légère (ou carapace)",
+    "en": "TODO: translation missing"
+  },
   "formats": [
     {
       "nom": "Troupe",

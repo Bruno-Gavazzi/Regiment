@@ -1,11 +1,17 @@
 {
-  "nom": "Cavalerie monstrueuse",
+  "nom": {
+    "fr": "Cavalerie monstrueuse",
+    "en": "TODO: translation missing"
+  },
   "type_unite": "Cavalerie Monstrueuse",
   "mouvement": 16,
   "tir": null,
   "combat": 4,
   "defense": 5,
-  "description": "à dos d’ours, araignées géantes ou autres gros machins",
+  "description": {
+    "fr": "à dos d’ours, araignées géantes ou autres gros machins",
+    "en": "TODO: translation missing"
+  },
   "formats": [
     {
       "nom": "Troupe",

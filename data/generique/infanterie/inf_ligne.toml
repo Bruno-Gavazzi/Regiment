@@ -1,5 +1,6 @@
 [unite]
 nom = "Infanterie de ligne"
+nom_en = "Line infantry"
 type_unite = "Infanterie"
 mouvement = "10"
 tir = ""
@@ -8,6 +9,7 @@ defense = "3"
 capacites = []
 options = ["Vétérans"]
 description = "Des soldats bien entrainés et motivés, équipé d'armures lourdes et boucliers, ainsi que d'une arme de corps à corps, prêt à tenir la ligne!"
+description_en = "Well trained and motivated soldiers, equiped with heavy armor and shields, ready to hold the line! "
 formats = ["Régiment", "Troupe"]
 
 regiment_attaques = "20"

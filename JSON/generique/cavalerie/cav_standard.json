@@ -1,11 +1,17 @@
 {
-  "nom": "Cavalerie",
+  "nom": {
+    "fr": "Cavalerie",
+    "en": "TODO: translation missing"
+  },
   "type_unite": "Cavalerie",
   "mouvement": 16,
   "tir": null,
   "combat": 4,
   "defense": 3,
-  "description": "L’infanterie montée, armure lourde, bouclier, le stéréotype du cavalier cherchant à utiliser son impact",
+  "description": {
+    "fr": "L’infanterie montée, armure lourde, bouclier, le stéréotype du cavalier cherchant à utiliser son impact",
+    "en": "TODO: translation missing"
+  },
   "formats": [
     {
       "nom": "Troupe",

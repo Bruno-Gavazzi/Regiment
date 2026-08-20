@@ -1,11 +1,17 @@
 {
-  "nom": "Infanterie d'élite à arme à deux mains",
+  "nom": {
+    "fr": "Infanterie d'élite à arme à deux mains",
+    "en": "TODO: translation missing"
+  },
   "type_unite": "Infanterie",
   "mouvement": 10,
   "tir": null,
   "combat": 3,
   "defense": 3,
-  "description": "Infanterie d'élite ayant troqué son bouclier pour d'énormes armes à deux mains.",
+  "description": {
+    "fr": "Infanterie d'élite ayant troqué son bouclier pour d'énormes armes à deux mains.",
+    "en": "TODO: translation missing"
+  },
   "formats": [
     {
       "nom": "Troupe",

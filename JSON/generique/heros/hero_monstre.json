@@ -1,11 +1,17 @@
 {
-  "nom": "Héro monstre",
+  "nom": {
+    "fr": "Héro monstre",
+    "en": "TODO: translation missing"
+  },
   "type_unite": "Infanterie Monstrueuse",
   "mouvement": 12,
   "tir": null,
   "combat": 3,
   "defense": 5,
-  "description": "",
+  "description": {
+    "fr": "",
+    "en": "TODO: translation missing"
+  },
   "formats": [
     {
       "nom": "Unique",

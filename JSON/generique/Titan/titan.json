@@ -1,11 +1,17 @@
 {
-  "nom": "Titan",
+  "nom": {
+    "fr": "Titan",
+    "en": "TODO: translation missing"
+  },
   "type_unite": "Titan",
   "mouvement": 12,
   "tir": null,
   "combat": 4,
   "defense": 4,
-  "description": "Géant, golem ou autre gros patapouf",
+  "description": {
+    "fr": "Géant, golem ou autre gros patapouf",
+    "en": "TODO: translation missing"
+  },
   "formats": [
     {
       "nom": "Large",

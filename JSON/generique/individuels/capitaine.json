@@ -1,11 +1,17 @@
 {
-  "nom": "Capitaine",
+  "nom": {
+    "fr": "Capitaine",
+    "en": "TODO: translation missing"
+  },
   "type_unite": "Individuel",
   "mouvement": 10,
   "tir": null,
   "combat": null,
   "defense": null,
-  "description": "",
+  "description": {
+    "fr": "",
+    "en": "TODO: translation missing"
+  },
   "formats": [
     {
       "nom": "Individuel",

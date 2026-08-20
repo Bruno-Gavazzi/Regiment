@@ -1,11 +1,17 @@
 {
-  "nom": "Infanterie de Tir Lourd",
+  "nom": {
+    "fr": "Infanterie de Tir Lourd",
+    "en": "TODO: translation missing"
+  },
   "type_unite": "Infanterie",
   "mouvement": 10,
   "tir": 4,
   "combat": 5,
   "defense": 2,
-  "description": "Arbalète lourde (manivelle), fusil, tout ce qui demande du temps à recharger",
+  "description": {
+    "fr": "Arbalète lourde (manivelle), fusil, tout ce qui demande du temps à recharger",
+    "en": "TODO: translation missing"
+  },
   "formats": [
     {
       "nom": "Troupe",

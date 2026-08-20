@@ -1,11 +1,17 @@
 {
-  "nom": "Héro monté sur monstre",
+  "nom": {
+    "fr": "Héro monté sur monstre",
+    "en": "TODO: translation missing"
+  },
   "type_unite": "Cavalerie Monstrueuse",
   "mouvement": 16,
   "tir": null,
   "combat": 3,
   "defense": 5,
-  "description": "",
+  "description": {
+    "fr": "",
+    "en": "TODO: translation missing"
+  },
   "formats": [
     {
       "nom": "Unique",

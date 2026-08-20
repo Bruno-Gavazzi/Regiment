@@ -1,11 +1,17 @@
 {
-  "nom": "Franc-Tireurs",
+  "nom": {
+    "fr": "Franc-Tireurs",
+    "en": "TODO: translation missing"
+  },
   "type_unite": "Infanterie",
   "mouvement": 12,
   "tir": 4,
   "combat": 4,
   "defense": 2,
-  "description": "Les franc‑tireurs opérent en avant des lignes pour harceler l’ennemi et perturber ses mouvements. Leur équipement simple mais fiable, associé à une grande autonomie, en fait des unités capables d’agir en petits groupes sur des terrains difficiles. Leur rôle est d’user l’adversaire avant l’arrivée des troupes d’assaut.",
+  "description": {
+    "fr": "Les franc‑tireurs opérent en avant des lignes pour harceler l’ennemi et perturber ses mouvements. Leur équipement simple mais fiable, associé à une grande autonomie, en fait des unités capables d’agir en petits groupes sur des terrains difficiles. Leur rôle est d’user l’adversaire avant l’arrivée des troupes d’assaut.",
+    "en": "TODO: translation missing"
+  },
   "formats": [
     {
       "nom": "Troupe",

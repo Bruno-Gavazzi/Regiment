@@ -1,11 +1,17 @@
 {
-  "nom": "Milice",
+  "nom": {
+    "fr": "Milice",
+    "en": "TODO: translation missing"
+  },
   "type_unite": "Infanterie",
   "mouvement": 10,
   "tir": null,
   "combat": 5,
   "defense": 2,
-  "description": "Les milices sont levées en temps de crise pour grossir les rangs, et manque l'expérience des soldats de métier",
+  "description": {
+    "fr": "Les milices sont levées en temps de crise pour grossir les rangs, et manque l'expérience des soldats de métier",
+    "en": "TODO: translation missing"
+  },
   "formats": [
     {
       "nom": "Troupe",

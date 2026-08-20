@@ -1,11 +1,17 @@
 {
-  "nom": "Monstres élite",
+  "nom": {
+    "fr": "Monstres élite",
+    "en": "TODO: translation missing"
+  },
   "type_unite": "Infanterie Monstrueuse",
   "mouvement": 12,
   "tir": null,
   "combat": 3,
   "defense": 5,
-  "description": "Qui a mis les ogres en harnois plein?",
+  "description": {
+    "fr": "Qui a mis les ogres en harnois plein?",
+    "en": "TODO: translation missing"
+  },
   "formats": [
     {
       "nom": "Troupe",

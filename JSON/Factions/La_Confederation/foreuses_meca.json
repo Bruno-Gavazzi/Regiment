@@ -1,11 +1,17 @@
 {
-  "nom": "Foreuses mécanisées",
+  "nom": {
+    "fr": "Foreuses mécanisées",
+    "en": "TODO: translation missing"
+  },
   "type_unite": "Infanterie Monstrueuse",
   "mouvement": 12,
   "tir": null,
   "combat": 4,
   "defense": 5,
-  "description": "Les foreuses mécanisées sont issues de l’équipement minier lourd, renforcé et adapté pour le combat rapproché. Extrêmement résistantes, elles utilisent leurs forets pour penetrer les armures les plus massives. Leur faible cadence d’attaque est compensée par leur puissance, en faisant des unités spécialisées dans la neutralisation des cibles lourdes.",
+  "description": {
+    "fr": "Les foreuses mécanisées sont issues de l’équipement minier lourd, renforcé et adapté pour le combat rapproché. Extrêmement résistantes, elles utilisent leurs forets pour penetrer les armures les plus massives. Leur faible cadence d’attaque est compensée par leur puissance, en faisant des unités spécialisées dans la neutralisation des cibles lourdes.",
+    "en": "TODO: translation missing"
+  },
   "formats": [
     {
       "nom": "Troupe",

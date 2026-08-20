@@ -1,11 +1,17 @@
 {
-  "nom": "Cavalerie légère",
+  "nom": {
+    "fr": "Cavalerie légère",
+    "en": "TODO: translation missing"
+  },
   "type_unite": "Cavalerie",
   "mouvement": 18,
   "tir": null,
   "combat": 4,
   "defense": 2,
-  "description": "Rapides, légers, harcelant les flancs",
+  "description": {
+    "fr": "Rapides, légers, harcelant les flancs",
+    "en": "TODO: translation missing"
+  },
   "formats": [
     {
       "nom": "Troupe",

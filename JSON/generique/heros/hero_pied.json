@@ -1,11 +1,17 @@
 {
-  "nom": "Héro à pied",
+  "nom": {
+    "fr": "Héro à pied",
+    "en": "TODO: translation missing"
+  },
   "type_unite": "Infanterie",
   "mouvement": 10,
   "tir": null,
   "combat": 3,
   "defense": 4,
-  "description": "",
+  "description": {
+    "fr": "",
+    "en": "TODO: translation missing"
+  },
   "formats": [
     {
       "nom": "Unique",

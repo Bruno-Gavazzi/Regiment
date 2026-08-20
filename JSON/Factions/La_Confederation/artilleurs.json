@@ -1,11 +1,17 @@
 {
-  "nom": "Artilleurs",
+  "nom": {
+    "fr": "Artilleurs",
+    "en": "TODO: translation missing"
+  },
   "type_unite": "Machine de guerre",
   "mouvement": 10,
   "tir": 4,
   "combat": null,
   "defense": 2,
-  "description": "BOOM!",
+  "description": {
+    "fr": "BOOM!",
+    "en": "TODO: translation missing"
+  },
   "formats": [
     {
       "nom": "Large",

@@ -1,11 +1,17 @@
 {
-  "nom": "La Grande Foreuse",
+  "nom": {
+    "fr": "La Grande Foreuse",
+    "en": "TODO: translation missing"
+  },
   "type_unite": "Titan",
   "mouvement": 12,
   "tir": null,
   "combat": 4,
   "defense": 6,
-  "description": "BRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "description": {
+    "fr": "BRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+    "en": "TODO: translation missing"
+  },
   "formats": [
     {
       "nom": "Large",

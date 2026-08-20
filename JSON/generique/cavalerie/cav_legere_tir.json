@@ -1,11 +1,17 @@
 {
-  "nom": "Cavalerie légère de tir",
+  "nom": {
+    "fr": "Cavalerie légère de tir",
+    "en": "TODO: translation missing"
+  },
   "type_unite": "Cavalerie",
   "mouvement": 18,
   "tir": null,
   "combat": 4,
   "defense": 2,
-  "description": "Cavalerie légère, avec armes de tir !",
+  "description": {
+    "fr": "Cavalerie légère, avec armes de tir !",
+    "en": "TODO: translation missing"
+  },
   "formats": [
     {
       "nom": "Troupe",

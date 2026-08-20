@@ -1,11 +1,17 @@
 {
-  "nom": "Cavalerie Lourde",
+  "nom": {
+    "fr": "Cavalerie Lourde",
+    "en": "TODO: translation missing"
+  },
   "type_unite": "Cavalerie",
   "mouvement": 14,
   "tir": null,
   "combat": 3,
   "defense": 4,
-  "description": "Le chevalier lourd en armure lourde, avec un cheval en armure, même pas peur",
+  "description": {
+    "fr": "Le chevalier lourd en armure lourde, avec un cheval en armure, même pas peur",
+    "en": "TODO: translation missing"
+  },
   "formats": [
     {
       "nom": "Troupe",

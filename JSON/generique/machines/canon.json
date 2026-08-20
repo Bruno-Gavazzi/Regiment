@@ -1,11 +1,17 @@
 {
-  "nom": "Canon",
+  "nom": {
+    "fr": "Canon",
+    "en": "TODO: translation missing"
+  },
   "type_unite": "Machine de guerre",
   "mouvement": 8,
   "tir": 4,
   "combat": null,
   "defense": 1,
-  "description": "BOOM!",
+  "description": {
+    "fr": "BOOM!",
+    "en": "TODO: translation missing"
+  },
   "formats": [
     {
       "nom": "Large",

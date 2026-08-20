@@ -1,11 +1,17 @@
 {
-  "nom": "Berserkers",
+  "nom": {
+    "fr": "Berserkers",
+    "en": "TODO: translation missing"
+  },
   "type_unite": "Infanterie",
   "mouvement": 12,
   "tir": null,
   "combat": 4,
   "defense": 2,
-  "description": "Forces d’assaut/berserkers se jettant dans la mêlée, sacrifiant la défense pour l’attaque et l’impact",
+  "description": {
+    "fr": "Forces d’assaut/berserkers se jettant dans la mêlée, sacrifiant la défense pour l’attaque et l’impact",
+    "en": "TODO: translation missing"
+  },
   "formats": [
     {
       "nom": "Troupe",
