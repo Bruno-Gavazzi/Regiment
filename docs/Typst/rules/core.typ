@@ -92,8 +92,8 @@ Les collines ou plateaux ont une taille de 2, n'affectent pas le mouvement, et c
 *REGIMENT* utilise un système de tour complet alterné (I Go, You Go). Cette structure permet une gestion rigoureuse et équilibré du temps de chaque joueur, notamment en tournoi. Le joueur doit profiter du tour de l'adversaire pour anticiper ses propres actions de son prochain tour. Il n'y a aucune réaction possible pendant le tour adverse (pas de tir de contre-charge, pas de combat immédiat).
 
 Un tour de joueur se décompose strictement dans l'ordre suivant #footnote[Ce découpage oblige à annoncer toutes les intentions avant de résoudre le moindre dé, évitant le micromanagement tactique lié aux résultats immédiats.] :
-+ Phase de *Manœuvre* : Le joueur active ses unités une par une pour leur assigner un ordre de mouvement (_avancer_, _repli_, etc.), effectue le déplacement et désigne les cibles de ses attaques.
-+ Phase de *Résolution* : Le joueur résout tous les combats à distance et en mêlée annoncés, puis applique les tests de moral.
++ Phase d'*Action* : Le joueur active ses unités une par une pour leur assigner des *_actions_* de mouvement et/ou de combat.
++ Phase de *Résolution* : Le joueur résout tous les combats à distance et en mêlée annoncés, puis résout les tests de moral.
 
 
 

@@ -18,18 +18,21 @@ Que ce soit en _*Mêlée*_ ou au _*Tir*_, effectuez la résolution Toucher -> Bl
 
 === Au _Tir_
 Les modificateurs suivants s'appliquent aux jets de dé pour toucher, cumulativement si nécessaire :
-- -1 si la cible se trouve à plus de la portée efficace (tout en étant à _*Portée*_).
+- -1 si la cible ne se trouve pas au moins partiellement dans l'axe (zone délimitée par les prolongement des flancs vers l'avant) tout en étant dans l'*_arc avant_*.
+- -1 si la cible se trouve à plus de la portée efficace, tout en étant à _*Portée*_.
 - -1 si l'unité a effectué un repli.
 - -1 si la cible est à couvert.
 
 Une unité est considérée à couvert :
-+ Si depuis le point de référence de votre unité la moitié ou plus de la face visée de votre cible est obstruée par une pièce de terrain ou une autre unité (amie ou ennemie).
++ Si depuis le *_point de référence_* de votre unité la moitié ou plus de la face visée de votre cible est obstruée par une pièce de terrain ou une autre unité (amie ou ennemie).
 + Ou si le socle d'unité de votre cible se trouve à majorité dans un terrain difficile de taille supérieure ou égale à la taille de l'unité - 1 (par exemple une unité taille 3 est à couvert dans un terrain difficile de taille 2 ou plus).
 
 === En _Mêlée_
 Les attaques de flanc et d'arrière sont dévastatrices dans *REGIMENT* et donnent les bonus suivants :
 - *Flancs* : Modificateur de +1 pour toucher, chaque blessure infligée pendant la résolution compte double (comme 2 blessures).
 - *Arrière* : Modificateur de +1 pour toucher, chaque blessure infligée pendant la résolution compte triple (comme 3 blessures).
+
+Néanmoins, si la largeur en contact couvre *strictement moins de la moitié* de la face contactée de la cible (par exemple en présence d'une autre unité ou de décors obstruants), l'unité attaquante subit un malis de -1 pour toucher.
 
 == La Résolution du _Moral_
 

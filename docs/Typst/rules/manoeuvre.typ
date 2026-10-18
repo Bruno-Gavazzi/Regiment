@@ -1,35 +1,71 @@
-= Phase de Manœuvre
+= Phase d'Action
 
-La guerre se gagne par le positionnement. Dans *REGIMENT*, la manœuvre est régie par des Ordres que vous donnez à vos unités. Chaque ordre offre un compromis entre distance, flexibilité (pivots) et capacité à combattre ensuite.
+La guerre se gagne par le positionnement. Dans *REGIMENT*, chaque unité dispose de *_2 Actions_* pour construire son tour. Combinez déplacements, reformation, combats à distance et au corps à corps pour imposer votre rythme à l'adversaire.
 
-== Bases des Manœuvres
+== Socle et Interpénétration
 
-- *Valeur de Mouvement* : Chaque unité possède une caractéristique de _*Mouvement*_ (M) exprimée en pouces (').
 - *Le socle* : Les unités se déplacent en gardant leur socle rectangulaire, les mouvements se mesurent depuis la position initiale vers la finale (avant vers avant ou arrière vers arrière, on n'additionne pas la taille du socle au mouvement).
-- *Pivots* : Un pivot est une rotation de maximum 90° de l'unité sur son *_point de référence_*. Un pivot peut toujours être réalisé si la position finale du pivot est libre (c'est-à-dire qu'on peut pivoter à travers un ennemi ou un décor sans problème, les soldats savent se réorganiser autour de leur leader sans rester absolument rectangulaires).
-- *Ordres* : Lors de la phase, choisissez un ordre pour chaque unité, vous ne pouvez pas combiner les ordres.
-- *Interpénétration* : Tant que la position finale est libre, vos unités peuvent toujours se traverser *SAUF* dans le cas d'une unité _*choquée*_ (voir phase de résolution) qui devient infranchissable. Les unités ennemies quant à elles ne peuvent jamais être traversées (sauf le cas particulier du pivot cité ci-dessus).
+- *Interpénétration* : Tant que la position finale est libre, vos unités peuvent toujours se traverser *SAUF* dans le cas d'une unité _*choquée*_ (voir phase de résolution) qui devient infranchissable.
 
-== Les Ordres
+== Listes des Actions
 
-- *Tenir* : L'unité ne bouge pas, elle tient sa position.
-- *Avance* : L'unité se déplace vers l'avant jusqu'à M pouces avec maximum 1 pivot, obligatoirement effectué en tout début de mouvement. L'unité ne peut pas tirer.
-- *Manoeuvre* : L'unité se déplace vers l'avant jusqu'à M/2 pouces et peut effectuer jusqu'à 2 pivots à n'importe quel moment durant son mouvement.
-- *Pas de côté* : L'unité se déplace vers la droite ou la gauche jusqu'à M/2 pouces.
-- *Repli* : L'unité se déplace vers l'arrière jusqu'à M/2 pouces. L'unité subit également un malus de -1 pour toucher au Tir pendant ce tour.
-- *Rotation* : L'unité qui ne se déplace pas peut effectuer une rotation sur son point de leader jusqu'à 360°.
+=== Actions de Mouvement
+- *Avance* : l'unité se déplace tout droit vers l'avant jusqu'à M pouces
+- *Manoeuvre* : l'unité peut réaliser une roue sur l'un de ses coins avant, jusqu'à un maximum de 90 degrés.
+- *Pas de côté* : l'unité se déplace vers la droite ou la gauche jusqu'à M/2 pouces.
+- *Repli* : l'unité se déplace vers l'arrière jusqu'à M/2 pouces. L'unité subit également un malus de -1 pour toucher au Tir pendant ce tour.
+- *Charge* : l'unité se jette sur une unité ennemie pour l'engager (procédure complète dans la section *La Charge*). Ne peut être combinée qu'avec l'action de Combat *Mêlée*.
+=== Actions de Combat
+- *Tir* : L'unité effectue une attaque à distance contre une unité cible valide
+- *Mêlée* : L'unité effectue une attaque au contact contre une unité cible valide
+== Désignation des Cibles
+À la fin de la *Phase d'Action*, chaque unité ayant effectué au moins une action de *Combat* (Tir ou Mêlée) doit désigner une cible valide. Une cible est validée selon les critères suivants
 
-== L'Engagement
+=== Cibles valides au Tir
+Une unité ennemie est une cible valide au *Tir* si toutes les conditions suivantes sont remplies :
+1. *Arc de Tir* : le socle de la cible se trouve, même partiellement, dans l'*_arc avant_* de l'unité attaquante.
+2. *Ligne de vue* : on peut tracer une ligne continue entre le *_point de référence_* (milieu de la face avant) de l'unité attaquante et n'importe quel point du socle de la cible sans qu'elle ne soit coupée par un élément de taille égale ou supérieure à l'unité attaquante ou à la cible.
+3. *Portée* : la distance la plus courte entre le *_point de référence_* (milieu de la face avant) de l'unité attaquante et n'importe quel point du socle de la cible est inférieure ou égale à la *_portée maximale_* de l'unité attaquante, qui correspond en pouces à 2x la portée inscrite sur son profil (qui correspond à une portée efficace)
 
-Une fois les mouvements effectués, vos unités engagent automatiquement les unités ennemies dont au moins une partie du socle est située perpendiculairement à 1" ou moins de la face avant de votre unité. On parle de _*zone d'engagement*_. Les unités ennemies sont alors dites _*engagées*_ sur une de leurs faces. La face engagée est toujours celle où se situe le point de référence de l'unité qui _*engage*_.
+=== Cibles valides en Mêlée
+Une unité ennemie est une cible valide en *Mêlée* si elle est *engagée* par l'unité attaquante à la fin de son mouvement.
 
-Il est toujours possible de quitter la _*zone d'engagement*_ d'un adversaire avec un ordre, mais pour cela vous devez subir une attaque d'opportunité *SAUF* si vous finissez votre mouvement à nouveau dans la même zone d'engagement. L'attaque d'opportunité se traduit par la résolution d'un test de moral avec désavantage contre votre unité, comme décrit dans plus tard dans la section *Résolution du Moral*.
+== Engagement et désengagement
+=== Engagement
+Deux unités sont _*au contact*_ si un point quelconque de leurs socles se touche. Deux unités ennemies au contact sont _*engagées*_. L'engagement est réciproque : si une unité est engagée avec une unité ennemie, celle-ci est engagée avec elle.
 
-#figure(
-  image("../../assets/engagement.png", width: 80%),
-  caption: [Représentation de la zone d'engagement, à droite l'unité bleue engage l'unité rouge (qui elle n'engage pas l'unité bleue)]
-)
+Seule une action de *Charge* (voir *La Charge*) peut créer un engagement. Aucun autre mouvement ne peut se terminer au contact d'un socle ennemi : une telle position finale est invalide, l'unité doit choisir une autre action.
 
-== Désignation des cibles
+=== Désengagement
+On appelle _*désengagement*_ toute action de mouvement d'une unité engagée qui met fin à son contact avec une unité ennemie. Une unité qui se désengage subit une _*attaque d'opportunité*_ de la part de chaque unité dont elle quitte le contact : un test de *Moral* avec *désavantage* contre elle, comme décrit plus loin dans la section *Résolution du Moral*.
 
-Une fois les ordres donnés et les mouvements de manœuvre effectués, vous devez désigner pour chacune de vos unités sa cible pour la phase de résolution, que ce soit au tir sur des unités à portée de tir (suite à _*Avance*_, _*Pas de côté*_, _*Repli*_, ou _*Rotation*_) ou en mêlée contre toute unité _*engagée*_.
+
+== La Charge
+La *Charge* est une action de mouvement déclarée contre une unité ennemie, appelée la *cible*. Elle se résout strictement dans l'ordre suivant :
+
+1. *Déclaration* : la cible est au moins partiellement dans l'*arc avant* du chargeur. Le joueur annonce sa cible.
+2. *Validité* : la distance la plus courte entre les deux socles est inférieure ou égale à 2 x M pouces, et il est possible d'effectuer un trajet sans traverser aucun socle ennemi ou terrain infranchissable à l'aide d'une manoeuvre initiale (roue jusqu'à 90 degrés) puis d'une ligne droite.
+3. *Exécution* : le chargeur effectue sa roue annoncée, puis se déplace en ligne droite jusqu'au contact de la cible. Aucune mesure n'est effectuée pendant l'exécution.
+4. *Face attaquée* : au contact, abaissez la perpendiculaire depuis le *point de référence* du chargeur jusqu'au socle de la cible. La face du socle de la cible touchée par cette perpendiculaire est la *face attaquée*. Si la perpendiculaire tombe sur un coin du socle de la cible, la face avant est retenue.
+5. *Fermeture de porte* : le chargeur s'aligne pour maximiser la longueur de contact avec la face attaquée, sans déplacer la cible. La face attaquée est ensuite *verrouillée*.
+
+Un chargeur peut effectuer une *Charge* alors qu'il est engagé au début de son activation ; quitter le contact existant est alors un *désengagement* et déclenche les attaques d'opportunité associées.
+
+=== Multi-charge
+
+Plusieurs unités peuvent charger la même cible, sur la même face attaquée ou sur des faces différentes.
+
+- *Indépendance* : chaque charge est déclarée, validée et exécutée indépendamment des autres chargeurs. Les chargeurs s'ignorent : leurs positions de départ, leurs trajets et leurs positions d'arrivée ne se bloquent pas entre eux.
+- *Alignement simultané* : à la fin de toutes les exécutions, les chargeurs d'une même *face attaquée* sont alignés simultanément côte à côte sur cette face, dans la disposition choisie par le joueur actif, sans recouvrement et sans déplacer la cible.
+- *Encombrement* : si la largeur cumulée des chargeurs dépasse celle de la face attaquée, certaines unités n'obtiennent qu'un contact couvrant strictement moins de la moitié de la face contactée et subissent le malus de -1 pour toucher décrit dans *Modificateurs, en Mêlée*. Aucune charge n'est invalidée pour cause de place insuffisante.
+
+Dans toutes les dispositions, la cible ne bouge jamais et le joueur actif est l'unique décideur de la disposition finale.
+
+
+
+
+
+
+Pour chaque paire d'unités engagées, la _*face attaquée*_ est une face du socle de l'unité défenseur. Elle est déterminée au moment du contact de la charge (voir *La Charge*, étape 4), puis _*verrouillée*_ : elle ne change plus tant que l'engagement dure, et ne peut être modifiée que par un désengagement complet suivi d'une nouvelle *Charge*. La face attaquée détermine les bonus et malus de mêlée (voir *Modificateurs, en Mêlée*).
+
+ Aucune attaque d'opportunité n'est subie si l'unité termine son mouvement au contact de la même unité ennemie.
