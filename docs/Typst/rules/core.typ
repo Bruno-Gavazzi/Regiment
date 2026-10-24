@@ -67,7 +67,7 @@ Ces unités doivent être adjointes à d'autres unités non *_Individuel_*. Une 
 
 - *Placement* : Le socle de l'_*Individuel*_ doit être collé à l'unité rejointe et ne compte que comme un témoin de présence, sans affecter les lignes de vue ou les déplacements.
 - *Effets* : Un _*Individuel*_ transmet ses capacités (comme _*Inspiration*_) à l'unité à laquelle il est adjoint jusqu'à ce qu'il la quitte. Il en est de même avec sa valeur de *_Mouvement_* si et seulement si cette dernière est inférieure à celle de l'unité rejointe.
-- *Transfert* : Si l'unité à laquelle un *_Individuel_* est attaché n'a pas effectué de mouvement ce tour-ci (l'ordre de Rotation est autorisé) et qu'elle n'est pas engagée, l'*_Individuel_* peut rejoindre une autre unité alliée non engagée à moins de sa propre valeur de mouvement (mesurez la distance la plus courte entre les socle). L'unité rejointe ne peut alors plus effectuer de mouvement (hormis éventuelle rotation). Un *_Individuel_* ne peut effectuer qu'un seul transfert par tour.
+- *Transfert* : Si l'unité à laquelle un *_Individuel_* est attaché n'a pas effectué de mouvement ce tour-ci (l'ordre de Manoeuvre est autorisé) et qu'elle n'est pas engagée, l'*_Individuel_* peut rejoindre une autre unité alliée non engagée à moins de sa propre valeur de mouvement (mesurez la distance la plus courte entre les socle). L'unité rejointe ne peut alors plus effectuer de mouvement (hormis éventuelle manoeuvre). Un *_Individuel_* ne peut effectuer qu'un seul transfert par tour.
 - *Destruction* : Si l'unité rejointe est détruite, l'*_Individuel_* est immédiatement retiré de la table avec elle.
 
 == Les Terrains
@@ -79,7 +79,7 @@ Forêts (Taille 6), ruines/cultures (Taille 1) ou marais/champs labourés (Taill
 - *Mouvement* : Toute unité dont le socle touche ou traverse un terrain difficile voit sa valeur de mouvement réduite à une valeur fixe de 8.
 - *Lignes de vue* : Une unité dont le point de référence est dans un terrain difficile peut ignorer ce terrain pour tracer une ligne de vue (elle voit au-travers), mais pas pour la détermination du couvert.
 - *Couvert* : Ils confèrent un couvert à toutes les unités ayant une taille inférieure ou égale à la taille du couvert +1, à condition que la majorité de leur socle s'y trouve.
-- *Combat* : Toute unité qui finit son mouvement au contact d'un terrain difficile perd toute capacité d'_Impact_ (voir section *Capacités*).
+- *Combat* : Toute unité effectuant une action de *Combat* en ayant au moins une partie de son socle dans un terrain difficile perd toute capacité d'_Impact_ (voir section *Capacités*).
 
 === Infranchissables
 Gros rochers, statues, bâtiments. Ces éléments bloquent totalement le passage et les lignes de vue.
@@ -106,4 +106,4 @@ Une unité peut en voir une autre si elle remplit deux conditions :
 + On peut tracer une ligne continue entre le *_point de référence_* de votre unité et n'importe quel point du socle de la cible, sans qu'elle ne soit coupée par un élément de taille égale ou supérieure à votre unité et à la cible.
 
 == Portée
-Mesurez la distance la plus courte entre les deux socles. Les attaques à distance ont une portée exprimée en une valeur *X* qui correspond à la portée efficace à laquelle l'unité peut tirer sans malus. L'unité peut également tirer à portée 2X avec un malus de 1 et 3X avec un malus de 2. Par exemple une unité avec une portée 12 et un Tir à 4+ peut tirer à 12" sur 4+, 24" sur 5+ et 36" sur 6+. Si la capacité de Tir avec malus dépasse 6+ c'est un échec automatique.
+Mesurez la distance la plus courte entre les deux socles. Les attaques à distance ont une portée exprimée en une valeur *X* qui correspond à la portée efficace à laquelle l'unité peut tirer sans malus. L'unité peut également tirer à portée 2X avec un malus de 1. Par exemple une unité avec une portée 12 et un Tir à 4+ peut tirer à jusqu'à 12" sur 4+, et entre 12" et 24" sur 5+. Si la capacité de Tir avec malus dépasse 6+ c'est un échec automatique.

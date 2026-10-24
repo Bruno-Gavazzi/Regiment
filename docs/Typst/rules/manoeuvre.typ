@@ -10,12 +10,15 @@ La guerre se gagne par le positionnement. Dans *REGIMENT*, chaque unité dispose
 == Listes des Actions
 
 === Actions de Mouvement
+Toutes les actions de mouvement peuvent être utilisées plusieurs fois par une même unité durant son tour.
 - *Avance* : l'unité se déplace tout droit vers l'avant jusqu'à M pouces
 - *Manoeuvre* : l'unité peut réaliser une roue sur l'un de ses coins avant, jusqu'à un maximum de 90 degrés.
 - *Pas de côté* : l'unité se déplace vers la droite ou la gauche jusqu'à M/2 pouces.
 - *Repli* : l'unité se déplace vers l'arrière jusqu'à M/2 pouces. L'unité subit également un malus de -1 pour toucher au Tir pendant ce tour.
+=== Action de Charge
 - *Charge* : l'unité se jette sur une unité ennemie pour l'engager (procédure complète dans la section *La Charge*). Ne peut être combinée qu'avec l'action de Combat *Mêlée*.
 === Actions de Combat
+Toutes les actions de *Combat* ne peuvent être utilisées que comme deuxième (ou unique) action de l'unité pendant le tour.
 - *Tir* : L'unité effectue une attaque à distance contre une unité cible valide
 - *Mêlée* : L'unité effectue une attaque au contact contre une unité cible valide
 == Désignation des Cibles
@@ -24,7 +27,7 @@ La guerre se gagne par le positionnement. Dans *REGIMENT*, chaque unité dispose
 === Cibles valides au Tir
 Une unité ennemie est une cible valide au *Tir* si toutes les conditions suivantes sont remplies :
 1. *Arc de Tir* : le socle de la cible se trouve, même partiellement, dans l'*_arc avant_* de l'unité attaquante.
-2. *Ligne de vue* : on peut tracer une ligne continue entre le *_point de référence_* (milieu de la face avant) de l'unité attaquante et n'importe quel point du socle de la cible sans qu'elle ne soit coupée par un élément de taille égale ou supérieure à l'unité attaquante ou à la cible.
+2. *Ligne de vue* : on peut tracer une ligne continue entre le *_point de référence_* (milieu de la face avant) de l'unité attaquante et n'importe quel point du socle de la cible sans qu'elle ne soit coupée par un élément de taille égale ou supérieure à l'unité attaquante et à la cible.
 3. *Portée* : la distance la plus courte entre le *_point de référence_* (milieu de la face avant) de l'unité attaquante et n'importe quel point du socle de la cible est inférieure ou égale à la *_portée maximale_* de l'unité attaquante, qui correspond en pouces à 2x la portée inscrite sur son profil (qui correspond à une portée efficace)
 
 === Cibles valides en Mêlée

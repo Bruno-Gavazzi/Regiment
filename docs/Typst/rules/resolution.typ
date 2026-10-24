@@ -1,6 +1,6 @@
 = Phase de Résolution
 
-La phase de Résolution représente les échanges de projectiles et le choc des lignes. Pour chacune de vos unités avec une cible déclarée en fin de phase de manœuvre, effectuez la résolution des _*Combats*_ (Tir ou Mêlée). Une fois tous les _*Combats*_ résolus, effectuez la résolution du _*Moral*_.
+La *phase de Résolution* représente les échanges de projectiles et le choc des lignes. Pour chacune de vos unités avec une cible déclarée en fin de *phase d'action*, effectuez la résolution des _*Combats*_ (Tir ou Mêlée). Une fois tous les _*Combats*_ résolus, effectuez la résolution du _*Moral*_.
 
 == La Résolution des _Attaques_
 

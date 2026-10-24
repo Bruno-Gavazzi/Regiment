@@ -37,7 +37,7 @@
     }
   )
 
-  set text(font: "roboto", size: 11pt, weight: "regular", lang: "fr", fill: regimentdark)
+  set text(font: "Liberation Sans", size: 11pt, weight: "regular", lang: "fr", fill: regimentdark)
   set par(justify: true, leading: 0.5em, spacing: 0.9em)
 
   show terms: set block(inset: (left: 1.5em))
@@ -86,7 +86,7 @@
   "Portée" : (opts) => {
     let v = opts.at("val")
     let v_num = if type(v) == str { int(v) } else { v }
-    [Portée efficace de #v_num pouces. L'unité peut tirer jusqu'à double portée (#(v_num * 2)") avec un malus de -1 pour toucher, et jusqu'à triple portée (#(v_num * 3)") avec un malus de -2 pour toucher. Si le jet requis dépasse 6+, le tir devient impossible.]
+    [Portée efficace de #v_num pouces. L'unité peut tirer jusqu'à double portée (#(v_num * 2)") avec un malus de -1 pour toucher. Si le jet requis dépasse 6+, le tir devient impossible.]
   },
 
   "Dévastateur": (opts) => [
@@ -97,14 +97,14 @@
     Réduit le seuil de Défense de la cible de #opts.at("val") jusqu'à un minimum de 1#if opts.at("type", default: none) != none [ lors des attaques de #opts.at("type")].
   ],
 
-  "Impact": (opts) => [En mêlée, réduit le seuil de Défense de la cible de #opts.at("val") jusqu'à un minimum de 1. Cette règle est annulée si l'unité est dans un terrain difficile ou a débuté son tour engagée.],
+  "Impact": (opts) => [En mêlée, réduisez la valeur de *Défense* de la cible de #opts.at("val") jusqu'à un minimum de 1. Cette règle est annulée si l'unité a une partie de son socle dans un terrain difficile ou a débuté son tour engagée.],
 
   "Inspiration": (opts) => [
     #let cible = opts.at("cible", default: none)
     #if cible == none [
-      Chaque test de moral contre cette unité doit être effectué avec avantage (retenez le dé le plus bas à la place du dé médian).
+      Chaque test de moral de cette unité doit être effectué avec avantage (retenez le dé le plus bas à la place du dé médian).
     ] else [
-      Chaque test de moral contre cette unité et celles de son camps à #opts.at("val")\" et moins doit être effectué avec avantage (retenez le dé le plus bas à la place du dé médian).
+      Chaque test de moral de cette unité et celles de son camps à #opts.at("val")\" et moins doit être effectué avec avantage (retenez le dé le plus bas à la place du dé médian).
     ]
   ],
 )
