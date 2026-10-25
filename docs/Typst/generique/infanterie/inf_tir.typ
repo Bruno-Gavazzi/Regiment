@@ -4,9 +4,9 @@
 #profil_unite(
   nom: "Infanterie de Tir",
   "Infanterie",
-  m: "10", t: "4", c: "5", d: "2",
-  trp-att: "12", trp-mrl: "6", trp-pts: "100",
-  reg-att: "20", reg-mrl: "10", reg-pts: "130",
+  m: "5", t: "4", c: "5", d: "2",
+  trp-att: "12", trp-mrl: "6", trp-pts: "115",
+  reg-att: "20", reg-mrl: "10", reg-pts: "145",
   capacites: (
     ("Portée", (val: 12)),
   ),

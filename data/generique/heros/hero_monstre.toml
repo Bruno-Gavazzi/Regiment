@@ -1,7 +1,7 @@
 [unite]
 nom = "Héro monstre"
 type_unite = "Infanterie Monstrueuse"
-mouvement = "12"
+mouvement = "6"
 tir = ""
 combat = "3"
 defense = "5"

@@ -4,7 +4,7 @@
     "en": "TODO: translation missing"
   },
   "type_unite": "Infanterie Monstrueuse",
-  "mouvement": 12,
+  "mouvement": 6,
   "tir": null,
   "combat": 4,
   "defense": 2,
@@ -23,7 +23,7 @@
       "nom": "Régiment",
       "attaques": 14,
       "moral": 10,
-      "points": 95
+      "points": 90
     }
   ],
   "capacites": [
@@ -38,8 +38,8 @@
       "nom": "Armures lourdes",
       "modificateur_texte": "+1 défense",
       "couts_par_format": [
-        15,
-        20
+        5,
+        15
       ],
       "formats": [
         "Troupe",

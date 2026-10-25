@@ -4,9 +4,9 @@
 #profil_unite(
   nom: "Cavalerie Lourde",
   "Cavalerie",
-  m: "14", t: "", c: "3", d: "4",
-  trp-att: "9", trp-mrl: "6", trp-pts: "120",
-  reg-att: "16", reg-mrl: "10", reg-pts: "175",
+  m: "7", t: "", c: "3", d: "4",
+  trp-att: "9", trp-mrl: "6", trp-pts: "115",
+  reg-att: "16", reg-mrl: "10", reg-pts: "160",
   capacites: (
     ("Impact", (val: 2)),
   ),

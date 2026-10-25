@@ -4,7 +4,7 @@
 #profil_unite(
   nom: "Lanciers",
   "Infanterie",
-  m: "10", t: "", c: "4", d: "2",
+  m: "5", t: "", c: "4", d: "2",
   trp-att: "12", trp-mrl: "6", trp-pts: "65",
   reg-att: "20", reg-mrl: "10", reg-pts: "90",
   capacites: (

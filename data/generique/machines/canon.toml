@@ -1,7 +1,7 @@
 [unite]
 nom = "Canon"
 type_unite = "Machine de guerre"
-mouvement = "8"
+mouvement = "4"
 tir = "4"
 combat = ""
 defense = "1"

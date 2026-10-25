@@ -5,8 +5,8 @@
   nom: "Brise-lignes montés",
   "Cavalerie",
   m: "16", t: "", c: "3", d: "2",
-  trp-att: "9", trp-mrl: "6", trp-pts: "160",
-  reg-att: "16", reg-mrl: "10", reg-pts: "200",
+  trp-att: "9", trp-mrl: "6", trp-pts: "185",
+  reg-att: "16", reg-mrl: "10", reg-pts: "235",
   capacites: (
     "Coup précis",
     "Dévastateur",

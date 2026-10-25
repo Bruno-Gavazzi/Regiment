@@ -1,7 +1,7 @@
 [unite]
 nom = "Héro monté sur monstre"
 type_unite = "Cavalerie Monstrueuse"
-mouvement = "16"
+mouvement = "8"
 tir = ""
 combat = "3"
 defense = "5"

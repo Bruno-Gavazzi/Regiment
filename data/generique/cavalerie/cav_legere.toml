@@ -1,7 +1,7 @@
 [unite]
 nom = "Cavalerie légère"
 type_unite = "Cavalerie"
-mouvement = "18"
+mouvement = "9"
 tir = ""
 combat = "4"
 defense = "2"

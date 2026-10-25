@@ -4,7 +4,7 @@
     "en": "TODO: translation missing"
   },
   "type_unite": "Individuel",
-  "mouvement": 10,
+  "mouvement": 5,
   "tir": null,
   "combat": null,
   "defense": null,
@@ -32,7 +32,7 @@
       "nom": "Monter sur destrier",
       "modificateur_texte": "Mouvement 16\"",
       "couts_par_format": [
-        25
+        50
       ],
       "formats": [
         "Individuel"

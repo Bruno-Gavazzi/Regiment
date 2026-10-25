@@ -4,7 +4,7 @@
 #profil_unite(
   nom: "Héro à pied",
   "Infanterie",
-  m: "10", t: "", c: "3", d: "4",
+  m: "5", t: "", c: "3", d: "4",
   unq-att: "5", unq-mrl: "7", unq-pts: "125",
   capacites: (
     "Coup Précis",

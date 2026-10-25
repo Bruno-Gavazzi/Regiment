@@ -1,7 +1,7 @@
 [unite]
 nom = "Infanterie à arme à deux mains"
 type_unite = "Infanterie"
-mouvement = "10"
+mouvement = "5"
 tir = ""
 combat = "4"
 defense = "2"

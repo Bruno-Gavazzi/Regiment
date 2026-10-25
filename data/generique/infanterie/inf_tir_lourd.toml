@@ -1,7 +1,7 @@
 [unite]
 nom = "Infanterie de Tir Lourd"
 type_unite = "Infanterie"
-mouvement = "10"
+mouvement = "5"
 tir = "4"
 combat = "5"
 defense = "2"

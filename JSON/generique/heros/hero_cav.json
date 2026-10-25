@@ -4,7 +4,7 @@
     "en": "TODO: translation missing"
   },
   "type_unite": "Cavalerie",
-  "mouvement": 16,
+  "mouvement": 8,
   "tir": null,
   "combat": 3,
   "defense": 4,
@@ -17,7 +17,7 @@
       "nom": "Unique",
       "attaques": 5,
       "moral": 7,
-      "points": 165
+      "points": 145
     }
   ],
   "capacites": [

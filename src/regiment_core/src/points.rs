@@ -15,7 +15,7 @@ pub fn calcul_points(
     // ==========================================
     // 1. FACTEUR DE MOUVEMENT (f_m)
     // ==========================================
-    let mut modificateur_mouvement = (mouvement as i32 - 10) as f64 * 0.05;
+    let mut modificateur_mouvement = (mouvement as i32 - 5) as f64 * 0.05;
 
     if liste_caps.iter().any(|(nom, _, _)| *nom == "Infiltration") {
         modificateur_mouvement += 0.1;
@@ -174,9 +174,9 @@ pub fn calcul_points(
         let portee_efficace_tir = if a_rechargement {
             p
         } else {
-            p + (mouvement as f64 / 2.0)
+            p + (mouvement as f64)
         };
-        let portee_reference_melee = mouvement as f64 + 1.0;
+        let portee_reference_melee = mouvement as f64;
         let ecart_portee = (portee_efficace_tir - portee_reference_melee).max(0.0);
         multiplicateur_portee_tir = 1.0 + (ecart_portee * 0.05);
     }

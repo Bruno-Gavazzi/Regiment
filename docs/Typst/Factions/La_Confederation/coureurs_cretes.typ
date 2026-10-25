@@ -5,8 +5,8 @@
   nom: "Coureurs des crêtes",
   "Cavalerie",
   m: "18", t: "", c: "4", d: "2",
-  trp-att: "9", trp-mrl: "6", trp-pts: "125",
-  reg-att: "16", reg-mrl: "10", reg-pts: "160",
+  trp-att: "9", trp-mrl: "6", trp-pts: "145",
+  reg-att: "16", reg-mrl: "10", reg-pts: "190",
   capacites: (
     ("Impact", (val: 2)),
     "Infiltration",

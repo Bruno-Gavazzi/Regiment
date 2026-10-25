@@ -5,8 +5,8 @@
   nom: "Foreuses mécanisées",
   "Infanterie Monstrueuse",
   m: "12", t: "", c: "4", d: "5",
-  trp-att: "8", trp-mrl: "6", trp-pts: "145",
-  reg-att: "14", reg-mrl: "10", reg-pts: "195",
+  trp-att: "8", trp-mrl: "6", trp-pts: "180",
+  reg-att: "14", reg-mrl: "10", reg-pts: "240",
   capacites: (
     ("Puissant", (val: 2)),
     "Inspiration",

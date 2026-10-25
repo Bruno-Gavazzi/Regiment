@@ -4,7 +4,7 @@
     "en": "TODO: translation missing"
   },
   "type_unite": "Titan",
-  "mouvement": 12,
+  "mouvement": 6,
   "tir": null,
   "combat": 4,
   "defense": 4,
@@ -17,7 +17,7 @@
       "nom": "Large",
       "attaques": 6,
       "moral": 13,
-      "points": 185
+      "points": 175
     }
   ],
   "capacites": [

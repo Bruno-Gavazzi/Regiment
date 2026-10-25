@@ -5,8 +5,8 @@
   nom: "Brigades d'autodéfense",
   "Infanterie",
   m: "10", t: "", c: "4", d: "3",
-  trp-att: "10", trp-mrl: "6", trp-pts: "85",
-  reg-att: "20", reg-mrl: "10", reg-pts: "125",
+  trp-att: "10", trp-mrl: "6", trp-pts: "115",
+  reg-att: "20", reg-mrl: "10", reg-pts: "155",
   capacites: (
     "Inspiration",
     "Phalange",

@@ -17,13 +17,13 @@
       "nom": "Troupe",
       "attaques": 10,
       "moral": 6,
-      "points": 85
+      "points": 115
     },
     {
       "nom": "Régiment",
       "attaques": 20,
       "moral": 10,
-      "points": 125
+      "points": 155
     }
   ],
   "capacites": [

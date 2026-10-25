@@ -5,7 +5,7 @@
   nom: "Artilleurs",
   "Machine de guerre",
   m: "10", t: "4", c: "", d: "2",
-  lrg-att: "10", lrg-mrl: "5", lrg-pts: "170",
+  lrg-att: "10", lrg-mrl: "5", lrg-pts: "255",
   capacites: (
     "Dévastateur",
     "Inspiration",

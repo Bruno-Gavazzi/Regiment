@@ -1,7 +1,7 @@
 [unite]
 nom = "Capitaine"
 type_unite = "Individuel"
-mouvement = "10"
+mouvement = "5"
 tir = ""
 combat = ""
 defense = ""

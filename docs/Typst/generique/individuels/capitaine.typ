@@ -4,13 +4,13 @@
 #profil_unite(
   nom: "Capitaine",
   "Individuel",
-  m: "10", t: "", c: "", d: "",
+  m: "5", t: "", c: "", d: "",
   ind-pts: "60",
   capacites: (
     ("Inspiration", (val: 6)),
   ),
   options: [
-    - Monter sur destrier (Mouvement 16") pour +20 pts (Individuel)
+    - Monter sur destrier (Mouvement 16") pour +35 pts (Individuel)
   ],
   description: ""
 )

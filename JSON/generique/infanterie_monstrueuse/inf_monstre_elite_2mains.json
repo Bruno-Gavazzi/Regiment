@@ -4,7 +4,7 @@
     "en": "TODO: translation missing"
   },
   "type_unite": "Infanterie Monstrueuse",
-  "mouvement": 12,
+  "mouvement": 6,
   "tir": null,
   "combat": 3,
   "defense": 4,
@@ -17,13 +17,13 @@
       "nom": "Troupe",
       "attaques": 8,
       "moral": 6,
-      "points": 140
+      "points": 135
     },
     {
       "nom": "Régiment",
       "attaques": 14,
       "moral": 10,
-      "points": 200
+      "points": 190
     }
   ],
   "capacites": [

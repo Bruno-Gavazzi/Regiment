@@ -4,7 +4,7 @@
     "en": "TODO: translation missing"
   },
   "type_unite": "Infanterie",
-  "mouvement": 10,
+  "mouvement": 5,
   "tir": null,
   "combat": 3,
   "defense": 3,

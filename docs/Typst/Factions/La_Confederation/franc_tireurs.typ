@@ -5,8 +5,8 @@
   nom: "Franc-Tireurs",
   "Infanterie",
   m: "12", t: "4", c: "4", d: "2",
-  trp-att: "10", trp-mrl: "6", trp-pts: "140",
-  reg-att: "20", reg-mrl: "10", reg-pts: "195",
+  trp-att: "10", trp-mrl: "6", trp-pts: "185",
+  reg-att: "20", reg-mrl: "10", reg-pts: "260",
   capacites: (
     "Infiltration",
     "Inspiration",

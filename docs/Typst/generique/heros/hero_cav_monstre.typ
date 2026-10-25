@@ -4,8 +4,8 @@
 #profil_unite(
   nom: "Héro monté sur monstre",
   "Cavalerie Monstrueuse",
-  m: "16", t: "", c: "3", d: "5",
-  unq-att: "5", unq-mrl: "7", unq-pts: "195",
+  m: "8", t: "", c: "3", d: "5",
+  unq-att: "5", unq-mrl: "7", unq-pts: "175",
   capacites: (
     "Coup Précis",
     ("Impact", (val: 2)),

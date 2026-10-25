@@ -4,7 +4,7 @@
 #profil_unite(
   nom: "Infanterie de ligne",
   "Infanterie",
-  m: "10", t: "", c: "4", d: "3",
+  m: "5", t: "", c: "4", d: "3",
   trp-att: "10", trp-mrl: "6", trp-pts: "65",
   reg-att: "20", reg-mrl: "10", reg-pts: "100",
   capacites: (

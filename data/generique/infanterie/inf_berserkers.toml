@@ -1,7 +1,7 @@
 [unite]
 nom = "Berserkers"
 type_unite = "Infanterie"
-mouvement = "12"
+mouvement = "6"
 tir = ""
 combat = "4"
 defense = "2"

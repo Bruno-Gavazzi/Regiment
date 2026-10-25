@@ -2,7 +2,7 @@
 nom = "Infanterie de ligne"
 nom_en = "Line infantry"
 type_unite = "Infanterie"
-mouvement = "10"
+mouvement = "5"
 tir = ""
 combat = "4"
 defense = "3"

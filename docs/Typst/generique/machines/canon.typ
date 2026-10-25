@@ -4,8 +4,8 @@
 #profil_unite(
   nom: "Canon",
   "Machine de guerre",
-  m: "8", t: "4", c: "", d: "1",
-  lrg-att: "5", lrg-mrl: "5", lrg-pts: "105",
+  m: "4", t: "4", c: "", d: "1",
+  lrg-att: "5", lrg-mrl: "5", lrg-pts: "125",
   capacites: (
     ("Puissant", (val: 3)),
     "Dévastateur",

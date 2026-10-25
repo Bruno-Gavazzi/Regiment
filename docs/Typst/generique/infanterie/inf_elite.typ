@@ -4,7 +4,7 @@
 #profil_unite(
   nom: "Infanterie d'élite",
   "Infanterie",
-  m: "10", t: "", c: "3", d: "4",
+  m: "5", t: "", c: "3", d: "4",
   trp-att: "12", trp-mrl: "7", trp-pts: "105",
   reg-att: "20", reg-mrl: "11", reg-pts: "140",
   capacites: (

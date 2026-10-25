@@ -4,8 +4,8 @@
 #profil_unite(
   nom: "Héro monstre",
   "Infanterie Monstrueuse",
-  m: "12", t: "", c: "3", d: "5",
-  unq-att: "5", unq-mrl: "7", unq-pts: "155",
+  m: "6", t: "", c: "3", d: "5",
+  unq-att: "5", unq-mrl: "7", unq-pts: "150",
   capacites: (
     "Coup Précis",
     ("Inspiration", (val: 6)),

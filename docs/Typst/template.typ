@@ -1,5 +1,5 @@
 // VERSION
-#let regiment-version = "0.3.0"
+#let regiment-version = "0.3.1"
 
 // Couleurs
 #let regimentred = rgb("990000")

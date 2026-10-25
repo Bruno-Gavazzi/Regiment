@@ -4,8 +4,8 @@
 #profil_unite(
   nom: "Titan",
   "Titan",
-  m: "12", t: "", c: "4", d: "4",
-  lrg-att: "6", lrg-mrl: "13", lrg-pts: "185",
+  m: "6", t: "", c: "4", d: "4",
+  lrg-att: "6", lrg-mrl: "13", lrg-pts: "175",
   capacites: (
     ("Puissant", (val: 3)),
     "Dévastateur",

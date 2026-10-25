@@ -1,7 +1,7 @@
 [unite]
 nom = "Héro à pied"
 type_unite = "Infanterie"
-mouvement = "10"
+mouvement = "5"
 tir = ""
 combat = "3"
 defense = "4"

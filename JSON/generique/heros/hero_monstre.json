@@ -4,7 +4,7 @@
     "en": "TODO: translation missing"
   },
   "type_unite": "Infanterie Monstrueuse",
-  "mouvement": 12,
+  "mouvement": 6,
   "tir": null,
   "combat": 3,
   "defense": 5,
@@ -17,7 +17,7 @@
       "nom": "Unique",
       "attaques": 5,
       "moral": 7,
-      "points": 155
+      "points": 150
     }
   ],
   "capacites": [

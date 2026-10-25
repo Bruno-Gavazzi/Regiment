@@ -4,7 +4,7 @@
     "en": "TODO: translation missing"
   },
   "type_unite": "Cavalerie",
-  "mouvement": 18,
+  "mouvement": 9,
   "tir": null,
   "combat": 4,
   "defense": 2,
@@ -17,13 +17,13 @@
       "nom": "Troupe",
       "attaques": 9,
       "moral": 6,
-      "points": 80
+      "points": 65
     },
     {
       "nom": "Régiment",
       "attaques": 16,
       "moral": 10,
-      "points": 115
+      "points": 95
     }
   ],
   "capacites": [

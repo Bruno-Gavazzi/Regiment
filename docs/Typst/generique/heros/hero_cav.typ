@@ -4,8 +4,8 @@
 #profil_unite(
   nom: "Héro monté",
   "Cavalerie",
-  m: "16", t: "", c: "3", d: "4",
-  unq-att: "5", unq-mrl: "7", unq-pts: "165",
+  m: "8", t: "", c: "3", d: "4",
+  unq-att: "5", unq-mrl: "7", unq-pts: "145",
   capacites: (
     "Coup Précis",
     ("Impact", (val: 1)),

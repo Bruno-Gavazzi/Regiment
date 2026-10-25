@@ -4,7 +4,7 @@
 #profil_unite(
   nom: "Milice",
   "Infanterie",
-  m: "10", t: "", c: "5", d: "2",
+  m: "5", t: "", c: "5", d: "2",
   trp-att: "12", trp-mrl: "6", trp-pts: "45",
   reg-att: "20", reg-mrl: "10", reg-pts: "65",
   capacites: (
