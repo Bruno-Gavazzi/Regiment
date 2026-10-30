@@ -9,17 +9,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "877a4ace8713b0bcf2a4e7eec82529c029f1d0619886d18145fea96c3ffe5c0f"
 
 [[package]]
-name = "generateur_profils"
-version = "0.1.0"
-dependencies = [
- "regiment_core",
- "serde",
- "serde_json",
- "toml",
- "walkdir",
-]
-
-[[package]]
 name = "hashbrown"
 version = "0.17.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -66,11 +55,31 @@ dependencies = [
 ]
 
 [[package]]
-name = "regiment_core"
-version = "0.1.0"
+name = "regiment-gen"
+version = "0.1.1"
 dependencies = [
+ "regiment-model",
+ "regiment-points",
  "serde",
  "serde_json",
+ "toml",
+]
+
+[[package]]
+name = "regiment-model"
+version = "0.1.1"
+dependencies = [
+ "serde",
+ "toml",
+ "walkdir",
+]
+
+[[package]]
+name = "regiment-points"
+version = "0.1.1"
+dependencies = [
+ "regiment-model",
+ "serde",
 ]
 
 [[package]]

@@ -1,6 +1,7 @@
 [workspace]
 members = [
-    "src/regiment_core",
-    "src/generateur_profils"
+    "crates/regiment-model",
+    "crates/regiment-points",
+    "crates/regiment-gen"
 ]
 resolver = "2"
