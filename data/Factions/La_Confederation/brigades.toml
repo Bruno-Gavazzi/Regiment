@@ -1,7 +1,7 @@
 [unite]
 nom = "Brigades d'autodéfense"
 type_unite = "Infanterie"
-mouvement = "10"
+mouvement = "5"
 tir = ""
 combat = "4"
 defense = "3"

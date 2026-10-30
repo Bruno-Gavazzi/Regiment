@@ -1,7 +1,7 @@
 [unite]
 nom = "Foreuses mécanisées"
 type_unite = "Infanterie Monstrueuse"
-mouvement = "12"
+mouvement = "6"
 tir = ""
 combat = "4"
 defense = "5"

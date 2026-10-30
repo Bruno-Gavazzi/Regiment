@@ -1,7 +1,7 @@
 [unite]
 nom = "Franc-Tireurs"
 type_unite = "Infanterie"
-mouvement = "12"
+mouvement = "6"
 tir = "4"
 combat = "4"
 defense = "2"

@@ -4,7 +4,7 @@
     "en": "TODO: translation missing"
   },
   "type_unite": "Infanterie",
-  "mouvement": 10,
+  "mouvement": 5,
   "tir": null,
   "combat": 4,
   "defense": 3,
@@ -17,13 +17,13 @@
       "nom": "Troupe",
       "attaques": 10,
       "moral": 6,
-      "points": 115
+      "points": 85
     },
     {
       "nom": "Régiment",
       "attaques": 20,
       "moral": 10,
-      "points": 155
+      "points": 125
     }
   ],
   "capacites": [

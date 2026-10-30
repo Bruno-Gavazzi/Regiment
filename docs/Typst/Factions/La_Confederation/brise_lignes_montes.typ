@@ -4,11 +4,11 @@
 #profil_unite(
   nom: "Brise-lignes montés",
   "Cavalerie",
-  m: "16", t: "", c: "3", d: "2",
-  trp-att: "9", trp-mrl: "6", trp-pts: "185",
-  reg-att: "16", reg-mrl: "10", reg-pts: "235",
+  m: "8", t: "", c: "3", d: "3",
+  trp-att: "9", trp-mrl: "6", trp-pts: "165",
+  reg-att: "16", reg-mrl: "10", reg-pts: "210",
   capacites: (
-    "Coup précis",
+    "Coup Précis",
     "Dévastateur",
     ("Impact", (val: 1)),
     "Infiltration",

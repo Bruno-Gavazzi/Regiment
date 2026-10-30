@@ -4,9 +4,9 @@
 #profil_unite(
   nom: "Brise-lignes",
   "Infanterie",
-  m: "10", t: "", c: "3", d: "2",
-  trp-att: "10", trp-mrl: "6", trp-pts: "160",
-  reg-att: "20", reg-mrl: "10", reg-pts: "205",
+  m: "5", t: "", c: "3", d: "3",
+  trp-att: "10", trp-mrl: "6", trp-pts: "140",
+  reg-att: "20", reg-mrl: "10", reg-pts: "185",
   capacites: (
     "Coup Précis",
     "Dévastateur",

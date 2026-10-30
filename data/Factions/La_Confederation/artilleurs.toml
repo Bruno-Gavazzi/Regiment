@@ -1,7 +1,7 @@
 [unite]
 nom = "Artilleurs"
 type_unite = "Machine de guerre"
-mouvement = "10"
+mouvement = "5"
 tir = "4"
 combat = ""
 defense = "2"

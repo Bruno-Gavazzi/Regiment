@@ -4,7 +4,7 @@
     "en": "TODO: translation missing"
   },
   "type_unite": "Machine de guerre",
-  "mouvement": 10,
+  "mouvement": 5,
   "tir": 4,
   "combat": null,
   "defense": 2,
@@ -17,7 +17,7 @@
       "nom": "Large",
       "attaques": 10,
       "moral": 5,
-      "points": 255
+      "points": 200
     }
   ],
   "capacites": [

@@ -216,11 +216,11 @@
         inset: (y: 4pt, x: 2pt),
 
         text(size: 0.75em, weight: "bold", fill: regimentred)[FORMAT],
-        [▭ #text(size: 0.75em, weight: "bold")[SOCLE]],
-        [⚡ #text(size: 0.75em, weight: "bold")[PU]],
-        [🎲 #text(size: 0.75em, weight: "bold")[ATTAQUES]],
-        [🏳️ #text(size: 0.75em, weight: "bold")[MORAL]],
-        [💰 #text(size: 0.75em, weight: "bold")[COÛT]],
+        [#text(size: 0.75em, weight: "bold")[SOCLE]],
+        [#text(size: 0.75em, weight: "bold")[PU]],
+        [#text(size: 0.75em, weight: "bold")[ATTAQUES]],
+        [#text(size: 0.75em, weight: "bold")[MORAL]],
+        [#text(size: 0.75em, weight: "bold")[COÛT]],
 
 
 

@@ -4,9 +4,9 @@
 #profil_unite(
   nom: "Foreuses mécanisées",
   "Infanterie Monstrueuse",
-  m: "12", t: "", c: "4", d: "5",
-  trp-att: "8", trp-mrl: "6", trp-pts: "180",
-  reg-att: "14", reg-mrl: "10", reg-pts: "240",
+  m: "6", t: "", c: "4", d: "5",
+  trp-att: "8", trp-mrl: "6", trp-pts: "140",
+  reg-att: "14", reg-mrl: "10", reg-pts: "190",
   capacites: (
     ("Puissant", (val: 2)),
     "Inspiration",

@@ -4,8 +4,8 @@
 #profil_unite(
   nom: "La Grande Foreuse",
   "Titan",
-  m: "12", t: "", c: "4", d: "6",
-  lrg-att: "6", lrg-mrl: "13", lrg-pts: "310",
+  m: "6", t: "", c: "4", d: "6",
+  lrg-att: "6", lrg-mrl: "13", lrg-pts: "240",
   capacites: (
     "Dévastateur",
     "Inspiration",

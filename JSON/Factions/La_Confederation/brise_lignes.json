@@ -4,10 +4,10 @@
     "en": "TODO: translation missing"
   },
   "type_unite": "Infanterie",
-  "mouvement": 10,
+  "mouvement": 5,
   "tir": null,
   "combat": 3,
-  "defense": 2,
+  "defense": 3,
   "description": {
     "fr": "Les brise-lignes sont les unités d’élite de la confédération, spécialisés dans l’assaut et la guerilla : taper vite, fort, de façon inattendue, et infliger le maximum de dégâts. Engoncés dans des armures lourdes et équipés de massifs marteaux de mine, leurs charges sont toujours précédées de lancés d’explosifs d’assaut permettant de destabiliser la ligne adverse",
     "en": "TODO: translation missing"
@@ -17,13 +17,13 @@
       "nom": "Troupe",
       "attaques": 10,
       "moral": 6,
-      "points": 160
+      "points": 140
     },
     {
       "nom": "Régiment",
       "attaques": 20,
       "moral": 10,
-      "points": 205
+      "points": 185
     }
   ],
   "capacites": [
