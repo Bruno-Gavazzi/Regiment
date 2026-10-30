@@ -1,1 +1,7 @@
-/target
+target/
+build/
+*.pdf
+JSON/
+bundle/
+docs/Typst/fr/
+docs/Typst/en/
