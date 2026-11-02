@@ -1,0 +1,21 @@
+id = "inf_elite_2mains"
+faction = "generique"
+type = "infanterie"
+nom = { fr = "Infanterie d'élite à arme à deux mains" }
+mouvement = 5
+combat = 3
+defense = 3
+
+[lore]
+fr = "Infanterie d'élite ayant troqué son bouclier pour d'énormes armes à deux mains."
+
+[[capacites]]
+id = "devastateur"
+
+[formats.regiment]
+attaques = 20
+moral = 11
+
+[formats.troupe]
+attaques = 12
+moral = 7

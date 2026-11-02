@@ -1,0 +1,22 @@
+id = "inf_2mains"
+faction = "generique"
+type = "infanterie"
+nom = { fr = "Infanterie à arme à deux mains" }
+mouvement = 5
+combat = 4
+defense = 2
+options = ["veterans"]
+
+[lore]
+fr = "Des soldats du rang, ayant remplacé leur bouclier par une arme lourde à deux mains (épée, hache, marteau...)"
+
+[[capacites]]
+id = "devastateur"
+
+[formats.regiment]
+attaques = 20
+moral = 10
+
+[formats.troupe]
+attaques = 12
+moral = 6
