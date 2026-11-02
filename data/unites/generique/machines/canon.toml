@@ -1,0 +1,28 @@
+id = "mach_canon"
+faction = "generique"
+type = "machine_de_guerre"
+nom = { fr = "Canon" }
+mouvement = 4
+tir = 4
+defense = 1
+
+[lore]
+fr = "BOOM!"
+
+[[capacites]]
+id = "puissant"
+val = 3
+
+[[capacites]]
+id = "devastateur"
+
+[[capacites]]
+id = "portee"
+val = 24
+
+[[capacites]]
+id = "rechargement"
+
+[formats.large]
+attaques = 5
+moral = 5
