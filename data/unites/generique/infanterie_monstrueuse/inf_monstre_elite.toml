@@ -1,0 +1,22 @@
+id = "inf_monstre_elite"
+faction = "generique"
+type = "infanterie_monstrueuse"
+nom = { fr = "Monstres élite" }
+mouvement = 6
+combat = 3
+defense = 5
+
+[lore]
+fr = "Qui a mis les ogres en harnois plein?"
+
+[[capacites]]
+id = "puissant"
+val = 1
+
+[formats.regiment]
+attaques = 14
+moral = 10
+
+[formats.troupe]
+attaques = 8
+moral = 6

@@ -1,0 +1,25 @@
+id = "inf_monstre_elite_2mains"
+faction = "generique"
+type = "infanterie_monstrueuse"
+nom = { fr = "Monstres élite à armes à deux mains" }
+mouvement = 6
+combat = 3
+defense = 4
+
+[lore]
+fr = "C'est un très gros hachoir qu'il a dans les mains là non?"
+
+[[capacites]]
+id = "devastateur"
+
+[[capacites]]
+id = "puissant"
+val = 1
+
+[formats.regiment]
+attaques = 14
+moral = 10
+
+[formats.troupe]
+attaques = 8
+moral = 6

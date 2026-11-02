@@ -1,0 +1,23 @@
+id = "inf_monstre_base"
+faction = "generique"
+type = "infanterie_monstrueuse"
+nom = { fr = "Monstres standards" }
+mouvement = 6
+combat = 4
+defense = 2
+options = ["armures_lourdes", "veterans"]
+
+[lore]
+fr = "Minotaures, ogres, troll ou autres gros machin, avec arme à \"une\" main, et une armure légère (ou carapace)"
+
+[[capacites]]
+id = "puissant"
+val = 1
+
+[formats.regiment]
+attaques = 14
+moral = 10
+
+[formats.troupe]
+attaques = 8
+moral = 6
