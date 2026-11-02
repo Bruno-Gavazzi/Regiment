@@ -1,0 +1,22 @@
+id = "hero_monstre"
+faction = "generique"
+type = "infanterie_monstrueuse"
+nom = { fr = "Héro monstre" }
+mouvement = 6
+combat = 3
+defense = 5
+
+[[capacites]]
+id = "coup_precis"
+
+[[capacites]]
+id = "inspiration"
+val = 6
+
+[[capacites]]
+id = "puissant"
+val = 1
+
+[formats.unique]
+attaques = 5
+moral = 7

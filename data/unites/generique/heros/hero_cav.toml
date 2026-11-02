@@ -1,0 +1,23 @@
+id = "hero_cav"
+faction = "generique"
+type = "cavalerie"
+nom = { fr = "Héro monté" }
+mouvement = 8
+combat = 3
+defense = 4
+options = ["lances_de_cavalerie"]
+
+[[capacites]]
+id = "coup_precis"
+
+[[capacites]]
+id = "impact"
+val = 1
+
+[[capacites]]
+id = "inspiration"
+val = 6
+
+[formats.unique]
+attaques = 5
+moral = 7
