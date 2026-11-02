@@ -1,0 +1,27 @@
+id = "brise_lignes_montes"
+faction = "ligue"
+archetype = "cav_standard"
+nom = { fr = "Brise-lignes montés", en = "Mounted linebreakers" }
+
+[lore]
+fr = "Les assauts surprise nécessitent parfois rapidité, agilité, et dévaler, c’est dans ces contextes que les brises-lignes utilisent de fidèles montures tout terrain : des béliers. Ce qui est perdu par le jet d’explosif est gagné en impact, et ce toujours dans la surprise."
+en = "Surprise assaults sometimes require speed, agility, and steep descents, and it is in these contexts that the line-breakers rely on trusty all-terrain mounts: rams. What is lost in explosive charges is gained in impact—and always with the element of surprise."
+
+[ecarts]
+combat = -1
+
+[[capacites]]
+id = "puissant"
+val = 1
+
+[[capacites]]
+id = "devastateur"
+
+[[capacites]]
+id = "infiltration"
+
+[[capacites]]
+id = "inspiration"
+
+[formats.troupe]
+[formats.regiment]

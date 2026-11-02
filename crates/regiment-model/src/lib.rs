@@ -399,11 +399,22 @@ impl Profil {
 pub struct DefCapacite {
     pub nom: Texte,
     pub texte: Texte,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub texte_sans_val: Option<Texte>,
 }
 
 impl DefCapacite {
     /// Résout {val} et {val_x2} pour une instance donnée.
     pub fn texte_resolu(&self, cap: &CapaciteRef, locale: Locale) -> String {
+        // Si la capacité n'a pas de valeur (ex: Inspiration seule),
+        // on utilise le texte alternatif s'il existe.
+        if cap.val.is_none() {
+            if let Some(tsv) = &self.texte_sans_val {
+                return tsv.get(locale).to_string();
+            }
+        }
+
+        // Sinon, on résout normalement les {val}.
         let mut s = self.texte.get(locale).to_string();
         if let Some(v) = cap.val {
             s = s.replace("{val}", &v.to_string());

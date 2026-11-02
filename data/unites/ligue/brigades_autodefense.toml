@@ -1,11 +1,11 @@
-id = "brigades_autodefense"
-faction = "ligue"          # ou confederation, selon ton choix
-archetype = "inf_ligne"    # hérite M5/C4/D3 + A10/M6 + A20/M10
+id = "brigades"
+faction = "ligue"
+archetype = "inf_ligne"
 nom = { fr = "Brigades d'autodéfense", en = "Self-defense brigades" }
 
 [lore]
-fr = "Tous les volontaires reçoivent un équipement standardisé : armure lourde, lance et bouclier..."
-en = "..."
+fr = "Tous les volontaires reçoivent un équipement standardisé : armure lourde, lance et bouclier et un entrainement défensif régulier. Ces unités, composées généralement de travailleurs et paysans nains et/ou humains, sont capables de se mobiliser rapidement et d’agir de façon autonome pour la défense de la ligue."
+en = "All volunteers receive standardized equipment: heavy armor, a spear and a shield, as well as regular defensive training. These units, generally composed of dwarven and/or human workers and peasants, are capable of mobilizing quickly and acting autonomously to defend the league."
 
 [[capacites]]
 id = "inspiration"

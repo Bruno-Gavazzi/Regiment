@@ -1,0 +1,14 @@
+id = "franc_tireurs"
+faction = "ligue"
+archetype = "inf_rangers"
+nom = { fr = "Franc-Tireurs", en = "Partisans" }
+
+[lore]
+fr = "Les franc‑tireurs opérent en avant des lignes pour harceler l’ennemi et perturber ses mouvements. Leur équipement simple mais fiable, associé à une grande autonomie, en fait des unités capables d’agir en petits groupes sur des terrains difficiles. Leur rôle est d’user l’adversaire avant l’arrivée des troupes d’assaut."
+en = "The partisans operate ahead of the lines to harass the enemy and disrupt their movements. Their simple yet reliable equipment, combined with a high degree of autonomy, makes them units capable of operating in small groups on difficult terrain. Their role is to wear down the adversary before the arrival of the assault troops"
+
+[[capacites]]
+id = "inspiration"
+
+[formats.troupe]
+[formats.regiment]

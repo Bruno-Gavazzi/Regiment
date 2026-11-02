@@ -1,0 +1,16 @@
+id = "la_gde_foreuse"
+faction = "ligue"
+archetype = "titan"
+nom = { fr = "La Grande Foreuse", en = "The Great Drill" }
+
+[lore]
+fr = "BRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+en = "BRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+
+[ecarts]
+defense = 2
+
+[[capacites]]
+id = "inspiration"
+
+[formats.large]

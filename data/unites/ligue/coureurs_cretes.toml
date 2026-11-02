@@ -1,0 +1,21 @@
+id = "coureurs_cretes"
+faction = "ligue"
+archetype = "cav_legere"
+nom = { fr = "Coureurs des crêtes", en = "Ridge runners" }
+
+[lore]
+fr = "Issus des services de messagerie de la Ligue, ces cavaliers légers excellent dans la vitesse et le harcèlement. Leur équipement simple leur permet d’intervenir rapidement sur les flancs pour perturber les formations ennemies. Leur rôle n’est pas de briser la ligne, mais de frapper là où l’adversaire est vulnérable avant de disparaître aussi vite qu’ils sont apparus."
+en = '''Originating from the League's courier services, these light cavalrymen excel in speed and harassment. Their simple equipment allows them to intervene quickly on the flanks to disrupt enemy formations. Their role is not to break the line, but to strike where the adversary is vulnerable before disappearing as quickly as they appeared.'''
+
+[[capacites]]
+id = "impact"
+val = 1
+
+[[capacites]]
+id = "infiltration"
+
+[[capacites]]
+id = "inspiration"
+
+[formats.troupe]
+[formats.regiment]
