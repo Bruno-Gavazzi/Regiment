@@ -1,0 +1,23 @@
+id = "cav_legere"
+faction = "generique"
+type = "cavalerie"
+nom = { fr = "Cavalerie légère" }
+mouvement = 9
+combat = 4
+defense = 2
+options = ["boucliers", "lances_de_cavalerie"]
+
+[lore]
+fr = "Rapides, légers, harcelant les flancs"
+
+[[capacites]]
+id = "impact"
+val = 1
+
+[formats.regiment]
+attaques = 16
+moral = 10
+
+[formats.troupe]
+attaques = 9
+moral = 6

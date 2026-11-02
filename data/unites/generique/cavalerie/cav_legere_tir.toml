@@ -1,0 +1,27 @@
+id = "cav_legere_tir"
+faction = "generique"
+type = "cavalerie"
+nom = { fr = "Cavalerie légère de tir" }
+mouvement = 9
+tir = 4
+combat = 4
+defense = 2
+
+[lore]
+fr = "Cavalerie légère, avec armes de tir !"
+
+[[capacites]]
+id = "impact"
+val = 1
+
+[[capacites]]
+id = "portee"
+val = 12
+
+[formats.regiment]
+attaques = 16
+moral = 10
+
+[formats.troupe]
+attaques = 9
+moral = 6

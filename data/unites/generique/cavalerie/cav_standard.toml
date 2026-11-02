@@ -1,0 +1,23 @@
+id = "cav_standard"
+faction = "generique"
+type = "cavalerie"
+nom = { fr = "Cavalerie" }
+mouvement = 8
+combat = 4
+defense = 3
+options = ["lances_de_cavalerie"]
+
+[lore]
+fr = "L'infanterie montée, armure lourde, bouclier, le stéréotype du cavalier cherchant à utiliser son impact"
+
+[[capacites]]
+id = "impact"
+val = 1
+
+[formats.regiment]
+attaques = 16
+moral = 10
+
+[formats.troupe]
+attaques = 9
+moral = 6

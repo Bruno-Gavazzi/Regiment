@@ -1,0 +1,22 @@
+id = "cav_lourde"
+faction = "generique"
+type = "cavalerie"
+nom = { fr = "Cavalerie Lourde" }
+mouvement = 7
+combat = 3
+defense = 4
+
+[lore]
+fr = "Le chevalier lourd en armure lourde, avec un cheval en armure, même pas peur"
+
+[[capacites]]
+id = "impact"
+val = 2
+
+[formats.regiment]
+attaques = 16
+moral = 10
+
+[formats.troupe]
+attaques = 9
+moral = 6

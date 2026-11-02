@@ -19,6 +19,12 @@ nom = { fr = "Impact", en = "Impact" }
 fr = "En mêlée, réduisez la valeur de Défense de la cible de {val} jusqu'à un minimum de 1. Annulé si l'unité a une partie de son socle dans un terrain difficile ou a débuté son tour engagée."
 en = "In melee, reduce the target's Defense by {val} to a minimum of 1. Cancelled if the unit has part of its base in difficult terrain or started the turn engaged."
 
+[capacites.inspiration]
+nom = { fr = "Inspiration", en = "Inspiration" }
+[capacites.inspiration.texte]
+fr = "Chaque test de moral de cette unité et de celles alliées à {val}\" ou moins est effectué avec avantage (retenez le dé le plus bas à la place du dé médian). En l'absence de X, la règle ne s'applique qu'à l'unité elle-même."
+en = "Each morale test for this unit and allied units within {val}\" or less is rolled with advantage (keep the lowest die instead of the median). Without X, the rule only applies to the unit itself."
+
 [capacites.infiltration]
 nom = { fr = "Infiltration", en = "Infiltrate" }
 [capacites.infiltration.texte]
