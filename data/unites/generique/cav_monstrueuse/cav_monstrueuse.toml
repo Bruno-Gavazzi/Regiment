@@ -1,0 +1,27 @@
+id = "cav_monstrueuse"
+faction = "generique"
+type = "cavalerie_monstrueuse"
+nom = { fr = "Cavalerie monstrueuse" }
+mouvement = 8
+combat = 4
+defense = 5
+options = ["veterans"]
+
+[lore]
+fr = "à dos d'ours, araignées géantes ou autres gros machins"
+
+[[capacites]]
+id = "puissant"
+val = 1
+
+[[capacites]]
+id = "impact"
+val = 2
+
+[formats.regiment]
+attaques = 14
+moral = 10
+
+[formats.troupe]
+attaques = 8
+moral = 6
