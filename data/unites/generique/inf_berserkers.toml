@@ -1,0 +1,22 @@
+id = "inf_berserkers"
+faction = "generique"
+type = "infanterie"
+nom = { fr = "Berserkers" }
+mouvement = 6
+combat = 4
+defense = 2
+
+[lore]
+fr = "Forces d'assaut/berserkers se jettant dans la mêlée, sacrifiant la défense pour l'attaque et l'impact"
+
+[[capacites]]
+id = "impact"
+val = 1
+
+[formats.regiment]
+attaques = 25
+moral = 10
+
+[formats.troupe]
+attaques = 15
+moral = 6

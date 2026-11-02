@@ -1,0 +1,6 @@
+id = "generique"
+nom = { fr = "Générique", en = "Generic" }
+
+[lore]
+fr = "Archétypes universels pour créer votre propre faction."
+en = "Universal archetypes for building your own faction."

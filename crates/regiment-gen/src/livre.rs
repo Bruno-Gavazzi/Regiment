@@ -1,6 +1,5 @@
-//! Prose du livre (§4.5) : content/ -> arbre de Noeud par langue.
-//! Étape 6 : comrak + directives. Point de branchement pour l'instant.
-
+//! le livre, c'est pas fini j'ai fait nimp ici mais on verra après les validation d'export de profils, là minimum pour que ça compile
+//!
 use std::collections::BTreeMap;
 use std::path::Path;
 

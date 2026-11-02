@@ -1,5 +1,4 @@
-//! LE bundle (§7) : entièrement résolu — Typst et les apps
-//! consomment tel quel, sans réimplémenter quoi que ce soit.
+//! LE bundle
 
 use std::collections::BTreeMap;
 use std::path::Path;
@@ -27,7 +26,7 @@ pub struct Bundle {
     pub capacites: BTreeMap<CapaciteId, DefCapacite>,
     pub options: BTreeMap<String, DefOption>,
     pub livre: Livre,
-    pub sommaires: BTreeMap<String, Vec<String>>, // faction -> [ids] : ordre du livre
+    pub sommaires: BTreeMap<String, Vec<String>>,
     pub unites: BTreeMap<String, UniteBundle>,
 }
 
@@ -37,7 +36,7 @@ pub struct CapaciteBundle {
     pub val: Option<u32>,
     pub qual: Option<Qualification>,
     pub nom: Texte,
-    pub texte: Texte, // {val} déjà résolu par langue
+    pub texte: Texte,
 }
 
 #[derive(Serialize)]
@@ -91,7 +90,7 @@ pub fn ecrire_bundle(
     calculs: &BTreeMap<String, BTreeMap<FormatId, CalculFormat>>,
 ) -> Result<(), Box<dyn std::error::Error>> {
     // Sommaires : l'ordre du livre par faction = type, puis nom.
-    // Décision d'édition — précalculée ici, jamais en Typst.
+    // Décision d'édition, précalculée ici, jamais en Typst.
     let mut par_faction: BTreeMap<&str, Vec<&Unite>> = BTreeMap::new();
     for u in unites {
         par_faction.entry(u.faction.as_str()).or_default().push(u);

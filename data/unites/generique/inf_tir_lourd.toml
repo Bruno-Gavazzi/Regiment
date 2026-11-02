@@ -1,0 +1,32 @@
+id = "inf_tir_lourd"
+faction = "generique"
+type = "infanterie"
+nom = { fr = "Infanterie de Tir Lourd" }
+mouvement = 5
+tir = 4
+combat = 5
+defense = 2
+options = ["armures_lourdes"]
+
+[lore]
+fr = "Arbalète lourde (manivelle), fusil, tout ce qui demande du temps à recharger"
+
+[[capacites]]
+id = "portee"
+val = 12
+
+[[capacites]]
+id = "puissant"
+val = 1
+qual = "tir"
+
+[[capacites]]
+id = "rechargement"
+
+[formats.regiment]
+attaques = 20
+moral = 10
+
+[formats.troupe]
+attaques = 12
+moral = 6

@@ -1,6 +1,5 @@
-//! Fusion archétypes (§4.4) : héritage < écart < override.
-//! Les lints vivent ICI (ils voient les structs partiels),
-//! pas dans `valider` (qui ne voit que le résultat fusionné).
+//! Fusion des data des fiches d'unité, notamment archetypes vers les factions
+//! heures perdues à prévoir les erreurs possible = ressenti mille milliards
 
 use std::collections::BTreeMap;
 
@@ -100,7 +99,7 @@ impl std::fmt::Display for ErreurFusion {
 
 impl std::error::Error for ErreurFusion {}
 
-/// Fusionne une fiche avec son archétype — ou la promeut
+/// Fusionne une fiche avec son archétype
 /// (archétype vide) si elle n'en a pas. Une seule fonction :
 /// « sans archétype » = « fusionner avec rien ».
 pub fn fusionner(
@@ -123,7 +122,7 @@ pub fn fusionner(
         }
     };
 
-    // Le type ne s'hérite jamais SILENCIEUSEMENT en cas de conflit.
+    // Le type ne s'hérite JAMAIS Silencieusement en cas de conflit, sinon c'est le bordel.
     if let (Some(tf), Some(ta)) = (p.r#type, base.r#type) {
         if tf != ta {
             return Err(ErreurFusion::TypeDifferent {
@@ -197,7 +196,7 @@ pub fn fusionner(
         }
     }
 
-    // Formats : la LISTE vient de la fiche (jamais héritée),
+    // Formats : la liste vient de la fiche (jamais héritée),
     // les stats s'héritent format par format, puis écarts.
     let mut formats = BTreeMap::new();
     for (fmt, fs) in &p.formats {
@@ -220,7 +219,7 @@ pub fn fusionner(
     }
 
     // Capacités : concaténation ; même id+qual avec val => somme.
-    // Doublon dans la MÊME liste de la fiche = erreur.
+    // Doublon dans la même liste de la fiche = erreur.
     for (i, c) in p.capacites.iter().enumerate() {
         if p.capacites[..i]
             .iter()

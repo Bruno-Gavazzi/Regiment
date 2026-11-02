@@ -38,7 +38,7 @@ fn val_de(p: &Profil, id: CapaciteId) -> Option<u32> {
     p.capacites.iter().find(|c| c.id == id).and_then(|c| c.val)
 }
 
-/// Somme des chances de survie jusqu'à destruction (dé médian de 3d6, /216).
+/// Somme des chances de survie jusqu'à destruction (dé médian de 3d6, /216)
 fn esperance_blessures_moral(moral: u32, meta: &Meta) -> f64 {
     let occ = &meta.occurrences_medians;
     let mut e = 0.0;
@@ -72,7 +72,7 @@ fn esperance_blessures_par_touche(
     b
 }
 
-/// Coût BRUT (non arrondi). L'arrondi et la taxe de format se font à l'appel.
+/// Coût BRUT (non arrondi). L'arrondi et la taxe de format se font à l'appel (ptain j'en ai chier à trouver mes pb d'arrondi)
 pub fn cout_brut(p: &Profil, meta: &Meta) -> Result<f64, ErreurPoints> {
     // Bornes : erreur explicite plutôt que panic
     for (v, champ) in [(p.combat, "combat"), (p.tir, "tir")] {
@@ -93,7 +93,7 @@ pub fn cout_brut(p: &Profil, meta: &Meta) -> Result<f64, ErreurPoints> {
 
     let caps = &p.capacites;
 
-    // --- 1. facteur mouvement ---
+    // 1. facteur mouvement
     let mut f_m = 1.0 + (p.mouvement as f64 - 5.0) * 0.05;
     if caps.iter().any(|c| c.id == CapaciteId::Infiltration) {
         f_m += 0.10;
@@ -102,7 +102,7 @@ pub fn cout_brut(p: &Profil, meta: &Meta) -> Result<f64, ErreurPoints> {
         return Err(ErreurPoints::MouvementInvalide(p.mouvement));
     }
 
-    // --- 2. facteur offensif ---
+    //  2. facteur offensif
     let chance_toucher = |seuil: Option<u32>| seuil.map(|s| (7.0 - s as f64) / 6.0).unwrap_or(0.0);
     let puissant = |phase: Phase| {
         caps.iter()
@@ -177,7 +177,7 @@ pub fn cout_brut(p: &Profil, meta: &Meta) -> Result<f64, ErreurPoints> {
         meta.etalon.attaques as f64 * ((7.0 - meta.etalon.combat as f64) / 6.0) * blesser_etalon;
     let f_o = (letalite_melee + letalite_tir) * (50.0 / letalite_etalon);
 
-    // --- 3. facteur défensif ---
+    // 3. facteur défensif
     let mut f_d = 0.0;
     if let (Some(def), Some(moral)) = (p.defense, p.moral) {
         let phalange = caps.iter().filter(|c| c.id == CapaciteId::Phalange).count() as f64 * 0.5;
@@ -188,7 +188,7 @@ pub fn cout_brut(p: &Profil, meta: &Meta) -> Result<f64, ErreurPoints> {
         f_d = (50.0 / f_d_etalon) * f_d_brut;
     }
 
-    // --- 4. Inspiration (val = portée en pouces ; absent = unité seule) ---
+    // 4. Inspiration (val = portée en pouces ; absent = unité seule)
     let mut f_inspiration = 0.0;
     for c in caps.iter().filter(|c| c.id == CapaciteId::Inspiration) {
         f_inspiration += match c.val {
@@ -205,25 +205,24 @@ pub fn cout_brut(p: &Profil, meta: &Meta) -> Result<f64, ErreurPoints> {
 
 // ============================================================
 // Interface "format" : taxe Troupe + arrondi à 5
-// ============================================================
 
 fn arrondi_5(x: f64) -> u32 {
     ((x / 5.0).round() * 5.0) as u32
 }
 
 /// Coût jouable d'un profil dans un format : arrondi à 5 du brut,
-/// puis taxe Troupe sur la valeur arrondie, re-arrondie à 5.
-/// (Vérifié : Troupe 48,33 -> 50 -> 65 ; Régiment 100 pile.)
+/// après taxe si taxe
 pub fn cout_format(p: &Profil, format: FormatId, meta: &Meta) -> Result<u32, ErreurPoints> {
-    let base = arrondi_5(cout_brut(p, meta)?);
-    Ok(match format {
-        FormatId::Troupe => arrondi_5(base as f64 * meta.taxe_troupe),
-        _ => base,
-    })
+    let brut = cout_brut(p, meta)?;
+    let final_ = match format {
+        FormatId::Troupe => brut * meta.taxe_troupe,
+        _ => brut,
+    };
+    Ok(arrondi_5(final_))
 }
 
 /// Surcoût d'une option pour un format.
-/// Politique v1 (recalibrée) : diff des coûts BRUTS, puis taxe Troupe,
+/// Politique v1 (recalibrée) : diff des coûts bruts, puis taxe Troupe,
 /// puis UN SEUL arrondi à 5. L'ancien diff-sur-arrondis produisait du bruit
 /// d'arrondi (Vétérans +5 en Troupe) : éliminé au lieu d'être conservé.
 pub fn cout_option(

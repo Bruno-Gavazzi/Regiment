@@ -1,0 +1,22 @@
+id = "inf_lanciers"
+faction = "generique"
+type = "infanterie"
+nom = { fr = "Lanciers" }
+mouvement = 5
+combat = 4
+defense = 2
+options = ["boucliers", "veterans"]
+
+[lore]
+fr = "Des soldats du rang, équipés de lances"
+
+[[capacites]]
+id = "phalange"
+
+[formats.regiment]
+attaques = 20
+moral = 10
+
+[formats.troupe]
+attaques = 12
+moral = 6

@@ -1,21 +1,17 @@
-id = "brigades"
-faction = "ligue"
-type = "infanterie"
-nom = { fr = "brigades", en = "brigades en anglais" }
-
-mouvement = 5
-combat = 4
-defense = 3
-options = ["veterans"]
+id = "brigades_autodefense"
+faction = "ligue"          # ou confederation, selon ton choix
+archetype = "inf_ligne"    # hérite M5/C4/D3 + A10/M6 + A20/M10
+nom = { fr = "Brigades d'autodéfense", en = "Self-defense brigades" }
 
 [lore]
-fr = "Des soldats bien entraînés et motivés, équipés d'armures lourdes et de boucliers, prêts à tenir la ligne !"
-en = "Well trained and motivated soldiers, equipped with heavy armor and shields, ready to hold the line!"
+fr = "Tous les volontaires reçoivent un équipement standardisé : armure lourde, lance et bouclier..."
+en = "..."
+
+[[capacites]]
+id = "inspiration"
+
+[[capacites]]
+id = "phalange"
 
 [formats.troupe]
-attaques = 10
-moral = 6
-
 [formats.regiment]
-attaques = 20
-moral = 10

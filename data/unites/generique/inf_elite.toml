@@ -1,0 +1,18 @@
+id = "inf_elite"
+faction = "generique"
+type = "infanterie"
+nom = { fr = "Infanterie d'élite" }
+mouvement = 5
+combat = 3
+defense = 4
+
+[lore]
+fr = "Le top du top, la crème de la crème, l'élite de l'élite. Dotés d'armure lourdes et d'armes de qualité, et du meilleur entrainement."
+
+[formats.regiment]
+attaques = 20
+moral = 11
+
+[formats.troupe]
+attaques = 12
+moral = 7

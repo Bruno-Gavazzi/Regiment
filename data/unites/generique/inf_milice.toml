@@ -1,0 +1,19 @@
+id = "inf_milice"
+faction = "generique"
+type = "infanterie"
+nom = { fr = "Milice" }
+mouvement = 5
+combat = 5
+defense = 2
+options = ["armures_lourdes"]
+
+[lore]
+fr = "Les milices sont levées en temps de crise pour grossir les rangs, et manque l'expérience des soldats de métier"
+
+[formats.regiment]
+attaques = 20
+moral = 10
+
+[formats.troupe]
+attaques = 12
+moral = 6

@@ -1,33 +1,71 @@
 # SoT des capacités et des options
 
 # ---- Capacités ----
-[capacites.portee]
-nom = { fr = "Portée", en = "Range" }
+[capacites.coup_precis]
+nom = { fr = "Coup précis", en = "Precise strike" }
+[capacites.coup_precis.texte]
+fr = "Lors de la résolution des blessures, s'il reste au moins une touche résiduelle, ajoute 1 blessure."
+en = "During wound resolution, if at least one residual hit remains, add 1 wound."
 
-[capacites.portee.texte]
-fr = "Portée efficace de {val} pouces. L'unité peut tirer jusqu'à double portée ({val_x2}\") avec un malus de -1 pour toucher. Si le jet requis dépasse 6+, le tir devient impossible."
-en = "Effective range of {val} inches. The unit may fire up to double range ({val_x2}\") at -1 to hit. If the required roll exceeds 6+, shooting is impossible."
+[capacites.devastateur]
+nom = { fr = "Dévastateur", en = "Devastating" }
+[capacites.devastateur.texte]
+fr = "Après avoir divisé les touches par la Défense adverse pour obtenir des blessures, gagnez une touche supplémentaire par blessure obtenue (à diviser ensuite par la Défense). N'affecte pas les nouvelles blessures. Intervient avant Coup précis."
+en = "After dividing hits by the target's Defense to obtain wounds, gain one extra hit per wound obtained (to be divided again by Defense). Does not affect the new wounds. Applies before Precise strike."
+
+[capacites.impact]
+nom = { fr = "Impact", en = "Impact" }
+[capacites.impact.texte]
+fr = "En mêlée, réduisez la valeur de Défense de la cible de {val} jusqu'à un minimum de 1. Annulé si l'unité a une partie de son socle dans un terrain difficile ou a débuté son tour engagée."
+en = "In melee, reduce the target's Defense by {val} to a minimum of 1. Cancelled if the unit has part of its base in difficult terrain or started the turn engaged."
+
+[capacites.infiltration]
+nom = { fr = "Infiltration", en = "Infiltrate" }
+[capacites.infiltration.texte]
+fr = "À la place du déploiement normal, peut se déployer après la phase de déploiement initiale, à plus de 12\" de toute unité ennemie."
+en = "Instead of normal deployment, may deploy after the initial deployment phase, more than 12\" from any enemy unit."
 
 [capacites.phalange]
 nom = { fr = "Phalange", en = "Phalanx" }
-
 [capacites.phalange.texte]
 fr = "Annulation de l'Impact des adversaires engageant de face."
 en = "Cancels the Impact of adversaries engaging it from the front."
 
+[capacites.portee]
+nom = { fr = "Portée", en = "Range" }
+[capacites.portee.texte]
+fr = "Portée efficace de {val} pouces. L'unité peut tirer jusqu'à double portée ({val_x2}\") avec un malus de -1 pour toucher. Si le jet requis dépasse 6+, le tir devient impossible."
+en = "Effective range of {val} inches. The unit may fire up to double range ({val_x2}\") at -1 to hit. If the required roll exceeds 6+, shooting is impossible."
+
+[capacites.puissant]
+nom = { fr = "Puissant", en = "Powerful" }
+[capacites.puissant.texte]
+fr = "Réduit le seuil de Défense de la cible de {val} jusqu'à un minimum de 1. Peut être qualifié (Mêlée ou Tir)."
+en = "Reduces the target's Defense threshold by {val} to a minimum of 1. May be qualified (Melee or Shooting)."
+
+[capacites.rechargement]
+nom = { fr = "Rechargement", en = "Reload" }
+[capacites.rechargement.texte]
+fr = "Ne peut utiliser sa capacité de Tir que si l'unité n'a reçu aucun ordre de mouvement."
+en = "May only use its Shooting capability if the unit received no movement order."
+
 # ---- Options : des patches déclaratifs ----
-[options.veterans]
-nom = { fr = "Vétérans", en = "Veterans" }
-patch = { combat = { delta = -1 } }
+[options.armures_lourdes]
+nom = { fr = "Armures lourdes", en = "Heavy armor" }
+patch = { defense = { delta = 1 } }
 
 [options.boucliers]
 nom = { fr = "Boucliers", en = "Shields" }
 patch = { defense = { delta = 1 } }
 
+[options.destrier]
+nom = { fr = "Monter sur destrier", en = "Ride a warhorse" }
+patch = { mouvement = { fixe = 16 } }
+
 [options.lances_de_cavalerie]
 nom = { fr = "Lances de cavalerie", en = "Cavalry lances" }
 patch = { capacites_ajoutees = [{ id = "impact", val = 1 }] }
 
-[options.destrier]
-nom = { fr = "Monter sur destrier", en = "Ride a warhorse" }
-patch = { mouvement = { fixe = 16 } }
+[options.veterans]
+nom = { fr = "Vétérans", en = "Veterans" }
+patch = { combat = { delta = -1 } }

@@ -17,7 +17,7 @@ pub enum Locale {
 
 pub const LOCALES: [Locale; 2] = [Locale::Fr, Locale::En];
 
-/// Texte bilingue. `fr` est la langue pivot ; `en` optionnel
+/// Texte bilingue. "fr" est la langue pivot ; "en" optionnel
 /// (remonté comme avertissement de build, fallback FR à l'affichage).
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Texte {
@@ -40,7 +40,6 @@ impl Texte {
 
 // ============================================================
 // Identifiants stables (couplage zéro avec les libellés)
-// ============================================================
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -92,8 +91,7 @@ pub enum FormatId {
 }
 
 // ============================================================
-// Capacités : référence structurée (fini le "Puissant (2, Tir)")
-// ============================================================
+// Capacités : référence structurée CAR DE L'ORDRE NAIT LA LIBERTE
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct CapaciteRef {
@@ -116,8 +114,7 @@ impl CapaciteRef {
 }
 
 // ============================================================
-// Règles dérivées (migrent depuis template.typ — plus de contains())
-// ============================================================
+// Règles dérivées (migrent depuis template.typ,  plus de contains(), c'était nul)
 
 impl TypeUnite {
     /// Taille 1-4 (0 = Individuel, sans taille).
@@ -136,12 +133,12 @@ impl TypeUnite {
             Self::InfanterieMonstrueuse | Self::CavalerieMonstrueuse
         )
     }
-    /// Contrôle de cohérence — table éditable, pas de la logique dispersée.
+    /// Contrôle de cohérence  table éditable, pas de la logique dispersée.
     pub fn formats_valides(self) -> &'static [FormatId] {
         match self {
             Self::Titan | Self::MachineDeGuerre => &[FormatId::Large],
             Self::Individuel => &[FormatId::Individuel],
-            // élargis si tes héros ont le format Unique avec un type non-Individuel
+            // si les héros ont le format Unique avec un type non-Individuel
             _ => &[FormatId::Troupe, FormatId::Regiment, FormatId::Unique],
         }
     }
@@ -159,7 +156,7 @@ impl FormatId {
             (Self::Individuel, _) => "variable",
         }
     }
-    /// Puissance d'unité (règle p.7) : Régiment 3, Titan 2, sinon 1.
+    /// Puissance d'unité : Régiment 3, Titan 2, sinon 1.
     pub fn puissance(self, ty: TypeUnite) -> u32 {
         match self {
             Self::Regiment => 3,
@@ -167,13 +164,10 @@ impl FormatId {
             _ => 1,
         }
     }
-    // Libellé d'affichage : DÉMÉNAGÉ dans data/libelles.toml (§4.7) —
-    // plus de chaîne localisée en dur dans le code ; gen remplit FormatBundle.nom.
 }
 
 // ============================================================
 // Profil = l'entrée de la formule (indépendante des formats)
-// ============================================================
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct FormatStats {
@@ -201,11 +195,9 @@ pub struct Profil {
 }
 
 // ============================================================
-// UnitePartiel (lecture TOML) et Ecarts ; la fusion (§4.4)
-// produit le Unite complet — dans regiment-gen.
-// ============================================================
+// UnitePartiel (lecture TOML) et Ecarts ; la fusion produit l'unité complete dans regiment-gen.
 
-/// [ecarts] : deltas SIGNÉS relatifs à l'archétype (§4.4).
+/// [ecarts] : deltas signés relatifs à l'archétype
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct Ecarts {
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -228,8 +220,7 @@ pub struct EcartsFormat {
     pub moral: Option<i32>,
 }
 
-/// Fiche d'unité telle que lue sur disque : tout est Option —
-/// la fiche n'écrit que ce qu'elle précise (§4.4).
+/// Fiche d'unité telle que lue sur disque : tout est Option, la fiche n'écrit que ce qu'elle précise
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct UnitePartiel {
     #[serde(default)]
@@ -268,8 +259,7 @@ pub struct Archetypes {
     pub archetype: BTreeMap<String, UnitePartiel>,
 }
 
-/// L'unité complète : n'existe qu'après fusion archétype (§4.4).
-/// C'est ELLE qui est validée, calculée, exportée.
+/// L'unité complète : n'existe qu'après fusion archétype, c'est ELLE qui est validée, calculée, exportée.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Unite {
     pub id: String,
@@ -309,8 +299,7 @@ impl Unite {
 }
 
 // ============================================================
-// Options : patchs déclaratifs (migre appliquer_une_option)
-// ============================================================
+// Options : patchs déclaratifs
 
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -403,9 +392,8 @@ impl Profil {
     }
 }
 
-// ============================================================
+// ==========================================================
 // Catalogue (capacités + options) et libellés dérivés
-// ============================================================
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DefCapacite {
@@ -446,9 +434,7 @@ pub struct Catalogue {
 }
 
 /// Libellé d'affichage d'un patch, DÉRIVÉ du patch (jamais saisi à la main).
-/// Les noms de stats viennent de libelles.toml (§4.7) : zéro chaîne
-/// localisée en dur, zéro duplication. Un seul code produit ce texte,
-/// pour le bundle, le livre et l'app.
+/// Les noms de stats viennent de libelles.toml : zéro chaîne localisée en dur, zéro duplication. Un seul code produit le texte pour le bundle, donc le livre et l'app.
 pub fn patch_libelle(
     patch: &Patch,
     catalogue: &Catalogue,
@@ -489,7 +475,6 @@ pub fn patch_libelle(
 
 // ============================================================
 // Factions, règles, glossaire
-// ============================================================
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Faction {
@@ -499,7 +484,7 @@ pub struct Faction {
     pub lore: Option<Texte>,
 }
 
-// L'arbre du livre (Noeud) vit aussi dans le modèle : §4.5.
+// L'arbre du livre (Noeud) vit aussi dans le modèle
 // Le parsing Markdown (comrak + directives) vit dans regiment-gen.
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
@@ -574,7 +559,6 @@ pub enum Noeud {
 
 // ============================================================
 // Chargement
-// ============================================================
 
 #[derive(Debug)]
 pub enum ErreurChargement {
@@ -629,7 +613,6 @@ pub fn charger_factions(racine: &Path) -> Result<BTreeMap<String, Faction>, Erre
 
 // ============================================================
 // Validation : on échoue fort, avec TOUTES les erreurs d'un coup
-// ============================================================
 
 #[derive(Debug)]
 pub enum ErreurValidation {
@@ -659,9 +642,8 @@ pub enum ErreurValidation {
     },
 }
 
-/// Valide les unités FUSIONNÉES (complètes) ; les lints de fusion
-/// (écarts, doublons, types, archétype inconnu) vivent dans l'étape
-/// de fusion, côté gen — elles voient les structs partiels.
+/// Valide les unités FUSIONNÉES (complètes) ; les lints de fusion (écarts, doublons, types, archétype inconnu)
+///  vivent dans l'étape de fusion, côté gen, elles voient les structs partiels.
 pub fn valider(
     unites: &[Unite],
     catalogue: &Catalogue,
