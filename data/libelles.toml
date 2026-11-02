@@ -1,0 +1,37 @@
+# # jamais de contenu, juste des termes de jeux définit par un id commun et plusieurs localisation
+
+[format]
+troupe      = { fr = "Troupe", en = "Troop" }
+regiment    = { fr = "Régiment", en = "Regiment" }
+large       = { fr = "Large", en = "Large" }
+unique      = { fr = "Unique", en = "Single" }
+individuel  = { fr = "Individuel", en = "Individual" }
+
+[type]
+infanterie              = { fr = "Infanterie", en = "Infantry" }
+cavalerie               = { fr = "Cavalerie", en = "Cavalry" }
+infanterie_monstrueuse  = { fr = "Infanterie monstrueuse", en = "Monstrous infantry" }
+cavalerie_monstrueuse   = { fr = "Cavalerie monstrueuse", en = "Monstrous cavalry" }
+titan                   = { fr = "Titan", en = "Titan" }
+machine_de_guerre       = { fr = "Machine de guerre", en = "War machine" }
+individuel              = { fr = "Individuel", en = "Individual" }
+
+[stat]
+mouvement  = { fr = "Mouvement", en = "Movement" }
+tir        = { fr = "Tir", en = "Range" }
+combat     = { fr = "Combat", en = "Combat" }
+defense    = { fr = "Défense", en = "Defense" }
+attaques   = { fr = "Attaques", en = "Attacks" }
+moral      = { fr = "Moral", en = "Morale" }
+socle      = { fr = "Socle", en = "Base" }
+pu_court   = { fr = "PU", en = "US" }
+pu         = { fr = "Puissance d'unité", en = "Unit strength" }
+points     = { fr = "Points", en = "Points" }
+taille     = { fr = "Taille", en = "Height" }
+
+[fiche]                         # titres de sections des fiches et du livre
+capacites   = { fr = "Capacités", en = "Abilities" }
+options     = { fr = "Options", en = "Options" }
+formats     = { fr = "Formats", en = "Formats" }
+version     = { fr = "Version", en = "Version" }
+titre_livre = { fr = "REGIMENT — Livre des règles", en = "REGIMENT — Rulebook" }

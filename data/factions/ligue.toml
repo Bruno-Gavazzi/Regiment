@@ -1,0 +1,6 @@
+id = "ligue"
+nom = { fr = "La Ligue", en = "The League"}
+
+[lore]
+fr = "Une union révolutionnaire de travailleurs humains et nains, déterminée à renverser l'ordre établi."
+en = "A revolutionary union of human and dwarven workers, determined to overthrow the established order."

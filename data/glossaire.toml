@@ -1,0 +1,10 @@
+ ## le glossaire définit des termes de jeu vers lesquels la prose renvoie, different de libelle.toml qui lui n'a aucune définition juste les termes localisés
+[terme.touche]
+fr = "Touche"
+en = "Hit"
+def = { fr = "Dé réussi lors de l'étape 1 de la résolution des attaques.", en = "A successful die in step 1 of attack resolution." }
+
+[terme.choquee]
+fr = "Choquée"
+en = "Shaken"
+def = { fr = "...", en = "..." }

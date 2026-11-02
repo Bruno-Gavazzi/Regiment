@@ -1,0 +1,16 @@
+version_livre = "0.4.0"
+formule_version = 1
+taxe_troupe = 1.3333333333333333      # à terme : 4.0/3.0 exact
+
+poids_meta_defense = [0.05, 0.15, 0.50, 0.15, 0.10, 0.05]
+occurrences_medians = [0.0, 16.0, 40.0, 52.0, 52.0, 40.0, 16.0]   # médian 3d6 / 216
+
+[etalon]
+# L'étalon EST le profil Régiment de l'infanterie de ligne :
+# le pivot du calibrage — cout_format(étalon, Régiment) = 100 pile.
+mouvement = 5
+combat = 4
+defense = 3
+attaques = 20
+moral = 10
+cout_cible = 100.0

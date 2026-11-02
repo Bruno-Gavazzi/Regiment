@@ -1,0 +1,21 @@
+id = "brigades"
+faction = "ligue"
+type = "infanterie"
+nom = { fr = "brigades", en = "brigades en anglais" }
+
+mouvement = 5
+combat = 4
+defense = 3
+options = ["veterans"]
+
+[lore]
+fr = "Des soldats bien entraînés et motivés, équipés d'armures lourdes et de boucliers, prêts à tenir la ligne !"
+en = "Well trained and motivated soldiers, equipped with heavy armor and shields, ready to hold the line!"
+
+[formats.troupe]
+attaques = 10
+moral = 6
+
+[formats.regiment]
+attaques = 20
+moral = 10

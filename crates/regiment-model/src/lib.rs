@@ -1,3 +1,4 @@
+//! regiment-model : modèle de données canonique de REGIMENT.
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
@@ -16,6 +17,8 @@ pub enum Locale {
 
 pub const LOCALES: [Locale; 2] = [Locale::Fr, Locale::En];
 
+/// Texte bilingue. `fr` est la langue pivot ; `en` optionnel
+/// (remonté comme avertissement de build, fallback FR à l'affichage).
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Texte {
     pub fr: String,
@@ -36,10 +39,10 @@ impl Texte {
 }
 
 // ============================================================
-// Identifiants stables
+// Identifiants stables (couplage zéro avec les libellés)
 // ============================================================
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Ord, PartialOrd)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum CapaciteId {
     CoupPrecis,
@@ -66,7 +69,7 @@ pub enum Phase {
     Melee,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum TypeUnite {
     Infanterie,
@@ -89,7 +92,7 @@ pub enum FormatId {
 }
 
 // ============================================================
-// Capacités structurées
+// Capacités : référence structurée (fini le "Puissant (2, Tir)")
 // ============================================================
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -102,6 +105,7 @@ pub struct CapaciteRef {
 }
 
 impl CapaciteRef {
+    /// La capacité s'applique-t-elle à cette phase ? (None = les deux)
     pub fn s_applique_a(&self, phase: Phase) -> bool {
         match self.qual {
             None => true,
@@ -112,10 +116,11 @@ impl CapaciteRef {
 }
 
 // ============================================================
-// Règles dérivées
+// Règles dérivées (migrent depuis template.typ — plus de contains())
 // ============================================================
 
 impl TypeUnite {
+    /// Taille 1-4 (0 = Individuel, sans taille).
     pub fn taille(self) -> u32 {
         match self {
             Self::Infanterie | Self::MachineDeGuerre => 1,
@@ -131,10 +136,12 @@ impl TypeUnite {
             Self::InfanterieMonstrueuse | Self::CavalerieMonstrueuse
         )
     }
+    /// Contrôle de cohérence — table éditable, pas de la logique dispersée.
     pub fn formats_valides(self) -> &'static [FormatId] {
         match self {
             Self::Titan | Self::MachineDeGuerre => &[FormatId::Large],
             Self::Individuel => &[FormatId::Individuel],
+            // élargis si tes héros ont le format Unique avec un type non-Individuel
             _ => &[FormatId::Troupe, FormatId::Regiment, FormatId::Unique],
         }
     }
@@ -152,6 +159,7 @@ impl FormatId {
             (Self::Individuel, _) => "variable",
         }
     }
+    /// Puissance d'unité (règle p.7) : Régiment 3, Titan 2, sinon 1.
     pub fn puissance(self, ty: TypeUnite) -> u32 {
         match self {
             Self::Regiment => 3,
@@ -159,23 +167,12 @@ impl FormatId {
             _ => 1,
         }
     }
-    pub fn nom(self, locale: Locale) -> &'static str {
-        match (self, locale) {
-            (Self::Troupe, Locale::Fr) => "Troupe",
-            (Self::Troupe, Locale::En) => "Troop",
-            (Self::Regiment, Locale::Fr) => "Régiment",
-            (Self::Regiment, Locale::En) => "Regiment",
-            (Self::Large, _) => "Large",
-            (Self::Unique, Locale::Fr) => "Unique",
-            (Self::Unique, Locale::En) => "Single",
-            (Self::Individuel, Locale::Fr) => "Individuel",
-            (Self::Individuel, Locale::En) => "Individual",
-        }
-    }
+    // Libellé d'affichage : DÉMÉNAGÉ dans data/libelles.toml (§4.7) —
+    // plus de chaîne localisée en dur dans le code ; gen remplit FormatBundle.nom.
 }
 
 // ============================================================
-// Profil et Unité
+// Profil = l'entrée de la formule (indépendante des formats)
 // ============================================================
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -203,6 +200,76 @@ pub struct Profil {
     pub capacites: Vec<CapaciteRef>,
 }
 
+// ============================================================
+// UnitePartiel (lecture TOML) et Ecarts ; la fusion (§4.4)
+// produit le Unite complet — dans regiment-gen.
+// ============================================================
+
+/// [ecarts] : deltas SIGNÉS relatifs à l'archétype (§4.4).
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct Ecarts {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub mouvement: Option<i32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub tir: Option<i32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub combat: Option<i32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub defense: Option<i32>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub formats: BTreeMap<FormatId, EcartsFormat>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct EcartsFormat {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub attaques: Option<i32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub moral: Option<i32>,
+}
+
+/// Fiche d'unité telle que lue sur disque : tout est Option —
+/// la fiche n'écrit que ce qu'elle précise (§4.4).
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct UnitePartiel {
+    #[serde(default)]
+    pub id: Option<String>,
+    #[serde(default)]
+    pub faction: Option<String>,
+    #[serde(default)]
+    pub r#type: Option<TypeUnite>,
+    #[serde(default)]
+    pub archetype: Option<String>,
+    #[serde(default)]
+    pub nom: Option<Texte>,
+    #[serde(default)]
+    pub lore: Option<Texte>,
+    #[serde(default)]
+    pub mouvement: Option<u32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub tir: Option<u32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub combat: Option<u32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub defense: Option<u32>,
+    #[serde(default)]
+    pub capacites: Vec<CapaciteRef>,
+    #[serde(default)]
+    pub options: Vec<String>,
+    #[serde(default)]
+    pub formats: BTreeMap<FormatId, FormatStats>,
+    #[serde(default)]
+    pub ecarts: Ecarts,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct Archetypes {
+    #[serde(default)]
+    pub archetype: BTreeMap<String, UnitePartiel>,
+}
+
+/// L'unité complète : n'existe qu'après fusion archétype (§4.4).
+/// C'est ELLE qui est validée, calculée, exportée.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Unite {
     pub id: String,
@@ -226,6 +293,7 @@ pub struct Unite {
 }
 
 impl Unite {
+    /// Le profil d'un format donné : la seule pièce d'entrée de la formule.
     pub fn profil(&self, format: FormatId) -> Profil {
         let f = self.formats.get(&format);
         Profil {
@@ -241,13 +309,15 @@ impl Unite {
 }
 
 // ============================================================
-// Options et Patchs
+// Options : patchs déclaratifs (migre appliquer_une_option)
 // ============================================================
 
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Modif {
+    /// +2 / -1 appliqué à la valeur de base (Combat : -1 = meilleur)
     Delta(i32),
+    /// Remplace la valeur (ex : destrier => mouvement 16)
     Fixe(u32),
 }
 
@@ -268,6 +338,18 @@ pub enum ErreurPatch {
     HorsBornes { champ: &'static str, valeur: i64 },
 }
 
+impl std::fmt::Display for ErreurPatch {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::HorsBornes { champ, valeur } => {
+                write!(f, "option hors bornes : {champ} = {valeur}")
+            }
+        }
+    }
+}
+
+impl std::error::Error for ErreurPatch {}
+
 fn borne(v: i64, min: i64, max: i64, champ: &'static str) -> Result<u32, ErreurPatch> {
     if v < min || v > max {
         Err(ErreurPatch::HorsBornes { champ, valeur: v })
@@ -277,6 +359,7 @@ fn borne(v: i64, min: i64, max: i64, champ: &'static str) -> Result<u32, ErreurP
 }
 
 impl Profil {
+    /// Applique un patch d'option ; garanti dans les bornes du jeu, sinon erreur.
     pub fn appliquer(&self, patch: &Patch) -> Result<Profil, ErreurPatch> {
         let mut p = self.clone();
         if let Some(m) = patch.mouvement {
@@ -310,7 +393,7 @@ impl Profil {
                 .find(|c| c.id == cap.id && c.qual == cap.qual)
             {
                 if let (Some(a), Some(b)) = (existing.val, cap.val) {
-                    existing.val = Some(a + b);
+                    existing.val = Some(a + b); // ex : Impact 1 -> Impact 2
                 }
             } else {
                 p.capacites.push(cap.clone());
@@ -321,7 +404,7 @@ impl Profil {
 }
 
 // ============================================================
-// Catalogue et I/O
+// Catalogue (capacités + options) et libellés dérivés
 // ============================================================
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -331,6 +414,7 @@ pub struct DefCapacite {
 }
 
 impl DefCapacite {
+    /// Résout {val} et {val_x2} pour une instance donnée.
     pub fn texte_resolu(&self, cap: &CapaciteRef, locale: Locale) -> String {
         let mut s = self.texte.get(locale).to_string();
         if let Some(v) = cap.val {
@@ -339,6 +423,7 @@ impl DefCapacite {
         }
         s
     }
+    /// "Portée (12)" — le libellé affichable de l'instance.
     pub fn libelle(&self, cap: &CapaciteRef, locale: Locale) -> String {
         match cap.val {
             Some(v) => format!("{} ({})", self.nom.get(locale), v),
@@ -360,6 +445,137 @@ pub struct Catalogue {
     pub options: BTreeMap<String, DefOption>,
 }
 
+/// Libellé d'affichage d'un patch, DÉRIVÉ du patch (jamais saisi à la main).
+/// Les noms de stats viennent de libelles.toml (§4.7) : zéro chaîne
+/// localisée en dur, zéro duplication. Un seul code produit ce texte,
+/// pour le bundle, le livre et l'app.
+pub fn patch_libelle(
+    patch: &Patch,
+    catalogue: &Catalogue,
+    libelles: &Libelles,
+    locale: Locale,
+) -> String {
+    let stat = |cle: &str| {
+        libelles
+            .stat
+            .get(cle)
+            .map(|t| t.get(locale).to_string())
+            .unwrap_or_else(|| cle.to_string())
+    };
+    let mut parties: Vec<String> = Vec::new();
+    match patch.mouvement {
+        Some(Modif::Fixe(v)) => parties.push(format!("{}\" {}", v, stat("mouvement"))),
+        Some(Modif::Delta(d)) => parties.push(format!("{} {d:+}", stat("mouvement"))),
+        None => {}
+    }
+    for (cle, modif) in [("combat", patch.combat), ("defense", patch.defense)] {
+        if let Some(Modif::Delta(d)) = modif {
+            parties.push(format!("{d:+} {}", stat(cle)));
+        }
+    }
+    for cap in &patch.capacites_ajoutees {
+        let nom = catalogue
+            .capacites
+            .get(&cap.id)
+            .map(|d| d.nom.get(locale).to_string())
+            .unwrap_or_else(|| format!("{:?}", cap.id));
+        match cap.val {
+            Some(v) => parties.push(format!("{nom} {v:+}")),
+            None => parties.push(nom),
+        }
+    }
+    parties.join(", ")
+}
+
+// ============================================================
+// Factions, règles, glossaire
+// ============================================================
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Faction {
+    pub id: String,
+    pub nom: Texte,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub lore: Option<Texte>,
+}
+
+// L'arbre du livre (Noeud) vit aussi dans le modèle : §4.5.
+// Le parsing Markdown (comrak + directives) vit dans regiment-gen.
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct Libelles {
+    #[serde(default)]
+    pub format: BTreeMap<FormatId, Texte>,
+    #[serde(default)]
+    pub r#type: BTreeMap<TypeUnite, Texte>,
+    #[serde(default)]
+    pub stat: BTreeMap<String, Texte>,
+    #[serde(default)]
+    pub fiche: BTreeMap<String, Texte>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Terme {
+    pub fr: String,
+    pub en: String,
+    pub def: Texte,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct Glossaire {
+    #[serde(default)]
+    pub terme: BTreeMap<String, Terme>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(tag = "t", rename_all = "snake_case")]
+pub enum Noeud {
+    Titre {
+        id: String,
+        niveau: u8,
+        texte: String,
+    },
+    Para {
+        c: Vec<Noeud>,
+    },
+    Liste {
+        ordonnee: bool,
+        items: Vec<Vec<Noeud>>,
+    },
+    Figure {
+        id: String,
+        src: String,
+        legende: String,
+    },
+    Texte {
+        v: String,
+    },
+    Gras {
+        c: Vec<Noeud>,
+    },
+    Emph {
+        c: Vec<Noeud>,
+    },
+    Terme {
+        id: String,
+        affiche: String,
+    },
+    Ref {
+        cible: String,
+        affiche: String,
+    },
+    Unite {
+        id: String,
+    },
+    Note {
+        c: Vec<Noeud>,
+    },
+}
+
+// ============================================================
+// Chargement
+// ============================================================
+
 #[derive(Debug)]
 pub enum ErreurChargement {
     Io(String),
@@ -369,9 +585,9 @@ pub enum ErreurChargement {
 impl std::fmt::Display for ErreurChargement {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            Self::Io(e) => write!(f, "Erreur I/O: {e}"),
+            Self::Io(msg) => write!(f, "erreur d'E/S : {msg}"),
             Self::Deser { fichier, cause } => {
-                write!(f, "Erreur de désérialisation dans {fichier}: {cause}")
+                write!(f, "TOML invalide dans {fichier} :\n  {cause}")
             }
         }
     }
@@ -379,29 +595,40 @@ impl std::fmt::Display for ErreurChargement {
 
 impl std::error::Error for ErreurChargement {}
 
-pub fn charger_unites(racine: &Path) -> Result<Vec<Unite>, ErreurChargement> {
+pub fn lire_toml<T: serde::de::DeserializeOwned>(chemin: &Path) -> Result<T, ErreurChargement> {
+    let contenu =
+        std::fs::read_to_string(chemin).map_err(|e| ErreurChargement::Io(e.to_string()))?;
+    toml::from_str(&contenu).map_err(|e| ErreurChargement::Deser {
+        fichier: chemin.display().to_string(),
+        cause: e.to_string(),
+    })
+}
+
+pub fn charger_unites(racine: &Path) -> Result<Vec<UnitePartiel>, ErreurChargement> {
     let mut unites = Vec::new();
-    if !racine.exists() {
-        return Ok(unites);
-    }
     for entree in WalkDir::new(racine).into_iter().filter_map(Result::ok) {
         let chemin = entree.path();
-        if !chemin.is_file() || chemin.extension().and_then(|e| e.to_str()) != Some("toml") {
-            continue;
+        if chemin.is_file() && chemin.extension().and_then(|e| e.to_str()) == Some("toml") {
+            unites.push(lire_toml(chemin)?);
         }
-        let contenu =
-            std::fs::read_to_string(chemin).map_err(|e| ErreurChargement::Io(e.to_string()))?;
-        let u: Unite = toml::from_str(&contenu).map_err(|e| ErreurChargement::Deser {
-            fichier: chemin.display().to_string(),
-            cause: e.to_string(),
-        })?;
-        unites.push(u);
     }
     Ok(unites)
 }
 
+pub fn charger_factions(racine: &Path) -> Result<BTreeMap<String, Faction>, ErreurChargement> {
+    let mut factions = BTreeMap::new();
+    for entree in WalkDir::new(racine).into_iter().filter_map(Result::ok) {
+        let chemin = entree.path();
+        if chemin.is_file() && chemin.extension().and_then(|e| e.to_str()) == Some("toml") {
+            let f: Faction = lire_toml(chemin)?;
+            factions.insert(f.id.clone(), f);
+        }
+    }
+    Ok(factions)
+}
+
 // ============================================================
-// Validation
+// Validation : on échoue fort, avec TOUTES les erreurs d'un coup
 // ============================================================
 
 #[derive(Debug)]
@@ -413,6 +640,10 @@ pub enum ErreurValidation {
     CapaciteSansDefinition {
         unite: String,
         capacite: CapaciteId,
+    },
+    FactionInconnue {
+        unite: String,
+        faction: String,
     },
     FormatInvalide {
         unite: String,
@@ -428,12 +659,25 @@ pub enum ErreurValidation {
     },
 }
 
-pub fn valider(unites: &[Unite], catalogue: &Catalogue) -> Vec<ErreurValidation> {
+/// Valide les unités FUSIONNÉES (complètes) ; les lints de fusion
+/// (écarts, doublons, types, archétype inconnu) vivent dans l'étape
+/// de fusion, côté gen — elles voient les structs partiels.
+pub fn valider(
+    unites: &[Unite],
+    catalogue: &Catalogue,
+    factions: &BTreeMap<String, Faction>,
+) -> Vec<ErreurValidation> {
     let mut erreurs = Vec::new();
     let mut vus = BTreeSet::new();
     for u in unites {
         if !vus.insert(&u.id) {
             erreurs.push(ErreurValidation::IdDuplique { id: u.id.clone() });
+        }
+        if !factions.contains_key(&u.faction) {
+            erreurs.push(ErreurValidation::FactionInconnue {
+                unite: u.id.clone(),
+                faction: u.faction.clone(),
+            });
         }
         for o in &u.options {
             if !catalogue.options.contains_key(o) {
@@ -451,12 +695,19 @@ pub fn valider(unites: &[Unite], catalogue: &Catalogue) -> Vec<ErreurValidation>
                 });
             }
         }
-        for (f, _) in &u.formats {
-            if !u.r#type.formats_valides().contains(f) {
+        for (format, stats) in &u.formats {
+            if !u.r#type.formats_valides().contains(format) {
                 erreurs.push(ErreurValidation::FormatInvalide {
                     unite: u.id.clone(),
-                    format: *f,
+                    format: *format,
                     type_unite: u.r#type,
+                });
+            }
+            if *format != FormatId::Individuel && stats.attaques.is_none() && stats.moral.is_none()
+            {
+                erreurs.push(ErreurValidation::FormatSansMoralNiAttaques {
+                    unite: u.id.clone(),
+                    format: *format,
                 });
             }
         }
@@ -464,6 +715,7 @@ pub fn valider(unites: &[Unite], catalogue: &Catalogue) -> Vec<ErreurValidation>
     erreurs
 }
 
+/// Avertissements i18n (non bloquants, mais listés à chaque build).
 pub fn avertissements_i18n(unites: &[Unite], catalogue: &Catalogue) -> Vec<String> {
     let mut a = Vec::new();
     for u in unites {
