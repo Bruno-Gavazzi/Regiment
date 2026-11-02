@@ -1,0 +1,12 @@
+id = "capitaine"
+faction = "generique"
+type = "individuel"
+nom = { fr = "Capitaine" }
+mouvement = 5
+options = ["destrier"]
+
+[[capacites]]
+id = "inspiration"
+val = 6
+
+[formats.individuel]

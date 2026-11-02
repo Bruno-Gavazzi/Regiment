@@ -1,0 +1,12 @@
+id = "grd_banniere"
+faction = "generique"
+type = "individuel"
+nom = { fr = "Grande Bannière" }
+mouvement = 5
+options = ["destrier"]
+
+[[capacites]]
+id = "inspiration"
+val = 12
+
+[formats.individuel]
