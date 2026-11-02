@@ -1,5 +1,9 @@
-// VERSION
-#let regiment-version = "0.3.1"
+// ============================================================
+// template.typ — afficheur pur du bundle
+// ============================================================
+
+#let data = json("bundle/regiment.json")
+#let regiment-version = data.version_livre
 
 // Couleurs
 #let regimentred = rgb("990000")
@@ -7,14 +11,22 @@
 #let regimentaccent = rgb("b8860b")
 #let regimentgray = rgb(245,245,245)
 
-// Date en français car je trouve pas
+// Helpers bilingues
+#let txt(t, lang) = {
+  if t == none { "" }
+  else if lang == "en" and t.at("en", default: none) != none { t.en }
+  else { t.fr }
+}
+#let nombre(v) = if v == none { "-" } else { str(v) }
+#let seuil(v) = if v == none { "-" } else { str(v) + "+" }
+
 #let date-français() = {
   let mois = ("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre")
   let d = datetime.today()
   [#d.day() #mois.at(d.month() - 1) #d.year()]
 }
 
-// Mise en page globale
+// Layout
 #let rules_layout(body) = {
   set page(
     paper: "a4",
@@ -40,12 +52,6 @@
   set text(font: "Liberation Sans", size: 11pt, weight: "regular", lang: "fr", fill: regimentdark)
   set par(justify: true, leading: 0.5em, spacing: 0.9em)
 
-  show terms: set block(inset: (left: 1.5em))
-  show terms.item: it => {
-    v(0.4em)
-    [#text(weight: "bold", fill: regimentred)[#it.term] : #it.description]
-  }
-
   show heading: set block(above: 1.2em, below: 0.6em)
   show heading.where(level: 1): it => { text(fill: regimentred, size: 22pt, weight: "bold")[#it] }
   show heading.where(level: 2): it => { text(fill: regimentdark, size: 18pt, weight: "bold")[#it] }
@@ -55,10 +61,9 @@
 }
 
 #let regle-cle(corps) = {
-  block(width: 100%, stroke: 0.5pt + regimentred, fill: regimentgray, inset: 10pt, radius: 4pt, breakable: false, [#text()[#corps]])
+  block(width: 100%, stroke: 0.5pt + regimentred, fill: regimentgray, inset: 10pt, radius: 4pt, breakable: false, [#corps])
 }
 
-// pages de transition
 #let part-counter = counter("part")
 #let part-page(titre) = {
   pagebreak()
@@ -74,73 +79,52 @@
   pagebreak()
 }
 
-// Base de données des capacités
-#let description-regles = (
-  // règles fixes
-  "Coup Précis" : "Lors de la résolution des blessures (étape 2 de la résolution des attaques), si il vous reste au moins une touche résiduelle, rajouter 1 blessure.",
-  "Phalange" : "Annulation de l'Impact des adversaires engageant de face.",
-  "Rechargement" : "Ne peut utiliser sa capacité de Tir que si et seulement si l'unité est restée immobile.",
-  "Infiltration" : "Peut se déployer après la phase de déploiement initiale, n'importe où sur la table, à plus de 12\" de toute unité ennemie.",
+// ============================================================
+// Rendu de la prose (Markdown parsé par Rust)
+// ============================================================
+#let rendu_noeuds(noeuds) = {
+  for n in noeuds {
+    let t = n.at("t")
+    if t == "titre" {
+      heading(level: n.at("niveau"), outlined: true)[#n.at("texte")]
+    } else if t == "para" {
+      rendu_noeuds(n.at("c"))
+      parbreak()
+    } else if t == "texte" {
+      n.at("v")
+    } else if t == "gras" {
+      strong(rendu_noeuds(n.at("c")))
+    } else if t == "emph" {
+      emph(rendu_noeuds(n.at("c")))
+    } else if t == "encadre" {
+      regle-cle(rendu_noeuds(n.at("c")))
+    } else if t == "centre" {
+      align(center, rendu_noeuds(n.at("c")))
+    } else if t == "liste" {
+      if n.at("ordonnee") {
+        enum(..n.at("items").map(item => rendu_noeuds(item)))
+      } else {
+        list(..n.at("items").map(item => rendu_noeuds(item)))
+      }
+    }
+  }
+}
 
-  // règles à options
-  "Portée" : (opts) => {
-    let v = opts.at("val")
-    let v_num = if type(v) == str { int(v) } else { v }
-    [Portée efficace de #v_num pouces. L'unité peut tirer jusqu'à double portée (#(v_num * 2)") avec un malus de -1 pour toucher. Si le jet requis dépasse 6+, le tir devient impossible.]
-  },
-
-  "Dévastateur": (opts) => [
-    Après avoir divisé les touches par la Défense adverse pour obtenir des blessures #if opts.at("type", default: none) != none [lors des attaques de #opts.at("type")] else [lors de la phase offensive], gagnez une touche supplémentaire par blessure obtenue (à diviser ensuite par la Défense). Ne s'applique pas aux nouvelles blessures obtenues. Intervient avant _Coup Précis_.
-    ],
-
-  "Puissant": (opts) => [
-    Réduit le seuil de Défense de la cible de #opts.at("val") jusqu'à un minimum de 1#if opts.at("type", default: none) != none [ lors des attaques de #opts.at("type")].
-  ],
-
-  "Impact": (opts) => [En mêlée, réduisez la valeur de *Défense* de la cible de #opts.at("val") jusqu'à un minimum de 1. Cette règle est annulée si l'unité a une partie de son socle dans un terrain difficile ou a débuté son tour engagée.],
-
-  "Inspiration": (opts) => [
-    #let cible = opts.at("cible", default: none)
-    #if cible == none [
-      Chaque test de moral de cette unité doit être effectué avec avantage (retenez le dé le plus bas à la place du dé médian).
-    ] else [
-      Chaque test de moral de cette unité et celles de son camps à #opts.at("val")\" et moins doit être effectué avec avantage (retenez le dé le plus bas à la place du dé médian).
-    ]
-  ],
-)
-
-// ==========================================
-// template profil
-
-#let profil_unite(
-  nom: "",
-  type,
-  m: "", t: "", c: "", d: "",
-  reg-att: none, reg-mrl: none, reg-pts: none,
-  trp-att: none, trp-mrl: none, trp-pts: none,
-  lrg-att: none, lrg-mrl: none, lrg-pts: none,
-  unq-att: none, unq-mrl: none, unq-pts: none,
-  ind-pts: none,
-  capacites: (),
-  options: [],
-  description: ""
-) = {
-  let cc-rouge = regimentred
+// ============================================================
+// profil_unite — reçoit un dictionnaire du bundle
+// ============================================================
+#let profil_unite(u, lang: "fr") = {
   let cc-bleu = rgb("#4a6984")
   let cc-gris-cadre = rgb("#d8d8d8")
   let cc-gris-fond = regimentgray
 
-  let affichage-taille = if type.contains("Cavalerie Monstrueuse") { "TAILLE 3" }
-    else if type.contains("Infanterie Monstrueuse") or type.contains("Cavalerie") { "TAILLE 2" }
-    else if type.contains("Titan") { "TAILLE 4" }
-    else if type.contains("Infanterie") or type.contains("Machine") { "TAILLE 1" }
-    else if type.contains("Individuel") {""}
-    else { "TAILLE 1" }
-  let est-monstre = type.contains("Monstrueuse")
-  let socle-reg = if est-monstre { "150 x 100" } else { "125 x 100" }
-  let socle-trp = if est-monstre { "150 x 50" } else { "125 x 50" }
+  let stat-cell(icon, label, formatted) = grid(
+    columns: (auto, auto, auto), gutter: 3pt, align: center + horizon,
+    text(baseline: -1pt)[#icon],
+    text(size: 0.75em, fill: gray.darken(30%), weight: "bold")[#label :],
+    text(weight: "bold", fill: cc-bleu)[#formatted]
+  )
 
-    v(0pt)
   block(
     width: 100%,
     stroke: 0.8pt + regimentred,
@@ -152,8 +136,11 @@
       #grid(
         columns: (1fr, auto),
         align: (left + horizon, right + horizon),
-        [#text(size: 1em, weight: "black", fill: regimentred, tracking: 0.3pt, upper(nom))],
-        [#text(size: 0.8em, weight: "bold", fill: gray.darken(30%))[#upper(type) • #affichage-taille]]
+        [#text(size: 1em, weight: "black", fill: regimentred, tracking: 0.3pt, upper(txt(u.nom, lang)))],
+        [#text(size: 0.8em, weight: "bold", fill: gray.darken(30%))[
+          #upper(txt(data.libelles.type.at(u.type), lang))
+          #if u.taille > 0 [ • TAILLE #u.taille]
+        ]]
       )
 
       #v(2pt)
@@ -168,40 +155,13 @@
           #grid(
             columns: (1fr, 1pt, 1fr, 1pt, 1fr, 1pt, 1fr),
             align: center + horizon,
-
-            grid(columns: (auto, auto, auto), gutter: 3pt, align: center + horizon,
-              text(baseline: -1pt)[🏃], text(size: 0.75em, fill: gray.darken(30%), weight: "medium")[*MOUVEMENT :*], text(weight: "bold", fill: cc-bleu)[#m]
-            ),
+            stat-cell("🏃", "MOUVEMENT", nombre(u.mouvement)),
             line(angle: 90deg, length: 10pt, stroke: 0.5pt + gray.lighten(50%)),
-
-            grid(columns: (auto, auto, auto), gutter: 3pt, align: center + horizon,
-              text(baseline: -1pt)[🎯],
-              text(size: 0.75em, fill: gray.darken(30%), weight: "medium")[*TIR :*],
-              text(weight: "bold", fill: cc-bleu)[
-                #if t == "-" or t == "" or t == none [
-                  #text(weight: "bold")[-]
-                ] else [
-                  #t+
-                ]
-              ]
-            ),
+            stat-cell("🎯", "TIR", seuil(u.tir)),
             line(angle: 90deg, length: 10pt, stroke: 0.5pt + gray.lighten(50%)),
-
-            grid(columns: (auto, auto, auto), gutter: 3pt, align: center + horizon,
-              text(baseline: -1pt)[⚔️], text(size: 0.75em, fill: gray.darken(30%), weight: "medium")[*COMBAT :*],
-              text(weight: "bold", fill: cc-bleu)[
-                #if c == "-" or c == "" or c == none [
-                  #text(weight: "bold")[-]
-                ] else [
-                #c+
-                ]
-              ]
-            ),
+            stat-cell("⚔️", "COMBAT", seuil(u.combat)),
             line(angle: 90deg, length: 10pt, stroke: 0.5pt + gray.lighten(50%)),
-
-            grid(columns: (auto, auto, auto), gutter: 3pt, align: center + horizon,
-              text(baseline: -1pt)[🛡️], text(size: 0.75em, fill: gray.darken(30%), weight: "medium")[*DÉFENSE :*], text(weight: "bold", fill: cc-bleu)[#d]
-            )
+            stat-cell("🛡️", "DÉFENSE", nombre(u.defense)),
           )
         ]
       )
@@ -211,117 +171,67 @@
       #table(
         columns: (1.2fr, 1fr, 0.7fr, 1fr, 1fr, 1fr),
         align: (x, y) => if x == 0 or x == 1 { left + horizon } else { center + horizon },
-        stroke: (x, y) => if y == 0 { (bottom: 0.5pt + cc-rouge) } else { (bottom: 0.3pt + gray.lighten(70%)) },
+        stroke: (x, y) => if y == 0 { (bottom: 0.5pt + regimentred) } else { (bottom: 0.3pt + gray.lighten(70%)) },
         fill: (x, y) => if y == 0 { gray.lighten(95%) } else { none },
         inset: (y: 4pt, x: 2pt),
 
         text(size: 0.75em, weight: "bold", fill: regimentred)[FORMAT],
-        [#text(size: 0.75em, weight: "bold")[SOCLE]],
-        [#text(size: 0.75em, weight: "bold")[PU]],
-        [#text(size: 0.75em, weight: "bold")[ATTAQUES]],
-        [#text(size: 0.75em, weight: "bold")[MORAL]],
-        [#text(size: 0.75em, weight: "bold")[COÛT]],
+        text(size: 0.75em, weight: "bold")[SOCLE],
+        text(size: 0.75em, weight: "bold")[PU],
+        text(size: 0.75em, weight: "bold")[ATTAQUES],
+        text(size: 0.75em, weight: "bold")[MORAL],
+        text(size: 0.75em, weight: "bold")[COÛT],
 
-
-
-        ..if ind-pts != none {(text(weight: "bold", size: 0.85em)[Individuel], "<40 x 40", "", "", "", text(weight: "bold")[#ind-pts pts])} else { () },
-        ..if trp-att != none {(text(weight: "bold", size: 0.85em)[Troupe], socle-trp, "1", trp-att, trp-mrl, text(weight: "bold")[#trp-pts pts])} else { () },
-        ..if reg-att != none {(text(weight: "bold", size: 0.85em)[Régiment], socle-reg, "3", reg-att, reg-mrl, text(weight: "bold")[#reg-pts pts])} else { () },
-        ..if lrg-att != none {
-          let lrg-pu = if type.contains("Titan") { "2" } else if type.contains("Machine") { "1" } else { "2" }
-          (text(weight: "bold", size: 0.85em)[Large], "75 x 75", lrg-pu, lrg-att, lrg-mrl, text(weight: "bold")[#lrg-pts pts])
-        } else { () },
-        ..if unq-att != none {(text(weight: "bold", size: 0.85em)[Unique], "50 x 50", "1", unq-att, unq-mrl, text(weight: "bold")[#unq-pts pts])} else { () }
+        ..u.formats.map(f => (
+          text(weight: "bold", size: 0.85em)[#txt(f.nom, lang)],
+          if f.id == "individuel" { "<40 x 40" } else { f.socle },
+          str(f.puissance),
+          nombre(f.attaques),
+          nombre(f.moral),
+          text(weight: "bold")[#f.points pts],
+        )).flatten(),
       )
 
-      #if capacites != () and capacites != none and capacites != "" [
-        #let caps-valides = (() + capacites).filter(c => c != "" and c != "-")
+      #if u.capacites.len() > 0 [
+        #v(-2pt)
+        #text(weight: "bold", size: 0.75em, fill: regimentred)[CAPACITÉS]
+        #v(-6pt)
+        #line(length: 100%, stroke: 0.3pt + regimentred)
+        #v(-2pt)
 
-        #if caps-valides.len() > 0 [
-          #v(-2pt)
-          #text(weight: "bold", size: 0.75em, fill: regimentred)[CAPACITÉS]
-          #v(-6pt)
-          #line(length: 100%, stroke: 0.3pt + regimentred)
-          #v(-2pt)
-
-          #grid(
-            columns: (1fr),
-            row-gutter: 3pt,
-            ..caps-valides.map(cap => {
-              let nom-cap = ""
-              let desc-cap = ""
-
-              let cap-str = repr(cap)
-              if cap-str.starts-with("(") or cap-str.starts-with("array") {
-                let cle = cap.at(0)
-                let opts = cap.at(1)
-
-                if cle in description-regles {
-                  let cible-regle = description-regles.at(cle)
-                  let est-fonction = repr(cible-regle).starts-with("(") or repr(cible-regle).contains("=>") or repr(cible-regle).contains("function")
-
-                  let opts-str = repr(opts)
-                  if opts-str.starts-with("(") or opts-str.starts-with("dictionary") {
-                    let v-eff = opts.at("eff", default: none)
-                    let v-max = opts.at("max", default: none)
-                    let v-type = opts.at("type", default: none)
-                    let v-val = opts.at("val", default: none)
-                    let v-cible = opts.at("cible", default: none)
-
-                    if v-cible == "soi-même"{
-                      nom-cap = cle + " (" + str(v-cible) + ")"
-                    } else if v-eff != none and v-max != none {
-                      nom-cap = cle + " (" + str(v-eff) + "/" + str(v-max) + ")\""
-                    } else if v-type != none and v-val != none {
-                      nom-cap = cle + " (" + str(v-val) + " - " + str(v-type) + ")"
-                    } else if v-val != none {
-                      nom-cap = cle + " (" + str(v-val) + ")"
-                    } else {
-                      nom-cap = cle
-                    }
-
-                    if est-fonction { desc-cap = cible-regle(opts) } else { desc-cap = cible-regle }
-                  } else {
-                    nom-cap = cle + " (" + str(opts) + ")"
-                    desc-cap = "Format dictionnaire attendu."
-                  }
-                } else {
-                  nom-cap = cle
-                  desc-cap = "Règle inconnue."
-                }
-              } else {
-                nom-cap = cap
-                let cible-regle = description-regles.at(cap, default: "Description manquante.")
-                let est-fonction = repr(cible-regle).starts-with("(") or repr(cible-regle).contains("=>") or repr(cible-regle).contains("function")
-
-                if est-fonction {
-                  desc-cap = cible-regle((val: "", eff: "", max: "", type: none))
-                } else { desc-cap = cible-regle }
-              }
-
-              return text(size: 0.85em)[
-                • *#nom-cap :* #text(fill: black.lighten(15%))[#desc-cap]
-              ]
-            })
-          )
-        ]
+        #grid(
+          columns: (1fr),
+          row-gutter: 3pt,
+          ..u.capacites.map(cap => text(size: 0.85em)[
+            • *#txt(cap.nom, lang) :* #text(fill: black.lighten(15%))[#txt(cap.texte, lang)]
+          ])
+        )
       ]
 
-      #let options-repr = repr(options)
-      #if options != none and options != [] and not options-repr.contains("Aucune") [
+      #if u.options.len() > 0 [
         #v(1pt)
         #text(weight: "bold", size: 0.75em, fill: regimentred)[OPTIONS]
         #v(-6pt)
         #line(length: 100%, stroke: 0.3pt + regimentred)
         #v(-2pt)
-        #text(size: 0.85em, fill: black.lighten(10%))[#options]
+
+        #grid(
+          columns: (1fr),
+          row-gutter: 2pt,
+          ..u.options.map(opt => {
+            let couts = opt.couts.pairs().map(((k, v)) => {
+              txt(data.libelles.format.at(k), lang) + " " + if v >= 0 { "+" + str(v) } else { str(v) }
+            }).join(" / ")
+            text(size: 0.85em)[• *#txt(opt.nom, lang)* (#txt(opt.libelle, lang)) — #couts pts]
+          })
+        )
       ]
 
-      #if description != "" [
+      #if u.lore != none [
         #v(-2pt)
         #line(length: 100%, stroke: (paint: gray.lighten(50%), dash: "dashed", thickness: 0.5pt))
         #v(-2pt)
-        #text(style: "italic", fill: gray.darken(20%), size: 0.8em)[#description]
+        #text(style: "italic", fill: gray.darken(20%), size: 0.8em)[#txt(u.lore, lang)]
       ]
     ]
   )

@@ -566,6 +566,12 @@ pub enum Noeud {
     Note {
         c: Vec<Noeud>,
     },
+    Encadre {
+        c: Vec<Noeud>,
+    },
+    Centre {
+        c: Vec<Noeud>,
+    },
 }
 
 // ============================================================

@@ -1,6 +1,5 @@
 // ============================================================
-// template.typ — layout, fiche unité, helpers
-// Le bundle est la source unique de vérité : chargé une fois.
+// template.typ — afficheur pur du bundle
 // ============================================================
 
 #let data = json("bundle/regiment.json")
@@ -12,29 +11,22 @@
 #let regimentaccent = rgb("b8860b")
 #let regimentgray = rgb(245,245,245)
 
-// ---------- Helpers bilingues et numériques ----------
-
-// Texte : t[lang], fallback FR si EN absent
+// Helpers bilingues
 #let txt(t, lang) = {
   if t == none { "" }
   else if lang == "en" and t.at("en", default: none) != none { t.en }
   else { t.fr }
 }
-
-// Nombre : "-" si null
 #let nombre(v) = if v == none { "-" } else { str(v) }
-
-// Seuil : "4+" si présent, "-" sinon
 #let seuil(v) = if v == none { "-" } else { str(v) + "+" }
 
-// Date en français
 #let date-français() = {
   let mois = ("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre")
   let d = datetime.today()
   [#d.day() #mois.at(d.month() - 1) #d.year()]
 }
 
-// ---------- Layout global (version auto depuis le bundle) ----------
+// Layout
 #let rules_layout(body) = {
   set page(
     paper: "a4",
@@ -60,12 +52,6 @@
   set text(font: "Liberation Sans", size: 11pt, weight: "regular", lang: "fr", fill: regimentdark)
   set par(justify: true, leading: 0.5em, spacing: 0.9em)
 
-  show terms: set block(inset: (left: 1.5em))
-  show terms.item: it => {
-    v(0.4em)
-    [#text(weight: "bold", fill: regimentred)[#it.term] : #it.description]
-  }
-
   show heading: set block(above: 1.2em, below: 0.6em)
   show heading.where(level: 1): it => { text(fill: regimentred, size: 22pt, weight: "bold")[#it] }
   show heading.where(level: 2): it => { text(fill: regimentdark, size: 18pt, weight: "bold")[#it] }
@@ -74,12 +60,10 @@
   body
 }
 
-// Encadré règle
 #let regle-cle(corps) = {
-  block(width: 100%, stroke: 0.5pt + regimentred, fill: regimentgray, inset: 10pt, radius: 4pt, breakable: false, [#text()[#corps]])
+  block(width: 100%, stroke: 0.5pt + regimentred, fill: regimentgray, inset: 10pt, radius: 4pt, breakable: false, [#corps])
 }
 
-// Pages de transition
 #let part-counter = counter("part")
 #let part-page(titre) = {
   pagebreak()
@@ -96,9 +80,38 @@
 }
 
 // ============================================================
-// profil_unite — reçoit un dictionnaire unité du bundle + lang
-// Toutes les valeurs sont précalculées côté Rust : aucun repr(),
-// aucun contains(), aucun calcul de points dans le template.
+// Rendu de la prose (Markdown parsé par Rust)
+// ============================================================
+#let rendu_noeuds(noeuds) = {
+  for n in noeuds {
+    let t = n.at("t")
+    if t == "titre" {
+      heading(level: n.at("niveau"), outlined: true)[#n.at("texte")]
+    } else if t == "para" {
+      rendu_noeuds(n.at("c"))
+      parbreak()
+    } else if t == "texte" {
+      n.at("v")
+    } else if t == "gras" {
+      strong(rendu_noeuds(n.at("c")))
+    } else if t == "emph" {
+      emph(rendu_noeuds(n.at("c")))
+    } else if t == "encadre" {
+      regle-cle(rendu_noeuds(n.at("c")))
+    } else if t == "centre" {
+      align(center, rendu_noeuds(n.at("c")))
+    } else if t == "liste" {
+      if n.at("ordonnee") {
+        enum(..n.at("items").map(item => rendu_noeuds(item)))
+      } else {
+        list(..n.at("items").map(item => rendu_noeuds(item)))
+      }
+    }
+  }
+}
+
+// ============================================================
+// profil_unite — reçoit un dictionnaire du bundle
 // ============================================================
 #let profil_unite(u, lang: "fr") = {
   let cc-bleu = rgb("#4a6984")
@@ -120,7 +133,6 @@
     radius: 3pt,
     breakable: false,
     [
-      // En-tête : nom + type • taille
       #grid(
         columns: (1fr, auto),
         align: (left + horizon, right + horizon),
@@ -133,7 +145,6 @@
 
       #v(2pt)
 
-      // Barre stats
       #rect(
         width: 100%,
         stroke: 0.5pt + cc-gris-cadre,
@@ -144,20 +155,19 @@
           #grid(
             columns: (1fr, 1pt, 1fr, 1pt, 1fr, 1pt, 1fr),
             align: center + horizon,
-            stat-cell("🏃", txt(data.libelles.stat.mouvement, lang), nombre(u.mouvement)),
+            stat-cell("🏃", "MOUVEMENT", nombre(u.mouvement)),
             line(angle: 90deg, length: 10pt, stroke: 0.5pt + gray.lighten(50%)),
-            stat-cell("🎯", txt(data.libelles.stat.tir, lang), seuil(u.tir)),
+            stat-cell("🎯", "TIR", seuil(u.tir)),
             line(angle: 90deg, length: 10pt, stroke: 0.5pt + gray.lighten(50%)),
-            stat-cell("⚔️", txt(data.libelles.stat.combat, lang), seuil(u.combat)),
+            stat-cell("⚔️", "COMBAT", seuil(u.combat)),
             line(angle: 90deg, length: 10pt, stroke: 0.5pt + gray.lighten(50%)),
-            stat-cell("🛡️", txt(data.libelles.stat.defense, lang), nombre(u.defense)),
+            stat-cell("🛡️", "DÉFENSE", nombre(u.defense)),
           )
         ]
       )
 
       #v(-5pt)
 
-      // Table des formats (itère sur les formats réellement présents)
       #table(
         columns: (1.2fr, 1fr, 0.7fr, 1fr, 1fr, 1fr),
         align: (x, y) => if x == 0 or x == 1 { left + horizon } else { center + horizon },
@@ -182,7 +192,6 @@
         )).flatten(),
       )
 
-      // Capacités (déjà résolues : nom = "Portée (12)", texte = interpolé)
       #if u.capacites.len() > 0 [
         #v(-2pt)
         #text(weight: "bold", size: 0.75em, fill: regimentred)[CAPACITÉS]
@@ -199,7 +208,6 @@
         )
       ]
 
-      // Options (nom + libellé dérivé + coûts par format)
       #if u.options.len() > 0 [
         #v(1pt)
         #text(weight: "bold", size: 0.75em, fill: regimentred)[OPTIONS]
@@ -219,7 +227,6 @@
         )
       ]
 
-      // Lore
       #if u.lore != none [
         #v(-2pt)
         #line(length: 100%, stroke: (paint: gray.lighten(50%), dash: "dashed", thickness: 0.5pt))
