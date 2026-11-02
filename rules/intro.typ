@@ -1,4 +1,4 @@
-#import "template.typ": regle-cle
+#import "../template.typ": regle-cle
 
 = Introduction <intro>
 

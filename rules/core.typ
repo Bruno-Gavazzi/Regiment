@@ -29,7 +29,7 @@ Chaque unité a 4 faces : avant, arrière, flanc droit et flanc gauche. Son arc 
 - *Arc arrière* : Délimité par la ligne arrière et les lignes de flanc.
 
 #figure(
-  image("../../assets/arcs_ptref.png", width: 90%),
+  image("./assets/arcs_ptref.png", width: 90%),
   caption: [Représentation des arcs et du point de référence d'une unité (bleue)]
 )
 

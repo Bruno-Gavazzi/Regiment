@@ -32,13 +32,19 @@
 #pagebreak()
 
 // --- PROSE DÉSACTIVÉE TEMPORAIREMENT (réintégration après validation) ---
-// #include "intro.typ"
-// #include "rules/core.typ"
-// #include "rules/manoeuvre.typ"
-// ... (tout le reste)
+ #include "rules/intro.typ"
+ #include "rules/core.typ"
+ #include "rules/phase_action.typ"
+ #include "rules/phase_resolution.typ"
+ #include "rules/capacites.typ"
+ #include "rules/scenars.typ"
+ #include "rules/competition.typ"
 
 // --- PARTIE 2 : FICHES GÉNÉRIQUES DU BUNDLE ---
 #part-page("Jeu Générique")
+ #include "rules/generique/contexte.typ"
+ #include "rules/generique/Notes_conception.typ"
+
 
 #heading(level: 2, outlined: true)[Archétypes]
 #for id in data.sommaires.generique [
@@ -48,6 +54,7 @@
 
 // --- PARTIE 3 : FICHES FACTIONS DU BUNDLE ---
 #part-page("Cadre de Jeu - Listes d'armée")
+#include "/rules/univers.typ"
 
 #for (faction, ids) in data.sommaires.pairs() [
   #if faction != "generique" [
