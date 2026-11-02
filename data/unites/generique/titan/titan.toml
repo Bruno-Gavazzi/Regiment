@@ -1,0 +1,22 @@
+id = "titan"
+faction = "generique"
+type = "titan"
+nom = { fr = "Titan" }
+mouvement = 6
+combat = 4
+defense = 4
+options = ["armures_lourdes"]
+
+[lore]
+fr = "Géant, golem ou autre gros patapouf"
+
+[[capacites]]
+id = "puissant"
+val = 3
+
+[[capacites]]
+id = "devastateur"
+
+[formats.large]
+attaques = 6
+moral = 13
