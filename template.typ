@@ -89,20 +89,30 @@
 // ============================================================
 // Rendu de la prose (Markdown parsé par Rust)
 // ============================================================
-#let rendu_noeuds(noeuds) = {
+#let rendu_noeuds(noeuds, lang: "fr") = {
   for n in noeuds {
     let t = n.at("t")
     if t == "titre" {
       heading(level: n.at("niveau"), outlined: true)[#n.at("texte")]
     } else if t == "para" {
-      rendu_noeuds(n.at("c"))
+      rendu_noeuds(n.at("c"), lang: lang)
       parbreak()
     } else if t == "texte" {
       n.at("v")
     } else if t == "gras" {
-      strong(rendu_noeuds(n.at("c")))
+      strong(rendu_noeuds(n.at("c"), lang: lang))
     } else if t == "emph" {
-      emph(rendu_noeuds(n.at("c")))
+      emph(rendu_noeuds(n.at("c"), lang: lang))
+    } else if t == "encadre" {
+      regle-cle(rendu_noeuds(n.at("c"), lang: lang))
+    } else if t == "centre" {
+      align(center, rendu_noeuds(n.at("c"), lang: lang))
+    } else if t == "liste" {
+      if n.at("ordonnee") {
+        enum(..n.at("items").map(item => rendu_noeuds(item, lang: lang)))
+      } else {
+        list(..n.at("items").map(item => rendu_noeuds(item, lang: lang)))
+      }
     } else if t == "terme" {
       let id = n.at("id")
       let terme = data.glossaire.at(id)
@@ -122,16 +132,13 @@
       let uid = n.at("id")
       let u = data.unites.at(uid)
       text(weight: "bold")[#txt(u.nom, lang)]
-    } else if t == "encadre" {
-      regle-cle(rendu_noeuds(n.at("c")))
-    } else if t == "centre" {
-      align(center, rendu_noeuds(n.at("c")))
-    } else if t == "liste" {
-      if n.at("ordonnee") {
-        enum(..n.at("items").map(item => rendu_noeuds(item)))
-      } else {
-        list(..n.at("items").map(item => rendu_noeuds(item)))
-      }
+    } else if t == "figure" {
+      let src = n.at("src")
+      let legende = n.at("legende")
+      figure(
+        image(src, width: 80%),
+        caption: if legende != "" { legende } else { none }
+      )
     }
   }
 }

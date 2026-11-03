@@ -200,6 +200,14 @@ fn convertir_noeud<'a>(node: &'a comrak::nodes::AstNode<'a>) -> Vec<Noeud> {
             }
             vec![Noeud::Emph { c }]
         }
+        NodeValue::Image(img) => {
+            let legende = collect_text(node);
+            vec![Noeud::Figure {
+                id: String::new(),
+                src: img.url.clone(),
+                legende,
+            }]
+        }
         NodeValue::BlockQuote => {
             let mut c = Vec::new();
             for child in node.children() {

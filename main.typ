@@ -70,7 +70,7 @@
   // Affichage
   let cle = if chapitre_existe { cle_lang } else { "fr/" + id }
   if cle in data.livre.chapitres {
-    rendu_noeuds(data.livre.chapitres.at(cle).noeuds)
+    rendu_noeuds(data.livre.chapitres.at(cle).noeuds, lang: lang)
   }
 }
 
@@ -96,17 +96,22 @@
 ]
 
 // --- PARTIE 3 : FACTIONS ---
+// --- PARTIE 3 : FACTIONS ---
 #part-page(lbl("partie_factions"), lang:lang)
 
-#for (faction, ids) in data.sommaires.pairs() [
-  #if faction != "generique" [
-    #heading(level: 2, outlined: true)[#upper(faction)]
-    #for id in ids [
+#for (faction_id, ids) in data.sommaires.pairs() {
+  if faction_id != "generique" {
+    let f = data.factions.at(faction_id)
+    let nom_faction = txt(f.nom, lang)
+
+    heading(level: 1, outlined: true)[#upper(nom_faction)]
+
+    for id in ids [
       #profil_unite(data.unites.at(id), lang: lang)
       #v(8pt)
     ]
-  ]
-]
+  }
+}
 
 // --- PAGE DE GLOSSAIRE ---
 #pagebreak()
