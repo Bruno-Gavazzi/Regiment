@@ -73,9 +73,20 @@
   set page(header: none, footer: none)
   part-counter.step()
 
-  // On cherche le mot "PARTIE" ou "PART" dans les libellés
   let mot_partie = txt(data.libelles.livre.at("partie"), lang)
 
+  // Heading caché mais présent dans l'outline (alimente la TOC)
+  context {
+    let num = part-counter.display()
+    place(hide(heading(
+      level: 1,
+      outlined: true,
+      bookmarked: true,
+      numbering: none,
+    )[#mot_partie #num - #titre]))
+  }
+
+  // Contenu visuel de la page de partie
   align(center + horizon)[
     #context text(size: 16pt, weight: "bold", fill: gray)[#mot_partie #part-counter.display()]
     #v(5pt)
