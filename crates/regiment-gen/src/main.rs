@@ -43,7 +43,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         println!("ℹ️  --skip-prose : bundle sans prose");
         livre::Livre::default()
     } else {
-        charger_livre(Path::new("content"), &libelles, &catalogue, &glossaire)?
+        charger_livre(Path::new("content"), &libelles, &glossaire)?
     };
 
     //2. FUUUUUUUSION

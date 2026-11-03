@@ -561,6 +561,11 @@ pub enum Noeud {
     Label {
         cle: String,
     },
+    Capacites,
+    Tableau {
+        entetes: Vec<Vec<Noeud>>,
+        lignes: Vec<Vec<Vec<Noeud>>>,
+    },
     Ref {
         cible: String,
         affiche: String,

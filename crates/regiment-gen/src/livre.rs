@@ -1,4 +1,4 @@
-use regiment_model::{Catalogue, Libelles, Noeud, Terme};
+use regiment_model::{Libelles, Noeud, Terme};
 use serde::Serialize;
 use std::collections::BTreeMap;
 use std::path::Path;
@@ -17,9 +17,8 @@ pub struct Chapitre {
 
 pub fn charger_livre(
     racine: &Path,
-    _libelles: &Libelles,
-    _catalogue: &Catalogue,
-    _glossaire: &BTreeMap<String, Terme>,
+    libelles: &Libelles,
+    glossaire: &BTreeMap<String, Terme>,
 ) -> Result<Livre, Box<dyn std::error::Error>> {
     if !racine.exists() {
         return Ok(Livre::default());
@@ -42,6 +41,7 @@ pub fn charger_livre(
     let mut chapitres = BTreeMap::new();
     let mut options = comrak::Options::default();
     options.extension.footnotes = true;
+    options.extension.table = true;
 
     for lang in &["fr", "en"] {
         for id in &ordre {
@@ -56,7 +56,7 @@ pub fn charger_livre(
 
             let mut noeuds = Vec::new();
             for child in ast.children() {
-                noeuds.extend(convertir_noeud(child));
+                noeuds.extend(convertir_noeud(child, libelles, glossaire, lang));
             }
 
             chapitres.insert(
@@ -85,7 +85,6 @@ fn collect_text<'a>(node: &'a comrak::nodes::AstNode<'a>) -> String {
     res
 }
 
-/// Découpe un texte en nœuds, en repérant les directives [[terme:...]], [[libelle:...]], etc.
 fn parse_inline(text: &str) -> Vec<Noeud> {
     let mut result = Vec::new();
     let mut remaining = text;
@@ -143,15 +142,83 @@ fn parse_inline(text: &str) -> Vec<Noeud> {
     result
 }
 
-fn convertir_noeud<'a>(node: &'a comrak::nodes::AstNode<'a>) -> Vec<Noeud> {
+/// Remplace les [[libelle:X]] et [[terme:X]] par leur valeur textuelle
+/// dans une chaîne brute (utile pour les titres qui ne sont pas du contenu riche).
+fn resoudre_directives_dans_texte(
+    texte: &str,
+    libelles: &Libelles,
+    glossaire: &BTreeMap<String, Terme>,
+    lang: &str,
+) -> String {
+    let mut result = texte.to_string();
+
+    loop {
+        let start = match result.find("[[") {
+            Some(s) => s,
+            None => break,
+        };
+        let rel_end = match result[start..].find("]]") {
+            Some(e) => e,
+            None => break,
+        };
+        let end = start + rel_end;
+        let pattern = &result[start + 2..end];
+
+        let remplacement = if let Some((kind, id)) = pattern.split_once(':') {
+            let id = id.trim();
+            match kind.trim() {
+                "libelle" => libelles
+                    .stat
+                    .get(id)
+                    .map(|t| {
+                        if lang == "en" {
+                            t.en.clone().unwrap_or_else(|| t.fr.clone())
+                        } else {
+                            t.fr.clone()
+                        }
+                    })
+                    .unwrap_or_else(|| id.to_string()),
+                "terme" => glossaire
+                    .get(id)
+                    .map(|t| {
+                        if lang == "en" {
+                            t.en.clone()
+                        } else {
+                            t.fr.clone()
+                        }
+                    })
+                    .unwrap_or_else(|| id.to_string()),
+                _ => format!("[[{}]]", pattern),
+            }
+        } else {
+            format!("[[{}]]", pattern)
+        };
+
+        result.replace_range(start..end + 2, &remplacement);
+    }
+
+    result
+}
+
+fn convertir_noeud<'a>(
+    node: &'a comrak::nodes::AstNode<'a>,
+    libelles: &Libelles,
+    glossaire: &BTreeMap<String, Terme>,
+    lang: &str,
+) -> Vec<Noeud> {
     use comrak::nodes::NodeValue;
 
     let data = node.data.borrow();
     match &data.value {
         NodeValue::Paragraph => {
+            // Détection de la directive {{capacites}}
+            let texte_brut = collect_text(node).trim().to_string();
+            if texte_brut == "{{capacites}}" {
+                return vec![Noeud::Capacites];
+            }
             let mut c: Vec<Noeud> = Vec::new();
             for child in node.children() {
-                c.extend(convertir_noeud(child));
+                c.extend(convertir_noeud(child, libelles, glossaire, lang));
             }
 
             // Détection de la directive {{center}}
@@ -172,12 +239,14 @@ fn convertir_noeud<'a>(node: &'a comrak::nodes::AstNode<'a>) -> Vec<Noeud> {
         }
         NodeValue::Heading(h) => {
             let texte_brut = collect_text(node);
-            let (texte, id) = if let Some(idx) = texte_brut.rfind(" {#") {
-                let id_brut = &texte_brut[idx + 3..];
+            let texte_resolu =
+                resoudre_directives_dans_texte(&texte_brut, libelles, glossaire, lang);
+            let (texte, id) = if let Some(idx) = texte_resolu.rfind(" {#") {
+                let id_brut = &texte_resolu[idx + 3..];
                 let id = id_brut.trim_end_matches('}').to_string();
-                (texte_brut[..idx].to_string(), id)
+                (texte_resolu[..idx].to_string(), id)
             } else {
-                (texte_brut, String::new())
+                (texte_resolu, String::new())
             };
             vec![Noeud::Titre {
                 id,
@@ -185,33 +254,46 @@ fn convertir_noeud<'a>(node: &'a comrak::nodes::AstNode<'a>) -> Vec<Noeud> {
                 texte,
             }]
         }
+        NodeValue::Table(_) => {
+            let mut entetes = Vec::new();
+            let mut lignes = Vec::new();
+
+            for (row_idx, row) in node.children().enumerate() {
+                let mut cellules: Vec<Vec<Noeud>> = Vec::new();
+                for cell in row.children() {
+                    let mut contenu = Vec::new();
+                    for child in cell.children() {
+                        contenu.extend(convertir_noeud(child, libelles, glossaire, lang));
+                    }
+                    cellules.push(contenu);
+                }
+                if row_idx == 0 {
+                    entetes = cellules;
+                } else {
+                    lignes.push(cellules);
+                }
+            }
+            vec![Noeud::Tableau { entetes, lignes }]
+        }
         NodeValue::Text(t) => parse_inline(t),
         NodeValue::Strong => {
             let mut c = Vec::new();
             for child in node.children() {
-                c.extend(convertir_noeud(child));
+                c.extend(convertir_noeud(child, libelles, glossaire, lang));
             }
             vec![Noeud::Gras { c }]
         }
         NodeValue::Emph => {
             let mut c = Vec::new();
             for child in node.children() {
-                c.extend(convertir_noeud(child));
+                c.extend(convertir_noeud(child, libelles, glossaire, lang));
             }
             vec![Noeud::Emph { c }]
-        }
-        NodeValue::Image(img) => {
-            let legende = collect_text(node);
-            vec![Noeud::Figure {
-                id: String::new(),
-                src: img.url.clone(),
-                legende,
-            }]
         }
         NodeValue::BlockQuote => {
             let mut c = Vec::new();
             for child in node.children() {
-                c.extend(convertir_noeud(child));
+                c.extend(convertir_noeud(child, libelles, glossaire, lang));
             }
             vec![Noeud::Encadre { c }]
         }
@@ -221,7 +303,7 @@ fn convertir_noeud<'a>(node: &'a comrak::nodes::AstNode<'a>) -> Vec<Noeud> {
                 .map(|item| {
                     let mut sub = Vec::new();
                     for child in item.children() {
-                        sub.extend(convertir_noeud(child));
+                        sub.extend(convertir_noeud(child, libelles, glossaire, lang));
                     }
                     sub
                 })
@@ -233,6 +315,14 @@ fn convertir_noeud<'a>(node: &'a comrak::nodes::AstNode<'a>) -> Vec<Noeud> {
         }
         NodeValue::Item(_) => Vec::new(),
         NodeValue::LineBreak | NodeValue::SoftBreak => vec![Noeud::Texte { v: " ".to_string() }],
+        NodeValue::Image(img) => {
+            let legende = collect_text(node);
+            vec![Noeud::Figure {
+                id: String::new(),
+                src: img.url.clone(),
+                legende,
+            }]
+        }
         _ => {
             let txt = collect_text(node);
             if txt.is_empty() {

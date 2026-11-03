@@ -139,6 +139,59 @@
         image(src, width: 80%),
         caption: if legende != "" { legende } else { none }
       )
+    } else if t == "capacites" {
+      list(..data.capacites.pairs().map(((id, cap)) => {
+        let nom = txt(cap.nom, lang)
+        let texte_brut = txt(cap.texte, lang)
+
+        // Une capacité "prend une valeur" si son texte contient {val} ou {val_x2}
+        let a_val = texte_brut.contains("{val}")
+        let a_val_x2 = texte_brut.contains("{val_x2}")
+        let prend_val = a_val or a_val_x2
+
+        let nom_affiche = if prend_val { nom + " (X)" } else { nom }
+
+        let texte_cap = texte_brut
+          .replace("{val}", "X")
+          .replace("{val_x2}", "2X")
+
+        [*#nom_affiche* : #texte_cap]
+      }))
+    } else if t == "tableau" {
+      let entetes = n.at("entetes")
+      let lignes = n.at("lignes")
+
+      // Nombre de colonnes = nombre de cellules dans l'en-tête
+      let cols = entetes.len()
+
+      // Construire les cellules de l'en-tête (fond gris, gras)
+      let cellules_entete = ()
+      for cell in entetes {
+        cellules_entete.push(table.cell(
+          fill: gray.lighten(90%),
+          align: center + horizon,
+          strong(rendu_noeuds(cell, lang: lang))
+        ))
+      }
+
+      // Construire les cellules des lignes (contenu simple)
+      let cellules_lignes = ()
+      for ligne in lignes {
+        for cell in ligne {
+          cellules_lignes.push(table.cell(
+            align: center + horizon,
+            rendu_noeuds(cell, lang: lang)
+          ))
+        }
+      }
+
+      align(center, table(
+        columns: cols,
+        stroke: 0.5pt + gray,
+        inset: (x: 6pt, y: 4pt),
+        ..cellules_entete,
+        ..cellules_lignes,
+      ))
     }
   }
 }
