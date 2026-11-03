@@ -29,29 +29,29 @@ Le projet REGIMENT regroupe le moteur de règles, la génération des fiches d'u
 
 Le projet utilise [`just`](https://github.com/casey/just) pour simplifier les commandes.
 
-# Liste toutes les commandes disponibles
+### Liste toutes les commandes disponibles
 just --list
 
-# Régénérer le bundle depuis les TOML et Markdown
+### Régénérer le bundle depuis les TOML et Markdown
 just gen
 
-# Compiler les 2 PDF (FR et EN) — régénère aussi le bundle
+### Compiler les 2 PDF (FR et EN) — régénère aussi le bundle
 just book
 
-# Lancer l'app web locale (http://localhost:8000)
+### Lancer l'app web locale (http://localhost:8000)
 just app
 
-# Lancer les tests Rust
+### Lancer les tests Rust
 just test
 
 ## Commandes (sans just)
-# Régénérer le bundle
+### Régénérer le bundle
 cargo run -p regiment-gen
 
-# Compiler les PDF
+### Compiler les PDF
 typst compile --root . livre/main.typ build/REGIMENT-fr.pdf
 typst compile --root . livre/main.typ build/REGIMENT-en.pdf --input lang=en
 
-# Lancer l'app web
+### Lancer l'app web
 python3 -m http.server 8000
-# puis ouvrir http://localhost:8000/apps/companion/
+### puis ouvrir http://localhost:8000/apps/companion/
