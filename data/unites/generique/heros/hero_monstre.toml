@@ -1,7 +1,7 @@
 id = "hero_monstre"
 faction = "generique"
 type = "infanterie_monstrueuse"
-nom = { fr = "Héro monstre" }
+nom = { fr = "Héro monstre", en = "Monster Hero" }
 mouvement = 6
 combat = 3
 defense = 5

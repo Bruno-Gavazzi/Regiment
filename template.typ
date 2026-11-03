@@ -103,6 +103,25 @@
       strong(rendu_noeuds(n.at("c")))
     } else if t == "emph" {
       emph(rendu_noeuds(n.at("c")))
+    } else if t == "terme" {
+      let id = n.at("id")
+      let terme = data.glossaire.at(id)
+      let nom = if lang == "en" { terme.en } else { terme.fr }
+      emph(nom)
+    } else if t == "label" {
+      let cle = n.at("cle")
+      let lib = data.libelles.stat.at(cle, default: none)
+      if lib != none {
+        txt(lib, lang)
+      } else {
+        cle
+      }
+    } else if t == "ref" {
+      n.at("affiche")
+    } else if t == "unite" {
+      let uid = n.at("id")
+      let u = data.unites.at(uid)
+      text(weight: "bold")[#txt(u.nom, lang)]
     } else if t == "encadre" {
       regle-cle(rendu_noeuds(n.at("c")))
     } else if t == "centre" {

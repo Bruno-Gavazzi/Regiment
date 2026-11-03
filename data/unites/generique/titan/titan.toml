@@ -1,7 +1,7 @@
 id = "titan"
 faction = "generique"
 type = "titan"
-nom = { fr = "Titan" }
+nom = { fr = "Titan", en = "Titan" }
 mouvement = 6
 combat = 4
 defense = 4
@@ -9,6 +9,7 @@ options = ["armures_lourdes"]
 
 [lore]
 fr = "Géant, golem ou autre gros patapouf"
+en = "Giant, golem, or other big brute"
 
 [[capacites]]
 id = "puissant"

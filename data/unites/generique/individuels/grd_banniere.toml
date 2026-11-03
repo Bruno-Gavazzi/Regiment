@@ -1,7 +1,7 @@
 id = "grd_banniere"
 faction = "generique"
 type = "individuel"
-nom = { fr = "Grande Bannière" }
+nom = { fr = "Grande Bannière", en = "Battle Standard Bearer" }
 mouvement = 5
 options = ["destrier"]
 

@@ -1,7 +1,7 @@
 id = "inf_tir_lourd"
 faction = "generique"
 type = "infanterie"
-nom = { fr = "Infanterie de Tir Lourd" }
+nom = { fr = "Infanterie de Tir Lourd", en = "Heavy Shooting Infantry" }
 mouvement = 5
 tir = 4
 combat = 5
@@ -10,6 +10,7 @@ options = ["armures_lourdes"]
 
 [lore]
 fr = "Arbalète lourde (manivelle), fusil, tout ce qui demande du temps à recharger"
+en = "Heavy crossbows (windlass), firearms... anything that takes time to reload."
 
 [[capacites]]
 id = "portee"

@@ -1,7 +1,7 @@
 id = "hero_cav_monstre"
 faction = "generique"
 type = "cavalerie_monstrueuse"
-nom = { fr = "Héro monté sur monstre" }
+nom = { fr = "Héro monté sur monstre", en = "Monster-Mounted Hero" }
 mouvement = 8
 combat = 3
 defense = 5

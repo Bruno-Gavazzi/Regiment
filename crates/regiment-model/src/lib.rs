@@ -558,6 +558,9 @@ pub enum Noeud {
         id: String,
         affiche: String,
     },
+    Label {
+        cle: String,
+    },
     Ref {
         cible: String,
         affiche: String,

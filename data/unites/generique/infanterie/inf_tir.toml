@@ -1,7 +1,7 @@
 id = "inf_tir"
 faction = "generique"
 type = "infanterie"
-nom = { fr = "Infanterie de Tir" }
+nom = { fr = "Infanterie de Tir", en = "Shooting Infantry" }
 mouvement = 5
 tir = 4
 combat = 5
@@ -10,6 +10,7 @@ options = ["armures_lourdes"]
 
 [lore]
 fr = "Archers, arbalétriers, toute unité avec arme de tir à distance à rechargement rapide, portant une armure légère"
+en = "Archers, crossbowmen, any fast-reloading ranged unit in light armor"
 
 [[capacites]]
 id = "portee"

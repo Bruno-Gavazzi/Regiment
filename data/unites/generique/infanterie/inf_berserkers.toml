@@ -1,13 +1,14 @@
 id = "inf_berserkers"
 faction = "generique"
 type = "infanterie"
-nom = { fr = "Berserkers" }
+nom = { fr = "Berserkers", en = "Berserkers" }
 mouvement = 6
 combat = 4
 defense = 2
 
 [lore]
 fr = "Forces d'assaut/berserkers se jettant dans la mêlée, sacrifiant la défense pour l'attaque et l'impact"
+en ="Assault forces/berserkers charging into the fray, sacrificing defense for raw offense and impact"
 
 [[capacites]]
 id = "impact"

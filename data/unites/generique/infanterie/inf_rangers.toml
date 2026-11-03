@@ -1,7 +1,7 @@
 id = "inf_rangers"
 faction = "generique"
 type = "infanterie"
-nom = { fr = "Rangers" }
+nom = { fr = "Rangers", en = "Rangers" }
 mouvement = 6
 tir = 4
 combat = 4
@@ -9,6 +9,7 @@ defense = 2
 
 [lore]
 fr = "Votre avant-garde/espions/infiltrateur, polyvalents, rapides, équipés d'une arme de tir légère (arc, arbalète) et d'une arme de corps à corps, ainsi que d'une armure légère"
+en = "Your vanguard, spies, or infiltrators. Versatile, fast, equipped with light ranged weapons (bows, crossbows), melee weapons, and light armor."
 
 [[capacites]]
 id = "infiltration"

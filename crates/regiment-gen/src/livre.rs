@@ -54,10 +54,10 @@ pub fn charger_livre(
             let arena = comrak::Arena::new();
             let ast = comrak::parse_document(&arena, &contenu, &options);
 
-            let noeuds = ast
-                .children()
-                .filter_map(|node| convertir_noeud(node))
-                .collect();
+            let mut noeuds = Vec::new();
+            for child in ast.children() {
+                noeuds.extend(convertir_noeud(child));
+            }
 
             chapitres.insert(
                 format!("{lang}/{id}"),
@@ -85,15 +85,76 @@ fn collect_text<'a>(node: &'a comrak::nodes::AstNode<'a>) -> String {
     res
 }
 
-fn convertir_noeud<'a>(node: &'a comrak::nodes::AstNode<'a>) -> Option<Noeud> {
+/// Découpe un texte en nœuds, en repérant les directives [[terme:...]], [[libelle:...]], etc.
+fn parse_inline(text: &str) -> Vec<Noeud> {
+    let mut result = Vec::new();
+    let mut remaining = text;
+
+    loop {
+        if let Some(start) = remaining.find("[[") {
+            if let Some(rel_end) = remaining[start + 2..].find("]]") {
+                let end = start + 2 + rel_end;
+                let pattern = &remaining[start + 2..end];
+
+                if start > 0 {
+                    result.push(Noeud::Texte {
+                        v: remaining[..start].to_string(),
+                    });
+                }
+
+                if let Some((kind, id)) = pattern.split_once(':') {
+                    let id = id.trim().to_string();
+                    match kind.trim() {
+                        "terme" => result.push(Noeud::Terme {
+                            id: id.clone(),
+                            affiche: id,
+                        }),
+                        "libelle" => result.push(Noeud::Label { cle: id }),
+                        "ref" => result.push(Noeud::Ref {
+                            cible: id.clone(),
+                            affiche: id,
+                        }),
+                        "unite" => result.push(Noeud::Unite { id }),
+                        _ => result.push(Noeud::Texte {
+                            v: format!("[[{}]]", pattern),
+                        }),
+                    }
+                } else {
+                    result.push(Noeud::Texte {
+                        v: format!("[[{}]]", pattern),
+                    });
+                }
+
+                remaining = &remaining[end + 2..];
+            } else {
+                break;
+            }
+        } else {
+            break;
+        }
+    }
+
+    if !remaining.is_empty() {
+        result.push(Noeud::Texte {
+            v: remaining.to_string(),
+        });
+    }
+
+    result
+}
+
+fn convertir_noeud<'a>(node: &'a comrak::nodes::AstNode<'a>) -> Vec<Noeud> {
     use comrak::nodes::NodeValue;
 
     let data = node.data.borrow();
     match &data.value {
         NodeValue::Paragraph => {
-            // Détection de la directive {{center}}
-            let mut c: Vec<Noeud> = node.children().filter_map(convertir_noeud).collect();
+            let mut c: Vec<Noeud> = Vec::new();
+            for child in node.children() {
+                c.extend(convertir_noeud(child));
+            }
 
+            // Détection de la directive {{center}}
             if let Some(Noeud::Texte { v }) = c.first() {
                 if v.starts_with("{{center}}") {
                     let txt = v.replace("{{center}}", "").trim().to_string();
@@ -104,14 +165,13 @@ fn convertir_noeud<'a>(node: &'a comrak::nodes::AstNode<'a>) -> Option<Noeud> {
                             v: format!("{} ", txt),
                         };
                     }
-                    return Some(Noeud::Centre { c });
+                    return vec![Noeud::Centre { c }];
                 }
             }
-            Some(Noeud::Para { c })
+            vec![Noeud::Para { c }]
         }
         NodeValue::Heading(h) => {
             let texte_brut = collect_text(node);
-            // Extraction de l'ID {#intro}
             let (texte, id) = if let Some(idx) = texte_brut.rfind(" {#") {
                 let id_brut = &texte_brut[idx + 3..];
                 let id = id_brut.trim_end_matches('}').to_string();
@@ -119,47 +179,58 @@ fn convertir_noeud<'a>(node: &'a comrak::nodes::AstNode<'a>) -> Option<Noeud> {
             } else {
                 (texte_brut, String::new())
             };
-            Some(Noeud::Titre {
+            vec![Noeud::Titre {
                 id,
                 niveau: h.level,
                 texte,
-            })
+            }]
         }
-        NodeValue::Text(t) => Some(Noeud::Texte { v: t.to_string() }),
+        NodeValue::Text(t) => parse_inline(t),
         NodeValue::Strong => {
-            let c = node.children().filter_map(convertir_noeud).collect();
-            Some(Noeud::Gras { c })
+            let mut c = Vec::new();
+            for child in node.children() {
+                c.extend(convertir_noeud(child));
+            }
+            vec![Noeud::Gras { c }]
         }
         NodeValue::Emph => {
-            let c = node.children().filter_map(convertir_noeud).collect();
-            Some(Noeud::Emph { c })
+            let mut c = Vec::new();
+            for child in node.children() {
+                c.extend(convertir_noeud(child));
+            }
+            vec![Noeud::Emph { c }]
         }
         NodeValue::BlockQuote => {
-            let c = node.children().filter_map(convertir_noeud).collect();
-            Some(Noeud::Encadre { c })
+            let mut c = Vec::new();
+            for child in node.children() {
+                c.extend(convertir_noeud(child));
+            }
+            vec![Noeud::Encadre { c }]
         }
         NodeValue::List(list) => {
-            let items = node
+            let items: Vec<Vec<Noeud>> = node
                 .children()
-                .map(|item| item.children().filter_map(convertir_noeud).collect())
+                .map(|item| {
+                    let mut sub = Vec::new();
+                    for child in item.children() {
+                        sub.extend(convertir_noeud(child));
+                    }
+                    sub
+                })
                 .collect();
-            Some(Noeud::Liste {
+            vec![Noeud::Liste {
                 ordonnee: list.list_type == comrak::nodes::ListType::Ordered,
                 items,
-            })
+            }]
         }
-        NodeValue::Item(_) => {
-            // Géré par la liste
-            None
-        }
-        NodeValue::LineBreak | NodeValue::SoftBreak => Some(Noeud::Texte { v: " ".to_string() }),
+        NodeValue::Item(_) => Vec::new(),
+        NodeValue::LineBreak | NodeValue::SoftBreak => vec![Noeud::Texte { v: " ".to_string() }],
         _ => {
-            // Pour tout le reste (non géré pour le pilote), on prend le texte brut
             let txt = collect_text(node);
             if txt.is_empty() {
-                None
+                Vec::new()
             } else {
-                Some(Noeud::Texte { v: txt })
+                parse_inline(&txt)
             }
         }
     }

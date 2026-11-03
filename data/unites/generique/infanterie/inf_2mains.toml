@@ -1,7 +1,7 @@
 id = "inf_2mains"
 faction = "generique"
 type = "infanterie"
-nom = { fr = "Infanterie à arme à deux mains" }
+nom = { fr = "Infanterie à arme à deux mains", en = "Line infantry with two-handed weapons" }
 mouvement = 5
 combat = 4
 defense = 2
@@ -9,7 +9,7 @@ options = ["veterans"]
 
 [lore]
 fr = "Des soldats du rang, ayant remplacé leur bouclier par une arme lourde à deux mains (épée, hache, marteau...)"
-
+en = "Rank-and-file soldiers who have replaced their shields with a heavy two-handed weapon (sword, axe, hammer, etc.)"
 [[capacites]]
 id = "devastateur"
 

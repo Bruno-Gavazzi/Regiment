@@ -1,13 +1,14 @@
 id = "inf_monstre_elite"
 faction = "generique"
 type = "infanterie_monstrueuse"
-nom = { fr = "Monstres élite" }
+nom = { fr = "Monstres élite", en = "Elite Monsters" }
 mouvement = 6
 combat = 3
 defense = 5
 
 [lore]
 fr = "Qui a mis les ogres en harnois plein?"
+en = "Who provided the ogres with full plate armor?"
 
 [[capacites]]
 id = "puissant"

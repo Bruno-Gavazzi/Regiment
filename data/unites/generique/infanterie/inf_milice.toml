@@ -1,7 +1,7 @@
 id = "inf_milice"
 faction = "generique"
 type = "infanterie"
-nom = { fr = "Milice" }
+nom = { fr = "Milice", en = "Militia" }
 mouvement = 5
 combat = 5
 defense = 2
@@ -9,7 +9,7 @@ options = ["armures_lourdes"]
 
 [lore]
 fr = "Les milices sont levées en temps de crise pour grossir les rangs, et manque l'expérience des soldats de métier"
-
+en = "Militias are raised in times of crisis to swell the ranks, and lack the experience of professional soldiers"
 [formats.regiment]
 attaques = 20
 moral = 10

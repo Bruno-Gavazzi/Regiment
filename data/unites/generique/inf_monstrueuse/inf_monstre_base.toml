@@ -1,7 +1,7 @@
 id = "inf_monstre_base"
 faction = "generique"
 type = "infanterie_monstrueuse"
-nom = { fr = "Monstres standards" }
+nom = { fr = "Monstres standards", en = "Standard monsters" }
 mouvement = 6
 combat = 4
 defense = 2
@@ -9,6 +9,7 @@ options = ["armures_lourdes", "veterans"]
 
 [lore]
 fr = "Minotaures, ogres, troll ou autres gros machin, avec arme à \"une\" main, et une armure légère (ou carapace)"
+en = "Minotaurs, ogres, trolls, or other big monsters, armed with one-handed weapons and light armor (or carapaces)"
 
 [[capacites]]
 id = "puissant"

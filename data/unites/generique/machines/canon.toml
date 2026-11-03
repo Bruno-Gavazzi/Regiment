@@ -1,13 +1,14 @@
 id = "mach_canon"
 faction = "generique"
 type = "machine_de_guerre"
-nom = { fr = "Canon" }
+nom = { fr = "Canon", en = "Canon" }
 mouvement = 4
 tir = 4
 defense = 1
 
 [lore]
 fr = "BOOM!"
+en = "BOOM!"
 
 [[capacites]]
 id = "puissant"

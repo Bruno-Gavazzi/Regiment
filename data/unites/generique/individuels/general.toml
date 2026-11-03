@@ -1,7 +1,7 @@
 id = "general"
 faction = "generique"
 type = "individuel"
-nom = { fr = "Général" }
+nom = { fr = "Général", en = "General" }
 mouvement = 5
 options = ["destrier"]
 

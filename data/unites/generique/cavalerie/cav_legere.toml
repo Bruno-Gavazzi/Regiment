@@ -1,7 +1,7 @@
 id = "cav_legere"
 faction = "generique"
 type = "cavalerie"
-nom = { fr = "Cavalerie légère" }
+nom = { fr = "Cavalerie légère", en = "Light Cavalry" }
 mouvement = 9
 combat = 4
 defense = 2
@@ -9,6 +9,7 @@ options = ["boucliers", "lances_de_cavalerie"]
 
 [lore]
 fr = "Rapides, légers, harcelant les flancs"
+en = "Fast, lightn harassing the flanks"
 
 [[capacites]]
 id = "impact"

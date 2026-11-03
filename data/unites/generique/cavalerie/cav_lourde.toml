@@ -1,13 +1,14 @@
 id = "cav_lourde"
 faction = "generique"
 type = "cavalerie"
-nom = { fr = "Cavalerie Lourde" }
+nom = { fr = "Cavalerie Lourde", en = "Heavy Cavalry" }
 mouvement = 7
 combat = 3
 defense = 4
 
 [lore]
 fr = "Le chevalier lourd en armure lourde, avec un cheval en armure, même pas peur"
+en = "Heavy knights in heavy armor, riding armored horses!"
 
 [[capacites]]
 id = "impact"
