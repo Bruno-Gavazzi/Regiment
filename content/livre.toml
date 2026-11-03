@@ -1,1 +1,11 @@
-ordre = ["introduction", "core", "action", "resolution", "capacites", "scenario", "competition"]
+# Chapitres hors partie (avant la Partie 1)
+hors_partie = ["introduction"]
+
+# Partie 1 : Les Règles
+partie_regles = ["core", "action", "resolution", "capacites", "scenario", "competition"]
+
+# Partie 2 : Jeu Générique (prose avant les fiches)
+partie_generique = ["contexte", "notes_conception"]
+
+# Partie 3 : Factions (prose avant les fiches)
+partie_factions = ["univers", "amara"]

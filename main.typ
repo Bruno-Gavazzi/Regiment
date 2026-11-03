@@ -74,21 +74,27 @@
   }
 }
 
-// --- INTRODUCTION ---
-#afficher_chapitre("introduction")
+// --- HORS PARTIE (introduction) ---
+#for id in data.livre.hors_partie {
+  afficher_chapitre(id)
+}
 
 // --- PARTIE 1 : LES RÈGLES ---
-#part-page(lbl("partie_regles"), lang:lang)
+#part-page(lbl("partie_regles"), lang: lang)
 
-#for id in data.livre.ordre {
-  if id != "introduction" {
-    afficher_chapitre(id)
-  }
+#for id in data.livre.partie_regles {
+  afficher_chapitre(id)
 }
 
 // --- PARTIE 2 : JEU GÉNÉRIQUE ---
-#part-page(lbl("partie_generique"), lang:lang)
+#part-page(lbl("partie_generique"), lang: lang)
 
+// Prose de la partie 2 (contexte, notes de conception, etc.)
+#for id in data.livre.partie_generique {
+  afficher_chapitre(id)
+}
+
+// Fiches génériques
 #heading(level: 2, outlined: true)[#lbl("archetypes")]
 #for id in data.sommaires.generique [
   #profil_unite(data.unites.at(id), lang: lang)
@@ -96,9 +102,14 @@
 ]
 
 // --- PARTIE 3 : FACTIONS ---
-// --- PARTIE 3 : FACTIONS ---
-#part-page(lbl("partie_factions"), lang:lang)
+#part-page(lbl("partie_factions"), lang: lang)
 
+// Prose de la partie 3 (univers, lore d'Amara, etc.)
+#for id in data.livre.partie_factions {
+  afficher_chapitre(id)
+}
+
+// Fiches des factions
 #for (faction_id, ids) in data.sommaires.pairs() {
   if faction_id != "generique" {
     let f = data.factions.at(faction_id)

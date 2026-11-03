@@ -135,10 +135,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         &unites,
         &calculs,
     )?;
+    let nb_chapitres = livre.hors_partie.len()
+        + livre.partie_regles.len()
+        + livre.partie_generique.len()
+        + livre.partie_factions.len();
     println!(
         "✅ bundle écrit : {} unités, FR+EN, points précalculés, {} chapitres",
         unites.len(),
-        livre.ordre.len()
+        nb_chapitres
     );
     Ok(())
 }

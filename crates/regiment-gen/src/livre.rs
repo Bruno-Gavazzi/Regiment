@@ -5,7 +5,10 @@ use std::path::Path;
 
 #[derive(Debug, Default, Clone, Serialize)]
 pub struct Livre {
-    pub ordre: Vec<String>,
+    pub hors_partie: Vec<String>,
+    pub partie_regles: Vec<String>,
+    pub partie_generique: Vec<String>,
+    pub partie_factions: Vec<String>,
     pub chapitres: BTreeMap<String, Chapitre>,
 }
 
@@ -25,26 +28,45 @@ pub fn charger_livre(
     }
 
     let manifeste_path = racine.join("livre.toml");
-    let ordre: Vec<String> = if manifeste_path.exists() {
-        let contenu = std::fs::read_to_string(manifeste_path)?;
-        let manifeste: toml::Value = toml::from_str(&contenu)?;
-        manifeste["ordre"]
-            .as_array()
-            .unwrap()
-            .iter()
-            .map(|v| v.as_str().unwrap().to_string())
-            .collect()
+    let manifeste: toml::Value = if manifeste_path.exists() {
+        toml::from_str(&std::fs::read_to_string(manifeste_path)?)?
     } else {
-        vec![]
+        toml::Value::Table(toml::map::Map::new())
     };
+
+    let lire_liste = |cle: &str| -> Vec<String> {
+        manifeste
+            .get(cle)
+            .and_then(|v| v.as_array())
+            .map(|arr| {
+                arr.iter()
+                    .filter_map(|v| v.as_str().map(String::from))
+                    .collect()
+            })
+            .unwrap_or_default()
+    };
+
+    let hors_partie = lire_liste("hors_partie");
+    let partie_regles = lire_liste("partie_regles");
+    let partie_generique = lire_liste("partie_generique");
+    let partie_factions = lire_liste("partie_factions");
+
+    // Tous les chapitres à parser
+    let tous: Vec<&String> = hors_partie
+        .iter()
+        .chain(&partie_regles)
+        .chain(&partie_generique)
+        .chain(&partie_factions)
+        .collect();
 
     let mut chapitres = BTreeMap::new();
     let mut options = comrak::Options::default();
     options.extension.footnotes = true;
     options.extension.table = true;
+    options.extension.strikethrough = true;
 
     for lang in &["fr", "en"] {
-        for id in &ordre {
+        for id in &tous {
             let chemin = racine.join(lang).join(format!("{id}.md"));
             if !chemin.exists() {
                 continue;
@@ -62,14 +84,20 @@ pub fn charger_livre(
             chapitres.insert(
                 format!("{lang}/{id}"),
                 Chapitre {
-                    id: id.clone(),
+                    id: (*id).clone(),
                     noeuds,
                 },
             );
         }
     }
 
-    Ok(Livre { ordre, chapitres })
+    Ok(Livre {
+        hors_partie,
+        partie_regles,
+        partie_generique,
+        partie_factions,
+        chapitres,
+    })
 }
 
 fn collect_text<'a>(node: &'a comrak::nodes::AstNode<'a>) -> String {
