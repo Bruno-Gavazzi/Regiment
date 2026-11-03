@@ -2,7 +2,7 @@
 // template.typ — afficheur pur du bundle
 // ============================================================
 
-#let data = json("bundle/regiment.json")
+#let data = json("../bundle/regiment.json")
 #let regiment-version = data.version_livre
 
 // Couleurs
@@ -147,7 +147,7 @@
       let src = n.at("src")
       let legende = n.at("legende")
       figure(
-        image(src, width: 80%),
+        image("/" + src, width: 80%),
         caption: if legende != "" { legende } else { none }
       )
     } else if t == "capacites" {

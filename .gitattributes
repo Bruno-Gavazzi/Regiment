@@ -1,6 +1,63 @@
+# ============================================================
+# Fins de ligne (LF partout, quel que soit l'OS)
+# ============================================================
+* text=auto eol=lf
+
+# ============================================================
+# Fichiers texte du projet (diff propre, LF garanti)
+# ============================================================
+*.rs            text eol=lf
+*.toml          text eol=lf
+*.md            text eol=lf
+*.typ           text eol=lf
+*.js            text eol=lf
+*.html          text eol=lf
+*.css           text eol=lf
+*.json          text eol=lf
+*.yml           text eol=lf
+*.yaml          text eol=lf
+.gitignore      text eol=lf
+.gitattributes  text eol=lf
+justfile        text eol=lf
+
+# ============================================================
+# Binaires (pas de diff, pas de merge)
+# ============================================================
+*.pdf   binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.webp  binary
+*.ico   binary
+*.svg   text eol=lf
+*.woff  binary
+*.woff2 binary
+*.ttf   binary
+*.otf   binary
+
+# ============================================================
+# Linguist : déclarer à GitHub quels langages compter
+# ============================================================
+
+# Typst = langage principal du livre
 *.typ linguist-language=Typst
 *.typ linguist-documentation=false
 *.typ linguist-detectable=true
+
+# Markdown = documentation, pas du code
+*.md linguist-documentation=true
+
+# Rust, TOML, JS, HTML, CSS : détection par défaut (on ne touche pas)
+
+# ============================================================
+# Fichiers générés / vendored (exclus des stats)
+# ============================================================
+target/**/*     linguist-vendored=true
+build/**/*      linguist-generated=true
+bundle/**/*     linguist-generated=true
+Cargo.lock      linguist-generated=true
+
+# PDF = artefacts de build, pas source
 *.pdf linguist-vendored=true
 *.PDF linguist-vendored=true
-target/**/* linguist-vendored=true

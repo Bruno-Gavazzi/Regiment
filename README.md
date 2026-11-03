@@ -1,14 +1,57 @@
-## REGIMENT, le jeu de batailles régimentaires
+# REGIMENT
 
-- data/
-  - meta.toml => balance versionnée (lue par regiment-points)
-  - catalogue.toml => capacités + options, FR/EN
-  - unites/ => comprend des sous dossiers de factions avec des fiches toml par unité
-- crates/
-  - regiment-model => modèle canonique, toutes les autres briques en dépendent
-  - regiment-points => la formule de calcul des points d'un profil
-  - regiment-gen => aucune règle, lit les toml, gère l'appel de calcul de point et la generation d'output
-- rules/
-- bundle/ 
+Le projet REGIMENT regroupe le moteur de règles, la génération des fiches d'unités et le livre de règles, ainsi que l'application compagnon (web et native).
 
-* La version de test à jour se trouve dans la racine sous la forme REGIMENT_X.Y.Z.pdf
+## Philosophie
+- **une seule source de vérité** : les TOML(data/) et le Markdown (content/). Le bundle json, les pdf et l'app sont des artefacts générés
+- **échec bruyant** : toute référence invalide (option inconnue, capacité manquante, archétype introuvable) est une erreur de build
+- **i18n dès le départ** : tout le texte est bilingue fr et en avec fallback FR si EN manquant (à peut être changer sur erreur) maj message d'erreur implémenté sur les pdf
+- **rien à générer** : mise à dispo du bundle `bundle/regiment.json` et des PDF `build/REGIMENT-*.pdf` qui sont versionnés dans le repo.
+
+## Architecture
+
+- **`crates/`** : Le code source Rust (moteur de calcul, générateur, modèle).
+- **`data/`** : Les données sources du jeu (unités, factions, catalogue).
+- **`content/`** : La prose du livre (règles, lore) en Markdown.
+- **`apps/companion/`** : L'application web (HTML/JS/CSS pur).
+- **`bundle/`** : (Généré) Le fichier `regiment.json` contenant toutes les données résolues pour le livre et l'app.
+- **`build/`** : (Généré) Les PDF du livre.
+
+## Prérequis
+
+- [Rust](https://rustup.rs/) (dernière version stable)
+- [Typst](https://typst.app/) (pour compiler le livre)
+- [just](https://github.com/casey/just) (optionnel, mais recommandé)
+- Python 3 (pour servir l'app web en local)
+- Un navigateur web moderne
+
+## Commandes (just)
+
+Le projet utilise [`just`](https://github.com/casey/just) pour simplifier les commandes.
+
+# Liste toutes les commandes disponibles
+just --list
+
+# Régénérer le bundle depuis les TOML et Markdown
+just gen
+
+# Compiler les 2 PDF (FR et EN) — régénère aussi le bundle
+just book
+
+# Lancer l'app web locale (http://localhost:8000)
+just app
+
+# Lancer les tests Rust
+just test
+
+## Commandes (sans just)
+# Régénérer le bundle
+cargo run -p regiment-gen
+
+# Compiler les PDF
+typst compile --root . livre/main.typ build/REGIMENT-fr.pdf
+typst compile --root . livre/main.typ build/REGIMENT-en.pdf --input lang=en
+
+# Lancer l'app web
+python3 -m http.server 8000
+# puis ouvrir http://localhost:8000/apps/companion/
