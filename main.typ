@@ -1,6 +1,9 @@
-#import "template.typ": rules_layout, part-page, date-français, regiment-version, profil_unite, rendu_noeuds, data
+#import "template.typ": rules_layout, part-page, regiment-version, profil_unite, rendu_noeuds, data, txt, regimentred, date-locale
 
 #let lang = sys.inputs.at("lang", default: "fr")
+
+// Helper pour les libellés du livre
+#let lbl(cle) = txt(data.libelles.livre.at(cle), lang)
 
 #show: rules_layout
 
@@ -11,15 +14,15 @@
   #v(0.5cm)
   #text(size: 38pt, weight: "bold", font: "Liberation Sans")[REGIMENT]
   #v(0.2cm)
-  #text(size: 14pt, style: "italic")[Le Jeu de Batailles Régimentaires]
+  #text(size: 14pt, style: "italic")[#lbl("titre_jeu")]
   #v(0.5cm)
   #line(length: 100%, stroke: 1mm + rgb("222222"))
   #v(1.5fr)
-  #text(size: 14pt, weight: "bold")[Version #regiment-version]
+  #text(size: 14pt, weight: "bold")[#lbl("version") #regiment-version]
   #v(2fr)
-  #text(size: 12pt)[Bruno "BrG" Gavazzi]
+  #text(size: 12pt)[#lbl("auteur")]
   #v(0.3cm)
-  #text(fill: rgb("b8860b"), weight: "bold")[#date-français()]
+  #text(fill: rgb("b8860b"), weight: "bold")[#date-locale(lang)]
   #v(1fr)
   #line(length: 100%, stroke: 2mm + rgb("990000"))
   #v(1fr)
@@ -35,7 +38,7 @@
 
 #columns(2, gutter: 20pt)[
   #outline(
-    title: text(fill: rgb("990000"), size: 18pt, weight: "bold")[Table des Matières],
+    title: text(fill: rgb("990000"), size: 18pt, weight: "bold")[#lbl("table_matieres")],
     depth: 3,
     indent: 1.5em
   )
@@ -43,26 +46,57 @@
 
 #pagebreak()
 
-// --- PARTIE 1 : PROSE (depuis le Markdown via le bundle) ---
-// Pour l'instant, seul "introduction" est dans le manifeste livre.toml
-// Les autres chapitres (core, manoeuvre...) disparaissent temporairement
-// tant qu'ils ne sont pas migrés en Markdown.
-#for id in data.livre.ordre [
-  #let chapitre = data.livre.chapitres.at(lang + "/" + id)
-  #rendu_noeuds(chapitre.noeuds)
-]
+// --- FONCTION POUR AFFICHER UN CHAPITRE (AVEC FALLBACK) ---
+#let afficher_chapitre(id) = {
+  let cle_lang = lang + "/" + id
+  let chapitre_existe = cle_lang in data.livre.chapitres
+
+  // Avertissement EN manquant
+  if lang == "en" and not chapitre_existe {
+    block(
+      width: 100%,
+      fill: rgb(255, 230, 230),
+      stroke: 1pt + rgb(200, 0, 0),
+      inset: 10pt,
+      radius: 4pt,
+      [
+        #text(fill: rgb(200, 0, 0), weight: "bold")[#lbl("attention")]
+        #text(fill: rgb(200, 0, 0))[#lbl("manquant").replace("{id}", id)]
+      ]
+    )
+    v(1em)
+  }
+
+  // Affichage
+  let cle = if chapitre_existe { cle_lang } else { "fr/" + id }
+  if cle in data.livre.chapitres {
+    rendu_noeuds(data.livre.chapitres.at(cle).noeuds)
+  }
+}
+
+// --- INTRODUCTION ---
+#afficher_chapitre("introduction")
+
+// --- PARTIE 1 : LES RÈGLES ---
+#part-page(lbl("partie_regles"), lang:lang)
+
+#for id in data.livre.ordre {
+  if id != "introduction" {
+    afficher_chapitre(id)
+  }
+}
 
 // --- PARTIE 2 : JEU GÉNÉRIQUE ---
-#part-page("Jeu Générique")
+#part-page(lbl("partie_generique"), lang:lang)
 
-#heading(level: 2, outlined: true)[Archétypes]
+#heading(level: 2, outlined: true)[#lbl("archetypes")]
 #for id in data.sommaires.generique [
   #profil_unite(data.unites.at(id), lang: lang)
   #v(8pt)
 ]
 
 // --- PARTIE 3 : FACTIONS ---
-#part-page("Cadre de Jeu - Listes d'armée")
+#part-page(lbl("partie_factions"), lang:lang)
 
 #for (faction, ids) in data.sommaires.pairs() [
   #if faction != "generique" [
@@ -71,5 +105,19 @@
       #profil_unite(data.unites.at(id), lang: lang)
       #v(8pt)
     ]
+  ]
+]
+
+// --- PAGE DE GLOSSAIRE ---
+#pagebreak()
+#heading(level: 1, outlined: true)[#lbl("glossaire")]
+#v(1em)
+
+#for (id, terme) in data.glossaire [
+  #let nom = if lang == "en" { terme.en } else { terme.fr }
+  #let definition = txt(terme.def, lang)
+
+  #block(breakable: false, below: 1.5em)[
+    #text(weight: "bold", fill: regimentred)[#nom] : #definition
   ]
 ]

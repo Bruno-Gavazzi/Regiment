@@ -508,6 +508,8 @@ pub struct Libelles {
     pub stat: BTreeMap<String, Texte>,
     #[serde(default)]
     pub fiche: BTreeMap<String, Texte>,
+    #[serde(default)]
+    pub livre: BTreeMap<String, Texte>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

@@ -20,8 +20,11 @@
 #let nombre(v) = if v == none { "-" } else { str(v) }
 #let seuil(v) = if v == none { "-" } else { str(v) + "+" }
 
-#let date-français() = {
-  let mois = ("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre")
+#let date-locale(lang) = {
+  let mois_fr = ("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre")
+  let mois_en = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
+  let mois = if lang == "en" { mois_en } else { mois_fr }
+
   let d = datetime.today()
   [#d.day() #mois.at(d.month() - 1) #d.year()]
 }
@@ -65,12 +68,16 @@
 }
 
 #let part-counter = counter("part")
-#let part-page(titre) = {
+#let part-page(titre, lang: "fr") = {
   pagebreak()
   set page(header: none, footer: none)
   part-counter.step()
+
+  // On cherche le mot "PARTIE" ou "PART" dans les libellés
+  let mot_partie = txt(data.libelles.livre.at("partie"), lang)
+
   align(center + horizon)[
-    #context text(size: 16pt, weight: "bold", fill: gray)[PARTIE #part-counter.display()]
+    #context text(size: 16pt, weight: "bold", fill: gray)[#mot_partie #part-counter.display()]
     #v(5pt)
     #line(length: 30%, stroke: 1pt + regimentred)
     #v(5pt)
