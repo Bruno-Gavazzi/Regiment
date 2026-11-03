@@ -14,7 +14,7 @@ class ActivitySelector extends HTMLElement {
                 flex-direction: column;
                 align-items: center;
             }
-            
+
             activity-selector button {
                 border-radius: 8px;
                 overflow: hidden;
@@ -26,7 +26,7 @@ class ActivitySelector extends HTMLElement {
                 width: stretch;
                 cursor: pointer;
             }
-            
+
             activity-selector button:hover {
                 background-color: lightgray;
             }
@@ -37,7 +37,7 @@ class ActivitySelector extends HTMLElement {
     static ACTIVITIES = ['BUILD_A_LIST', 'CONSULT_RULES'];
     static ACTIVITIES_SCREENS = {
         'BUILD_A_LIST': 'list-builder',
-        'CONSULT_RULES': 'rulebook',
+        'CONSULT_RULES': 'rule-book',
     };
 
     render() {
