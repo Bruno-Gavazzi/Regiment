@@ -1,4 +1,4 @@
-#import "template.typ": rules_layout, part-page, regiment-version, profil_unite, rendu_noeuds, data, txt, regimentred, date-locale
+#import "../livre/template.typ": rules_layout, part-page, regiment-version, profil_unite, rendu_noeuds, data, txt, regimentred, date-locale
 
 #let lang = sys.inputs.at("lang", default: "fr")
 
