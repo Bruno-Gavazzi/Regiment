@@ -1,6 +1,6 @@
 {
-  "version_livre": "0.4.0",
-  "formule_version": 1,
+  "version_livre": "0.5.0",
+  "formule_version": 2,
   "libelles": {
     "format": {
       "troupe": {
@@ -15811,7 +15811,7 @@
           "puissance": 1,
           "attaques": 9,
           "moral": 6,
-          "points": 125
+          "points": 95
         },
         {
           "id": "regiment",
@@ -15824,7 +15824,7 @@
           "puissance": 3,
           "attaques": 16,
           "moral": 10,
-          "points": 175
+          "points": 135
         }
       ],
       "options": []
@@ -16293,7 +16293,7 @@
           "puissance": 1,
           "attaques": 12,
           "moral": 6,
-          "points": 165
+          "points": 135
         },
         {
           "id": "regiment",
@@ -16306,7 +16306,7 @@
           "puissance": 3,
           "attaques": 20,
           "moral": 10,
-          "points": 205
+          "points": 165
         }
       ],
       "options": []
@@ -17494,7 +17494,7 @@
           "puissance": 1,
           "attaques": 12,
           "moral": 6,
-          "points": 145
+          "points": 110
         },
         {
           "id": "regiment",
@@ -17507,7 +17507,7 @@
           "puissance": 3,
           "attaques": 20,
           "moral": 10,
-          "points": 190
+          "points": 150
         }
       ],
       "options": []
@@ -17556,7 +17556,7 @@
           "puissance": 1,
           "attaques": 12,
           "moral": 6,
-          "points": 110
+          "points": 95
         },
         {
           "id": "regiment",
@@ -17569,7 +17569,7 @@
           "puissance": 3,
           "attaques": 20,
           "moral": 10,
-          "points": 145
+          "points": 125
         }
       ],
       "options": [
@@ -17660,7 +17660,7 @@
           "puissance": 1,
           "attaques": 12,
           "moral": 6,
-          "points": 130
+          "points": 110
         },
         {
           "id": "regiment",
@@ -17673,7 +17673,7 @@
           "puissance": 3,
           "attaques": 20,
           "moral": 10,
-          "points": 170
+          "points": 145
         }
       ],
       "options": [

@@ -175,7 +175,16 @@ pub fn cout_brut(p: &Profil, meta: &Meta) -> Result<f64, ErreurPoints> {
     }
     let letalite_etalon =
         meta.etalon.attaques as f64 * ((7.0 - meta.etalon.combat as f64) / 6.0) * blesser_etalon;
-    let f_o = (letalite_melee + letalite_tir) * (50.0 / letalite_etalon);
+
+    // j'introduit la notion de att principal et att secondaire et facteur de flexibilité
+
+    const FACTEUR_FLEX: f64 = 0.3;
+
+    let letalite =
+        letalite_melee.max(letalite_tir) + FACTEUR_FLEX * letalite_melee.min(letalite_tir);
+
+    let f_o = letalite * (50.0 / letalite_etalon);
+    //let f_o = (letalite_melee + letalite_tir) * (50.0 / letalite_etalon);
 
     // 3. facteur défensif
     let mut f_d = 0.0;
