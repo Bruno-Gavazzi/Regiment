@@ -11,6 +11,11 @@
 #let regimentaccent = rgb("b8860b")
 #let regimentgray = rgb(245,245,245)
 
+// Ajouts pour les fiches
+#let muted       = rgb("#666666")
+#let border      = rgb("#b0b0b0")
+#let border_soft = rgb("#e0e0e0")
+
 // Helpers bilingues
 #let txt(t, lang) = {
   if t == none { "" }
@@ -19,6 +24,29 @@
 }
 #let nombre(v) = if v == none { "-" } else { str(v) }
 #let seuil(v) = if v == none { "-" } else { str(v) + "+" }
+
+
+// Helpers pour les fiches d'unité
+#let th(label) = text(size: 0.6em, weight: "medium", fill: muted)[#upper(label)]
+
+#let cap_compact(cap, lang) = {
+  let nom = txt(cap.nom, lang)
+  if cap.val != none { nom + " (" + str(cap.val) + ")" } else { nom }
+}
+
+#let option_couts(opt, lang) = {
+  opt.couts.pairs().map(((k, v)) =>
+    txt(data.libelles.format.at(k), lang) + " " + if v >= 0 { "+" + str(v) } else { str(v) }
+  ).join(" / ")
+}
+
+#let section_header(label) = grid(
+  columns: (auto, 1fr),
+  column-gutter: 8pt,
+  align: (left + horizon, right + horizon),
+  text(size: 0.65em, weight: "bold", fill: regimentred, tracking: 0.5pt)[#upper(label)],
+  line(length: 100%, stroke: (paint: border_soft, thickness: 0.4pt)),
+)
 
 #let date-locale(lang) = {
   let mois_fr = ("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre")
@@ -209,126 +237,121 @@
 
 // ============================================================
 // profil_unite — reçoit un dictionnaire du bundle
-// ============================================================
+// nouvelle version ============================================================
 #let profil_unite(u, lang: "fr") = {
-  let cc-bleu = rgb("#4a6984")
-  let cc-gris-cadre = rgb("#d8d8d8")
-  let cc-gris-fond = regimentgray
-
-  let stat-cell(icon, label, formatted) = grid(
-    columns: (auto, auto, auto), gutter: 3pt, align: center + horizon,
-    text(baseline: -1pt)[#icon],
-    text(size: 0.75em, fill: gray.darken(30%), weight: "bold")[#label :],
-    text(weight: "bold", fill: cc-bleu)[#formatted]
-  )
+  // Alias locaux (le reste du code utilise ces noms courts)
+  let accent = regimentred
+  let text_c = regimentdark
 
   block(
     width: 100%,
-    stroke: 0.8pt + regimentred,
-    fill: cc-gris-fond,
-    inset: (x: 8pt, y: 6pt),
-    radius: 3pt,
+    stroke: 0.5pt + border,
+    inset: (x: 10pt, y: 6pt),
+    radius: 1pt,
     breakable: false,
     [
+      #set block(spacing: 0pt)
+      #set par(spacing: 0pt)
+
+      // Header
       #grid(
         columns: (1fr, auto),
         align: (left + horizon, right + horizon),
-        [#text(size: 1em, weight: "black", fill: regimentred, tracking: 0.3pt, upper(txt(u.nom, lang)))],
-        [#text(size: 0.8em, weight: "bold", fill: gray.darken(30%))[
+        text(size: 0.95em, weight: "bold", fill: accent, tracking: 0.3pt)[
+          #upper(txt(u.nom, lang))
+        ],
+        text(size: 0.7em, weight: "medium", fill: muted)[
           #upper(txt(data.libelles.type.at(u.type), lang))
-          #if u.taille > 0 [ • TAILLE #u.taille]
-        ]]
+          #if u.taille > 0 [
+            • #upper(txt(data.libelles.stat.at("taille"), lang)) #u.taille
+          ]
+        ],
       )
 
-      #v(2pt)
-
-      #rect(
-        width: 100%,
-        stroke: 0.5pt + cc-gris-cadre,
-        fill: white,
-        radius: 2pt,
-        inset: (y: 4pt),
-        align(center + horizon)[
-          #grid(
-            columns: (1fr, 1pt, 1fr, 1pt, 1fr, 1pt, 1fr),
-            align: center + horizon,
-            stat-cell("🏃", "MOUVEMENT", nombre(u.mouvement)),
-            line(angle: 90deg, length: 10pt, stroke: 0.5pt + gray.lighten(50%)),
-            stat-cell("🎯", "TIR", seuil(u.tir)),
-            line(angle: 90deg, length: 10pt, stroke: 0.5pt + gray.lighten(50%)),
-            stat-cell("⚔️", "COMBAT", seuil(u.combat)),
-            line(angle: 90deg, length: 10pt, stroke: 0.5pt + gray.lighten(50%)),
-            stat-cell("🛡️", "DÉFENSE", nombre(u.defense)),
-          )
-        ]
+      // Statline
+      #v(6pt)
+      #grid(
+        columns: (auto, auto, auto, auto),
+        column-gutter: 14pt,
+        [
+          #text(size: 0.7em, fill: muted)[#upper(txt(data.libelles.stat.at("mouvement"), lang)) :]
+          #text(size: 0.85em, weight: "bold", fill: text_c)[#nombre(u.mouvement)]
+        ],
+        [
+          #text(size: 0.7em, fill: muted)[#upper(txt(data.libelles.stat.at("tir"), lang)) :]
+          #text(size: 0.85em, weight: "bold", fill: text_c)[#seuil(u.tir)]
+        ],
+        [
+          #text(size: 0.7em, fill: muted)[#upper(txt(data.libelles.stat.at("combat"), lang)) :]
+          #text(size: 0.85em, weight: "bold", fill: text_c)[#seuil(u.combat)]
+        ],
+        [
+          #text(size: 0.7em, fill: muted)[#upper(txt(data.libelles.stat.at("defense"), lang)) :]
+          #text(size: 0.85em, weight: "bold", fill: text_c)[#nombre(u.defense)]
+        ],
       )
 
-      #v(-5pt)
-
+      // Table formats
+      #v(6pt)
       #table(
-        columns: (1.2fr, 1fr, 0.7fr, 1fr, 1fr, 1fr),
-        align: (x, y) => if x == 0 or x == 1 { left + horizon } else { center + horizon },
-        stroke: (x, y) => if y == 0 { (bottom: 0.5pt + regimentred) } else { (bottom: 0.3pt + gray.lighten(70%)) },
-        fill: (x, y) => if y == 0 { gray.lighten(95%) } else { none },
-        inset: (y: 4pt, x: 2pt),
-
-        text(size: 0.75em, weight: "bold", fill: regimentred)[FORMAT],
-        text(size: 0.75em, weight: "bold")[SOCLE],
-        text(size: 0.75em, weight: "bold")[PU],
-        text(size: 0.75em, weight: "bold")[ATTAQUES],
-        text(size: 0.75em, weight: "bold")[MORAL],
-        text(size: 0.75em, weight: "bold")[COÛT],
-
+        columns: (1.3fr, 1fr, 0.5fr, 0.6fr, 0.6fr, 0.8fr),
+        align: (left, left, center, center, center, right),
+        stroke: (x, y) => if y == 0 { (bottom: 0.5pt + border) } else { none },
+        inset: (x: 4pt, y: 2pt),
+        th("Format"), th("Socle"), th("PU"),
+        th(txt(data.libelles.stat.at("attaques"), lang)),
+        th(txt(data.libelles.stat.at("moral"), lang)),
+        th("Coût"),
         ..u.formats.map(f => (
-          text(weight: "bold", size: 0.85em)[#txt(f.nom, lang)],
-          if f.id == "individuel" { "<40 x 40" } else { f.socle },
-          str(f.puissance),
-          nombre(f.attaques),
-          nombre(f.moral),
-          text(weight: "bold")[#f.points pts],
+          text(size: 0.8em, weight: "bold")[#txt(f.nom, lang)],
+          text(size: 0.8em)[#if f.id == "individuel" { "<40 × 40" } else { f.socle }],
+          text(size: 0.8em)[#f.puissance],
+          text(size: 0.8em)[#nombre(f.attaques)],
+          text(size: 0.8em)[#nombre(f.moral)],
+          text(size: 0.8em, weight: "bold")[#f.points pts],
         )).flatten(),
       )
 
+      // CAPACITÉS
       #if u.capacites.len() > 0 [
-        #v(-2pt)
-        #text(weight: "bold", size: 0.75em, fill: regimentred)[CAPACITÉS]
-        #v(-6pt)
-        #line(length: 100%, stroke: 0.3pt + regimentred)
-        #v(-2pt)
-
-        #grid(
-          columns: (1fr),
-          row-gutter: 3pt,
-          ..u.capacites.map(cap => text(size: 0.85em)[
-            • *#txt(cap.nom, lang) :* #text(fill: black.lighten(15%))[#txt(cap.texte, lang)]
-          ])
-        )
+        #v(6pt)
+        #section_header("Capacités")
+        #v(4pt)
+        #for (i, cap) in u.capacites.enumerate() [
+          #block(
+            above: 0pt,
+            below: if i < u.capacites.len() - 1 { 5pt } else { 0pt },
+            text(size: 0.75em, [
+              #set par(hanging-indent: 10pt, justify: false)
+              • *#cap_compact(cap, lang)* : #txt(cap.texte, lang)
+            ])
+          )
+        ]
       ]
 
+      // OPTIONS
       #if u.options.len() > 0 [
-        #v(1pt)
-        #text(weight: "bold", size: 0.75em, fill: regimentred)[OPTIONS]
-        #v(-6pt)
-        #line(length: 100%, stroke: 0.3pt + regimentred)
-        #v(-2pt)
-
-        #grid(
-          columns: (1fr),
-          row-gutter: 2pt,
-          ..u.options.map(opt => {
-            let couts = opt.couts.pairs().map(((k, v)) => {
-              txt(data.libelles.format.at(k), lang) + " " + if v >= 0 { "+" + str(v) } else { str(v) }
-            }).join(" / ")
-            text(size: 0.85em)[• *#txt(opt.nom, lang)* (#txt(opt.libelle, lang)) — #couts pts]
-          })
-        )
+        #v(6pt)
+        #section_header("Options")
+        #v(4pt)
+        #for (i, opt) in u.options.enumerate() [
+          #block(
+            above: 0pt,
+            below: if i < u.options.len() - 1 { 3pt } else { 0pt },
+            text(size: 0.75em, [
+              #set par(hanging-indent: 10pt, justify: false)
+              • *#txt(opt.nom, lang)* (#txt(opt.libelle, lang)) — #option_couts(opt, lang) pts
+            ])
+          )
+        ]
       ]
 
+      // LORE
       #if u.lore != none [
-        #v(-2pt)
-        #line(length: 100%, stroke: (paint: gray.lighten(50%), dash: "dashed", thickness: 0.5pt))
-        #v(-2pt)
-        #text(style: "italic", fill: gray.darken(20%), size: 0.8em)[#txt(u.lore, lang)]
+        #v(6pt)
+        #line(length: 100%, stroke: (paint: border_soft, thickness: 0.4pt, dash: "dashed"))
+        #v(6pt)
+        #text(style: "italic", size: 0.75em, fill: muted)[#txt(u.lore, lang)]
       ]
     ]
   )
