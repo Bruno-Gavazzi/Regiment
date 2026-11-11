@@ -356,3 +356,42 @@
     ]
   )
 }
+
+// ============================================================
+// Afficher les fiches groupées par type
+// ============================================================
+#let afficher_fiches_par_type(ids, lang: "fr") = {
+  // 1. Grouper les IDs par type
+  let par_type = (:)
+  for id in ids {
+    let u = data.unites.at(id)
+    if u.type not in par_type {
+      par_type.insert(u.type, ())
+    }
+    par_type.at(u.type).push(id)
+  }
+
+  // 2. Ordre canonique des types
+  let ordre_types = (
+    "infanterie",
+    "infanterie_monstrueuse",
+    "cavalerie",
+    "cavalerie_monstrueuse",
+    "titan",
+    "machine_de_guerre",
+    "individuel",
+  )
+
+  // 3. Afficher dans l'ordre
+  for type_id in ordre_types {
+    if type_id in par_type {
+      let nom_type = txt(data.libelles.type.at(type_id), lang)
+      heading(level: 2, outlined: false)[#upper(nom_type)]
+      v(4pt)
+      for id in par_type.at(type_id) [
+        #profil_unite(data.unites.at(id), lang: lang)
+        #v(8pt)
+      ]
+    }
+  }
+}

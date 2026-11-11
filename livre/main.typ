@@ -1,4 +1,4 @@
-#import "../livre/template.typ": rules_layout, part-page, regiment-version, profil_unite, rendu_noeuds, data, txt, regimentred, date-locale
+#import "../livre/template.typ": rules_layout, part-page, regiment-version, profil_unite, rendu_noeuds, data, txt, regimentred, date-locale, afficher_fiches_par_type
 
 #let lang = sys.inputs.at("lang", default: "fr")
 
@@ -95,11 +95,8 @@
 }
 
 // Fiches génériques
-#heading(level: 2, outlined: true)[#lbl("archetypes")]
-#for id in data.sommaires.generique [
-  #profil_unite(data.unites.at(id), lang: lang)
-  #v(8pt)
-]
+#heading(level: 1, outlined: true)[#lbl("archetypes")]
+#afficher_fiches_par_type(data.sommaires.generique, lang: lang)
 
 // --- PARTIE 3 : FACTIONS ---
 #part-page(lbl("partie_factions"), lang: lang)
@@ -114,13 +111,8 @@
   if faction_id != "generique" {
     let f = data.factions.at(faction_id)
     let nom_faction = txt(f.nom, lang)
-
     heading(level: 1, outlined: true)[#upper(nom_faction)]
-
-    for id in ids [
-      #profil_unite(data.unites.at(id), lang: lang)
-      #v(8pt)
-    ]
+    afficher_fiches_par_type(ids, lang: lang)
   }
 }
 
