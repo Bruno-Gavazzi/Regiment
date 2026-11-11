@@ -4,7 +4,7 @@
 
 ## Caractéristiques
 
-- **[[libelle:mouvement]]** : 10 représente la vitesse de déplacement d'une unité de piétons en formation, 12 d'une unité plus souple/légère (type berserkers ou rangers) ou de l'infanterie monstrueuse (ils ont des grandes jambes), 14 la cavalerie lourde, 16 de la cavalerie standard et 18 de la cavalerie légère.
+- **[[libelle:mouvement]]** : 5 représente la vitesse de déplacement d'une unité de piétons en formation, 6 d'une unité plus souple/légère (type berserkers ou rangers) ou de l'infanterie monstrueuse (ils ont des grandes jambes), 7 la cavalerie lourde, 8 de la cavalerie standard et 9 de la cavalerie légère.
 - **[[libelle:tir]]** : La compétence de Tir dépend de l'entraînement : 4+ représente le soldat régulièrement entraîné, 5+ un entraînement de base (type milice), et 3+ une expertise poussée et des années d'expérience.
 - **[[libelle:combat]]** : Similaire au Tir, mais au contact.
 - **[[libelle:defense]]** : Dépend de l'armure et de la formation/capacité de défense générale :

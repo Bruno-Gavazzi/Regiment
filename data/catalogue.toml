@@ -83,7 +83,7 @@ patch = { defense = { delta = 1 } }
 
 [options.destrier]
 nom = { fr = "Monter sur destrier", en = "Ride a warhorse" }
-patch = { mouvement = { fixe = 16 } }
+patch = { mouvement = { fixe = 8 } }
 
 [options.lances_de_cavalerie]
 nom = { fr = "Lances de cavalerie", en = "Cavalry lances" }

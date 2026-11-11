@@ -71,7 +71,7 @@ Les terrains influencent la stratégie en modifiant les lignes de vue, les dépl
 
 ### Difficiles
 Forêts ([[libelle:taille]] 6), ruines/cultures ([[libelle:taille]] 1) ou marais/champs labourés ([[libelle:taille]] 0). Ces zones ralentissent les armées et offrent une protection.
-- **[[libelle:mouvement]]** : Toute unité dont le socle touche ou traverse un terrain difficile voit sa valeur de mouvement réduite à une valeur fixe de 8.
+- **[[libelle:mouvement]]** : Toute unité dont le socle touche ou traverse un terrain difficile voit sa valeur de mouvement réduite à une valeur fixe de 4.
 - **Lignes de vue** : Une unité dont le point de référence est dans un terrain difficile peut ignorer ce terrain pour tracer une ligne de vue (elle voit au-travers), mais pas pour la détermination du couvert.
 - **Couvert** : Ils confèrent un couvert à toutes les unités ayant une taille inférieure ou égale à la taille du couvert +1, à condition que la majorité de leur socle s'y trouve.
 - **[[libelle:combat]]** : Toute unité effectuant une action de **[[libelle:combat]]** en ayant au moins une partie de son socle dans un terrain difficile perd toute capacité d'***Impact*** (voir section ***Capacités***).

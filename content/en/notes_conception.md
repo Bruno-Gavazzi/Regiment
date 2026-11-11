@@ -4,7 +4,7 @@
 
 ## Characteristics
 
-- **[[libelle:mouvement]]**: 10 represents the movement speed of an infantry unit in formation, 12 for a more flexible/light unit (berserker or ranger type) or monstrous infantry (they have long legs), 14 for heavy cavalry, 16 for standard cavalry, and 18 for light cavalry.
+- **[[libelle:mouvement]]**: 5 represents the movement speed of an infantry unit in formation, 6 for a more flexible/light unit (berserker or ranger type) or monstrous infantry (they have long legs), 7 for heavy cavalry, 8 for standard cavalry, and 9 for light cavalry.
 - **[[libelle:tir]]**: Shooting skill depends on training: 4+ represents the regularly trained soldier, 5+ basic training (militia type), and 3+ advanced expertise and years of experience.
 - **[[libelle:combat]]**: Similar to Shooting, but in close combat.
 - **[[libelle:defense]]**: Depends on armor and formation/general defense capability:
