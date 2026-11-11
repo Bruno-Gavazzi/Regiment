@@ -15215,7 +15215,10 @@
       "cav_monstrueuse",
       "hero_cav_monstre",
       "titan",
+      "titan_volant",
+      "mach_baliste",
       "mach_canon",
+      "mach_orgue",
       "capitaine",
       "grd_banniere",
       "general"
@@ -17779,6 +17782,81 @@
       ],
       "options": []
     },
+    "mach_baliste": {
+      "id": "mach_baliste",
+      "faction": "generique",
+      "type": "machine_de_guerre",
+      "taille": 1,
+      "nom": {
+        "fr": "Baliste",
+        "en": "Ballista"
+      },
+      "lore": {
+        "fr": "Une arme de siège montée sur affût, précise et mortelle contre les grosses cibles. Moins destructrice qu’un canon, mais également moins coûteuse et plus simple à produire",
+        "en": "A siege weapon mounted on a carriage, accurate and deadly against large targets. Less destructive than a cannon, but also less expensive and easier to produce"
+      },
+      "mouvement": 4,
+      "tir": 4,
+      "combat": null,
+      "defense": 1,
+      "capacites": [
+        {
+          "id": "puissant",
+          "val": 2,
+          "qual": null,
+          "nom": {
+            "fr": "Puissant",
+            "en": "Powerful"
+          },
+          "texte": {
+            "fr": "Réduit le seuil de Défense de la cible de 2 jusqu'à un minimum de 1. Peut être qualifié (Mêlée ou Tir).",
+            "en": "Reduces the target's Defense threshold by 2 to a minimum of 1. May be qualified (Melee or Shooting)."
+          }
+        },
+        {
+          "id": "portee",
+          "val": 24,
+          "qual": null,
+          "nom": {
+            "fr": "Portée",
+            "en": "Range"
+          },
+          "texte": {
+            "fr": "Portée efficace de 24 pouces. L'unité peut tirer jusqu'à double portée (48\") avec un malus de -1 pour toucher. Si le jet requis dépasse 6+, le tir devient impossible.",
+            "en": "Effective range of 24 inches. The unit may fire up to double range (48\") at -1 to hit. If the required roll exceeds 6+, shooting is impossible."
+          }
+        },
+        {
+          "id": "rechargement",
+          "val": null,
+          "qual": null,
+          "nom": {
+            "fr": "Rechargement",
+            "en": "Reload"
+          },
+          "texte": {
+            "fr": "Ne peut utiliser sa capacité de Tir que si l'unité n'a reçu aucun ordre de mouvement.",
+            "en": "May only use its Shooting capability if the unit received no movement order."
+          }
+        }
+      ],
+      "formats": [
+        {
+          "id": "large",
+          "nom": {
+            "fr": "Large",
+            "en": "Large"
+          },
+          "socle": "75 x 75",
+          "taille": 1,
+          "puissance": 1,
+          "attaques": 5,
+          "moral": 5,
+          "points": 60
+        }
+      ],
+      "options": []
+    },
     "mach_canon": {
       "id": "mach_canon",
       "faction": "generique",
@@ -17867,6 +17945,81 @@
       ],
       "options": []
     },
+    "mach_orgue": {
+      "id": "mach_orgue",
+      "faction": "generique",
+      "type": "machine_de_guerre",
+      "taille": 1,
+      "nom": {
+        "fr": "Canon Orgue",
+        "en": "Organ gun"
+      },
+      "lore": {
+        "fr": "Une batterie de tubes ou de petits canons qui crache un déluge de projectiles à courte portée. Redoutable contre les cibles peu armorées",
+        "en": "A battery of tubes or small cannons that fires a barrage of projectiles at close range. Highly effective against lightly armored targets"
+      },
+      "mouvement": 4,
+      "tir": 4,
+      "combat": null,
+      "defense": 1,
+      "capacites": [
+        {
+          "id": "puissant",
+          "val": 1,
+          "qual": null,
+          "nom": {
+            "fr": "Puissant",
+            "en": "Powerful"
+          },
+          "texte": {
+            "fr": "Réduit le seuil de Défense de la cible de 1 jusqu'à un minimum de 1. Peut être qualifié (Mêlée ou Tir).",
+            "en": "Reduces the target's Defense threshold by 1 to a minimum of 1. May be qualified (Melee or Shooting)."
+          }
+        },
+        {
+          "id": "portee",
+          "val": 12,
+          "qual": null,
+          "nom": {
+            "fr": "Portée",
+            "en": "Range"
+          },
+          "texte": {
+            "fr": "Portée efficace de 12 pouces. L'unité peut tirer jusqu'à double portée (24\") avec un malus de -1 pour toucher. Si le jet requis dépasse 6+, le tir devient impossible.",
+            "en": "Effective range of 12 inches. The unit may fire up to double range (24\") at -1 to hit. If the required roll exceeds 6+, shooting is impossible."
+          }
+        },
+        {
+          "id": "rechargement",
+          "val": null,
+          "qual": null,
+          "nom": {
+            "fr": "Rechargement",
+            "en": "Reload"
+          },
+          "texte": {
+            "fr": "Ne peut utiliser sa capacité de Tir que si l'unité n'a reçu aucun ordre de mouvement.",
+            "en": "May only use its Shooting capability if the unit received no movement order."
+          }
+        }
+      ],
+      "formats": [
+        {
+          "id": "large",
+          "nom": {
+            "fr": "Large",
+            "en": "Large"
+          },
+          "socle": "75 x 75",
+          "taille": 1,
+          "puissance": 1,
+          "attaques": 10,
+          "moral": 5,
+          "points": 55
+        }
+      ],
+      "options": []
+    },
     "titan": {
       "id": "titan",
       "faction": "generique",
@@ -17940,6 +18093,96 @@
           },
           "couts": {
             "large": 25
+          }
+        }
+      ]
+    },
+    "titan_volant": {
+      "id": "titan_volant",
+      "faction": "generique",
+      "type": "titan",
+      "taille": 4,
+      "nom": {
+        "fr": "Titan Volant",
+        "en": "Flying Titan"
+      },
+      "lore": {
+        "fr": "Dragon ou toute autre monstruosité pouvant parcourir le ciel",
+        "en": "A dragon or any other monstrosity capable of flying through the sky"
+      },
+      "mouvement": 8,
+      "tir": null,
+      "combat": 4,
+      "defense": 4,
+      "capacites": [
+        {
+          "id": "puissant",
+          "val": 3,
+          "qual": null,
+          "nom": {
+            "fr": "Puissant",
+            "en": "Powerful"
+          },
+          "texte": {
+            "fr": "Réduit le seuil de Défense de la cible de 3 jusqu'à un minimum de 1. Peut être qualifié (Mêlée ou Tir).",
+            "en": "Reduces the target's Defense threshold by 3 to a minimum of 1. May be qualified (Melee or Shooting)."
+          }
+        },
+        {
+          "id": "devastateur",
+          "val": null,
+          "qual": null,
+          "nom": {
+            "fr": "Dévastateur",
+            "en": "Devastating"
+          },
+          "texte": {
+            "fr": "Après avoir divisé les touches par la Défense adverse pour obtenir des blessures, gagnez une touche supplémentaire par blessure obtenue (à diviser ensuite par la Défense). N'affecte pas les nouvelles blessures. Intervient avant Coup précis.",
+            "en": "After dividing hits by the target's Defense to obtain wounds, gain one extra hit per wound obtained (to be divided again by Defense). Does not affect the new wounds. Applies before Precise strike."
+          }
+        },
+        {
+          "id": "vol",
+          "val": null,
+          "qual": null,
+          "nom": {
+            "fr": "Vol",
+            "en": "Fly"
+          },
+          "texte": {
+            "fr": "L'unité peut se déplacer en ignorant tous les éléments de la table tant que sa position finale est libre et légale. Lignes de vue et couvert ne sont pas affectés par cette capacité.",
+            "en": "The unit can move ignoring all elements on the table as long as its final position is free. Lines of sight and cover are not affected by this ability."
+          }
+        }
+      ],
+      "formats": [
+        {
+          "id": "large",
+          "nom": {
+            "fr": "Large",
+            "en": "Large"
+          },
+          "socle": "75 x 75",
+          "taille": 4,
+          "puissance": 2,
+          "attaques": 6,
+          "moral": 13,
+          "points": 230
+        }
+      ],
+      "options": [
+        {
+          "id": "armures_lourdes",
+          "nom": {
+            "fr": "Armures lourdes",
+            "en": "Heavy armor"
+          },
+          "libelle": {
+            "fr": "+1 Défense",
+            "en": "+1 Defense"
+          },
+          "couts": {
+            "large": 30
           }
         }
       ]

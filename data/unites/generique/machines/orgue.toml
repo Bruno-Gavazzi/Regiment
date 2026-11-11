@@ -1,0 +1,27 @@
+id = "mach_orgue"
+faction = "generique"
+type = "machine_de_guerre"
+nom = { fr = "Canon Orgue", en = "Organ gun" }
+mouvement = 4
+tir = 4
+defense = 1
+
+[lore]
+fr = "Une batterie de tubes ou de petits canons qui crache un déluge de projectiles à courte portée. Redoutable contre les cibles peu armorées"
+en = "A battery of tubes or small cannons that fires a barrage of projectiles at close range. Highly effective against lightly armored targets"
+
+[[capacites]]
+id = "puissant"
+val = 1
+
+
+[[capacites]]
+id = "portee"
+val = 12
+
+[[capacites]]
+id = "rechargement"
+
+[formats.large]
+attaques = 10
+moral = 5

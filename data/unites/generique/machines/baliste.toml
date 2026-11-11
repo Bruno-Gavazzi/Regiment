@@ -1,0 +1,27 @@
+id = "mach_baliste"
+faction = "generique"
+type = "machine_de_guerre"
+nom = { fr = "Baliste", en = "Ballista" }
+mouvement = 4
+tir = 4
+defense = 1
+
+[lore]
+fr = "Une arme de siège montée sur affût, précise et mortelle contre les grosses cibles. Moins destructrice qu’un canon, mais également moins coûteuse et plus simple à produire"
+en = "A siege weapon mounted on a carriage, accurate and deadly against large targets. Less destructive than a cannon, but also less expensive and easier to produce"
+
+[[capacites]]
+id = "puissant"
+val = 2
+
+
+[[capacites]]
+id = "portee"
+val = 24
+
+[[capacites]]
+id = "rechargement"
+
+[formats.large]
+attaques = 5
+moral = 5

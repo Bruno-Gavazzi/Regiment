@@ -1,0 +1,26 @@
+id = "titan_volant"
+faction = "generique"
+type = "titan"
+nom = { fr = "Titan Volant", en = "Flying Titan" }
+mouvement = 8
+combat = 4
+defense = 4
+options = ["armures_lourdes"]
+
+[lore]
+fr = "Dragon ou toute autre monstruosité pouvant parcourir le ciel"
+en = "A dragon or any other monstrosity capable of flying through the sky"
+
+[[capacites]]
+id = "puissant"
+val = 3
+
+[[capacites]]
+id = "devastateur"
+
+[[capacites]]
+id = "vol"
+
+[formats.large]
+attaques = 6
+moral = 13
