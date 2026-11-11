@@ -310,6 +310,16 @@
         "en": "May only use its Shooting capability if the unit received no movement order."
       }
     },
+    "tir_indirect": {
+      "nom": {
+        "fr": "Tir indirect",
+        "en": "Indirect fire"
+      },
+      "texte": {
+        "fr": "L'unité ignore le malus de couvert lorsqu'elle tire. Les autres modificateurs au tir (arc, portée, repli) s'appliquent normalement.",
+        "en": "The unit ignores the cover penalty when shooting. Other shooting modifiers (arc, range, retreat) apply normally."
+      }
+    },
     "vol": {
       "nom": {
         "fr": "Vol",
@@ -18001,6 +18011,19 @@
             "fr": "Ne peut utiliser sa capacité de Tir que si l'unité n'a reçu aucun ordre de mouvement.",
             "en": "May only use its Shooting capability if the unit received no movement order."
           }
+        },
+        {
+          "id": "tir_indirect",
+          "val": null,
+          "qual": null,
+          "nom": {
+            "fr": "Tir indirect",
+            "en": "Indirect fire"
+          },
+          "texte": {
+            "fr": "L'unité ignore le malus de couvert lorsqu'elle tire. Les autres modificateurs au tir (arc, portée, repli) s'appliquent normalement.",
+            "en": "The unit ignores the cover penalty when shooting. Other shooting modifiers (arc, range, retreat) apply normally."
+          }
         }
       ],
       "formats": [
@@ -18015,7 +18038,7 @@
           "puissance": 1,
           "attaques": 10,
           "moral": 5,
-          "points": 55
+          "points": 65
         }
       ],
       "options": []

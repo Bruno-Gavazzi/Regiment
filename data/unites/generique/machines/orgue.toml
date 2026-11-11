@@ -22,6 +22,10 @@ val = 12
 [[capacites]]
 id = "rechargement"
 
+[[capacites]]
+id = "tir_indirect"
+
+
 [formats.large]
 attaques = 10
 moral = 5

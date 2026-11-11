@@ -64,6 +64,13 @@ nom = { fr = "Vol", en = "Fly" }
 fr = "L'unité peut se déplacer en ignorant tous les éléments de la table tant que sa position finale est libre et légale. Lignes de vue et couvert ne sont pas affectés par cette capacité."
 en = "The unit can move ignoring all elements on the table as long as its final position is free. Lines of sight and cover are not affected by this ability."
 
+[capacites.tir_indirect]
+nom = { fr = "Tir indirect", en = "Indirect fire" }
+
+[capacites.tir_indirect.texte]
+fr = "L'unité ignore le malus de couvert lorsqu'elle tire. Les autres modificateurs au tir (arc, portée, repli) s'appliquent normalement."
+en = "The unit ignores the cover penalty when shooting. Other shooting modifiers (arc, range, retreat) apply normally."
+
 
 # ---- Options : des patches déclaratifs ----
 [options.armures_lourdes]

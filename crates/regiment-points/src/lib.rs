@@ -169,6 +169,10 @@ pub fn cout_brut(p: &Profil, meta: &Meta) -> Result<f64, ErreurPoints> {
         let ecart = (portee_efficace - p.mouvement as f64).max(0.0);
         let mult_portee = 1.0 + ecart * 0.05;
         letalite_tir = touches * blesser_tir * mult_portee;
+        let tir_indirect = caps.iter().any(|c| c.id == CapaciteId::TirIndirect);
+        if tir_indirect {
+            letalite_tir *= 1.15;
+        }
     }
 
     // Étalonnage offensif (20 att, C4+ sur la même distribution de Défense)

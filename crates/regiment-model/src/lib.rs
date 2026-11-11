@@ -53,6 +53,7 @@ pub enum CapaciteId {
     Portee,
     Puissant,
     Rechargement,
+    TirIndirect,
     Vol,
 }
 
