@@ -53,6 +53,7 @@ pub enum CapaciteId {
     Portee,
     Puissant,
     Rechargement,
+    Vol,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]

@@ -58,6 +58,13 @@ nom = { fr = "Rechargement", en = "Reload" }
 fr = "Ne peut utiliser sa capacité de Tir que si l'unité n'a reçu aucun ordre de mouvement."
 en = "May only use its Shooting capability if the unit received no movement order."
 
+[capacites.vol]
+nom = { fr = "Vol", en = "Fly" }
+[capacites.vol.texte]
+fr = "L'unité peut se déplacer en ignorant tous les éléments de la table tant que sa position finale est libre et légale. Lignes de vue et couvert ne sont pas affectés par cette capacité."
+en = "The unit can move ignoring all elements on the table as long as its final position is free. Lines of sight and cover are not affected by this ability."
+
+
 # ---- Options : des patches déclaratifs ----
 [options.armures_lourdes]
 nom = { fr = "Armures lourdes", en = "Heavy armor" }

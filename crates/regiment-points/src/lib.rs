@@ -98,6 +98,9 @@ pub fn cout_brut(p: &Profil, meta: &Meta) -> Result<f64, ErreurPoints> {
     if caps.iter().any(|c| c.id == CapaciteId::Infiltration) {
         f_m += 0.10;
     }
+    if caps.iter().any(|c| c.id == CapaciteId::Vol) {
+        f_m += 0.20;
+    }
     if f_m <= 0.0 {
         return Err(ErreurPoints::MouvementInvalide(p.mouvement));
     }
