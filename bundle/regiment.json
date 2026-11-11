@@ -15229,6 +15229,7 @@
       "mach_baliste",
       "mach_canon",
       "mach_orgue",
+      "mach_mortier",
       "capitaine",
       "grd_banniere",
       "general"
@@ -17951,6 +17952,107 @@
           "attaques": 5,
           "moral": 5,
           "points": 125
+        }
+      ],
+      "options": []
+    },
+    "mach_mortier": {
+      "id": "mach_mortier",
+      "faction": "generique",
+      "type": "machine_de_guerre",
+      "taille": 1,
+      "nom": {
+        "fr": "Mortier",
+        "en": "Mortar"
+      },
+      "lore": {
+        "fr": "Une pièce d'artillerie lourde à tir en cloche, idéale pour déloger l'infanterie retranchée derrière des murets ou terrée dans des terrains difficiles en faisant pleuvoir des grosses pierres ou charges explosifs",
+        "en": "A heavy artillery piece capable of firing at a high arc, ideal for dislodging infantry entrenched behind low walls or holed up in difficult terrain by raining down large rocks or explosive charges"
+      },
+      "mouvement": 4,
+      "tir": 4,
+      "combat": null,
+      "defense": 1,
+      "capacites": [
+        {
+          "id": "puissant",
+          "val": 2,
+          "qual": null,
+          "nom": {
+            "fr": "Puissant",
+            "en": "Powerful"
+          },
+          "texte": {
+            "fr": "Réduit le seuil de Défense de la cible de 2 jusqu'à un minimum de 1. Peut être qualifié (Mêlée ou Tir).",
+            "en": "Reduces the target's Defense threshold by 2 to a minimum of 1. May be qualified (Melee or Shooting)."
+          }
+        },
+        {
+          "id": "devastateur",
+          "val": null,
+          "qual": null,
+          "nom": {
+            "fr": "Dévastateur",
+            "en": "Devastating"
+          },
+          "texte": {
+            "fr": "Après avoir divisé les touches par la Défense adverse pour obtenir des blessures, gagnez une touche supplémentaire par blessure obtenue (à diviser ensuite par la Défense). N'affecte pas les nouvelles blessures. Intervient avant Coup précis.",
+            "en": "After dividing hits by the target's Defense to obtain wounds, gain one extra hit per wound obtained (to be divided again by Defense). Does not affect the new wounds. Applies before Precise strike."
+          }
+        },
+        {
+          "id": "portee",
+          "val": 36,
+          "qual": null,
+          "nom": {
+            "fr": "Portée",
+            "en": "Range"
+          },
+          "texte": {
+            "fr": "Portée efficace de 36 pouces. L'unité peut tirer jusqu'à double portée (72\") avec un malus de -1 pour toucher. Si le jet requis dépasse 6+, le tir devient impossible.",
+            "en": "Effective range of 36 inches. The unit may fire up to double range (72\") at -1 to hit. If the required roll exceeds 6+, shooting is impossible."
+          }
+        },
+        {
+          "id": "rechargement",
+          "val": null,
+          "qual": null,
+          "nom": {
+            "fr": "Rechargement",
+            "en": "Reload"
+          },
+          "texte": {
+            "fr": "Ne peut utiliser sa capacité de Tir que si l'unité n'a reçu aucun ordre de mouvement.",
+            "en": "May only use its Shooting capability if the unit received no movement order."
+          }
+        },
+        {
+          "id": "tir_indirect",
+          "val": null,
+          "qual": null,
+          "nom": {
+            "fr": "Tir indirect",
+            "en": "Indirect fire"
+          },
+          "texte": {
+            "fr": "L'unité ignore le malus de couvert lorsqu'elle tire. Les autres modificateurs au tir (arc, portée, repli) s'appliquent normalement.",
+            "en": "The unit ignores the cover penalty when shooting. Other shooting modifiers (arc, range, retreat) apply normally."
+          }
+        }
+      ],
+      "formats": [
+        {
+          "id": "large",
+          "nom": {
+            "fr": "Large",
+            "en": "Large"
+          },
+          "socle": "75 x 75",
+          "taille": 1,
+          "puissance": 1,
+          "attaques": 5,
+          "moral": 5,
+          "points": 160
         }
       ],
       "options": []

@@ -1,0 +1,32 @@
+id = "mach_mortier"
+faction = "generique"
+type = "machine_de_guerre"
+nom = { fr = "Mortier", en = "Mortar" }
+mouvement = 4
+tir = 4
+defense = 1
+
+[lore]
+fr = "Une pièce d'artillerie lourde à tir en cloche, idéale pour déloger l'infanterie retranchée derrière des murets ou terrée dans des terrains difficiles en faisant pleuvoir des grosses pierres ou charges explosifs"
+en = "A heavy artillery piece capable of firing at a high arc, ideal for dislodging infantry entrenched behind low walls or holed up in difficult terrain by raining down large rocks or explosive charges"
+
+[[capacites]]
+id = "puissant"
+val = 2
+
+[[capacites]]
+id = "devastateur"
+
+[[capacites]]
+id = "portee"
+val = 36
+
+[[capacites]]
+id = "rechargement"
+
+[[capacites]]
+id = "tir_indirect"
+
+[formats.large]
+attaques = 5
+moral = 5
