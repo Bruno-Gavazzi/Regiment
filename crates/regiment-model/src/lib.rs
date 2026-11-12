@@ -104,8 +104,13 @@ pub struct CapaciteRef {
     pub qual: Option<Qualification>,
 }
 
+/// Capacités dont la valeur s'additionne quand plusieurs sources l'ajoutent.
+/// Toutes les autres gardent la plus grande valeur.
+fn est_additive(id: CapaciteId) -> bool {
+    matches!(id, CapaciteId::Impact | CapaciteId::Puissant)
+}
+
 impl CapaciteRef {
-    /// La capacité s'applique-t-elle à cette phase ? (None = les deux)
     pub fn s_applique_a(&self, phase: Phase) -> bool {
         match self.qual {
             None => true,
@@ -113,9 +118,30 @@ impl CapaciteRef {
             Some(Qualification::Melee) => phase == Phase::Melee,
         }
     }
+    pub fn fusionner(&self, autre: &CapaciteRef) -> CapaciteRef {
+        debug_assert_eq!(self.id, autre.id, "fusionner() : ids différents");
+        debug_assert_eq!(self.qual, autre.qual, "fusionner() : quals différents");
+
+        let val = match (self.val, autre.val) {
+            (None, None) => None,
+            (Some(v), None) | (None, Some(v)) => Some(v),
+            (Some(a), Some(b)) => {
+                if est_additive(self.id) {
+                    Some(a + b)
+                } else {
+                    Some(a.max(b))
+                }
+            }
+        };
+
+        CapaciteRef {
+            id: self.id,
+            val,
+            qual: self.qual,
+        }
+    }
 }
 
-// ============================================================
 // Règles dérivées (migrent depuis template.typ,  plus de contains(), c'était nul)
 
 impl TypeUnite {
@@ -410,9 +436,7 @@ impl Profil {
                 .iter_mut()
                 .find(|c| c.id == cap.id && c.qual == cap.qual)
             {
-                if let (Some(a), Some(b)) = (existing.val, cap.val) {
-                    existing.val = Some(a + b);
-                }
+                *existing = existing.fusionner(cap);
             } else {
                 p.capacites.push(cap.clone());
             }
@@ -850,5 +874,147 @@ mod tests_patch {
         // Ne doit pas panic, ne doit pas changer le profil
         let p = base.appliquer(&patch).unwrap();
         assert_eq!(p.capacites.len(), base.capacites.len());
+    }
+}
+
+#[cfg(test)]
+mod tests_fusion {
+    use super::*;
+
+    fn cap(id: CapaciteId, val: Option<u32>) -> CapaciteRef {
+        CapaciteRef {
+            id,
+            val,
+            qual: None,
+        }
+    }
+
+    fn profil_avec(caps: Vec<CapaciteRef>) -> Profil {
+        Profil {
+            mouvement: 5,
+            tir: None,
+            combat: Some(4),
+            defense: Some(3),
+            attaques: Some(10),
+            moral: Some(6),
+            capacites: caps,
+        }
+    }
+
+    #[test]
+    fn inspiration_max() {
+        let a = cap(CapaciteId::Inspiration, Some(6));
+        let b = cap(CapaciteId::Inspiration, Some(9));
+        assert_eq!(a.fusionner(&b).val, Some(9));
+        assert_eq!(b.fusionner(&a).val, Some(9)); // symétrique
+    }
+
+    #[test]
+    fn inspiration_identique() {
+        let a = cap(CapaciteId::Inspiration, Some(6));
+        let b = cap(CapaciteId::Inspiration, Some(6));
+        assert_eq!(a.fusionner(&b).val, Some(6)); // pas 12
+    }
+
+    #[test]
+    fn impact_somme() {
+        let a = cap(CapaciteId::Impact, Some(1));
+        let b = cap(CapaciteId::Impact, Some(2));
+        assert_eq!(a.fusionner(&b).val, Some(3));
+    }
+
+    #[test]
+    fn puissant_somme() {
+        let a = cap(CapaciteId::Puissant, Some(1));
+        let b = cap(CapaciteId::Puissant, Some(3));
+        assert_eq!(a.fusionner(&b).val, Some(4));
+    }
+
+    #[test]
+    fn portee_max() {
+        let a = cap(CapaciteId::Portee, Some(12));
+        let b = cap(CapaciteId::Portee, Some(24));
+        assert_eq!(a.fusionner(&b).val, Some(24));
+    }
+
+    #[test]
+    fn some_gagne_contre_none() {
+        let with = cap(CapaciteId::Inspiration, Some(6));
+        let without = cap(CapaciteId::Inspiration, None);
+        assert_eq!(with.fusionner(&without).val, Some(6));
+        assert_eq!(without.fusionner(&with).val, Some(6));
+    }
+
+    #[test]
+    fn none_plus_none() {
+        let a = cap(CapaciteId::Inspiration, None);
+        let b = cap(CapaciteId::Inspiration, None);
+        assert_eq!(a.fusionner(&b).val, None);
+    }
+
+    #[test]
+    fn qual_differents_ne_fusionnent_pas_ensemble() {
+        // Deux Puissant, l'un Tir, l'autre Mêlée : restent séparés dans le profil
+        let base = profil_avec(vec![]);
+        let patch = Patch {
+            capacites_ajoutees: vec![
+                CapaciteRef {
+                    id: CapaciteId::Puissant,
+                    val: Some(1),
+                    qual: Some(Qualification::Tir),
+                },
+                CapaciteRef {
+                    id: CapaciteId::Puissant,
+                    val: Some(1),
+                    qual: Some(Qualification::Melee),
+                },
+            ],
+            ..Default::default()
+        };
+        let p = base.appliquer(&patch).unwrap();
+        let puissants: Vec<_> = p
+            .capacites
+            .iter()
+            .filter(|c| c.id == CapaciteId::Puissant)
+            .collect();
+        assert_eq!(puissants.len(), 2); // pas fusionnés
+        assert_eq!(puissants[0].val, Some(1));
+        assert_eq!(puissants[1].val, Some(1));
+    }
+
+    #[test]
+    fn appliquer_fusionne_inspiration() {
+        // Un profil avec Inspiration 6 + un patch qui ajoute Inspiration 9 = 9
+        let base = profil_avec(vec![cap(CapaciteId::Inspiration, Some(6))]);
+        let patch = Patch {
+            capacites_ajoutees: vec![cap(CapaciteId::Inspiration, Some(9))],
+            ..Default::default()
+        };
+        let p = base.appliquer(&patch).unwrap();
+        let insp: Vec<_> = p
+            .capacites
+            .iter()
+            .filter(|c| c.id == CapaciteId::Inspiration)
+            .collect();
+        assert_eq!(insp.len(), 1); // une seule entrée
+        assert_eq!(insp[0].val, Some(9));
+    }
+
+    #[test]
+    fn appliquer_additionne_impact() {
+        // Impact 1 + Impact 2 = Impact 3
+        let base = profil_avec(vec![cap(CapaciteId::Impact, Some(1))]);
+        let patch = Patch {
+            capacites_ajoutees: vec![cap(CapaciteId::Impact, Some(2))],
+            ..Default::default()
+        };
+        let p = base.appliquer(&patch).unwrap();
+        let impacts: Vec<_> = p
+            .capacites
+            .iter()
+            .filter(|c| c.id == CapaciteId::Impact)
+            .collect();
+        assert_eq!(impacts.len(), 1);
+        assert_eq!(impacts[0].val, Some(3));
     }
 }
