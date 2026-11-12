@@ -92,3 +92,15 @@ patch = { capacites_ajoutees = [{ id = "impact", val = 1 }] }
 [options.veterans]
 nom = { fr = "Vétérans", en = "Veterans" }
 patch = { combat = { delta = -1 } }
+
+[options.lances]
+nom = { fr = "Lances", en = "Spears" }
+patch = {capacites_ajoutees = [{ id = "phalange" }] }
+
+[options.arme_deux_mains]
+nom = { fr = "Armes tranchantes à deux mains", en = "Two-handed bladed weapons" }
+patch = { defense = { delta = -1 }, capacites_ajoutees = [{ id = "devastateur" }] }
+
+[options.marteau_deux_mains]
+nom = { fr = "Armes contondantes à deux mains", en = "Two-handed blunt weapons" }
+patch = { defense = { delta = -1 }, capacites_ajoutees = [{ id = "puissant", val = 1 }] }

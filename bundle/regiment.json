@@ -338,6 +338,22 @@
     }
   },
   "options": {
+    "arme_deux_mains": {
+      "nom": {
+        "fr": "Armes tranchante à deux mains",
+        "en": "Two-handed bladed weapons"
+      },
+      "patch": {
+        "defense": {
+          "delta": -1
+        },
+        "capacites_ajoutees": [
+          {
+            "id": "devastateur"
+          }
+        ]
+      }
+    },
     "armures_lourdes": {
       "nom": {
         "fr": "Armures lourdes",
@@ -371,6 +387,19 @@
         }
       }
     },
+    "lances": {
+      "nom": {
+        "fr": "Lances",
+        "en": "Spears"
+      },
+      "patch": {
+        "capacites_ajoutees": [
+          {
+            "id": "phalange"
+          }
+        ]
+      }
+    },
     "lances_de_cavalerie": {
       "nom": {
         "fr": "Lances de cavalerie",
@@ -380,6 +409,23 @@
         "capacites_ajoutees": [
           {
             "id": "impact",
+            "val": 1
+          }
+        ]
+      }
+    },
+    "marteau_deux_mains": {
+      "nom": {
+        "fr": "Arme contondante à deux mains",
+        "en": "Two-handed blunt weapons"
+      },
+      "patch": {
+        "defense": {
+          "delta": -1
+        },
+        "capacites_ajoutees": [
+          {
+            "id": "puissant",
             "val": 1
           }
         ]
@@ -17158,18 +17204,48 @@
       ],
       "options": [
         {
-          "id": "veterans",
+          "id": "lances",
           "nom": {
-            "fr": "Vétérans",
-            "en": "Veterans"
+            "fr": "Lances",
+            "en": "Spears"
           },
           "libelle": {
-            "fr": "-1 Combat",
-            "en": "-1 Combat"
+            "fr": "Phalange",
+            "en": "Phalanx"
           },
           "couts": {
-            "troupe": 15,
-            "regiment": 15
+            "troupe": 5,
+            "regiment": 10
+          }
+        },
+        {
+          "id": "arme_deux_mains",
+          "nom": {
+            "fr": "Armes tranchante à deux mains",
+            "en": "Two-handed bladed weapons"
+          },
+          "libelle": {
+            "fr": "-1 Défense, Dévastateur",
+            "en": "-1 Defense, Devastating"
+          },
+          "couts": {
+            "troupe": 5,
+            "regiment": 5
+          }
+        },
+        {
+          "id": "marteau_deux_mains",
+          "nom": {
+            "fr": "Arme contondante à deux mains",
+            "en": "Two-handed blunt weapons"
+          },
+          "libelle": {
+            "fr": "-1 Défense, Puissant +1",
+            "en": "-1 Defense, Powerful +1"
+          },
+          "couts": {
+            "troupe": 10,
+            "regiment": 10
           }
         }
       ]

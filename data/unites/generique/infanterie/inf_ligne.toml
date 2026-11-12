@@ -5,7 +5,7 @@ nom = { fr = "Infanterie de ligne", en = "Line infantry" }
 mouvement = 5
 combat = 4
 defense = 3
-options = ["veterans"]
+options = ["lances","arme_deux_mains","marteau_deux_mains"]
 
 [lore]
 fr = "Des soldats bien entrainés et motivés, équipé d'armures lourdes et boucliers, ainsi que d'une arme de corps à corps, prêt à tenir la ligne!"
@@ -18,11 +18,3 @@ moral = 10
 [formats.troupe]
 attaques = 12
 moral = 6
-
-[equipements.lances]
-defense = { delta = -1 }
-capacites_ajoutees = [{ id = "phalange" }]
-
-[equipements.armes_deux_mains]
-defense = { delta = -1 }
-capacites_ajoutees = [{ id = "devastateur" }]
