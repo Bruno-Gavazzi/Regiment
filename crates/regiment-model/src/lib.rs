@@ -276,37 +276,19 @@ impl Ecarts {
 /// Fiche d'unité telle que lue sur disque : tout est Option, la fiche n'écrit que ce qu'elle précise
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct UnitePartiel {
-    #[serde(default)]
     pub id: Option<String>,
-    #[serde(default)]
     pub faction: Option<String>,
-    #[serde(default)]
     pub r#type: Option<TypeUnite>,
-    #[serde(default)]
     pub archetype: Option<String>,
-    #[serde(default)]
     pub nom: Option<Texte>,
-    #[serde(default)]
     pub lore: Option<Texte>,
-    #[serde(default)]
     pub mouvement: Option<u32>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub tir: Option<u32>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub combat: Option<u32>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub defense: Option<u32>,
-    #[serde(default)]
     pub capacites: Vec<CapaciteRef>,
-    #[serde(default)]
     pub options: Vec<String>,
-    #[serde(default)]
     pub formats: BTreeMap<FormatId, FormatStats>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub equipement: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub equipements_disponibles: Option<Vec<String>>,
-    #[serde(default)]
     pub ecarts: Ecarts,
 }
 
@@ -319,8 +301,7 @@ pub struct ArchetypesFile {
     pub archetype: BTreeMap<String, UnitePartiel>,
 }
 
-/// Définition d'un archétype : la statline de base, les formats,
-/// et les équipements disponibles.
+/// Définition d'un archétype : la statline complète, formats et capacités.
 /// Les archétypes purs vivent dans `data/archetypes.toml` ; les unités
 /// génériques (`faction = "generique"`) en sont converties via `to_archetype()`.
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
@@ -339,22 +320,8 @@ pub struct Archetype {
     pub formats: BTreeMap<FormatId, FormatStats>,
     #[serde(default)]
     pub capacites: Vec<CapaciteRef>,
-    /// Équipement par défaut (appliqué si la fiche ne force pas d'équipement)
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub equipement_defaut: Option<String>,
-    /// Équipements disponibles (patchs nommés que les factions peuvent proposer)
-    #[serde(default)]
-    pub equipements: BTreeMap<String, DefEquipement>,
 }
 
-/// Un équipement : un patch appliqué à la statline de base.
-#[derive(Debug, Clone, Default, Serialize, Deserialize)]
-pub struct DefEquipement {
-    #[serde(flatten)]
-    pub patch: Patch,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub nom: Option<Texte>,
-}
 /// L'unité complète : n'existe qu'après fusion archétype, c'est ELLE qui est validée, calculée, exportée.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Unite {
@@ -391,8 +358,6 @@ impl UnitePartiel {
             defense: self.defense,
             formats: self.formats.clone(),
             capacites: self.capacites.clone(),
-            equipement_defaut: None,
-            equipements: BTreeMap::new(),
         }
     }
 }
@@ -1115,8 +1080,6 @@ mod tests_archetype {
     #[test]
     fn archetype_par_defaut() {
         let a = Archetype::default();
-        assert_eq!(a.equipement_defaut, None);
-        assert!(a.equipements.is_empty());
         assert!(a.capacites.is_empty());
         assert!(a.formats.is_empty());
     }
@@ -1141,9 +1104,6 @@ mod tests_archetype {
         assert_eq!(a.mouvement, Some(5));
         assert_eq!(a.combat, Some(4));
         assert_eq!(a.defense, Some(3));
-        // Vérifie que les champs "fiche" sont bien perdus
-        assert_eq!(a.equipement_defaut, None);
-        assert!(a.equipements.is_empty());
     }
 
     #[test]
