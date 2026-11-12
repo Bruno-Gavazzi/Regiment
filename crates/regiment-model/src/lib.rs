@@ -308,7 +308,7 @@ impl Unite {
 pub enum Modif {
     /// +2 / -1 appliqué à la valeur de base (Combat : -1 = meilleur)
     Delta(i32),
-    /// Remplace la valeur (ex : destrier => mouvement 16)
+    /// Remplace la valeur (ex : destrier => mouvement 8)
     Fixe(u32),
 }
 
@@ -320,8 +320,25 @@ pub struct Patch {
     pub combat: Option<Modif>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub defense: Option<Modif>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub tir: Option<Modif>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub attaques_bonus: BTreeMap<FormatId, i32>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub moral_bonus: BTreeMap<FormatId, i32>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub capacites_ajoutees: Vec<CapaciteRef>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub capacites_retirees: Vec<CapaciteRetiree>,
+}
+
+/// Identifie une capacité à retirer (id + qual). Séparé de `CapaciteRef`
+/// parce qu'on n'a pas besoin de la valeur pour retirer.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct CapaciteRetiree {
+    pub id: CapaciteId,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub qual: Option<Qualification>,
 }
 
 #[derive(Debug)]
@@ -377,6 +394,16 @@ impl Profil {
             let v = borne(v, 1, 6, "defense")?;
             p.defense = Some(v);
         }
+        if let Some(m) = patch.tir {
+            let base = p.tir.map(|t| t as i64).unwrap_or(0);
+            let v = match m {
+                Modif::Fixe(x) => x as i64,
+                Modif::Delta(d) => base + d as i64,
+            };
+            let v = borne(v, 2, 6, "tir")?;
+            p.tir = Some(v);
+        }
+
         for cap in &patch.capacites_ajoutees {
             if let Some(existing) = p
                 .capacites
@@ -384,11 +411,16 @@ impl Profil {
                 .find(|c| c.id == cap.id && c.qual == cap.qual)
             {
                 if let (Some(a), Some(b)) = (existing.val, cap.val) {
-                    existing.val = Some(a + b); // ex : Impact 1 -> Impact 2
+                    existing.val = Some(a + b);
                 }
             } else {
                 p.capacites.push(cap.clone());
             }
+        }
+
+        for retiree in &patch.capacites_retirees {
+            p.capacites
+                .retain(|c| !(c.id == retiree.id && c.qual == retiree.qual));
         }
         Ok(p)
     }
@@ -750,4 +782,73 @@ pub fn avertissements_i18n(unites: &[Unite], catalogue: &Catalogue) -> Vec<Strin
         }
     }
     a
+}
+
+#[cfg(test)]
+mod tests_patch {
+    use super::*;
+
+    fn profil_base() -> Profil {
+        Profil {
+            mouvement: 5,
+            tir: None,
+            combat: Some(4),
+            defense: Some(3),
+            attaques: Some(10),
+            moral: Some(6),
+            capacites: vec![
+                CapaciteRef {
+                    id: CapaciteId::Impact,
+                    val: Some(1),
+                    qual: None,
+                },
+                CapaciteRef {
+                    id: CapaciteId::Phalange,
+                    val: None,
+                    qual: None,
+                },
+            ],
+        }
+    }
+
+    #[test]
+    fn patch_tir() {
+        let base = profil_base();
+        let patch = Patch {
+            tir: Some(Modif::Fixe(4)),
+            ..Default::default()
+        };
+        let p = base.appliquer(&patch).unwrap();
+        assert_eq!(p.tir, Some(4));
+    }
+
+    #[test]
+    fn patch_retire_capacite() {
+        let base = profil_base();
+        let patch = Patch {
+            capacites_retirees: vec![CapaciteRetiree {
+                id: CapaciteId::Impact,
+                qual: None,
+            }],
+            ..Default::default()
+        };
+        let p = base.appliquer(&patch).unwrap();
+        assert!(!p.capacites.iter().any(|c| c.id == CapaciteId::Impact));
+        assert!(p.capacites.iter().any(|c| c.id == CapaciteId::Phalange));
+    }
+
+    #[test]
+    fn patch_retire_capacite_absente_no_panic() {
+        let base = profil_base();
+        let patch = Patch {
+            capacites_retirees: vec![CapaciteRetiree {
+                id: CapaciteId::Devastateur,
+                qual: None,
+            }],
+            ..Default::default()
+        };
+        // Ne doit pas panic, ne doit pas changer le profil
+        let p = base.appliquer(&patch).unwrap();
+        assert_eq!(p.capacites.len(), base.capacites.len());
+    }
 }
