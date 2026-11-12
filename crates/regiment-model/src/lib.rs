@@ -301,6 +301,8 @@ pub struct UnitePartiel {
     pub formats: BTreeMap<FormatId, FormatStats>,
     #[serde(default)]
     pub ecarts: Ecarts,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub options_forcees: Vec<String>,
 }
 
 /// Wrapper TOML pour `data/archetypes.toml`.
