@@ -51,18 +51,20 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let generiques = charger_unites(Path::new("data/unites/generique"))?;
 
     // B. Construire les héritables
-    let mut hereditables: BTreeMap<String, UnitePartiel> = BTreeMap::new();
+    let mut hereditables: BTreeMap<String, Archetype> = BTreeMap::new();
 
     // (optionnel) archétypes purs, s'ils existent encore, parce que au début j'avais mis les archétype dans un toml unique et je nettoyerais plus tard
     if Path::new("data/archetypes.toml").exists() {
-        let d: Archetypes = lire_toml(Path::new("data/archetypes.toml"))?;
-        hereditables.extend(d.archetype);
+        let d: ArchetypesFile = lire_toml(Path::new("data/archetypes.toml"))?;
+        for (id, partiel) in d.archetype {
+            hereditables.insert(id, partiel.to_archetype());
+        }
     }
 
     // Les génériques écrasent les archétypes purs en cas de collision d'id
-    for g in generiques {
+    for g in &generiques {
         if let Some(id) = &g.id {
-            hereditables.insert(id.clone(), g);
+            hereditables.insert(id.clone(), g.to_archetype());
         }
     }
 
@@ -70,12 +72,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     //     est sous data/unites). Une seule lecture.
     let partiels = charger_unites(Path::new("data/unites"))?;
 
-    // D. Fusion (enfin)
+    // Fusionner : chaque fiche peut produire plusieurs variantes (equipements_disponibles)
     let mut unites = Vec::new();
     let mut erreurs_fusion = Vec::new();
     for p in partiels {
-        match fusionner(p, &hereditables) {
-            Ok(u) => unites.push(u),
+        match fusionner(p, &hereditables, &factions) {
+            Ok(mut variantes) => unites.append(&mut variantes),
             Err(e) => erreurs_fusion.push(e),
         }
     }

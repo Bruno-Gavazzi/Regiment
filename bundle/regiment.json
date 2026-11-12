@@ -183,7 +183,8 @@
       "lore": {
         "fr": "Archétypes universels pour créer votre propre faction.",
         "en": "Universal archetypes for building your own faction."
-      }
+      },
+      "capacites_faction": []
     },
     "ligue": {
       "id": "ligue",
@@ -194,7 +195,8 @@
       "lore": {
         "fr": "Une union révolutionnaire de travailleurs humains et nains, déterminée à renverser l'ordre établi.",
         "en": "A revolutionary union of human and dwarven workers, determined to overthrow the established order."
-      }
+      },
+      "capacites_faction": []
     }
   },
   "glossaire": {
@@ -361,7 +363,7 @@
       },
       "patch": {
         "mouvement": {
-          "fixe": 16
+          "fixe": 8
         }
       }
     },
@@ -3914,7 +3916,7 @@
                     },
                     {
                       "t": "texte",
-                      "v": ": Any unit whose base touches or crosses difficult terrain has its movement value reduced to a fixed value of 8."
+                      "v": ": Any unit whose base touches or crosses difficult terrain has its movement value reduced to a fixed value of 4."
                     }
                   ]
                 }
@@ -4618,7 +4620,7 @@
                     },
                     {
                       "t": "texte",
-                      "v": ": 10 represents the movement speed of an infantry unit in formation, 12 for a more flexible/light unit (berserker or ranger type) or monstrous infantry (they have long legs), 14 for heavy cavalry, 16 for standard cavalry, and 18 for light cavalry."
+                      "v": ": 5 represents the movement speed of an infantry unit in formation, 6 for a more flexible/light unit (berserker or ranger type) or monstrous infantry (they have long legs), 7 for heavy cavalry, 8 for standard cavalry, and 9 for light cavalry."
                     }
                   ]
                 }
@@ -11300,7 +11302,7 @@
                     },
                     {
                       "t": "texte",
-                      "v": " : Toute unité dont le socle touche ou traverse un terrain difficile voit sa valeur de mouvement réduite à une valeur fixe de 8."
+                      "v": " : Toute unité dont le socle touche ou traverse un terrain difficile voit sa valeur de mouvement réduite à une valeur fixe de 4."
                     }
                   ]
                 }
@@ -11992,7 +11994,7 @@
                     },
                     {
                       "t": "texte",
-                      "v": " : 10 représente la vitesse de déplacement d'une unité de piétons en formation, 12 d'une unité plus souple/légère (type berserkers ou rangers) ou de l'infanterie monstrueuse (ils ont des grandes jambes), 14 la cavalerie lourde, 16 de la cavalerie standard et 18 de la cavalerie légère."
+                      "v": " : 5 représente la vitesse de déplacement d'une unité de piétons en formation, 6 d'une unité plus souple/légère (type berserkers ou rangers) ou de l'infanterie monstrueuse (ils ont des grandes jambes), 7 la cavalerie lourde, 8 de la cavalerie standard et 9 de la cavalerie légère."
                     }
                   ]
                 }
@@ -15317,21 +15319,7 @@
           }
         }
       ],
-      "formats": [
-        {
-          "id": "large",
-          "nom": {
-            "fr": "Large",
-            "en": "Large"
-          },
-          "socle": "75 x 75",
-          "taille": 1,
-          "puissance": 1,
-          "attaques": 10,
-          "moral": 5,
-          "points": 200
-        }
-      ],
+      "formats": [],
       "options": []
     },
     "brigades": {
@@ -15653,21 +15641,7 @@
           }
         }
       ],
-      "formats": [
-        {
-          "id": "individuel",
-          "nom": {
-            "fr": "Individuel",
-            "en": "Individual"
-          },
-          "socle": "variable",
-          "taille": 0,
-          "puissance": 1,
-          "attaques": null,
-          "moral": null,
-          "points": 60
-        }
-      ],
+      "formats": [],
       "options": [
         {
           "id": "destrier",
@@ -15676,12 +15650,10 @@
             "en": "Ride a warhorse"
           },
           "libelle": {
-            "fr": "16\" Mouvement",
-            "en": "16\" Movement"
+            "fr": "8\" Mouvement",
+            "en": "8\" Movement"
           },
-          "couts": {
-            "individuel": 35
-          }
+          "couts": {}
         }
       ]
     },
@@ -15717,34 +15689,7 @@
           }
         }
       ],
-      "formats": [
-        {
-          "id": "troupe",
-          "nom": {
-            "fr": "Troupe",
-            "en": "Troop"
-          },
-          "socle": "125 x 50",
-          "taille": 2,
-          "puissance": 1,
-          "attaques": 9,
-          "moral": 6,
-          "points": 70
-        },
-        {
-          "id": "regiment",
-          "nom": {
-            "fr": "Régiment",
-            "en": "Regiment"
-          },
-          "socle": "125 x 100",
-          "taille": 2,
-          "puissance": 3,
-          "attaques": 16,
-          "moral": 10,
-          "points": 95
-        }
-      ],
+      "formats": [],
       "options": [
         {
           "id": "boucliers",
@@ -15756,10 +15701,7 @@
             "fr": "+1 Défense",
             "en": "+1 Defense"
           },
-          "couts": {
-            "troupe": 10,
-            "regiment": 20
-          }
+          "couts": {}
         },
         {
           "id": "lances_de_cavalerie",
@@ -15771,10 +15713,7 @@
             "fr": "Impact +1",
             "en": "Impact +1"
           },
-          "couts": {
-            "troupe": 10,
-            "regiment": 15
-          }
+          "couts": {}
         }
       ]
     },
@@ -15823,34 +15762,7 @@
           }
         }
       ],
-      "formats": [
-        {
-          "id": "troupe",
-          "nom": {
-            "fr": "Troupe",
-            "en": "Troop"
-          },
-          "socle": "125 x 50",
-          "taille": 2,
-          "puissance": 1,
-          "attaques": 9,
-          "moral": 6,
-          "points": 95
-        },
-        {
-          "id": "regiment",
-          "nom": {
-            "fr": "Régiment",
-            "en": "Regiment"
-          },
-          "socle": "125 x 100",
-          "taille": 2,
-          "puissance": 3,
-          "attaques": 16,
-          "moral": 10,
-          "points": 135
-        }
-      ],
+      "formats": [],
       "options": []
     },
     "cav_lourde": {
@@ -15885,34 +15797,7 @@
           }
         }
       ],
-      "formats": [
-        {
-          "id": "troupe",
-          "nom": {
-            "fr": "Troupe",
-            "en": "Troop"
-          },
-          "socle": "125 x 50",
-          "taille": 2,
-          "puissance": 1,
-          "attaques": 9,
-          "moral": 6,
-          "points": 110
-        },
-        {
-          "id": "regiment",
-          "nom": {
-            "fr": "Régiment",
-            "en": "Regiment"
-          },
-          "socle": "125 x 100",
-          "taille": 2,
-          "puissance": 3,
-          "attaques": 16,
-          "moral": 10,
-          "points": 160
-        }
-      ],
+      "formats": [],
       "options": []
     },
     "cav_monstrueuse": {
@@ -15960,34 +15845,7 @@
           }
         }
       ],
-      "formats": [
-        {
-          "id": "troupe",
-          "nom": {
-            "fr": "Troupe",
-            "en": "Troop"
-          },
-          "socle": "150 x 50",
-          "taille": 3,
-          "puissance": 1,
-          "attaques": 8,
-          "moral": 6,
-          "points": 130
-        },
-        {
-          "id": "regiment",
-          "nom": {
-            "fr": "Régiment",
-            "en": "Regiment"
-          },
-          "socle": "150 x 100",
-          "taille": 3,
-          "puissance": 3,
-          "attaques": 14,
-          "moral": 10,
-          "points": 190
-        }
-      ],
+      "formats": [],
       "options": [
         {
           "id": "veterans",
@@ -15999,10 +15857,7 @@
             "fr": "-1 Combat",
             "en": "-1 Combat"
           },
-          "couts": {
-            "troupe": 25,
-            "regiment": 30
-          }
+          "couts": {}
         }
       ]
     },
@@ -16038,34 +15893,7 @@
           }
         }
       ],
-      "formats": [
-        {
-          "id": "troupe",
-          "nom": {
-            "fr": "Troupe",
-            "en": "Troop"
-          },
-          "socle": "125 x 50",
-          "taille": 2,
-          "puissance": 1,
-          "attaques": 9,
-          "moral": 6,
-          "points": 75
-        },
-        {
-          "id": "regiment",
-          "nom": {
-            "fr": "Régiment",
-            "en": "Regiment"
-          },
-          "socle": "125 x 100",
-          "taille": 2,
-          "puissance": 3,
-          "attaques": 16,
-          "moral": 10,
-          "points": 110
-        }
-      ],
+      "formats": [],
       "options": [
         {
           "id": "lances_de_cavalerie",
@@ -16077,10 +15905,7 @@
             "fr": "Impact +1",
             "en": "Impact +1"
           },
-          "couts": {
-            "troupe": 10,
-            "regiment": 15
-          }
+          "couts": {}
         }
       ]
     },
@@ -16364,21 +16189,7 @@
           }
         }
       ],
-      "formats": [
-        {
-          "id": "individuel",
-          "nom": {
-            "fr": "Individuel",
-            "en": "Individual"
-          },
-          "socle": "variable",
-          "taille": 0,
-          "puissance": 1,
-          "attaques": null,
-          "moral": null,
-          "points": 75
-        }
-      ],
+      "formats": [],
       "options": [
         {
           "id": "destrier",
@@ -16387,12 +16198,10 @@
             "en": "Ride a warhorse"
           },
           "libelle": {
-            "fr": "16\" Mouvement",
-            "en": "16\" Movement"
+            "fr": "8\" Mouvement",
+            "en": "8\" Movement"
           },
-          "couts": {
-            "individuel": 40
-          }
+          "couts": {}
         }
       ]
     },
@@ -16425,21 +16234,7 @@
           }
         }
       ],
-      "formats": [
-        {
-          "id": "individuel",
-          "nom": {
-            "fr": "Individuel",
-            "en": "Individual"
-          },
-          "socle": "variable",
-          "taille": 0,
-          "puissance": 1,
-          "attaques": null,
-          "moral": null,
-          "points": 90
-        }
-      ],
+      "formats": [],
       "options": [
         {
           "id": "destrier",
@@ -16448,12 +16243,10 @@
             "en": "Ride a warhorse"
           },
           "libelle": {
-            "fr": "16\" Mouvement",
-            "en": "16\" Movement"
+            "fr": "8\" Mouvement",
+            "en": "8\" Movement"
           },
-          "couts": {
-            "individuel": 50
-          }
+          "couts": {}
         }
       ]
     },
@@ -16512,21 +16305,7 @@
           }
         }
       ],
-      "formats": [
-        {
-          "id": "unique",
-          "nom": {
-            "fr": "Unique",
-            "en": "Single"
-          },
-          "socle": "50 x 50",
-          "taille": 2,
-          "puissance": 1,
-          "attaques": 5,
-          "moral": 7,
-          "points": 145
-        }
-      ],
+      "formats": [],
       "options": [
         {
           "id": "lances_de_cavalerie",
@@ -16538,9 +16317,7 @@
             "fr": "Impact +1",
             "en": "Impact +1"
           },
-          "couts": {
-            "unique": 5
-          }
+          "couts": {}
         }
       ]
     },
@@ -16612,21 +16389,7 @@
           }
         }
       ],
-      "formats": [
-        {
-          "id": "unique",
-          "nom": {
-            "fr": "Unique",
-            "en": "Single"
-          },
-          "socle": "50 x 50",
-          "taille": 3,
-          "puissance": 1,
-          "attaques": 5,
-          "moral": 7,
-          "points": 175
-        }
-      ],
+      "formats": [],
       "options": []
     },
     "hero_monstre": {
@@ -16684,21 +16447,7 @@
           }
         }
       ],
-      "formats": [
-        {
-          "id": "unique",
-          "nom": {
-            "fr": "Unique",
-            "en": "Single"
-          },
-          "socle": "50 x 50",
-          "taille": 2,
-          "puissance": 1,
-          "attaques": 5,
-          "moral": 7,
-          "points": 150
-        }
-      ],
+      "formats": [],
       "options": []
     },
     "hero_pied": {
@@ -16743,21 +16492,7 @@
           }
         }
       ],
-      "formats": [
-        {
-          "id": "unique",
-          "nom": {
-            "fr": "Unique",
-            "en": "Single"
-          },
-          "socle": "50 x 50",
-          "taille": 1,
-          "puissance": 1,
-          "attaques": 5,
-          "moral": 7,
-          "points": 125
-        }
-      ],
+      "formats": [],
       "options": []
     },
     "inf_2mains": {
@@ -16792,34 +16527,7 @@
           }
         }
       ],
-      "formats": [
-        {
-          "id": "troupe",
-          "nom": {
-            "fr": "Troupe",
-            "en": "Troop"
-          },
-          "socle": "125 x 50",
-          "taille": 1,
-          "puissance": 1,
-          "attaques": 12,
-          "moral": 6,
-          "points": 80
-        },
-        {
-          "id": "regiment",
-          "nom": {
-            "fr": "Régiment",
-            "en": "Regiment"
-          },
-          "socle": "125 x 100",
-          "taille": 1,
-          "puissance": 3,
-          "attaques": 20,
-          "moral": 10,
-          "points": 105
-        }
-      ],
+      "formats": [],
       "options": [
         {
           "id": "veterans",
@@ -16831,10 +16539,7 @@
             "fr": "-1 Combat",
             "en": "-1 Combat"
           },
-          "couts": {
-            "troupe": 20,
-            "regiment": 25
-          }
+          "couts": {}
         }
       ]
     },
@@ -16870,34 +16575,7 @@
           }
         }
       ],
-      "formats": [
-        {
-          "id": "troupe",
-          "nom": {
-            "fr": "Troupe",
-            "en": "Troop"
-          },
-          "socle": "125 x 50",
-          "taille": 1,
-          "puissance": 1,
-          "attaques": 15,
-          "moral": 6,
-          "points": 85
-        },
-        {
-          "id": "regiment",
-          "nom": {
-            "fr": "Régiment",
-            "en": "Regiment"
-          },
-          "socle": "125 x 100",
-          "taille": 1,
-          "puissance": 3,
-          "attaques": 25,
-          "moral": 10,
-          "points": 115
-        }
-      ],
+      "formats": [],
       "options": []
     },
     "inf_elite": {
@@ -16918,34 +16596,7 @@
       "combat": 3,
       "defense": 4,
       "capacites": [],
-      "formats": [
-        {
-          "id": "troupe",
-          "nom": {
-            "fr": "Troupe",
-            "en": "Troop"
-          },
-          "socle": "125 x 50",
-          "taille": 1,
-          "puissance": 1,
-          "attaques": 12,
-          "moral": 7,
-          "points": 105
-        },
-        {
-          "id": "regiment",
-          "nom": {
-            "fr": "Régiment",
-            "en": "Regiment"
-          },
-          "socle": "125 x 100",
-          "taille": 1,
-          "puissance": 3,
-          "attaques": 20,
-          "moral": 11,
-          "points": 140
-        }
-      ],
+      "formats": [],
       "options": []
     },
     "inf_elite_2mains": {
@@ -16980,34 +16631,7 @@
           }
         }
       ],
-      "formats": [
-        {
-          "id": "troupe",
-          "nom": {
-            "fr": "Troupe",
-            "en": "Troop"
-          },
-          "socle": "125 x 50",
-          "taille": 1,
-          "puissance": 1,
-          "attaques": 12,
-          "moral": 7,
-          "points": 115
-        },
-        {
-          "id": "regiment",
-          "nom": {
-            "fr": "Régiment",
-            "en": "Regiment"
-          },
-          "socle": "125 x 100",
-          "taille": 1,
-          "puissance": 3,
-          "attaques": 20,
-          "moral": 11,
-          "points": 155
-        }
-      ],
+      "formats": [],
       "options": []
     },
     "inf_lanciers": {
@@ -17042,34 +16666,7 @@
           }
         }
       ],
-      "formats": [
-        {
-          "id": "troupe",
-          "nom": {
-            "fr": "Troupe",
-            "en": "Troop"
-          },
-          "socle": "125 x 50",
-          "taille": 1,
-          "puissance": 1,
-          "attaques": 12,
-          "moral": 6,
-          "points": 65
-        },
-        {
-          "id": "regiment",
-          "nom": {
-            "fr": "Régiment",
-            "en": "Regiment"
-          },
-          "socle": "125 x 100",
-          "taille": 1,
-          "puissance": 3,
-          "attaques": 20,
-          "moral": 10,
-          "points": 90
-        }
-      ],
+      "formats": [],
       "options": [
         {
           "id": "boucliers",
@@ -17081,10 +16678,7 @@
             "fr": "+1 Défense",
             "en": "+1 Defense"
           },
-          "couts": {
-            "troupe": 10,
-            "regiment": 15
-          }
+          "couts": {}
         },
         {
           "id": "veterans",
@@ -17096,10 +16690,7 @@
             "fr": "-1 Combat",
             "en": "-1 Combat"
           },
-          "couts": {
-            "troupe": 15,
-            "regiment": 15
-          }
+          "couts": {}
         }
       ]
     },
@@ -17121,34 +16712,7 @@
       "combat": 4,
       "defense": 3,
       "capacites": [],
-      "formats": [
-        {
-          "id": "troupe",
-          "nom": {
-            "fr": "Troupe",
-            "en": "Troop"
-          },
-          "socle": "125 x 50",
-          "taille": 1,
-          "puissance": 1,
-          "attaques": 12,
-          "moral": 6,
-          "points": 70
-        },
-        {
-          "id": "regiment",
-          "nom": {
-            "fr": "Régiment",
-            "en": "Regiment"
-          },
-          "socle": "125 x 100",
-          "taille": 1,
-          "puissance": 3,
-          "attaques": 20,
-          "moral": 10,
-          "points": 100
-        }
-      ],
+      "formats": [],
       "options": [
         {
           "id": "veterans",
@@ -17160,10 +16724,7 @@
             "fr": "-1 Combat",
             "en": "-1 Combat"
           },
-          "couts": {
-            "troupe": 15,
-            "regiment": 15
-          }
+          "couts": {}
         }
       ]
     },
@@ -17185,34 +16746,7 @@
       "combat": 5,
       "defense": 2,
       "capacites": [],
-      "formats": [
-        {
-          "id": "troupe",
-          "nom": {
-            "fr": "Troupe",
-            "en": "Troop"
-          },
-          "socle": "125 x 50",
-          "taille": 1,
-          "puissance": 1,
-          "attaques": 12,
-          "moral": 6,
-          "points": 45
-        },
-        {
-          "id": "regiment",
-          "nom": {
-            "fr": "Régiment",
-            "en": "Regiment"
-          },
-          "socle": "125 x 100",
-          "taille": 1,
-          "puissance": 3,
-          "attaques": 20,
-          "moral": 10,
-          "points": 65
-        }
-      ],
+      "formats": [],
       "options": [
         {
           "id": "armures_lourdes",
@@ -17224,10 +16758,7 @@
             "fr": "+1 Défense",
             "en": "+1 Defense"
           },
-          "couts": {
-            "troupe": 10,
-            "regiment": 15
-          }
+          "couts": {}
         }
       ]
     },
@@ -17263,34 +16794,7 @@
           }
         }
       ],
-      "formats": [
-        {
-          "id": "troupe",
-          "nom": {
-            "fr": "Troupe",
-            "en": "Troop"
-          },
-          "socle": "150 x 50",
-          "taille": 2,
-          "puissance": 1,
-          "attaques": 8,
-          "moral": 6,
-          "points": 65
-        },
-        {
-          "id": "regiment",
-          "nom": {
-            "fr": "Régiment",
-            "en": "Regiment"
-          },
-          "socle": "150 x 100",
-          "taille": 2,
-          "puissance": 3,
-          "attaques": 14,
-          "moral": 10,
-          "points": 90
-        }
-      ],
+      "formats": [],
       "options": [
         {
           "id": "armures_lourdes",
@@ -17302,10 +16806,7 @@
             "fr": "+1 Défense",
             "en": "+1 Defense"
           },
-          "couts": {
-            "troupe": 10,
-            "regiment": 20
-          }
+          "couts": {}
         },
         {
           "id": "veterans",
@@ -17317,10 +16818,7 @@
             "fr": "-1 Combat",
             "en": "-1 Combat"
           },
-          "couts": {
-            "troupe": 15,
-            "regiment": 20
-          }
+          "couts": {}
         }
       ]
     },
@@ -17356,34 +16854,7 @@
           }
         }
       ],
-      "formats": [
-        {
-          "id": "troupe",
-          "nom": {
-            "fr": "Troupe",
-            "en": "Troop"
-          },
-          "socle": "150 x 50",
-          "taille": 2,
-          "puissance": 1,
-          "attaques": 8,
-          "moral": 6,
-          "points": 110
-        },
-        {
-          "id": "regiment",
-          "nom": {
-            "fr": "Régiment",
-            "en": "Regiment"
-          },
-          "socle": "150 x 100",
-          "taille": 2,
-          "puissance": 3,
-          "attaques": 14,
-          "moral": 10,
-          "points": 160
-        }
-      ],
+      "formats": [],
       "options": []
     },
     "inf_monstre_elite_2mains": {
@@ -17431,34 +16902,7 @@
           }
         }
       ],
-      "formats": [
-        {
-          "id": "troupe",
-          "nom": {
-            "fr": "Troupe",
-            "en": "Troop"
-          },
-          "socle": "150 x 50",
-          "taille": 2,
-          "puissance": 1,
-          "attaques": 8,
-          "moral": 6,
-          "points": 135
-        },
-        {
-          "id": "regiment",
-          "nom": {
-            "fr": "Régiment",
-            "en": "Regiment"
-          },
-          "socle": "150 x 100",
-          "taille": 2,
-          "puissance": 3,
-          "attaques": 14,
-          "moral": 10,
-          "points": 190
-        }
-      ],
+      "formats": [],
       "options": []
     },
     "inf_rangers": {
@@ -17506,34 +16950,7 @@
           }
         }
       ],
-      "formats": [
-        {
-          "id": "troupe",
-          "nom": {
-            "fr": "Troupe",
-            "en": "Troop"
-          },
-          "socle": "125 x 50",
-          "taille": 1,
-          "puissance": 1,
-          "attaques": 12,
-          "moral": 6,
-          "points": 110
-        },
-        {
-          "id": "regiment",
-          "nom": {
-            "fr": "Régiment",
-            "en": "Regiment"
-          },
-          "socle": "125 x 100",
-          "taille": 1,
-          "puissance": 3,
-          "attaques": 20,
-          "moral": 10,
-          "points": 150
-        }
-      ],
+      "formats": [],
       "options": []
     },
     "inf_tir": {
@@ -17568,34 +16985,7 @@
           }
         }
       ],
-      "formats": [
-        {
-          "id": "troupe",
-          "nom": {
-            "fr": "Troupe",
-            "en": "Troop"
-          },
-          "socle": "125 x 50",
-          "taille": 1,
-          "puissance": 1,
-          "attaques": 12,
-          "moral": 6,
-          "points": 95
-        },
-        {
-          "id": "regiment",
-          "nom": {
-            "fr": "Régiment",
-            "en": "Regiment"
-          },
-          "socle": "125 x 100",
-          "taille": 1,
-          "puissance": 3,
-          "attaques": 20,
-          "moral": 10,
-          "points": 125
-        }
-      ],
+      "formats": [],
       "options": [
         {
           "id": "armures_lourdes",
@@ -17607,10 +16997,7 @@
             "fr": "+1 Défense",
             "en": "+1 Defense"
           },
-          "couts": {
-            "troupe": 10,
-            "regiment": 15
-          }
+          "couts": {}
         }
       ]
     },
@@ -17672,34 +17059,7 @@
           }
         }
       ],
-      "formats": [
-        {
-          "id": "troupe",
-          "nom": {
-            "fr": "Troupe",
-            "en": "Troop"
-          },
-          "socle": "125 x 50",
-          "taille": 1,
-          "puissance": 1,
-          "attaques": 12,
-          "moral": 6,
-          "points": 110
-        },
-        {
-          "id": "regiment",
-          "nom": {
-            "fr": "Régiment",
-            "en": "Regiment"
-          },
-          "socle": "125 x 100",
-          "taille": 1,
-          "puissance": 3,
-          "attaques": 20,
-          "moral": 10,
-          "points": 145
-        }
-      ],
+      "formats": [],
       "options": [
         {
           "id": "armures_lourdes",
@@ -17711,10 +17071,7 @@
             "fr": "+1 Défense",
             "en": "+1 Defense"
           },
-          "couts": {
-            "troupe": 10,
-            "regiment": 15
-          }
+          "couts": {}
         }
       ]
     },
@@ -17851,21 +17208,7 @@
           }
         }
       ],
-      "formats": [
-        {
-          "id": "large",
-          "nom": {
-            "fr": "Large",
-            "en": "Large"
-          },
-          "socle": "75 x 75",
-          "taille": 1,
-          "puissance": 1,
-          "attaques": 5,
-          "moral": 5,
-          "points": 60
-        }
-      ],
+      "formats": [],
       "options": []
     },
     "mach_canon": {
@@ -17939,21 +17282,7 @@
           }
         }
       ],
-      "formats": [
-        {
-          "id": "large",
-          "nom": {
-            "fr": "Large",
-            "en": "Large"
-          },
-          "socle": "75 x 75",
-          "taille": 1,
-          "puissance": 1,
-          "attaques": 5,
-          "moral": 5,
-          "points": 125
-        }
-      ],
+      "formats": [],
       "options": []
     },
     "mach_mortier": {
@@ -18040,21 +17369,7 @@
           }
         }
       ],
-      "formats": [
-        {
-          "id": "large",
-          "nom": {
-            "fr": "Large",
-            "en": "Large"
-          },
-          "socle": "75 x 75",
-          "taille": 1,
-          "puissance": 1,
-          "attaques": 5,
-          "moral": 5,
-          "points": 160
-        }
-      ],
+      "formats": [],
       "options": []
     },
     "mach_orgue": {
@@ -18128,21 +17443,7 @@
           }
         }
       ],
-      "formats": [
-        {
-          "id": "large",
-          "nom": {
-            "fr": "Large",
-            "en": "Large"
-          },
-          "socle": "75 x 75",
-          "taille": 1,
-          "puissance": 1,
-          "attaques": 10,
-          "moral": 5,
-          "points": 65
-        }
-      ],
+      "formats": [],
       "options": []
     },
     "titan": {
@@ -18190,21 +17491,7 @@
           }
         }
       ],
-      "formats": [
-        {
-          "id": "large",
-          "nom": {
-            "fr": "Large",
-            "en": "Large"
-          },
-          "socle": "75 x 75",
-          "taille": 4,
-          "puissance": 2,
-          "attaques": 6,
-          "moral": 13,
-          "points": 175
-        }
-      ],
+      "formats": [],
       "options": [
         {
           "id": "armures_lourdes",
@@ -18216,9 +17503,7 @@
             "fr": "+1 Défense",
             "en": "+1 Defense"
           },
-          "couts": {
-            "large": 25
-          }
+          "couts": {}
         }
       ]
     },
@@ -18280,21 +17565,7 @@
           }
         }
       ],
-      "formats": [
-        {
-          "id": "large",
-          "nom": {
-            "fr": "Large",
-            "en": "Large"
-          },
-          "socle": "75 x 75",
-          "taille": 4,
-          "puissance": 2,
-          "attaques": 6,
-          "moral": 13,
-          "points": 230
-        }
-      ],
+      "formats": [],
       "options": [
         {
           "id": "armures_lourdes",
@@ -18306,9 +17577,7 @@
             "fr": "+1 Défense",
             "en": "+1 Defense"
           },
-          "couts": {
-            "large": 30
-          }
+          "couts": {}
         }
       ]
     }

@@ -310,6 +310,15 @@ pub struct UnitePartiel {
     pub ecarts: Ecarts,
 }
 
+/// Wrapper TOML pour `data/archetypes.toml`.
+/// Existe uniquement parce que le fichier a une clé racine `archetype`.
+/// À terme contiendra des `Archetype` directement (pas des `UnitePartiel`).
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct ArchetypesFile {
+    #[serde(default)]
+    pub archetype: BTreeMap<String, UnitePartiel>,
+}
+
 /// Définition d'un archétype : la statline de base, les formats,
 /// et les équipements disponibles.
 /// Les archétypes purs vivent dans `data/archetypes.toml` ; les unités
