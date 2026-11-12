@@ -77,7 +77,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut erreurs_fusion = Vec::new();
     for p in partiels {
         match fusionner(p, &hereditables, &factions) {
-            Ok(mut variantes) => unites.append(&mut variantes),
+            Ok(u) => unites.push(u),
             Err(e) => erreurs_fusion.push(e),
         }
     }

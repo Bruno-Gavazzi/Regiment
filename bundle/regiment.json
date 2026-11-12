@@ -196,7 +196,11 @@
         "fr": "Une union révolutionnaire de travailleurs humains et nains, déterminée à renverser l'ordre établi.",
         "en": "A revolutionary union of human and dwarven workers, determined to overthrow the established order."
       },
-      "capacites_faction": []
+      "capacites_faction": [
+        {
+          "id": "inspiration"
+        }
+      ]
     }
   },
   "glossaire": {
@@ -15240,6 +15244,7 @@
       "brigades",
       "brise_lignes",
       "franc_tireurs",
+      "legionnaires",
       "brise_lignes_montes",
       "coureurs_cretes",
       "foreuses_meca",
@@ -15319,7 +15324,21 @@
           }
         }
       ],
-      "formats": [],
+      "formats": [
+        {
+          "id": "large",
+          "nom": {
+            "fr": "Large",
+            "en": "Large"
+          },
+          "socle": "75 x 75",
+          "taille": 1,
+          "puissance": 1,
+          "attaques": 10,
+          "moral": 5,
+          "points": 200
+        }
+      ],
       "options": []
     },
     "brigades": {
@@ -15429,6 +15448,19 @@
           }
         },
         {
+          "id": "inspiration",
+          "val": null,
+          "qual": null,
+          "nom": {
+            "fr": "Inspiration",
+            "en": "Inspiration"
+          },
+          "texte": {
+            "fr": "Chaque test de moral de cette unité est effectué avec avantage (retenez le dé le plus bas à la place du dé médian).",
+            "en": "Each morale test for this unit is rolled with advantage (keep the lowest die instead of the median)."
+          }
+        },
+        {
           "id": "puissant",
           "val": 1,
           "qual": null,
@@ -15452,19 +15484,6 @@
           "texte": {
             "fr": "À la place du déploiement normal, peut se déployer après la phase de déploiement initiale, à plus de 12\" de toute unité ennemie.",
             "en": "Instead of normal deployment, may deploy after the initial deployment phase, more than 12\" from any enemy unit."
-          }
-        },
-        {
-          "id": "inspiration",
-          "val": null,
-          "qual": null,
-          "nom": {
-            "fr": "Inspiration",
-            "en": "Inspiration"
-          },
-          "texte": {
-            "fr": "Chaque test de moral de cette unité est effectué avec avantage (retenez le dé le plus bas à la place du dé médian).",
-            "en": "Each morale test for this unit is rolled with advantage (keep the lowest die instead of the median)."
           }
         }
       ],
@@ -15530,6 +15549,19 @@
           }
         },
         {
+          "id": "inspiration",
+          "val": null,
+          "qual": null,
+          "nom": {
+            "fr": "Inspiration",
+            "en": "Inspiration"
+          },
+          "texte": {
+            "fr": "Chaque test de moral de cette unité est effectué avec avantage (retenez le dé le plus bas à la place du dé médian).",
+            "en": "Each morale test for this unit is rolled with advantage (keep the lowest die instead of the median)."
+          }
+        },
+        {
           "id": "puissant",
           "val": 1,
           "qual": null,
@@ -15566,19 +15598,6 @@
           "texte": {
             "fr": "À la place du déploiement normal, peut se déployer après la phase de déploiement initiale, à plus de 12\" de toute unité ennemie.",
             "en": "Instead of normal deployment, may deploy after the initial deployment phase, more than 12\" from any enemy unit."
-          }
-        },
-        {
-          "id": "inspiration",
-          "val": null,
-          "qual": null,
-          "nom": {
-            "fr": "Inspiration",
-            "en": "Inspiration"
-          },
-          "texte": {
-            "fr": "Chaque test de moral de cette unité est effectué avec avantage (retenez le dé le plus bas à la place du dé médian).",
-            "en": "Each morale test for this unit is rolled with advantage (keep the lowest die instead of the median)."
           }
         }
       ],
@@ -15641,7 +15660,21 @@
           }
         }
       ],
-      "formats": [],
+      "formats": [
+        {
+          "id": "individuel",
+          "nom": {
+            "fr": "Individuel",
+            "en": "Individual"
+          },
+          "socle": "variable",
+          "taille": 0,
+          "puissance": 1,
+          "attaques": null,
+          "moral": null,
+          "points": 60
+        }
+      ],
       "options": [
         {
           "id": "destrier",
@@ -15653,7 +15686,9 @@
             "fr": "8\" Mouvement",
             "en": "8\" Movement"
           },
-          "couts": {}
+          "couts": {
+            "individuel": 10
+          }
         }
       ]
     },
@@ -15689,7 +15724,34 @@
           }
         }
       ],
-      "formats": [],
+      "formats": [
+        {
+          "id": "troupe",
+          "nom": {
+            "fr": "Troupe",
+            "en": "Troop"
+          },
+          "socle": "125 x 50",
+          "taille": 2,
+          "puissance": 1,
+          "attaques": 9,
+          "moral": 6,
+          "points": 70
+        },
+        {
+          "id": "regiment",
+          "nom": {
+            "fr": "Régiment",
+            "en": "Regiment"
+          },
+          "socle": "125 x 100",
+          "taille": 2,
+          "puissance": 3,
+          "attaques": 16,
+          "moral": 10,
+          "points": 95
+        }
+      ],
       "options": [
         {
           "id": "boucliers",
@@ -15701,7 +15763,10 @@
             "fr": "+1 Défense",
             "en": "+1 Defense"
           },
-          "couts": {}
+          "couts": {
+            "troupe": 10,
+            "regiment": 20
+          }
         },
         {
           "id": "lances_de_cavalerie",
@@ -15713,7 +15778,10 @@
             "fr": "Impact +1",
             "en": "Impact +1"
           },
-          "couts": {}
+          "couts": {
+            "troupe": 10,
+            "regiment": 15
+          }
         }
       ]
     },
@@ -15762,7 +15830,34 @@
           }
         }
       ],
-      "formats": [],
+      "formats": [
+        {
+          "id": "troupe",
+          "nom": {
+            "fr": "Troupe",
+            "en": "Troop"
+          },
+          "socle": "125 x 50",
+          "taille": 2,
+          "puissance": 1,
+          "attaques": 9,
+          "moral": 6,
+          "points": 95
+        },
+        {
+          "id": "regiment",
+          "nom": {
+            "fr": "Régiment",
+            "en": "Regiment"
+          },
+          "socle": "125 x 100",
+          "taille": 2,
+          "puissance": 3,
+          "attaques": 16,
+          "moral": 10,
+          "points": 135
+        }
+      ],
       "options": []
     },
     "cav_lourde": {
@@ -15797,7 +15892,34 @@
           }
         }
       ],
-      "formats": [],
+      "formats": [
+        {
+          "id": "troupe",
+          "nom": {
+            "fr": "Troupe",
+            "en": "Troop"
+          },
+          "socle": "125 x 50",
+          "taille": 2,
+          "puissance": 1,
+          "attaques": 9,
+          "moral": 6,
+          "points": 110
+        },
+        {
+          "id": "regiment",
+          "nom": {
+            "fr": "Régiment",
+            "en": "Regiment"
+          },
+          "socle": "125 x 100",
+          "taille": 2,
+          "puissance": 3,
+          "attaques": 16,
+          "moral": 10,
+          "points": 160
+        }
+      ],
       "options": []
     },
     "cav_monstrueuse": {
@@ -15845,7 +15967,34 @@
           }
         }
       ],
-      "formats": [],
+      "formats": [
+        {
+          "id": "troupe",
+          "nom": {
+            "fr": "Troupe",
+            "en": "Troop"
+          },
+          "socle": "150 x 50",
+          "taille": 3,
+          "puissance": 1,
+          "attaques": 8,
+          "moral": 6,
+          "points": 130
+        },
+        {
+          "id": "regiment",
+          "nom": {
+            "fr": "Régiment",
+            "en": "Regiment"
+          },
+          "socle": "150 x 100",
+          "taille": 3,
+          "puissance": 3,
+          "attaques": 14,
+          "moral": 10,
+          "points": 190
+        }
+      ],
       "options": [
         {
           "id": "veterans",
@@ -15857,7 +16006,10 @@
             "fr": "-1 Combat",
             "en": "-1 Combat"
           },
-          "couts": {}
+          "couts": {
+            "troupe": 25,
+            "regiment": 30
+          }
         }
       ]
     },
@@ -15893,7 +16045,34 @@
           }
         }
       ],
-      "formats": [],
+      "formats": [
+        {
+          "id": "troupe",
+          "nom": {
+            "fr": "Troupe",
+            "en": "Troop"
+          },
+          "socle": "125 x 50",
+          "taille": 2,
+          "puissance": 1,
+          "attaques": 9,
+          "moral": 6,
+          "points": 75
+        },
+        {
+          "id": "regiment",
+          "nom": {
+            "fr": "Régiment",
+            "en": "Regiment"
+          },
+          "socle": "125 x 100",
+          "taille": 2,
+          "puissance": 3,
+          "attaques": 16,
+          "moral": 10,
+          "points": 110
+        }
+      ],
       "options": [
         {
           "id": "lances_de_cavalerie",
@@ -15905,7 +16084,10 @@
             "fr": "Impact +1",
             "en": "Impact +1"
           },
-          "couts": {}
+          "couts": {
+            "troupe": 10,
+            "regiment": 15
+          }
         }
       ]
     },
@@ -15941,19 +16123,6 @@
           }
         },
         {
-          "id": "infiltration",
-          "val": null,
-          "qual": null,
-          "nom": {
-            "fr": "Infiltration",
-            "en": "Infiltrate"
-          },
-          "texte": {
-            "fr": "À la place du déploiement normal, peut se déployer après la phase de déploiement initiale, à plus de 12\" de toute unité ennemie.",
-            "en": "Instead of normal deployment, may deploy after the initial deployment phase, more than 12\" from any enemy unit."
-          }
-        },
-        {
           "id": "inspiration",
           "val": null,
           "qual": null,
@@ -15964,6 +16133,19 @@
           "texte": {
             "fr": "Chaque test de moral de cette unité est effectué avec avantage (retenez le dé le plus bas à la place du dé médian).",
             "en": "Each morale test for this unit is rolled with advantage (keep the lowest die instead of the median)."
+          }
+        },
+        {
+          "id": "infiltration",
+          "val": null,
+          "qual": null,
+          "nom": {
+            "fr": "Infiltration",
+            "en": "Infiltrate"
+          },
+          "texte": {
+            "fr": "À la place du déploiement normal, peut se déployer après la phase de déploiement initiale, à plus de 12\" de toute unité ennemie.",
+            "en": "Instead of normal deployment, may deploy after the initial deployment phase, more than 12\" from any enemy unit."
           }
         }
       ],
@@ -16189,7 +16371,21 @@
           }
         }
       ],
-      "formats": [],
+      "formats": [
+        {
+          "id": "individuel",
+          "nom": {
+            "fr": "Individuel",
+            "en": "Individual"
+          },
+          "socle": "variable",
+          "taille": 0,
+          "puissance": 1,
+          "attaques": null,
+          "moral": null,
+          "points": 75
+        }
+      ],
       "options": [
         {
           "id": "destrier",
@@ -16201,7 +16397,9 @@
             "fr": "8\" Mouvement",
             "en": "8\" Movement"
           },
-          "couts": {}
+          "couts": {
+            "individuel": 10
+          }
         }
       ]
     },
@@ -16234,7 +16432,21 @@
           }
         }
       ],
-      "formats": [],
+      "formats": [
+        {
+          "id": "individuel",
+          "nom": {
+            "fr": "Individuel",
+            "en": "Individual"
+          },
+          "socle": "variable",
+          "taille": 0,
+          "puissance": 1,
+          "attaques": null,
+          "moral": null,
+          "points": 90
+        }
+      ],
       "options": [
         {
           "id": "destrier",
@@ -16246,7 +16458,9 @@
             "fr": "8\" Mouvement",
             "en": "8\" Movement"
           },
-          "couts": {}
+          "couts": {
+            "individuel": 15
+          }
         }
       ]
     },
@@ -16305,7 +16519,21 @@
           }
         }
       ],
-      "formats": [],
+      "formats": [
+        {
+          "id": "unique",
+          "nom": {
+            "fr": "Unique",
+            "en": "Single"
+          },
+          "socle": "50 x 50",
+          "taille": 2,
+          "puissance": 1,
+          "attaques": 5,
+          "moral": 7,
+          "points": 145
+        }
+      ],
       "options": [
         {
           "id": "lances_de_cavalerie",
@@ -16317,7 +16545,9 @@
             "fr": "Impact +1",
             "en": "Impact +1"
           },
-          "couts": {}
+          "couts": {
+            "unique": 5
+          }
         }
       ]
     },
@@ -16389,7 +16619,21 @@
           }
         }
       ],
-      "formats": [],
+      "formats": [
+        {
+          "id": "unique",
+          "nom": {
+            "fr": "Unique",
+            "en": "Single"
+          },
+          "socle": "50 x 50",
+          "taille": 3,
+          "puissance": 1,
+          "attaques": 5,
+          "moral": 7,
+          "points": 175
+        }
+      ],
       "options": []
     },
     "hero_monstre": {
@@ -16447,7 +16691,21 @@
           }
         }
       ],
-      "formats": [],
+      "formats": [
+        {
+          "id": "unique",
+          "nom": {
+            "fr": "Unique",
+            "en": "Single"
+          },
+          "socle": "50 x 50",
+          "taille": 2,
+          "puissance": 1,
+          "attaques": 5,
+          "moral": 7,
+          "points": 150
+        }
+      ],
       "options": []
     },
     "hero_pied": {
@@ -16492,7 +16750,21 @@
           }
         }
       ],
-      "formats": [],
+      "formats": [
+        {
+          "id": "unique",
+          "nom": {
+            "fr": "Unique",
+            "en": "Single"
+          },
+          "socle": "50 x 50",
+          "taille": 1,
+          "puissance": 1,
+          "attaques": 5,
+          "moral": 7,
+          "points": 125
+        }
+      ],
       "options": []
     },
     "inf_2mains": {
@@ -16527,7 +16799,34 @@
           }
         }
       ],
-      "formats": [],
+      "formats": [
+        {
+          "id": "troupe",
+          "nom": {
+            "fr": "Troupe",
+            "en": "Troop"
+          },
+          "socle": "125 x 50",
+          "taille": 1,
+          "puissance": 1,
+          "attaques": 12,
+          "moral": 6,
+          "points": 80
+        },
+        {
+          "id": "regiment",
+          "nom": {
+            "fr": "Régiment",
+            "en": "Regiment"
+          },
+          "socle": "125 x 100",
+          "taille": 1,
+          "puissance": 3,
+          "attaques": 20,
+          "moral": 10,
+          "points": 105
+        }
+      ],
       "options": [
         {
           "id": "veterans",
@@ -16539,7 +16838,10 @@
             "fr": "-1 Combat",
             "en": "-1 Combat"
           },
-          "couts": {}
+          "couts": {
+            "troupe": 20,
+            "regiment": 25
+          }
         }
       ]
     },
@@ -16575,7 +16877,34 @@
           }
         }
       ],
-      "formats": [],
+      "formats": [
+        {
+          "id": "troupe",
+          "nom": {
+            "fr": "Troupe",
+            "en": "Troop"
+          },
+          "socle": "125 x 50",
+          "taille": 1,
+          "puissance": 1,
+          "attaques": 15,
+          "moral": 6,
+          "points": 85
+        },
+        {
+          "id": "regiment",
+          "nom": {
+            "fr": "Régiment",
+            "en": "Regiment"
+          },
+          "socle": "125 x 100",
+          "taille": 1,
+          "puissance": 3,
+          "attaques": 25,
+          "moral": 10,
+          "points": 115
+        }
+      ],
       "options": []
     },
     "inf_elite": {
@@ -16596,7 +16925,34 @@
       "combat": 3,
       "defense": 4,
       "capacites": [],
-      "formats": [],
+      "formats": [
+        {
+          "id": "troupe",
+          "nom": {
+            "fr": "Troupe",
+            "en": "Troop"
+          },
+          "socle": "125 x 50",
+          "taille": 1,
+          "puissance": 1,
+          "attaques": 12,
+          "moral": 7,
+          "points": 105
+        },
+        {
+          "id": "regiment",
+          "nom": {
+            "fr": "Régiment",
+            "en": "Regiment"
+          },
+          "socle": "125 x 100",
+          "taille": 1,
+          "puissance": 3,
+          "attaques": 20,
+          "moral": 11,
+          "points": 140
+        }
+      ],
       "options": []
     },
     "inf_elite_2mains": {
@@ -16631,7 +16987,34 @@
           }
         }
       ],
-      "formats": [],
+      "formats": [
+        {
+          "id": "troupe",
+          "nom": {
+            "fr": "Troupe",
+            "en": "Troop"
+          },
+          "socle": "125 x 50",
+          "taille": 1,
+          "puissance": 1,
+          "attaques": 12,
+          "moral": 7,
+          "points": 115
+        },
+        {
+          "id": "regiment",
+          "nom": {
+            "fr": "Régiment",
+            "en": "Regiment"
+          },
+          "socle": "125 x 100",
+          "taille": 1,
+          "puissance": 3,
+          "attaques": 20,
+          "moral": 11,
+          "points": 155
+        }
+      ],
       "options": []
     },
     "inf_lanciers": {
@@ -16666,7 +17049,34 @@
           }
         }
       ],
-      "formats": [],
+      "formats": [
+        {
+          "id": "troupe",
+          "nom": {
+            "fr": "Troupe",
+            "en": "Troop"
+          },
+          "socle": "125 x 50",
+          "taille": 1,
+          "puissance": 1,
+          "attaques": 12,
+          "moral": 6,
+          "points": 65
+        },
+        {
+          "id": "regiment",
+          "nom": {
+            "fr": "Régiment",
+            "en": "Regiment"
+          },
+          "socle": "125 x 100",
+          "taille": 1,
+          "puissance": 3,
+          "attaques": 20,
+          "moral": 10,
+          "points": 90
+        }
+      ],
       "options": [
         {
           "id": "boucliers",
@@ -16678,7 +17088,10 @@
             "fr": "+1 Défense",
             "en": "+1 Defense"
           },
-          "couts": {}
+          "couts": {
+            "troupe": 10,
+            "regiment": 15
+          }
         },
         {
           "id": "veterans",
@@ -16690,7 +17103,10 @@
             "fr": "-1 Combat",
             "en": "-1 Combat"
           },
-          "couts": {}
+          "couts": {
+            "troupe": 15,
+            "regiment": 15
+          }
         }
       ]
     },
@@ -16712,7 +17128,34 @@
       "combat": 4,
       "defense": 3,
       "capacites": [],
-      "formats": [],
+      "formats": [
+        {
+          "id": "troupe",
+          "nom": {
+            "fr": "Troupe",
+            "en": "Troop"
+          },
+          "socle": "125 x 50",
+          "taille": 1,
+          "puissance": 1,
+          "attaques": 12,
+          "moral": 6,
+          "points": 70
+        },
+        {
+          "id": "regiment",
+          "nom": {
+            "fr": "Régiment",
+            "en": "Regiment"
+          },
+          "socle": "125 x 100",
+          "taille": 1,
+          "puissance": 3,
+          "attaques": 20,
+          "moral": 10,
+          "points": 100
+        }
+      ],
       "options": [
         {
           "id": "veterans",
@@ -16724,7 +17167,10 @@
             "fr": "-1 Combat",
             "en": "-1 Combat"
           },
-          "couts": {}
+          "couts": {
+            "troupe": 15,
+            "regiment": 15
+          }
         }
       ]
     },
@@ -16746,7 +17192,34 @@
       "combat": 5,
       "defense": 2,
       "capacites": [],
-      "formats": [],
+      "formats": [
+        {
+          "id": "troupe",
+          "nom": {
+            "fr": "Troupe",
+            "en": "Troop"
+          },
+          "socle": "125 x 50",
+          "taille": 1,
+          "puissance": 1,
+          "attaques": 12,
+          "moral": 6,
+          "points": 45
+        },
+        {
+          "id": "regiment",
+          "nom": {
+            "fr": "Régiment",
+            "en": "Regiment"
+          },
+          "socle": "125 x 100",
+          "taille": 1,
+          "puissance": 3,
+          "attaques": 20,
+          "moral": 10,
+          "points": 65
+        }
+      ],
       "options": [
         {
           "id": "armures_lourdes",
@@ -16758,7 +17231,10 @@
             "fr": "+1 Défense",
             "en": "+1 Defense"
           },
-          "couts": {}
+          "couts": {
+            "troupe": 10,
+            "regiment": 15
+          }
         }
       ]
     },
@@ -16794,7 +17270,34 @@
           }
         }
       ],
-      "formats": [],
+      "formats": [
+        {
+          "id": "troupe",
+          "nom": {
+            "fr": "Troupe",
+            "en": "Troop"
+          },
+          "socle": "150 x 50",
+          "taille": 2,
+          "puissance": 1,
+          "attaques": 8,
+          "moral": 6,
+          "points": 65
+        },
+        {
+          "id": "regiment",
+          "nom": {
+            "fr": "Régiment",
+            "en": "Regiment"
+          },
+          "socle": "150 x 100",
+          "taille": 2,
+          "puissance": 3,
+          "attaques": 14,
+          "moral": 10,
+          "points": 90
+        }
+      ],
       "options": [
         {
           "id": "armures_lourdes",
@@ -16806,7 +17309,10 @@
             "fr": "+1 Défense",
             "en": "+1 Defense"
           },
-          "couts": {}
+          "couts": {
+            "troupe": 10,
+            "regiment": 20
+          }
         },
         {
           "id": "veterans",
@@ -16818,7 +17324,10 @@
             "fr": "-1 Combat",
             "en": "-1 Combat"
           },
-          "couts": {}
+          "couts": {
+            "troupe": 15,
+            "regiment": 20
+          }
         }
       ]
     },
@@ -16854,7 +17363,34 @@
           }
         }
       ],
-      "formats": [],
+      "formats": [
+        {
+          "id": "troupe",
+          "nom": {
+            "fr": "Troupe",
+            "en": "Troop"
+          },
+          "socle": "150 x 50",
+          "taille": 2,
+          "puissance": 1,
+          "attaques": 8,
+          "moral": 6,
+          "points": 110
+        },
+        {
+          "id": "regiment",
+          "nom": {
+            "fr": "Régiment",
+            "en": "Regiment"
+          },
+          "socle": "150 x 100",
+          "taille": 2,
+          "puissance": 3,
+          "attaques": 14,
+          "moral": 10,
+          "points": 160
+        }
+      ],
       "options": []
     },
     "inf_monstre_elite_2mains": {
@@ -16902,7 +17438,34 @@
           }
         }
       ],
-      "formats": [],
+      "formats": [
+        {
+          "id": "troupe",
+          "nom": {
+            "fr": "Troupe",
+            "en": "Troop"
+          },
+          "socle": "150 x 50",
+          "taille": 2,
+          "puissance": 1,
+          "attaques": 8,
+          "moral": 6,
+          "points": 135
+        },
+        {
+          "id": "regiment",
+          "nom": {
+            "fr": "Régiment",
+            "en": "Regiment"
+          },
+          "socle": "150 x 100",
+          "taille": 2,
+          "puissance": 3,
+          "attaques": 14,
+          "moral": 10,
+          "points": 190
+        }
+      ],
       "options": []
     },
     "inf_rangers": {
@@ -16950,7 +17513,34 @@
           }
         }
       ],
-      "formats": [],
+      "formats": [
+        {
+          "id": "troupe",
+          "nom": {
+            "fr": "Troupe",
+            "en": "Troop"
+          },
+          "socle": "125 x 50",
+          "taille": 1,
+          "puissance": 1,
+          "attaques": 12,
+          "moral": 6,
+          "points": 110
+        },
+        {
+          "id": "regiment",
+          "nom": {
+            "fr": "Régiment",
+            "en": "Regiment"
+          },
+          "socle": "125 x 100",
+          "taille": 1,
+          "puissance": 3,
+          "attaques": 20,
+          "moral": 10,
+          "points": 150
+        }
+      ],
       "options": []
     },
     "inf_tir": {
@@ -16985,7 +17575,34 @@
           }
         }
       ],
-      "formats": [],
+      "formats": [
+        {
+          "id": "troupe",
+          "nom": {
+            "fr": "Troupe",
+            "en": "Troop"
+          },
+          "socle": "125 x 50",
+          "taille": 1,
+          "puissance": 1,
+          "attaques": 12,
+          "moral": 6,
+          "points": 95
+        },
+        {
+          "id": "regiment",
+          "nom": {
+            "fr": "Régiment",
+            "en": "Regiment"
+          },
+          "socle": "125 x 100",
+          "taille": 1,
+          "puissance": 3,
+          "attaques": 20,
+          "moral": 10,
+          "points": 125
+        }
+      ],
       "options": [
         {
           "id": "armures_lourdes",
@@ -16997,7 +17614,10 @@
             "fr": "+1 Défense",
             "en": "+1 Defense"
           },
-          "couts": {}
+          "couts": {
+            "troupe": 10,
+            "regiment": 15
+          }
         }
       ]
     },
@@ -17059,7 +17679,34 @@
           }
         }
       ],
-      "formats": [],
+      "formats": [
+        {
+          "id": "troupe",
+          "nom": {
+            "fr": "Troupe",
+            "en": "Troop"
+          },
+          "socle": "125 x 50",
+          "taille": 1,
+          "puissance": 1,
+          "attaques": 12,
+          "moral": 6,
+          "points": 110
+        },
+        {
+          "id": "regiment",
+          "nom": {
+            "fr": "Régiment",
+            "en": "Regiment"
+          },
+          "socle": "125 x 100",
+          "taille": 1,
+          "puissance": 3,
+          "attaques": 20,
+          "moral": 10,
+          "points": 145
+        }
+      ],
       "options": [
         {
           "id": "armures_lourdes",
@@ -17071,7 +17718,10 @@
             "fr": "+1 Défense",
             "en": "+1 Defense"
           },
-          "couts": {}
+          "couts": {
+            "troupe": 10,
+            "regiment": 15
+          }
         }
       ]
     },
@@ -17150,6 +17800,65 @@
       ],
       "options": []
     },
+    "legionnaires": {
+      "id": "legionnaires",
+      "faction": "ligue",
+      "type": "infanterie",
+      "taille": 1,
+      "nom": {
+        "fr": "Légionnaires",
+        "en": "Legionaries"
+      },
+      "lore": null,
+      "mouvement": 5,
+      "tir": null,
+      "combat": 4,
+      "defense": 3,
+      "capacites": [
+        {
+          "id": "inspiration",
+          "val": null,
+          "qual": null,
+          "nom": {
+            "fr": "Inspiration",
+            "en": "Inspiration"
+          },
+          "texte": {
+            "fr": "Chaque test de moral de cette unité est effectué avec avantage (retenez le dé le plus bas à la place du dé médian).",
+            "en": "Each morale test for this unit is rolled with advantage (keep the lowest die instead of the median)."
+          }
+        }
+      ],
+      "formats": [
+        {
+          "id": "troupe",
+          "nom": {
+            "fr": "Troupe",
+            "en": "Troop"
+          },
+          "socle": "125 x 50",
+          "taille": 1,
+          "puissance": 1,
+          "attaques": 12,
+          "moral": 6,
+          "points": 90
+        },
+        {
+          "id": "regiment",
+          "nom": {
+            "fr": "Régiment",
+            "en": "Regiment"
+          },
+          "socle": "125 x 100",
+          "taille": 1,
+          "puissance": 3,
+          "attaques": 20,
+          "moral": 10,
+          "points": 115
+        }
+      ],
+      "options": []
+    },
     "mach_baliste": {
       "id": "mach_baliste",
       "faction": "generique",
@@ -17208,7 +17917,21 @@
           }
         }
       ],
-      "formats": [],
+      "formats": [
+        {
+          "id": "large",
+          "nom": {
+            "fr": "Large",
+            "en": "Large"
+          },
+          "socle": "75 x 75",
+          "taille": 1,
+          "puissance": 1,
+          "attaques": 5,
+          "moral": 5,
+          "points": 60
+        }
+      ],
       "options": []
     },
     "mach_canon": {
@@ -17282,7 +18005,21 @@
           }
         }
       ],
-      "formats": [],
+      "formats": [
+        {
+          "id": "large",
+          "nom": {
+            "fr": "Large",
+            "en": "Large"
+          },
+          "socle": "75 x 75",
+          "taille": 1,
+          "puissance": 1,
+          "attaques": 5,
+          "moral": 5,
+          "points": 125
+        }
+      ],
       "options": []
     },
     "mach_mortier": {
@@ -17369,7 +18106,21 @@
           }
         }
       ],
-      "formats": [],
+      "formats": [
+        {
+          "id": "large",
+          "nom": {
+            "fr": "Large",
+            "en": "Large"
+          },
+          "socle": "75 x 75",
+          "taille": 1,
+          "puissance": 1,
+          "attaques": 5,
+          "moral": 5,
+          "points": 160
+        }
+      ],
       "options": []
     },
     "mach_orgue": {
@@ -17443,7 +18194,21 @@
           }
         }
       ],
-      "formats": [],
+      "formats": [
+        {
+          "id": "large",
+          "nom": {
+            "fr": "Large",
+            "en": "Large"
+          },
+          "socle": "75 x 75",
+          "taille": 1,
+          "puissance": 1,
+          "attaques": 10,
+          "moral": 5,
+          "points": 65
+        }
+      ],
       "options": []
     },
     "titan": {
@@ -17491,7 +18256,21 @@
           }
         }
       ],
-      "formats": [],
+      "formats": [
+        {
+          "id": "large",
+          "nom": {
+            "fr": "Large",
+            "en": "Large"
+          },
+          "socle": "75 x 75",
+          "taille": 4,
+          "puissance": 2,
+          "attaques": 6,
+          "moral": 13,
+          "points": 175
+        }
+      ],
       "options": [
         {
           "id": "armures_lourdes",
@@ -17503,7 +18282,9 @@
             "fr": "+1 Défense",
             "en": "+1 Defense"
           },
-          "couts": {}
+          "couts": {
+            "large": 25
+          }
         }
       ]
     },
@@ -17565,7 +18346,21 @@
           }
         }
       ],
-      "formats": [],
+      "formats": [
+        {
+          "id": "large",
+          "nom": {
+            "fr": "Large",
+            "en": "Large"
+          },
+          "socle": "75 x 75",
+          "taille": 4,
+          "puissance": 2,
+          "attaques": 6,
+          "moral": 13,
+          "points": 230
+        }
+      ],
       "options": [
         {
           "id": "armures_lourdes",
@@ -17577,7 +18372,9 @@
             "fr": "+1 Défense",
             "en": "+1 Defense"
           },
-          "couts": {}
+          "couts": {
+            "large": 30
+          }
         }
       ]
     }

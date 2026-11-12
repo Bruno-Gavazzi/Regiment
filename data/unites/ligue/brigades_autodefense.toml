@@ -2,6 +2,7 @@ id = "brigades"
 faction = "ligue"
 archetype = "inf_ligne"
 nom = { fr = "Brigades d'autodéfense", en = "Self-defense brigades" }
+equipement = "lances"
 
 [lore]
 fr = "Tous les volontaires reçoivent un équipement standardisé : armure lourde, lance et bouclier et un entrainement défensif régulier. Ces unités, composées généralement de travailleurs et paysans nains et/ou humains, sont capables de se mobiliser rapidement et d’agir de façon autonome pour la défense de la ligue."

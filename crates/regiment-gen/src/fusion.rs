@@ -1,6 +1,6 @@
-//! Fusion archétypes : héritage < écart < override.
-//! Ordre canonique : Archétype → Faction → Équipement → Écarts.
-//! Une unité avec `equipements_disponibles` produit N variantes dans le bundle.
+//! Fusion archétypes : héritage < écart.
+//! Ordre canonique : Archétype → Faction → Écarts → Capacités directes.
+//! Les options restent dans `Unite.options` (calculées par le list builder).
 
 use std::collections::BTreeMap;
 
@@ -12,9 +12,6 @@ pub enum ErreurFusion {
     ArchetypeInconnu {
         unite: String,
         archetype: String,
-    },
-    EcartSansArchetype {
-        unite: String,
     },
     TypeDifferent {
         unite: String,
@@ -34,13 +31,6 @@ pub enum ErreurFusion {
         unite: String,
         champ: &'static str,
     },
-    EquipementInconnu {
-        unite: String,
-        equipement: String,
-    },
-    EquipementForceEtDisponibles {
-        unite: String,
-    },
     PatchHorsBornes {
         unite: String,
         cause: String,
@@ -53,9 +43,6 @@ impl std::fmt::Display for ErreurFusion {
             Self::IdManquant => write!(f, "fiche sans `id`"),
             Self::ArchetypeInconnu { unite, archetype } => {
                 write!(f, "{unite} : archétype inconnu « {archetype} »")
-            }
-            Self::EcartSansArchetype { unite } => {
-                write!(f, "{unite} : [ecarts] sans archétype")
             }
             Self::TypeDifferent {
                 unite,
@@ -78,14 +65,6 @@ impl std::fmt::Display for ErreurFusion {
             Self::ChampRequis { unite, champ } => {
                 write!(f, "{unite} : champ requis « {champ} » manquant")
             }
-            Self::EquipementInconnu { unite, equipement } => write!(
-                f,
-                "{unite} : équipement « {equipement} » inconnu dans l'archétype"
-            ),
-            Self::EquipementForceEtDisponibles { unite } => write!(
-                f,
-                "{unite} : `equipement` et `equipements_disponibles` sont exclusifs"
-            ),
             Self::PatchHorsBornes { unite, cause } => {
                 write!(f, "{unite} : patch hors bornes ({cause})")
             }
@@ -95,27 +74,25 @@ impl std::fmt::Display for ErreurFusion {
 
 impl std::error::Error for ErreurFusion {}
 
-/// Fusionne une fiche d'unité avec son archétype, sa faction et son équipement.
-/// Retourne un `Vec<Unite>` car `equipements_disponibles` produit N variantes.
 pub fn fusionner(
     p: UnitePartiel,
     archetypes: &BTreeMap<String, Archetype>,
     factions: &BTreeMap<String, Faction>,
-) -> Result<Vec<Unite>, ErreurFusion> {
+) -> Result<Unite, ErreurFusion> {
     let id = p.id.clone().ok_or(ErreurFusion::IdManquant)?;
-
-    let archetype_vide = Archetype::default();
+    let standalone = p.archetype.is_none();
+    let archetype_owned = if standalone {
+        // Mode standalone : la fiche est son propre archétype
+        p.to_archetype()
+    } else {
+        Archetype::default()
+    };
     let archetype = match &p.archetype {
         Some(a) => archetypes.get(a).ok_or(ErreurFusion::ArchetypeInconnu {
             unite: id.clone(),
             archetype: a.clone(),
         })?,
-        None => {
-            if !ecarts_vides(&p.ecarts) {
-                return Err(ErreurFusion::EcartSansArchetype { unite: id });
-            }
-            &archetype_vide
-        }
+        None => &archetype_owned,
     };
 
     let faction_id = p.faction.clone().ok_or_else(|| ErreurFusion::ChampRequis {
@@ -124,58 +101,11 @@ pub fn fusionner(
     })?;
     let faction = factions.get(&faction_id);
 
-    if p.equipement.is_some() && p.equipements_disponibles.is_some() {
-        return Err(ErreurFusion::EquipementForceEtDisponibles { unite: id });
-    }
-
-    // Déterminer les équipements à appliquer
-    let equipements_a_appliquer: Vec<Option<String>> =
-        if let Some(dispo) = &p.equipements_disponibles {
-            dispo.iter().map(|e| Some(e.clone())).collect()
-        } else if let Some(forced) = &p.equipement {
-            vec![Some(forced.clone())]
-        } else {
-            vec![archetype.equipement_defaut.clone()]
-        };
-
-    let multi = equipements_a_appliquer.len() > 1;
-    let mut resultats = Vec::with_capacity(equipements_a_appliquer.len());
-    for equip_opt in &equipements_a_appliquer {
-        let unite = construire_unite(
-            &p,
-            &id,
-            &faction_id,
-            archetype,
-            faction,
-            equip_opt.as_deref(),
-            multi,
-        )?;
-        resultats.push(unite);
-    }
-    Ok(resultats)
-}
-
-fn construire_unite(
-    p: &UnitePartiel,
-    id: &str,
-    faction_id: &str,
-    archetype: &Archetype,
-    faction: Option<&Faction>,
-    equipement: Option<&str>,
-    multi: bool,
-) -> Result<Unite, ErreurFusion> {
-    let id_final = if multi {
-        let suffixe = equipement.unwrap_or("defaut");
-        format!("{}_{}", id, suffixe)
-    } else {
-        id.to_string()
-    };
-
     // Type
     if let (Some(tf), Some(ta)) = (p.r#type, archetype.r#type) {
         if tf != ta {
             return Err(ErreurFusion::TypeDifferent {
-                unite: id_final.clone(),
+                unite: id.clone(),
                 fiche: tf,
                 archetype: ta,
             });
@@ -185,11 +115,11 @@ fn construire_unite(
         .r#type
         .or(archetype.r#type)
         .ok_or_else(|| ErreurFusion::ChampRequis {
-            unite: id_final.clone(),
+            unite: id.clone(),
             champ: "type",
         })?;
 
-    // Vérifs d'override/écart
+    // Vérifs override/écart
     for (champ, o, e) in [
         (
             "mouvement",
@@ -202,18 +132,17 @@ fn construire_unite(
     ] {
         if o && e {
             return Err(ErreurFusion::EcartEtOverride {
-                unite: id_final.clone(),
+                unite: id.clone(),
                 champ,
             });
         }
     }
 
-    // Statline de base
     let mouvement =
         p.mouvement
             .or(archetype.mouvement)
             .ok_or_else(|| ErreurFusion::ChampRequis {
-                unite: id_final.clone(),
+                unite: id.clone(),
                 champ: "mouvement",
             })?;
 
@@ -228,7 +157,7 @@ fn construire_unite(
     };
     let mut formats = archetype.formats.clone();
 
-    // ETAPE 1 : Faction
+    // ÉTAPE 1 : Faction (capacités identitaires, dé-doublonnées)
     if let Some(f) = faction {
         for cap in &f.capacites_faction {
             if let Some(existing) = profil
@@ -243,56 +172,39 @@ fn construire_unite(
         }
     }
 
-    // ETAPE 2 : Équipement
-    if let Some(equip_id) = equipement {
-        let equip =
-            archetype
-                .equipements
-                .get(equip_id)
-                .ok_or_else(|| ErreurFusion::EquipementInconnu {
-                    unite: id_final.clone(),
-                    equipement: equip_id.to_string(),
-                })?;
-        profil = profil
-            .appliquer(&equip.patch)
-            .map_err(|e| ErreurFusion::PatchHorsBornes {
-                unite: id_final.clone(),
-                cause: e.to_string(),
-            })?;
-        appliquer_bonus_formats(&mut formats, &equip.patch, &id_final)?;
-    }
-
-    // ETAPE 3 : Écarts
+    // ÉTAPE 2 : Écarts (patchs spécifiques à la fiche)
     let patch_ecarts = p.ecarts.to_patch();
     profil = profil
         .appliquer(&patch_ecarts)
         .map_err(|e| ErreurFusion::PatchHorsBornes {
-            unite: id_final.clone(),
+            unite: id.clone(),
             cause: e.to_string(),
         })?;
-    appliquer_bonus_formats(&mut formats, &patch_ecarts, &id_final)?;
+    appliquer_bonus_formats(&mut formats, &patch_ecarts, &id)?;
 
-    // ETAPE 4 : Capacités directes de la fiche (`capacites = [...]` à la racine)
-    for cap in &p.capacites {
-        if let Some(existing) = profil
-            .capacites
-            .iter_mut()
-            .find(|c| c.id == cap.id && c.qual == cap.qual)
-        {
-            *existing = existing.fusionner(cap);
-        } else {
-            profil.capacites.push(cap.clone());
+    // ÉTAPE 3 : Capacités directes (sauf en mode standalone, déjà incluses via to_archetype)
+    if !standalone {
+        for cap in &p.capacites {
+            if let Some(existing) = profil
+                .capacites
+                .iter_mut()
+                .find(|c| c.id == cap.id && c.qual == cap.qual)
+            {
+                *existing = existing.fusionner(cap);
+            } else {
+                profil.capacites.push(cap.clone());
+            }
         }
     }
 
     let nom = p.nom.clone().ok_or_else(|| ErreurFusion::ChampRequis {
-        unite: id_final.clone(),
+        unite: id.clone(),
         champ: "nom",
     })?;
 
     Ok(Unite {
-        id: id_final,
-        faction: faction_id.to_string(),
+        id,
+        faction: faction_id,
         r#type: type_final,
         nom,
         lore: p.lore.clone(),
@@ -301,7 +213,7 @@ fn construire_unite(
         combat: profil.combat,
         defense: profil.defense,
         capacites: profil.capacites,
-        options: p.options.clone(),
+        options: p.options.clone(), // ← options au choix du joueur
         formats,
     })
 }
@@ -342,10 +254,134 @@ fn appliquer_bonus_formats(
     Ok(())
 }
 
-fn ecarts_vides(e: &Ecarts) -> bool {
-    e.mouvement.is_none()
-        && e.tir.is_none()
-        && e.combat.is_none()
-        && e.defense.is_none()
-        && e.formats.is_empty()
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn arch_base() -> Archetype {
+        Archetype {
+            r#type: Some(TypeUnite::Infanterie),
+            mouvement: Some(5),
+
+            combat: Some(4),
+            defense: Some(3),
+            formats: {
+                let mut m = BTreeMap::new();
+                m.insert(
+                    FormatId::Troupe,
+                    FormatStats {
+                        attaques: Some(10),
+                        moral: Some(6),
+                    },
+                );
+                m.insert(
+                    FormatId::Regiment,
+                    FormatStats {
+                        attaques: Some(20),
+                        moral: Some(10),
+                    },
+                );
+                m
+            },
+            capacites: vec![],
+            ..Default::default()
+        }
+    }
+
+    fn faction_vide() -> Faction {
+        Faction {
+            id: "f1".to_string(),
+            nom: Texte {
+                fr: "F1".to_string(),
+                en: None,
+            },
+            lore: None,
+            capacites_faction: vec![],
+        }
+    }
+
+    fn maps() -> (BTreeMap<String, Archetype>, BTreeMap<String, Faction>) {
+        let mut arch = BTreeMap::new();
+        arch.insert("inf".to_string(), arch_base());
+        let mut fac = BTreeMap::new();
+        fac.insert("f1".to_string(), faction_vide());
+        (arch, fac)
+    }
+
+    fn fiche(id: &str) -> UnitePartiel {
+        UnitePartiel {
+            id: Some(id.to_string()),
+            faction: Some("f1".to_string()),
+            archetype: Some("inf".to_string()),
+            nom: Some(Texte {
+                fr: id.to_string(),
+                en: None,
+            }),
+            ..Default::default()
+        }
+    }
+
+    #[test]
+    fn fusion_simple() {
+        let (arch, fac) = maps();
+        let u = fusionner(fiche("u1"), &arch, &fac).unwrap();
+        assert_eq!(u.id, "u1");
+        assert_eq!(u.mouvement, 5);
+        assert_eq!(u.defense, Some(3));
+        assert!(u.capacites.is_empty());
+        assert!(u.options.is_empty());
+    }
+
+    #[test]
+    fn fusion_capacite_faction() {
+        let (arch, mut fac) = maps();
+        fac.get_mut("f1").unwrap().capacites_faction = vec![CapaciteRef {
+            id: CapaciteId::Inspiration,
+            val: Some(6),
+            qual: None,
+        }];
+        let u = fusionner(fiche("u1"), &arch, &fac).unwrap();
+        assert!(u.capacites.iter().any(|c| c.id == CapaciteId::Inspiration));
+    }
+
+    #[test]
+    fn fusion_ecart_et_override_conflit() {
+        let (arch, fac) = maps();
+        let mut p = fiche("u1");
+        p.combat = Some(5);
+        p.ecarts.combat = Some(1);
+        let err = fusionner(p, &arch, &fac).unwrap_err();
+        assert!(matches!(err, ErreurFusion::EcartEtOverride { .. }));
+    }
+
+    #[test]
+    fn fusion_options_preservees() {
+        let (arch, fac) = maps();
+        let mut p = fiche("u1");
+        p.options = vec!["lances".to_string(), "armes_deux_mains".to_string()];
+        let u = fusionner(p, &arch, &fac).unwrap();
+        assert_eq!(u.options, vec!["lances", "armes_deux_mains"]);
+    }
+
+    #[test]
+    fn fusion_ecart_applique() {
+        let (arch, fac) = maps();
+        let mut p = fiche("u1");
+        p.ecarts.combat = Some(-1); // C4 → C3
+        let u = fusionner(p, &arch, &fac).unwrap();
+        assert_eq!(u.combat, Some(3));
+    }
+
+    #[test]
+    fn fusion_capacite_locale() {
+        let (arch, fac) = maps();
+        let mut p = fiche("u1");
+        p.capacites = vec![CapaciteRef {
+            id: CapaciteId::CoupPrecis,
+            val: None,
+            qual: None,
+        }];
+        let u = fusionner(p, &arch, &fac).unwrap();
+        assert!(u.capacites.iter().any(|c| c.id == CapaciteId::CoupPrecis));
+    }
 }

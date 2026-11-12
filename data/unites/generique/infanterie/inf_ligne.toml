@@ -18,3 +18,11 @@ moral = 10
 [formats.troupe]
 attaques = 12
 moral = 6
+
+[equipements.lances]
+defense = { delta = -1 }
+capacites_ajoutees = [{ id = "phalange" }]
+
+[equipements.armes_deux_mains]
+defense = { delta = -1 }
+capacites_ajoutees = [{ id = "devastateur" }]

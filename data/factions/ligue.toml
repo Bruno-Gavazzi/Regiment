@@ -1,5 +1,9 @@
 id = "ligue"
 nom = { fr = "La Ligue", en = "The League"}
+# Capacités héritées par toutes les unités de la Ligue.
+# Vide pour l'instant ; à remplir quand le design sera validé
+# (ex: [{ id = "inspiration", val = 6 }]).
+capacites_faction = [{id = "inspiration"}]
 
 [lore]
 fr = "Une union révolutionnaire de travailleurs humains et nains, déterminée à renverser l'ordre établi."

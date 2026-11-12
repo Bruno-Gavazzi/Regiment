@@ -1,0 +1,5 @@
+id = "legionnaires"
+faction = "ligue"
+archetype = "inf_ligne"
+nom = { fr = "Légionnaires", en = "Legionaries" }
+equipements_disponibles = ["lances", "armes_deux_mains"]

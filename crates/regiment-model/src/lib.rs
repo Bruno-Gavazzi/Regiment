@@ -279,16 +279,27 @@ pub struct UnitePartiel {
     pub id: Option<String>,
     pub faction: Option<String>,
     pub r#type: Option<TypeUnite>,
+    #[serde(default)]
     pub archetype: Option<String>,
+    #[serde(default)]
     pub nom: Option<Texte>,
+    #[serde(default)]
     pub lore: Option<Texte>,
+    #[serde(default)]
     pub mouvement: Option<u32>,
+    #[serde(default)]
     pub tir: Option<u32>,
+    #[serde(default)]
     pub combat: Option<u32>,
+    #[serde(default)]
     pub defense: Option<u32>,
+    #[serde(default)]
     pub capacites: Vec<CapaciteRef>,
+    #[serde(default)]
     pub options: Vec<String>,
+    #[serde(default)]
     pub formats: BTreeMap<FormatId, FormatStats>,
+    #[serde(default)]
     pub ecarts: Ecarts,
 }
 
