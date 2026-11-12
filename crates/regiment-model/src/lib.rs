@@ -248,6 +248,31 @@ pub struct EcartsFormat {
     pub moral: Option<i32>,
 }
 
+impl Ecarts {
+    /// Convertit des écarts (format TOML) en patch standard.
+    pub fn to_patch(&self) -> Patch {
+        let mut attaques_bonus = BTreeMap::new();
+        let mut moral_bonus = BTreeMap::new();
+        for (fmt, ef) in &self.formats {
+            if let Some(a) = ef.attaques {
+                attaques_bonus.insert(*fmt, a);
+            }
+            if let Some(m) = ef.moral {
+                moral_bonus.insert(*fmt, m);
+            }
+        }
+        Patch {
+            mouvement: self.mouvement.map(Modif::Delta),
+            tir: self.tir.map(Modif::Delta),
+            combat: self.combat.map(Modif::Delta),
+            defense: self.defense.map(Modif::Delta),
+            attaques_bonus,
+            moral_bonus,
+            ..Default::default()
+        }
+    }
+}
+
 /// Fiche d'unité telle que lue sur disque : tout est Option, la fiche n'écrit que ce qu'elle précise
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct UnitePartiel {
@@ -277,16 +302,50 @@ pub struct UnitePartiel {
     pub options: Vec<String>,
     #[serde(default)]
     pub formats: BTreeMap<FormatId, FormatStats>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub equipement: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub equipements_disponibles: Option<Vec<String>>,
     #[serde(default)]
     pub ecarts: Ecarts,
 }
 
+/// Définition d'un archétype : la statline de base, les formats,
+/// et les équipements disponibles.
+/// Les archétypes purs vivent dans `data/archetypes.toml` ; les unités
+/// génériques (`faction = "generique"`) en sont converties via `to_archetype()`.
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
-pub struct Archetypes {
+pub struct Archetype {
     #[serde(default)]
-    pub archetype: BTreeMap<String, UnitePartiel>,
+    pub r#type: Option<TypeUnite>,
+    #[serde(default)]
+    pub mouvement: Option<u32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub tir: Option<u32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub combat: Option<u32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub defense: Option<u32>,
+    #[serde(default)]
+    pub formats: BTreeMap<FormatId, FormatStats>,
+    #[serde(default)]
+    pub capacites: Vec<CapaciteRef>,
+    /// Équipement par défaut (appliqué si la fiche ne force pas d'équipement)
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub equipement_defaut: Option<String>,
+    /// Équipements disponibles (patchs nommés que les factions peuvent proposer)
+    #[serde(default)]
+    pub equipements: BTreeMap<String, DefEquipement>,
 }
 
+/// Un équipement : un patch appliqué à la statline de base.
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct DefEquipement {
+    #[serde(flatten)]
+    pub patch: Patch,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub nom: Option<Texte>,
+}
 /// L'unité complète : n'existe qu'après fusion archétype, c'est ELLE qui est validée, calculée, exportée.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Unite {
@@ -308,6 +367,25 @@ pub struct Unite {
     #[serde(default)]
     pub options: Vec<String>,
     pub formats: BTreeMap<FormatId, FormatStats>,
+}
+
+impl UnitePartiel {
+    /// Convertit une unité générique en archétype héritable.
+    /// Perd : id, faction, nom, lore, options, ecarts, equipement, equipements_disponibles
+    /// (ce sont des propriétés de la fiche, pas de l'archétype).
+    pub fn to_archetype(&self) -> Archetype {
+        Archetype {
+            r#type: self.r#type,
+            mouvement: self.mouvement,
+            tir: self.tir,
+            combat: self.combat,
+            defense: self.defense,
+            formats: self.formats.clone(),
+            capacites: self.capacites.clone(),
+            equipement_defaut: None,
+            equipements: BTreeMap::new(),
+        }
+    }
 }
 
 impl Unite {
@@ -551,6 +629,8 @@ pub struct Faction {
     pub nom: Texte,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub lore: Option<Texte>,
+    #[serde(default)]
+    pub capacites_faction: Vec<CapaciteRef>,
 }
 
 // L'arbre du livre (Noeud) vit aussi dans le modèle
@@ -1016,5 +1096,70 @@ mod tests_fusion {
             .collect();
         assert_eq!(impacts.len(), 1);
         assert_eq!(impacts[0].val, Some(3));
+    }
+}
+
+#[cfg(test)]
+mod tests_archetype {
+    use super::*;
+
+    #[test]
+    fn archetype_par_defaut() {
+        let a = Archetype::default();
+        assert_eq!(a.equipement_defaut, None);
+        assert!(a.equipements.is_empty());
+        assert!(a.capacites.is_empty());
+        assert!(a.formats.is_empty());
+    }
+
+    #[test]
+    fn to_archetype_depuis_unite_partiel() {
+        let p = UnitePartiel {
+            id: Some("u1".to_string()),
+            faction: Some("f1".to_string()),
+            r#type: Some(TypeUnite::Infanterie),
+            mouvement: Some(5),
+            combat: Some(4),
+            defense: Some(3),
+            nom: Some(Texte {
+                fr: "U1".to_string(),
+                en: None,
+            }),
+            ..Default::default()
+        };
+        let a = p.to_archetype();
+        assert_eq!(a.r#type, Some(TypeUnite::Infanterie));
+        assert_eq!(a.mouvement, Some(5));
+        assert_eq!(a.combat, Some(4));
+        assert_eq!(a.defense, Some(3));
+        // Vérifie que les champs "fiche" sont bien perdus
+        assert_eq!(a.equipement_defaut, None);
+        assert!(a.equipements.is_empty());
+    }
+
+    #[test]
+    fn ecarts_to_patch() {
+        let e = Ecarts {
+            mouvement: Some(1),
+            combat: Some(-1),
+            defense: None,
+            formats: {
+                let mut m = BTreeMap::new();
+                m.insert(
+                    FormatId::Troupe,
+                    EcartsFormat {
+                        attaques: Some(2),
+                        moral: None,
+                    },
+                );
+                m
+            },
+            ..Default::default()
+        };
+        let patch = e.to_patch();
+        assert_eq!(patch.mouvement, Some(Modif::Delta(1)));
+        assert_eq!(patch.combat, Some(Modif::Delta(-1)));
+        assert_eq!(patch.defense, None);
+        assert_eq!(patch.attaques_bonus.get(&FormatId::Troupe), Some(&2));
     }
 }
