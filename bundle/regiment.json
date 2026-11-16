@@ -340,7 +340,7 @@
   "options": {
     "arme_deux_mains": {
       "nom": {
-        "fr": "Armes tranchante à deux mains",
+        "fr": "Armes tranchantes à deux mains",
         "en": "Two-handed bladed weapons"
       },
       "patch": {
@@ -416,7 +416,7 @@
     },
     "marteau_deux_mains": {
       "nom": {
-        "fr": "Arme contondante à deux mains",
+        "fr": "Armes contondantes à deux mains",
         "en": "Two-handed blunt weapons"
       },
       "patch": {
@@ -17221,7 +17221,7 @@
         {
           "id": "arme_deux_mains",
           "nom": {
-            "fr": "Armes tranchante à deux mains",
+            "fr": "Armes tranchantes à deux mains",
             "en": "Two-handed bladed weapons"
           },
           "libelle": {
@@ -17236,7 +17236,7 @@
         {
           "id": "marteau_deux_mains",
           "nom": {
-            "fr": "Arme contondante à deux mains",
+            "fr": "Armes contondantes à deux mains",
             "en": "Two-handed blunt weapons"
           },
           "libelle": {
