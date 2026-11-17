@@ -559,6 +559,12 @@ pub struct DefOption {
     pub nom: Texte,
     #[serde(default)]
     pub patch: Patch,
+    /// Groupe d'exclusivité : deux options du même groupe ne peuvent coexister.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub groupe: Option<String>,
+    /// Options que cette option interdit (par id).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub exclut: Vec<String>,
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]

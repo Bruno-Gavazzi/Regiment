@@ -370,6 +370,8 @@ mod tests {
                     }],
                     ..Default::default()
                 },
+                groupe: None,
+                exclut: vec![],
             },
         );
         c

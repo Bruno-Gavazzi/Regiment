@@ -291,8 +291,6 @@ mod tests {
         }
     }
 
-    /// Vérifié par calcul : brut Troupe 48,33 -> arrondi 50 -> taxé 65 ;
-    /// brut Régiment = 100 PILE (l'étalon EST ce profil).
     #[test]
     fn golden_infanterie_de_ligne() {
         let m = meta_test();
@@ -302,10 +300,6 @@ mod tests {
         assert_eq!(cout_format(&reg, FormatId::Regiment, &m).unwrap(), 100);
     }
 
-    /// Vérifié par calcul : diff brute Troupe 8,33 -> taxée 11,11 -> 10 ;
-    /// diff brute Régiment 16,67 -> 15.
-    /// ⚠ Vétérans Troupe passe de +5 (fiche 0.3.1) à +10 : conséquence
-    /// assumée du recalibrage — à noter dans les notes de version du 0.4.0.
     #[test]
     fn golden_option_veterans() {
         let m = meta_test();
@@ -317,5 +311,96 @@ mod tests {
             let avec = infanterie_ligne(att, mrl, 3); // -1 Combat
             assert_eq!(cout_option(&base, &avec, format, &m).unwrap(), attendu);
         }
+    }
+    #[test]
+    fn debug_couts_options_legionnaires() {
+        let m = meta_test();
+        let base_troupe = infanterie_ligne(10, 6, 4);
+        let base_regiment = infanterie_ligne(20, 10, 4);
+
+        let lances = Patch {
+            defense: Some(Modif::Delta(-1)),
+            capacites_ajoutees: vec![CapaciteRef {
+                id: CapaciteId::Phalange,
+                val: None,
+                qual: None,
+            }],
+            ..Default::default()
+        };
+        let armes_deux_mains = Patch {
+            defense: Some(Modif::Delta(-1)),
+            capacites_ajoutees: vec![CapaciteRef {
+                id: CapaciteId::Devastateur,
+                val: None,
+                qual: None,
+            }],
+            ..Default::default()
+        };
+
+        println!("--- LANCES ---");
+        println!(
+            "brut troupe base : {}",
+            cout_brut(&base_troupe, &m).unwrap()
+        );
+        println!(
+            "brut troupe +lances : {}",
+            cout_brut(&base_troupe.appliquer(&lances).unwrap(), &m).unwrap()
+        );
+        println!(
+            "brut regiment base : {}",
+            cout_brut(&base_regiment, &m).unwrap()
+        );
+        println!(
+            "brut regiment +lances : {}",
+            cout_brut(&base_regiment.appliquer(&lances).unwrap(), &m).unwrap()
+        );
+
+        println!("--- ARMES DEUX MAINS ---");
+        println!(
+            "brut troupe +2mains : {}",
+            cout_brut(&base_troupe.appliquer(&armes_deux_mains).unwrap(), &m).unwrap()
+        );
+        println!(
+            "brut regiment +2mains : {}",
+            cout_brut(&base_regiment.appliquer(&armes_deux_mains).unwrap(), &m).unwrap()
+        );
+
+        // Compare avec cout_option
+        println!(
+            "cout_option troupe lances : {:?}",
+            cout_option(
+                &base_troupe,
+                &base_troupe.appliquer(&lances).unwrap(),
+                FormatId::Troupe,
+                &m
+            )
+        );
+        println!(
+            "cout_option regiment lances : {:?}",
+            cout_option(
+                &base_regiment,
+                &base_regiment.appliquer(&lances).unwrap(),
+                FormatId::Regiment,
+                &m
+            )
+        );
+        println!(
+            "cout_option troupe 2mains : {:?}",
+            cout_option(
+                &base_troupe,
+                &base_troupe.appliquer(&armes_deux_mains).unwrap(),
+                FormatId::Troupe,
+                &m
+            )
+        );
+        println!(
+            "cout_option regiment 2mains : {:?}",
+            cout_option(
+                &base_regiment,
+                &base_regiment.appliquer(&armes_deux_mains).unwrap(),
+                FormatId::Regiment,
+                &m
+            )
+        );
     }
 }

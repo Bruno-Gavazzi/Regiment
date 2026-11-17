@@ -57,6 +57,10 @@ pub struct OptionBundle {
     pub nom: Texte,
     pub libelle: Texte, // patch_libelle, DÉRIVÉ du patch, par langue
     pub couts: BTreeMap<FormatId, i32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub groupe: Option<String>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub exclut: Vec<Texte>,
 }
 
 #[derive(Serialize)]
@@ -151,21 +155,36 @@ pub fn ecrire_bundle(
             .iter()
             .map(|id_opt| {
                 let def = catalogue.options.get(id_opt).expect("validé plus haut");
+
+                // Filtre : on ne garde que les exclusions dont l'option est
+                // effectivement proposée à cette unité.
+                let exclut: Vec<Texte> = def
+                    .exclut
+                    .iter()
+                    .filter(|other| u.options.contains(*other))
+                    .filter_map(|other| catalogue.options.get(other).map(|o| o.nom.clone()))
+                    .collect();
+
                 let libelle = Texte {
                     fr: patch_libelle(&def.patch, catalogue, libelles, Locale::Fr),
                     en: Some(patch_libelle(&def.patch, catalogue, libelles, Locale::En)),
                 };
+
+                // Les coûts par format : on les récupère depuis `c` (les calculs précalculés)
                 let mut couts = BTreeMap::new();
                 for (fmt, calc) in c {
                     if let Some(co) = calc.couts_options.get(id_opt) {
                         couts.insert(*fmt, *co);
                     }
                 }
+
                 OptionBundle {
                     id: id_opt.clone(),
                     nom: def.nom.clone(),
                     libelle,
                     couts,
+                    groupe: def.groupe.clone(),
+                    exclut,
                 }
             })
             .collect();

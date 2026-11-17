@@ -352,7 +352,11 @@
             "id": "devastateur"
           }
         ]
-      }
+      },
+      "groupe": "arme",
+      "exclut": [
+        "boucliers"
+      ]
     },
     "armures_lourdes": {
       "nom": {
@@ -398,7 +402,8 @@
             "id": "phalange"
           }
         ]
-      }
+      },
+      "groupe": "arme"
     },
     "lances_de_cavalerie": {
       "nom": {
@@ -429,7 +434,11 @@
             "val": 1
           }
         ]
-      }
+      },
+      "groupe": "arme",
+      "exclut": [
+        "boucliers"
+      ]
     },
     "veterans": {
       "nom": {
@@ -17216,7 +17225,8 @@
           "couts": {
             "troupe": 5,
             "regiment": 10
-          }
+          },
+          "groupe": "arme"
         },
         {
           "id": "arme_deux_mains",
@@ -17231,7 +17241,8 @@
           "couts": {
             "troupe": 5,
             "regiment": 5
-          }
+          },
+          "groupe": "arme"
         },
         {
           "id": "marteau_deux_mains",
@@ -17246,7 +17257,8 @@
           "couts": {
             "troupe": 10,
             "regiment": 10
-          }
+          },
+          "groupe": "arme"
         }
       ]
     },

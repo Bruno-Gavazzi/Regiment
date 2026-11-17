@@ -238,6 +238,59 @@
 // ============================================================
 // profil_unite — reçoit un dictionnaire du bundle
 // nouvelle version ============================================================
+#let option_couts_str(opt, lang) = {
+  opt.couts.pairs()
+    .map(((k, v)) =>
+      txt(data.libelles.format.at(k), lang) + " " + if v >= 0 { "+" + str(v) } else { str(v) }
+    )
+    .join(" / ") + " pts"
+}
+
+#let option_inline(opt, lang) = {
+  let nom = txt(opt.nom, lang)
+  let libelle = txt(opt.libelle, lang)
+  let exclut = opt.at("exclut", default: ())
+  let descr = if exclut.len() > 0 {
+    libelle + ", exclut " + exclut.map(e => txt(e, lang)).join(", ")
+  } else {
+    libelle
+  }
+  [#text(size: 0.75em)[*#nom* (#descr) — #option_couts_str(opt, lang)]]
+}
+
+#let option_puce(opt, lang) = {
+  block(above: 0pt, below: 3pt)[
+    #set par(hanging-indent: 10pt, justify: false)
+    • #option_inline(opt, lang)
+  ]
+}
+
+#let option_ou(opt, lang) = {
+  block(above: 0pt, below: 3pt, inset: (left: 10pt))[
+    #set par(justify: false)
+    ou #option_inline(opt, lang)
+  ]
+}
+
+// Construit les blocs à afficher dans l'ordre original :
+// un bloc par option libre, un bloc par groupe (avec toutes ses options).
+#let construire_blocs_options(options) = {
+  let blocs = ()
+  let groupes_vus = ()
+  for opt in options {
+    let groupe = opt.at("groupe", default: none)
+    if groupe == none {
+      blocs.push(("libre", (opt,)))
+    } else if groupe not in groupes_vus {
+      groupes_vus.push(groupe)
+      let opts_groupe = options.filter(o => o.at("groupe", default: none) == groupe)
+      blocs.push(("groupe", opts_groupe))
+    }
+  }
+  blocs
+}
+
+//
 #let profil_unite(u, lang: "fr") = {
   // Alias locaux (le reste du code utilise ces noms courts)
   let accent = regimentred
@@ -334,16 +387,17 @@
         #v(6pt)
         #section_header("Options")
         #v(4pt)
-        #for (i, opt) in u.options.enumerate() [
-          #block(
-            above: 0pt,
-            below: if i < u.options.len() - 1 { 3pt } else { 0pt },
-            text(size: 0.75em, [
-              #set par(hanging-indent: 10pt, justify: false)
-              • *#txt(opt.nom, lang)* (#txt(opt.libelle, lang)) — #option_couts(opt, lang) pts
-            ])
-          )
-        ]
+        #let blocs = construire_blocs_options(u.options)
+        #for (type, opts) in blocs {
+          if type == "libre" {
+            option_puce(opts.at(0), lang)
+          } else {
+            option_puce(opts.at(0), lang)
+            for i in range(1, opts.len()) {
+              option_ou(opts.at(i), lang)
+            }
+          }
+        }
       ]
 
       // LORE
