@@ -86,19 +86,19 @@ Les collines ou plateaux ont une taille de 2, n'affectent pas le mouvement, et c
 
 **REGIMENT** utilise un système de tour complet alterné (I Go, You Go). Cette structure permet une gestion rigoureuse et équilibré du temps de chaque joueur, notamment en tournoi. Le joueur doit profiter du tour de l'adversaire pour anticiper ses propres actions de son prochain tour. Il n'y a aucune réaction possible pendant le tour adverse (pas de tir de contre-charge, pas de combat immédiat).
 
-Un tour de joueur se décompose strictement dans l'ordre suivant [^1] :
+Un tour de joueur se décompose strictement dans l'ordre suivant :
 1. Phase d'***Action*** : Le joueur active ses unités une par une pour leur assigner des ***actions*** de mouvement et/ou de combat.
 2. Phase de ***Résolution*** : Le joueur résout tous les combats à distance et en mêlée annoncés, puis résout les tests de moral.
 
-[^1]: Ce découpage oblige à annoncer toutes les intentions avant de résoudre le moindre dé, évitant le micromanagement tactique lié aux résultats immédiats.
+Ce découpage oblige à annoncer toutes les intentions avant de résoudre le moindre dé, évitant le micromanagement tactique lié aux résultats immédiats.
 
 ## Modificateurs
 Si une unité bénéficie d'un modificateur (bonus ou malus), ajoutez ou soustrayez cette valeur à la caractéristique ou dés du jet concernés. Les malus et bonus sont toujours cumulatifs sauf précision contraire.
 
-## Lignes de vue
+## Ligne de vue
 Une unité peut en voir une autre si elle remplit deux conditions :
 1. L'unité cible se trouve, même partiellement, dans l'arc avant de l'unité.
-2. On peut tracer une ligne continue entre le ***point de référence*** de votre unité et n'importe quel point du socle de la cible, sans qu'elle ne soit coupée par un élément de taille égale ou supérieure à votre unité et à la cible.
+2. On peut tracer une ligne continue entre n'importe quel point de la face avant de votre unité et n'importe quel point du socle de la cible, sans qu'elle ne soit coupée par un élément de taille égale ou supérieure à votre unité et à la cible.
 
-## Portée
-Mesurez la distance la plus courte entre les deux socles. Les attaques à distance ont une portée exprimée en une valeur **X** qui correspond à la portée efficace à laquelle l'unité peut tirer sans malus. L'unité peut également tirer à portée 2X avec un malus de 1. Par exemple une unité avec une portée 12 et un Tir à 4+ peut tirer à jusqu'à 12" sur 4+, et entre 12" et 24" sur 5+. Si la capacité de Tir avec malus dépasse 6+ c'est un échec automatique.
+## Distance entre unités
+La distance entre deux unités est définie comme la distance la plus courte en ligne droite entre chaque socle. Elle est mesurable à tout instant par les deux joueurs.

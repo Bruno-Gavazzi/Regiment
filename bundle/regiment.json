@@ -67,6 +67,10 @@
         "fr": "Défense",
         "en": "Defense"
       },
+      "ligne_vue": {
+        "fr": "Ligne de vue",
+        "en": "Line of sight"
+      },
       "moral": {
         "fr": "Moral",
         "en": "Morale"
@@ -969,70 +973,14 @@
                       "t": "gras",
                       "c": [
                         {
-                          "t": "texte",
-                          "v": "Shooting Arc"
+                          "t": "label",
+                          "cle": "ligne_vue"
                         }
                       ]
                     },
                     {
                       "t": "texte",
-                      "v": ": the target's base is, even partially, within the "
-                    },
-                    {
-                      "t": "emph",
-                      "c": [
-                        {
-                          "t": "gras",
-                          "c": [
-                            {
-                              "t": "texte",
-                              "v": "front arc"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "t": "texte",
-                      "v": " of the attacking unit."
-                    }
-                  ]
-                }
-              ],
-              [
-                {
-                  "t": "para",
-                  "c": [
-                    {
-                      "t": "gras",
-                      "c": [
-                        {
-                          "t": "texte",
-                          "v": "Line of sight"
-                        }
-                      ]
-                    },
-                    {
-                      "t": "texte",
-                      "v": ": a continuous line can be drawn between the "
-                    },
-                    {
-                      "t": "emph",
-                      "c": [
-                        {
-                          "t": "gras",
-                          "c": [
-                            {
-                              "t": "texte",
-                              "v": "reference point"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "t": "texte",
-                      "v": " (middle of the front face) of the attacking unit and any point on the target's base without being interrupted by an element of size equal to or greater than the attacking unit and the target."
+                      "v": ": The unit has a valid line of sight to its target."
                     }
                   ]
                 }
@@ -1052,25 +1000,7 @@
                     },
                     {
                       "t": "texte",
-                      "v": ": the shortest distance between the "
-                    },
-                    {
-                      "t": "emph",
-                      "c": [
-                        {
-                          "t": "gras",
-                          "c": [
-                            {
-                              "t": "texte",
-                              "v": "reference point"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "t": "texte",
-                      "v": " (middle of the front face) of the attacking unit and any point on the target's base is less than or equal to the "
+                      "v": ": The target unit is at a distance less than or equal to the attacking unit’s "
                     },
                     {
                       "t": "emph",
@@ -1088,7 +1018,7 @@
                     },
                     {
                       "t": "texte",
-                      "v": " of the attacking unit, which corresponds in inches to 2x the range written on its profile (which corresponds to an effective range)."
+                      "v": ", which is equal in inches to 2x the range listed on its profile (which corresponds to an effective range)."
                     }
                   ]
                 }
@@ -1393,25 +1323,20 @@
                     },
                     {
                       "t": "texte",
-                      "v": ": the target is at least partially within the "
+                      "v": ": your unit has a valid "
                     },
                     {
-                      "t": "emph",
+                      "t": "gras",
                       "c": [
                         {
-                          "t": "gras",
-                          "c": [
-                            {
-                              "t": "texte",
-                              "v": "front arc"
-                            }
-                          ]
+                          "t": "label",
+                          "cle": "ligne_vue"
                         }
                       ]
                     },
                     {
                       "t": "texte",
-                      "v": " of the charger. The player announces their target."
+                      "v": " to its target."
                     }
                   ]
                 }
@@ -1431,7 +1356,7 @@
                     },
                     {
                       "t": "texte",
-                      "v": ": the shortest distance between the two bases is less than or equal to 2 x M inches, and it is possible to move without crossing any enemy base or impassable terrain using an initial maneuver (wheel up to 90 degrees) followed by a straight line."
+                      "v": ": the distance between the units is less than or equal to 2 x M inches, and a path can be made without moving through any enemy base or impassable terrain using an initial maneuver (a wheel of up to 90 degrees) followed by a straight line."
                     }
                   ]
                 }
@@ -1451,7 +1376,7 @@
                     },
                     {
                       "t": "texte",
-                      "v": ": the charger performs its declared wheel, then moves in a straight line until contact with the target. No measurements are made during the execution."
+                      "v": ": the charger performs its announced wheel, then moves in a straight line until it contacts the target. No measurements are taken during execution."
                     }
                   ]
                 }
@@ -1465,13 +1390,13 @@
                       "c": [
                         {
                           "t": "texte",
-                          "v": "Attacked face"
+                          "v": "Targeted facing"
                         }
                       ]
                     },
                     {
                       "t": "texte",
-                      "v": ": upon contact, drop a perpendicular from the charger's "
+                      "v": ": upon contact, drop a perpendicular line from the charger's "
                     },
                     {
                       "t": "emph",
@@ -1489,7 +1414,7 @@
                     },
                     {
                       "t": "texte",
-                      "v": " to the target's base. The face of the target's base touched by this perpendicular is the "
+                      "v": " to the target's base. The facing of the target's base touched by this perpendicular is the "
                     },
                     {
                       "t": "emph",
@@ -1499,7 +1424,7 @@
                           "c": [
                             {
                               "t": "texte",
-                              "v": "attacked face"
+                              "v": "targeted facing"
                             }
                           ]
                         }
@@ -1507,7 +1432,7 @@
                     },
                     {
                       "t": "texte",
-                      "v": ". If the perpendicular falls on a corner of the target's base, the front face is retained."
+                      "v": ". If the perpendicular falls on a corner of the target's base, the facing allowing fewer attacks is chosen (for example, the front facing if the corner is between the front and a flank)."
                     }
                   ]
                 }
@@ -1527,7 +1452,7 @@
                     },
                     {
                       "t": "texte",
-                      "v": ": the charger aligns to maximize the length of contact with the attacked face, without moving the target. The attacked face is then "
+                      "v": ": The charger aligns the front facing of its base against the targeted facing to maximize the contact length with it, while covering the initial contact point, without moving the target and without passing through another unit or impassable terrain. The targeted facing is then "
                     },
                     {
                       "t": "emph",
@@ -1557,7 +1482,7 @@
             "c": [
               {
                 "t": "texte",
-                "v": "A charger can perform a "
+                "v": "A unit may perform a "
               },
               {
                 "t": "gras",
@@ -1570,7 +1495,7 @@
               },
               {
                 "t": "texte",
-                "v": " while engaged at the start of its activation; leaving the existing contact is then a "
+                "v": " while already engaged at the start of its activation: against an eligible unit it is already engaged with in order to realign and maximize contact, or against another eligible target by leaving its existing contact(s). Doing so counts as "
               },
               {
                 "t": "emph",
@@ -1580,7 +1505,7 @@
                     "c": [
                       {
                         "t": "texte",
-                        "v": "disengagement"
+                        "v": "disengaging"
                       }
                     ]
                   }
@@ -1588,7 +1513,7 @@
               },
               {
                 "t": "texte",
-                "v": " and triggers the associated attacks of opportunity."
+                "v": ", and triggers the associated opportunity attacks."
               }
             ]
           },
@@ -1603,7 +1528,25 @@
             "c": [
               {
                 "t": "texte",
-                "v": "Multiple units can charge the same target, on the same attacked face or on different faces."
+                "v": "Multiple units may declare a charge against the same target, on the same facing or on different facings. These charges are simultaneous: chargers ignore one another during declaration, validity, and movement execution. Multi-charge follows the same steps as a standard Charge, except for "
+              },
+              {
+                "t": "emph",
+                "c": [
+                  {
+                    "t": "gras",
+                    "c": [
+                      {
+                        "t": "texte",
+                        "v": "Closing the door"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "texte",
+                "v": ", which is resolved simultaneously for all chargers on the same facing:"
               }
             ]
           },
@@ -1620,13 +1563,13 @@
                       "c": [
                         {
                           "t": "texte",
-                          "v": "Independence"
+                          "v": "Sliding"
                         }
                       ]
                     },
                     {
                       "t": "texte",
-                      "v": ": each charge is declared, validated, and executed independently of other chargers. Chargers ignore each other: their starting positions, paths, and arrival positions do not block each other."
+                      "v": ": Unlike a standard charge, units are not required to cover their own initial contact point. The active player aligns them front-facing against the targeted facing by sliding them along it as desired to make room for the other chargers, provided that each unit maintains at least some contact with the target, that the initial contact points are covered by at least one unit, and that the maximum available length of the targeted facing is occupied."
                     }
                   ]
                 }
@@ -1640,31 +1583,33 @@
                       "c": [
                         {
                           "t": "texte",
-                          "v": "Simultaneous alignment"
+                          "v": "Relative position"
                         }
                       ]
                     },
                     {
                       "t": "texte",
-                      "v": ": at the end of all executions, the chargers of the same "
-                    },
+                      "v": ": Chargers on the same facing must keep the same relative positions to one another that they had before the charge was declared (from left to right facing the target). If they were perfectly aligned at the start, the active player chooses their order."
+                    }
+                  ]
+                }
+              ],
+              [
+                {
+                  "t": "para",
+                  "c": [
                     {
-                      "t": "emph",
+                      "t": "gras",
                       "c": [
                         {
-                          "t": "gras",
-                          "c": [
-                            {
-                              "t": "texte",
-                              "v": "attacked face"
-                            }
-                          ]
+                          "t": "texte",
+                          "v": "Obstacles"
                         }
                       ]
                     },
                     {
                       "t": "texte",
-                      "v": " are aligned simultaneously side by side on that face, in the arrangement chosen by the active player, without overlapping and without moving the target."
+                      "v": ": No charger may slide through another unit or impassable terrain (and the target cannot be moved)."
                     }
                   ]
                 }
@@ -1702,118 +1647,11 @@
                     },
                     {
                       "t": "texte",
-                      "v": ". No charge is invalidated due to lack of space."
+                      "v": "."
                     }
                   ]
                 }
               ]
-            ]
-          },
-          {
-            "t": "para",
-            "c": [
-              {
-                "t": "texte",
-                "v": "In all arrangements, the target never moves and the active player is the sole decider of the final arrangement."
-              }
-            ]
-          },
-          {
-            "t": "para",
-            "c": [
-              {
-                "t": "texte",
-                "v": "For each pair of engaged units, the "
-              },
-              {
-                "t": "emph",
-                "c": [
-                  {
-                    "t": "gras",
-                    "c": [
-                      {
-                        "t": "texte",
-                        "v": "attacked face"
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "t": "texte",
-                "v": " is a face of the defender unit's base. It is determined at the moment of charge contact (see "
-              },
-              {
-                "t": "gras",
-                "c": [
-                  {
-                    "t": "texte",
-                    "v": "The Charge"
-                  }
-                ]
-              },
-              {
-                "t": "texte",
-                "v": ", step 4), then "
-              },
-              {
-                "t": "emph",
-                "c": [
-                  {
-                    "t": "gras",
-                    "c": [
-                      {
-                        "t": "texte",
-                        "v": "locked"
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "t": "texte",
-                "v": ": it no longer changes for the duration of the engagement, and can only be modified by a complete disengagement followed by a new "
-              },
-              {
-                "t": "gras",
-                "c": [
-                  {
-                    "t": "texte",
-                    "v": "Charge"
-                  }
-                ]
-              },
-              {
-                "t": "texte",
-                "v": ". The attacked face determines melee bonuses and penalties (see "
-              },
-              {
-                "t": "emph",
-                "c": [
-                  {
-                    "t": "gras",
-                    "c": [
-                      {
-                        "t": "texte",
-                        "v": "Modifiers, in Melee"
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "t": "texte",
-                "v": ")."
-              }
-            ]
-          },
-          {
-            "t": "para",
-            "c": [
-              {
-                "t": "texte",
-                "v": "No attack of opportunity is suffered if the unit ends its movement in contact with the same enemy unit."
-              }
             ]
           }
         ]
@@ -4170,11 +4008,7 @@
             "c": [
               {
                 "t": "texte",
-                "v": "A player's turn is strictly broken down in the following order "
-              },
-              {
-                "t": "texte",
-                "v": ":"
+                "v": "A player's turn is strictly broken down in the following order:"
               }
             ]
           },
@@ -4253,6 +4087,15 @@
             ]
           },
           {
+            "t": "para",
+            "c": [
+              {
+                "t": "texte",
+                "v": "This breakdown forces players to announce all intentions before resolving any dice, avoiding tactical micromanagement linked to immediate results."
+              }
+            ]
+          },
+          {
             "t": "titre",
             "id": "",
             "niveau": 2,
@@ -4271,7 +4114,7 @@
             "t": "titre",
             "id": "",
             "niveau": 2,
-            "texte": "Lines of sight"
+            "texte": "Line of sight"
           },
           {
             "t": "para",
@@ -4303,25 +4146,7 @@
                   "c": [
                     {
                       "t": "texte",
-                      "v": "A continuous line can be drawn between the "
-                    },
-                    {
-                      "t": "emph",
-                      "c": [
-                        {
-                          "t": "gras",
-                          "c": [
-                            {
-                              "t": "texte",
-                              "v": "reference point"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "t": "texte",
-                      "v": " of your unit and any point on the target's base, without being interrupted by an element of size equal to or greater than your unit and the target."
+                      "v": "A continuous straight line can be drawn between any point of the front face of your unit and any point of the target's base, without being interrupted by an element of height equal to or greater than your unit and the target."
                     }
                   ]
                 }
@@ -4332,33 +4157,16 @@
             "t": "titre",
             "id": "",
             "niveau": 2,
-            "texte": "Range"
+            "texte": "Distance between units"
           },
           {
             "t": "para",
             "c": [
               {
                 "t": "texte",
-                "v": "Measure the shortest distance between the two bases. Ranged attacks have a range expressed as a value "
-              },
-              {
-                "t": "gras",
-                "c": [
-                  {
-                    "t": "texte",
-                    "v": "X"
-                  }
-                ]
-              },
-              {
-                "t": "texte",
-                "v": " which corresponds to the effective range at which the unit can shoot without penalty. The unit may also shoot at 2X range with a -1 penalty. For example, a unit with a range of 12 and Shooting 4+ can shoot up to 12\" on 4+, and between 12\" and 24\" on 5+. If the Shooting roll required exceeds 6+, it is an automatic failure."
+                "v": "The distance between two units is defined as the shortest straight-line distance between their respective bases. It can be measured at any time by both players."
               }
             ]
-          },
-          {
-            "t": "texte",
-            "v": "This breakdown forces players to announce all intentions before resolving any dice, avoiding tactical micromanagement linked to immediate results."
           }
         ]
       },
@@ -8390,74 +8198,14 @@
                       "t": "gras",
                       "c": [
                         {
-                          "t": "texte",
-                          "v": "Arc de "
-                        },
-                        {
                           "t": "label",
-                          "cle": "tir"
+                          "cle": "ligne_vue"
                         }
                       ]
                     },
                     {
                       "t": "texte",
-                      "v": " : le socle de la cible se trouve, même partiellement, dans l'"
-                    },
-                    {
-                      "t": "emph",
-                      "c": [
-                        {
-                          "t": "gras",
-                          "c": [
-                            {
-                              "t": "texte",
-                              "v": "arc avant"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "t": "texte",
-                      "v": " de l'unité attaquante."
-                    }
-                  ]
-                }
-              ],
-              [
-                {
-                  "t": "para",
-                  "c": [
-                    {
-                      "t": "gras",
-                      "c": [
-                        {
-                          "t": "texte",
-                          "v": "Ligne de vue"
-                        }
-                      ]
-                    },
-                    {
-                      "t": "texte",
-                      "v": " : on peut tracer une ligne continue entre le "
-                    },
-                    {
-                      "t": "emph",
-                      "c": [
-                        {
-                          "t": "gras",
-                          "c": [
-                            {
-                              "t": "texte",
-                              "v": "point de référence"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "t": "texte",
-                      "v": " (milieu de la face avant) de l'unité attaquante et n'importe quel point du socle de la cible sans qu'elle ne soit coupée par un élément de taille égale ou supérieure à l'unité attaquante et à la cible."
+                      "v": " : l'unité a une ligne de vue valide sur sa cible."
                     }
                   ]
                 }
@@ -8477,25 +8225,7 @@
                     },
                     {
                       "t": "texte",
-                      "v": " : la distance la plus courte entre le "
-                    },
-                    {
-                      "t": "emph",
-                      "c": [
-                        {
-                          "t": "gras",
-                          "c": [
-                            {
-                              "t": "texte",
-                              "v": "point de référence"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "t": "texte",
-                      "v": " (milieu de la face avant) de l'unité attaquante et n'importe quel point du socle de la cible est inférieure ou égale à la "
+                      "v": " : l'unité cible est à une distance inférieure ou égale à la "
                     },
                     {
                       "t": "emph",
@@ -8822,25 +8552,20 @@
                     },
                     {
                       "t": "texte",
-                      "v": " : la cible est au moins partiellement dans l'"
+                      "v": " : votre unité possède une "
                     },
                     {
-                      "t": "emph",
+                      "t": "gras",
                       "c": [
                         {
-                          "t": "gras",
-                          "c": [
-                            {
-                              "t": "texte",
-                              "v": "arc avant"
-                            }
-                          ]
+                          "t": "label",
+                          "cle": "ligne_vue"
                         }
                       ]
                     },
                     {
                       "t": "texte",
-                      "v": " du chargeur. Le joueur annonce sa cible."
+                      "v": " valide sur sa cible."
                     }
                   ]
                 }
@@ -8860,7 +8585,7 @@
                     },
                     {
                       "t": "texte",
-                      "v": " : la distance la plus courte entre les deux socles est inférieure ou égale à 2 x M pouces, et il est possible d'effectuer un trajet sans traverser aucun socle ennemi ou terrain infranchissable à l'aide d'une manoeuvre initiale (roue jusqu'à 90 degrés) puis d'une ligne droite."
+                      "v": " : la distance entre les unités est inférieure ou égale à 2 x M pouces, et il est possible d'effectuer un trajet sans traverser aucun socle ennemi ou terrain infranchissable à l'aide d'une manoeuvre initiale (roue jusqu'à 90 degrés) puis d'une ligne droite."
                     }
                   ]
                 }
@@ -8900,7 +8625,7 @@
                     },
                     {
                       "t": "texte",
-                      "v": " : au contact, abaissez la perpendiculaire depuis le "
+                      "v": " : au contact, tracez la perpendiculaire depuis le "
                     },
                     {
                       "t": "emph",
@@ -8936,7 +8661,7 @@
                     },
                     {
                       "t": "texte",
-                      "v": ". Si la perpendiculaire tombe sur un coin du socle de la cible, la face avant est retenue."
+                      "v": ". Si la perpendiculaire tombe sur un coin du socle de la cible, la face permettant le plus faible nombre d'attaques est retenue (par exemple la face avant si le coin est entre l'avant et un flanc)."
                     }
                   ]
                 }
@@ -8956,7 +8681,7 @@
                     },
                     {
                       "t": "texte",
-                      "v": " : le chargeur s'aligne pour maximiser la longueur de contact avec la face attaquée, sans déplacer la cible. La face attaquée est ensuite "
+                      "v": " : le chargeur aligne la face avant de son socle avec la face visée de la cible contre la face pour maximiser la longueur de contact avec la face attaquée, tout en recouvrant le point de contact initial, sans déplacer la cible et sans traverser d'autre unité ou terrain infranchissable. La face attaquée est ensuite "
                     },
                     {
                       "t": "emph",
@@ -8986,7 +8711,7 @@
             "c": [
               {
                 "t": "texte",
-                "v": "Un chargeur peut effectuer une "
+                "v": "Une unité peut effectuer une "
               },
               {
                 "t": "gras",
@@ -8999,7 +8724,7 @@
               },
               {
                 "t": "texte",
-                "v": " alors qu'il est engagé au début de son activation ; quitter le contact existant est alors un "
+                "v": " alors qu'elle est engagée au début de son activation : sur une unité éligible avec laquelle déjà engagée afin de se réaligner pour maximiser le contact, ou sur une autre cible éligible en quittant le ou les contacts existant. Il s'agit alors d'un "
               },
               {
                 "t": "emph",
@@ -9017,7 +8742,7 @@
               },
               {
                 "t": "texte",
-                "v": " et déclenche les attaques d'opportunité associées."
+                "v": " qui déclenche les attaques d'opportunité associées."
               }
             ]
           },
@@ -9032,7 +8757,43 @@
             "c": [
               {
                 "t": "texte",
-                "v": "Plusieurs unités peuvent charger la même cible, sur la même face attaquée ou sur des faces différentes."
+                "v": "Plusieurs unités peuvent effectuer une charge contre une même cible, sur la même face ou sur des faces différentes. Ces charges sont simultanées : les chargeurs s'ignorent mutuellement lors de la déclaration, de la validation et de l'exécution de leur déplacement. La "
+              },
+              {
+                "t": "emph",
+                "c": [
+                  {
+                    "t": "gras",
+                    "c": [
+                      {
+                        "t": "texte",
+                        "v": "Multi-charge"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "texte",
+                "v": " suit les mêmes étapes qu'une Charge simple, à l'exception de la "
+              },
+              {
+                "t": "emph",
+                "c": [
+                  {
+                    "t": "gras",
+                    "c": [
+                      {
+                        "t": "texte",
+                        "v": "Fermeture de porte"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "texte",
+                "v": " qui est résolue simultanément pour tous les chargeurs d'une même face :"
               }
             ]
           },
@@ -9049,13 +8810,13 @@
                       "c": [
                         {
                           "t": "texte",
-                          "v": "Indépendance"
+                          "v": "Coulissement"
                         }
                       ]
                     },
                     {
                       "t": "texte",
-                      "v": " : chaque charge est déclarée, validée et exécutée indépendamment des autres chargeurs. Les chargeurs s'ignorent : leurs positions de départ, leurs trajets et leurs positions d'arrivée ne se bloquent pas entre eux."
+                      "v": " : contrairement à une charge simple, les unités ne sont pas tenues de recouvrir leur propre point de contact initial. Le joueur actif les aligne face avant contre la face attaquée en les faisant coulisser le long de celle ci comme il le souhaite pour laisser la place aux autres chargeurs, à condition que chaque unité conserve au moins un contact avec la cible, que les points de contact soit recouvert par n'importe quelle unité et que le maximum de longueur disponible de la face attaqué soit recouvert."
                     }
                   ]
                 }
@@ -9069,31 +8830,33 @@
                       "c": [
                         {
                           "t": "texte",
-                          "v": "Alignement simultané"
+                          "v": "Position relative"
                         }
                       ]
                     },
                     {
                       "t": "texte",
-                      "v": " : à la fin de toutes les exécutions, les chargeurs d'une même "
-                    },
+                      "v": " : Les chargeurs d'une même face doivent conserver entre eux les positions relatives qu'ils avaient avant la déclaration de charge (de gauche à droite face à la cible). En cas d'alignement parfait au départ, le joueur actif choisit leur ordre."
+                    }
+                  ]
+                }
+              ],
+              [
+                {
+                  "t": "para",
+                  "c": [
                     {
-                      "t": "emph",
+                      "t": "gras",
                       "c": [
                         {
-                          "t": "gras",
-                          "c": [
-                            {
-                              "t": "texte",
-                              "v": "face attaquée"
-                            }
-                          ]
+                          "t": "texte",
+                          "v": "Obstacles"
                         }
                       ]
                     },
                     {
                       "t": "texte",
-                      "v": " sont alignés simultanément côte à côte sur cette face, dans la disposition choisie par le joueur actif, sans recouvrement et sans déplacer la cible."
+                      "v": " : aucun chargeur ne peut coulisser à travers une autre unité ou un terrain infranchissable."
                     }
                   ]
                 }
@@ -9131,118 +8894,11 @@
                     },
                     {
                       "t": "texte",
-                      "v": ". Aucune charge n'est invalidée pour cause de place insuffisante."
+                      "v": "."
                     }
                   ]
                 }
               ]
-            ]
-          },
-          {
-            "t": "para",
-            "c": [
-              {
-                "t": "texte",
-                "v": "Dans toutes les dispositions, la cible ne bouge jamais et le joueur actif est l'unique décideur de la disposition finale."
-              }
-            ]
-          },
-          {
-            "t": "para",
-            "c": [
-              {
-                "t": "texte",
-                "v": "Pour chaque paire d'unités engagées, la "
-              },
-              {
-                "t": "emph",
-                "c": [
-                  {
-                    "t": "gras",
-                    "c": [
-                      {
-                        "t": "texte",
-                        "v": "face attaquée"
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "t": "texte",
-                "v": " est une face du socle de l'unité défenseur. Elle est déterminée au moment du contact de la charge (voir "
-              },
-              {
-                "t": "gras",
-                "c": [
-                  {
-                    "t": "texte",
-                    "v": "La Charge"
-                  }
-                ]
-              },
-              {
-                "t": "texte",
-                "v": ", étape 4), puis "
-              },
-              {
-                "t": "emph",
-                "c": [
-                  {
-                    "t": "gras",
-                    "c": [
-                      {
-                        "t": "texte",
-                        "v": "verrouillée"
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "t": "texte",
-                "v": " : elle ne change plus tant que l'engagement dure, et ne peut être modifiée que par un désengagement complet suivi d'une nouvelle "
-              },
-              {
-                "t": "gras",
-                "c": [
-                  {
-                    "t": "texte",
-                    "v": "Charge"
-                  }
-                ]
-              },
-              {
-                "t": "texte",
-                "v": ". La face attaquée détermine les bonus et malus de mêlée (voir "
-              },
-              {
-                "t": "emph",
-                "c": [
-                  {
-                    "t": "gras",
-                    "c": [
-                      {
-                        "t": "texte",
-                        "v": "Modificateurs, en Mêlée"
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "t": "texte",
-                "v": ")."
-              }
-            ]
-          },
-          {
-            "t": "para",
-            "c": [
-              {
-                "t": "texte",
-                "v": "Aucune attaque d'opportunité n'est subie si l'unité termine son mouvement au contact de la même unité ennemie."
-              }
             ]
           }
         ]
@@ -11536,11 +11192,7 @@
             "c": [
               {
                 "t": "texte",
-                "v": "Un tour de joueur se décompose strictement dans l'ordre suivant "
-              },
-              {
-                "t": "texte",
-                "v": " :"
+                "v": "Un tour de joueur se décompose strictement dans l'ordre suivant :"
               }
             ]
           },
@@ -11627,6 +11279,15 @@
             ]
           },
           {
+            "t": "para",
+            "c": [
+              {
+                "t": "texte",
+                "v": "Ce découpage oblige à annoncer toutes les intentions avant de résoudre le moindre dé, évitant le micromanagement tactique lié aux résultats immédiats."
+              }
+            ]
+          },
+          {
             "t": "titre",
             "id": "",
             "niveau": 2,
@@ -11645,7 +11306,7 @@
             "t": "titre",
             "id": "",
             "niveau": 2,
-            "texte": "Lignes de vue"
+            "texte": "Ligne de vue"
           },
           {
             "t": "para",
@@ -11677,25 +11338,7 @@
                   "c": [
                     {
                       "t": "texte",
-                      "v": "On peut tracer une ligne continue entre le "
-                    },
-                    {
-                      "t": "emph",
-                      "c": [
-                        {
-                          "t": "gras",
-                          "c": [
-                            {
-                              "t": "texte",
-                              "v": "point de référence"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "t": "texte",
-                      "v": " de votre unité et n'importe quel point du socle de la cible, sans qu'elle ne soit coupée par un élément de taille égale ou supérieure à votre unité et à la cible."
+                      "v": "On peut tracer une ligne continue entre n'importe quel point de la face avant de votre unité et n'importe quel point du socle de la cible, sans qu'elle ne soit coupée par un élément de taille égale ou supérieure à votre unité et à la cible."
                     }
                   ]
                 }
@@ -11706,33 +11349,16 @@
             "t": "titre",
             "id": "",
             "niveau": 2,
-            "texte": "Portée"
+            "texte": "Distance entre unités"
           },
           {
             "t": "para",
             "c": [
               {
                 "t": "texte",
-                "v": "Mesurez la distance la plus courte entre les deux socles. Les attaques à distance ont une portée exprimée en une valeur "
-              },
-              {
-                "t": "gras",
-                "c": [
-                  {
-                    "t": "texte",
-                    "v": "X"
-                  }
-                ]
-              },
-              {
-                "t": "texte",
-                "v": " qui correspond à la portée efficace à laquelle l'unité peut tirer sans malus. L'unité peut également tirer à portée 2X avec un malus de 1. Par exemple une unité avec une portée 12 et un Tir à 4+ peut tirer à jusqu'à 12\" sur 4+, et entre 12\" et 24\" sur 5+. Si la capacité de Tir avec malus dépasse 6+ c'est un échec automatique."
+                "v": "La distance entre deux unités est définie comme la distance la plus courte en ligne droite entre chaque socle. Elle est mesurable à tout instant par les deux joueurs."
               }
             ]
-          },
-          {
-            "t": "texte",
-            "v": "Ce découpage oblige à annoncer toutes les intentions avant de résoudre le moindre dé, évitant le micromanagement tactique lié aux résultats immédiats."
           }
         ]
       },

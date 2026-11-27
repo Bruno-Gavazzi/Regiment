@@ -86,19 +86,19 @@ Hills or plateaus have a size of 2, do not affect movement, and grant a +2 size 
 
 **REGIMENT** uses a full alternating turn system (I Go, You Go). This structure allows for rigorous and balanced time management for each player, especially in tournaments. The player must use the opponent's turn to anticipate their own actions for their next turn. There is no possible reaction during the opponent's turn (no counter-charge shooting, no immediate combat).
 
-A player's turn is strictly broken down in the following order [^1]:
+A player's turn is strictly broken down in the following order:
 1. ***Action*** Phase: The player activates their units one by one to assign them movement and/or combat ***actions***.
 2. ***Resolution*** Phase: The player resolves all announced ranged and melee combats, then resolves morale tests.
 
-[^1]: This breakdown forces players to announce all intentions before resolving any dice, avoiding tactical micromanagement linked to immediate results.
+This breakdown forces players to announce all intentions before resolving any dice, avoiding tactical micromanagement linked to immediate results.
 
 ## Modifiers
 If a unit benefits from a modifier (bonus or penalty), add or subtract this value to the relevant characteristic or dice roll. Penalties and bonuses are always cumulative unless otherwise specified.
 
-## Lines of sight
+## Line of sight
 A unit can see another if it meets two conditions:
 1. The target unit is, even partially, within the unit's front arc.
-2. A continuous line can be drawn between the ***reference point*** of your unit and any point on the target's base, without being interrupted by an element of size equal to or greater than your unit and the target.
+2. A continuous straight line can be drawn between any point of the front face of your unit and any point of the target's base, without being interrupted by an element of height equal to or greater than your unit and the target.
 
-## Range
-Measure the shortest distance between the two bases. Ranged attacks have a range expressed as a value **X** which corresponds to the effective range at which the unit can shoot without penalty. The unit may also shoot at 2X range with a -1 penalty. For example, a unit with a range of 12 and Shooting 4+ can shoot up to 12" on 4+, and between 12" and 24" on 5+. If the Shooting roll required exceeds 6+, it is an automatic failure.
+## Distance between units
+The distance between two units is defined as the shortest straight-line distance between their respective bases. It can be measured at any time by both players.

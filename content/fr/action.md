@@ -29,9 +29,8 @@ Toutes les actions de ***[[libelle:combat]]*** ne peuvent être utilisées que c
 
 ### Cibles valides au [[libelle:tir]]
 Une unité ennemie est une cible valide au ***[[libelle:tir]]*** si toutes les conditions suivantes sont remplies :
-1. **Arc de [[libelle:tir]]** : le socle de la cible se trouve, même partiellement, dans l'***arc avant*** de l'unité attaquante.
-2. **Ligne de vue** : on peut tracer une ligne continue entre le ***point de référence*** (milieu de la face avant) de l'unité attaquante et n'importe quel point du socle de la cible sans qu'elle ne soit coupée par un élément de taille égale ou supérieure à l'unité attaquante et à la cible.
-3. **Portée** : la distance la plus courte entre le ***point de référence*** (milieu de la face avant) de l'unité attaquante et n'importe quel point du socle de la cible est inférieure ou égale à la ***portée maximale*** de l'unité attaquante, qui correspond en pouces à 2x la portée inscrite sur son profil (qui correspond à une portée efficace).
+1. **[[libelle:ligne_vue]]** : l'unité a une ligne de vue valide sur sa cible.
+2. **Portée** : l'unité cible est à une distance inférieure ou égale à la ***portée maximale*** de l'unité attaquante, qui correspond en pouces à 2x la portée inscrite sur son profil (qui correspond à une portée efficace).
 
 ### Cibles valides en Mêlée
 Une unité ennemie est une cible valide en **Mêlée** si elle est **engagée** par l'unité attaquante à la fin de son mouvement.
@@ -49,24 +48,19 @@ On appelle ***désengagement*** toute action de mouvement d'une unité engagée 
 ## La Charge
 La **Charge** est une action de mouvement déclarée contre une unité ennemie, appelée la **cible**. Elle se résout strictement dans l'ordre suivant :
 
-1. **Déclaration** : la cible est au moins partiellement dans l'***arc avant*** du chargeur. Le joueur annonce sa cible.
-2. **Validité** : la distance la plus courte entre les deux socles est inférieure ou égale à 2 x M pouces, et il est possible d'effectuer un trajet sans traverser aucun socle ennemi ou terrain infranchissable à l'aide d'une manoeuvre initiale (roue jusqu'à 90 degrés) puis d'une ligne droite.
+1. **Déclaration** : votre unité possède une **[[libelle:ligne_vue]]** valide sur sa cible.
+2. **Validité** : la distance entre les unités est inférieure ou égale à 2 x M pouces, et il est possible d'effectuer un trajet sans traverser aucun socle ennemi ou terrain infranchissable à l'aide d'une manoeuvre initiale (roue jusqu'à 90 degrés) puis d'une ligne droite.
 3. **Exécution** : le chargeur effectue sa roue annoncée, puis se déplace en ligne droite jusqu'au contact de la cible. Aucune mesure n'est effectuée pendant l'exécution.
-4. **Face attaquée** : au contact, abaissez la perpendiculaire depuis le ***point de référence*** du chargeur jusqu'au socle de la cible. La face du socle de la cible touchée par cette perpendiculaire est la ***face attaquée***. Si la perpendiculaire tombe sur un coin du socle de la cible, la face avant est retenue.
-5. **Fermeture de porte** : le chargeur s'aligne pour maximiser la longueur de contact avec la face attaquée, sans déplacer la cible. La face attaquée est ensuite ***verrouillée***.
+4. **Face attaquée** : au contact, tracez la perpendiculaire depuis le ***point de référence*** du chargeur jusqu'au socle de la cible. La face du socle de la cible touchée par cette perpendiculaire est la ***face attaquée***. Si la perpendiculaire tombe sur un coin du socle de la cible, la face permettant le plus faible nombre d'attaques est retenue (par exemple la face avant si le coin est entre l'avant et un flanc).
+5. **Fermeture de porte** : le chargeur aligne la face avant de son socle avec la face visée de la cible contre la face pour maximiser la longueur de contact avec la face attaquée, tout en recouvrant le point de contact initial, sans déplacer la cible et sans traverser d'autre unité ou terrain infranchissable. La face attaquée est ensuite ***verrouillée***.
 
-Un chargeur peut effectuer une **Charge** alors qu'il est engagé au début de son activation ; quitter le contact existant est alors un ***désengagement*** et déclenche les attaques d'opportunité associées.
+Une unité peut effectuer une **Charge** alors qu'elle est engagée au début de son activation : sur une unité éligible avec laquelle déjà engagée afin de se réaligner pour maximiser le contact, ou sur une autre cible éligible en quittant le ou les contacts existant. Il s'agit alors d'un ***désengagement*** qui déclenche les attaques d'opportunité associées.
 
 ### Multi-charge
 
-Plusieurs unités peuvent charger la même cible, sur la même face attaquée ou sur des faces différentes.
+Plusieurs unités peuvent effectuer une charge contre une même cible, sur la même face ou sur des faces différentes. Ces charges sont simultanées : les chargeurs s'ignorent mutuellement lors de la déclaration, de la validation et de l'exécution de leur déplacement. La ***Multi-charge*** suit les mêmes étapes qu'une Charge simple, à l'exception de la ***Fermeture de porte*** qui est résolue simultanément pour tous les chargeurs d'une même face : 
 
-- **Indépendance** : chaque charge est déclarée, validée et exécutée indépendamment des autres chargeurs. Les chargeurs s'ignorent : leurs positions de départ, leurs trajets et leurs positions d'arrivée ne se bloquent pas entre eux.
-- **Alignement simultané** : à la fin de toutes les exécutions, les chargeurs d'une même ***face attaquée*** sont alignés simultanément côte à côte sur cette face, dans la disposition choisie par le joueur actif, sans recouvrement et sans déplacer la cible.
-- **Encombrement** : si la largeur cumulée des chargeurs dépasse celle de la face attaquée, certaines unités n'obtiennent qu'un contact couvrant strictement moins de la moitié de la face contactée et subissent le malus de -1 pour toucher décrit dans ***Modificateurs, en Mêlée***. Aucune charge n'est invalidée pour cause de place insuffisante.
-
-Dans toutes les dispositions, la cible ne bouge jamais et le joueur actif est l'unique décideur de la disposition finale.
-
-Pour chaque paire d'unités engagées, la ***face attaquée*** est une face du socle de l'unité défenseur. Elle est déterminée au moment du contact de la charge (voir **La Charge**, étape 4), puis ***verrouillée*** : elle ne change plus tant que l'engagement dure, et ne peut être modifiée que par un désengagement complet suivi d'une nouvelle **Charge**. La face attaquée détermine les bonus et malus de mêlée (voir ***Modificateurs, en Mêlée***).
-
-Aucune attaque d'opportunité n'est subie si l'unité termine son mouvement au contact de la même unité ennemie.
+- **Coulissement** : contrairement à une charge simple, les unités ne sont pas tenues de recouvrir leur propre point de contact initial. Le joueur actif les aligne face avant contre la face attaquée en les faisant coulisser le long de celle ci comme il le souhaite pour laisser la place aux autres chargeurs, à condition que chaque unité conserve au moins un contact avec la cible, que les points de contact soit recouvert par n'importe quelle unité et que le maximum de longueur disponible de la face attaqué soit recouvert.
+- **Position relative** : Les chargeurs d'une même face doivent conserver entre eux les positions relatives qu'ils avaient avant la déclaration de charge (de gauche à droite face à la cible). En cas d'alignement parfait au départ, le joueur actif choisit leur ordre.
+- **Obstacles** : aucun chargeur ne peut coulisser à travers une autre unité ou un terrain infranchissable.
+- **Encombrement** : si la largeur cumulée des chargeurs dépasse celle de la face attaquée, certaines unités n'obtiennent qu'un contact couvrant strictement moins de la moitié de la face contactée et subissent le malus de -1 pour toucher décrit dans ***Modificateurs, en Mêlée***.

@@ -28,6 +28,7 @@ pu_court   = { fr = "PU", en = "US" }
 pu         = { fr = "Puissance d'unité", en = "Unit strength" }
 points     = { fr = "Points", en = "Points" }
 taille     = { fr = "Taille", en = "Height" }
+ligne_vue  = { fr = "Ligne de vue", en = "Line of sight" }
 
 [fiche]                         # titres de sections des fiches et du livre
 capacites   = { fr = "Capacités", en = "Abilities" }
