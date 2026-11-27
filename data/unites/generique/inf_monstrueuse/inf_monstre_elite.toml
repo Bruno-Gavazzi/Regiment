@@ -5,6 +5,7 @@ nom = { fr = "Monstres élite", en = "Elite Monsters" }
 mouvement = 6
 combat = 3
 defense = 5
+options = ["arme_deux_mains","marteau_deux_mains"]
 
 [lore]
 fr = "Qui a mis les ogres en harnois plein?"

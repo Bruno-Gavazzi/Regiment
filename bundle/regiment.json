@@ -454,6 +454,19 @@
           "delta": -1
         }
       }
+    },
+    "vol": {
+      "nom": {
+        "fr": "Vol",
+        "en": "Fly"
+      },
+      "patch": {
+        "capacites_ajoutees": [
+          {
+            "id": "vol"
+          }
+        ]
+      }
     }
   },
   "livre": {
@@ -14892,12 +14905,9 @@
       "inf_berserkers",
       "hero_pied",
       "inf_elite",
-      "inf_elite_2mains",
       "inf_tir",
       "inf_tir_lourd",
       "inf_ligne",
-      "inf_2mains",
-      "inf_lanciers",
       "inf_milice",
       "inf_rangers",
       "cav_standard",
@@ -14908,7 +14918,6 @@
       "hero_monstre",
       "inf_monstre_base",
       "inf_monstre_elite",
-      "inf_monstre_elite_2mains",
       "cav_monstrueuse",
       "hero_cav_monstre",
       "titan",
@@ -15116,19 +15125,6 @@
       "defense": 3,
       "capacites": [
         {
-          "id": "devastateur",
-          "val": null,
-          "qual": null,
-          "nom": {
-            "fr": "Dévastateur",
-            "en": "Devastating"
-          },
-          "texte": {
-            "fr": "Après avoir divisé les touches par la Défense adverse pour obtenir des blessures, gagnez une touche supplémentaire par blessure obtenue (à diviser ensuite par la Défense). N'affecte pas les nouvelles blessures. Intervient avant Coup précis.",
-            "en": "After dividing hits by the target's Defense to obtain wounds, gain one extra hit per wound obtained (to be divided again by Defense). Does not affect the new wounds. Applies before Precise strike."
-          }
-        },
-        {
           "id": "inspiration",
           "val": null,
           "qual": null,
@@ -15180,7 +15176,7 @@
           "puissance": 1,
           "attaques": 12,
           "moral": 7,
-          "points": 210
+          "points": 155
         },
         {
           "id": "regiment",
@@ -15193,7 +15189,7 @@
           "puissance": 3,
           "attaques": 20,
           "moral": 11,
-          "points": 260
+          "points": 190
         }
       ],
       "options": []
@@ -15678,14 +15674,14 @@
       ],
       "options": [
         {
-          "id": "veterans",
+          "id": "vol",
           "nom": {
-            "fr": "Vétérans",
-            "en": "Veterans"
+            "fr": "Vol",
+            "en": "Fly"
           },
           "libelle": {
-            "fr": "-1 Combat",
-            "en": "-1 Combat"
+            "fr": "Vol",
+            "en": "Fly"
           },
           "couts": {
             "troupe": 25,
@@ -16448,84 +16444,6 @@
       ],
       "options": []
     },
-    "inf_2mains": {
-      "id": "inf_2mains",
-      "faction": "generique",
-      "type": "infanterie",
-      "taille": 1,
-      "nom": {
-        "fr": "Infanterie à arme à deux mains",
-        "en": "Line infantry with two-handed weapons"
-      },
-      "lore": {
-        "fr": "Des soldats du rang, ayant remplacé leur bouclier par une arme lourde à deux mains (épée, hache, marteau...)",
-        "en": "Rank-and-file soldiers who have replaced their shields with a heavy two-handed weapon (sword, axe, hammer, etc.)"
-      },
-      "mouvement": 5,
-      "tir": null,
-      "combat": 4,
-      "defense": 2,
-      "capacites": [
-        {
-          "id": "devastateur",
-          "val": null,
-          "qual": null,
-          "nom": {
-            "fr": "Dévastateur",
-            "en": "Devastating"
-          },
-          "texte": {
-            "fr": "Après avoir divisé les touches par la Défense adverse pour obtenir des blessures, gagnez une touche supplémentaire par blessure obtenue (à diviser ensuite par la Défense). N'affecte pas les nouvelles blessures. Intervient avant Coup précis.",
-            "en": "After dividing hits by the target's Defense to obtain wounds, gain one extra hit per wound obtained (to be divided again by Defense). Does not affect the new wounds. Applies before Precise strike."
-          }
-        }
-      ],
-      "formats": [
-        {
-          "id": "troupe",
-          "nom": {
-            "fr": "Troupe",
-            "en": "Troop"
-          },
-          "socle": "125 x 50",
-          "taille": 1,
-          "puissance": 1,
-          "attaques": 12,
-          "moral": 6,
-          "points": 80
-        },
-        {
-          "id": "regiment",
-          "nom": {
-            "fr": "Régiment",
-            "en": "Regiment"
-          },
-          "socle": "125 x 100",
-          "taille": 1,
-          "puissance": 3,
-          "attaques": 20,
-          "moral": 10,
-          "points": 105
-        }
-      ],
-      "options": [
-        {
-          "id": "veterans",
-          "nom": {
-            "fr": "Vétérans",
-            "en": "Veterans"
-          },
-          "libelle": {
-            "fr": "-1 Combat",
-            "en": "-1 Combat"
-          },
-          "couts": {
-            "troupe": 20,
-            "regiment": 25
-          }
-        }
-      ]
-    },
     "inf_berserkers": {
       "id": "inf_berserkers",
       "faction": "generique",
@@ -16634,160 +16552,54 @@
           "points": 140
         }
       ],
-      "options": []
-    },
-    "inf_elite_2mains": {
-      "id": "inf_elite_2mains",
-      "faction": "generique",
-      "type": "infanterie",
-      "taille": 1,
-      "nom": {
-        "fr": "Infanterie d'élite à arme à deux mains",
-        "en": "Elite Infantry with two-handed weapons"
-      },
-      "lore": {
-        "fr": "Infanterie d'élite ayant troqué son bouclier pour d'énormes armes à deux mains.",
-        "en": "Elite infantry that traded their shields for massive two-handed weapons."
-      },
-      "mouvement": 5,
-      "tir": null,
-      "combat": 3,
-      "defense": 3,
-      "capacites": [
+      "options": [
         {
-          "id": "devastateur",
-          "val": null,
-          "qual": null,
+          "id": "lances",
           "nom": {
-            "fr": "Dévastateur",
-            "en": "Devastating"
+            "fr": "Lances",
+            "en": "Spears"
           },
-          "texte": {
-            "fr": "Après avoir divisé les touches par la Défense adverse pour obtenir des blessures, gagnez une touche supplémentaire par blessure obtenue (à diviser ensuite par la Défense). N'affecte pas les nouvelles blessures. Intervient avant Coup précis.",
-            "en": "After dividing hits by the target's Defense to obtain wounds, gain one extra hit per wound obtained (to be divided again by Defense). Does not affect the new wounds. Applies before Precise strike."
-          }
-        }
-      ],
-      "formats": [
-        {
-          "id": "troupe",
-          "nom": {
-            "fr": "Troupe",
-            "en": "Troop"
-          },
-          "socle": "125 x 50",
-          "taille": 1,
-          "puissance": 1,
-          "attaques": 12,
-          "moral": 7,
-          "points": 115
-        },
-        {
-          "id": "regiment",
-          "nom": {
-            "fr": "Régiment",
-            "en": "Regiment"
-          },
-          "socle": "125 x 100",
-          "taille": 1,
-          "puissance": 3,
-          "attaques": 20,
-          "moral": 11,
-          "points": 155
-        }
-      ],
-      "options": []
-    },
-    "inf_lanciers": {
-      "id": "inf_lanciers",
-      "faction": "generique",
-      "type": "infanterie",
-      "taille": 1,
-      "nom": {
-        "fr": "Lanciers",
-        "en": "Spearmen"
-      },
-      "lore": {
-        "fr": "Des soldats du rang, équipés de lances",
-        "en": "Rank-and-file soldiers equipped with spears"
-      },
-      "mouvement": 5,
-      "tir": null,
-      "combat": 4,
-      "defense": 2,
-      "capacites": [
-        {
-          "id": "phalange",
-          "val": null,
-          "qual": null,
-          "nom": {
+          "libelle": {
             "fr": "Phalange",
             "en": "Phalanx"
           },
-          "texte": {
-            "fr": "Annulation de l'Impact des adversaires engageant de face.",
-            "en": "Cancels the Impact of adversaries engaging it from the front."
-          }
-        }
-      ],
-      "formats": [
-        {
-          "id": "troupe",
-          "nom": {
-            "fr": "Troupe",
-            "en": "Troop"
+          "couts": {
+            "troupe": 10,
+            "regiment": 10
           },
-          "socle": "125 x 50",
-          "taille": 1,
-          "puissance": 1,
-          "attaques": 12,
-          "moral": 6,
-          "points": 65
+          "groupe": "arme"
         },
         {
-          "id": "regiment",
+          "id": "arme_deux_mains",
           "nom": {
-            "fr": "Régiment",
-            "en": "Regiment"
-          },
-          "socle": "125 x 100",
-          "taille": 1,
-          "puissance": 3,
-          "attaques": 20,
-          "moral": 10,
-          "points": 90
-        }
-      ],
-      "options": [
-        {
-          "id": "boucliers",
-          "nom": {
-            "fr": "Boucliers",
-            "en": "Shields"
+            "fr": "Armes tranchantes à deux mains",
+            "en": "Two-handed bladed weapons"
           },
           "libelle": {
-            "fr": "+1 Défense",
-            "en": "+1 Defense"
+            "fr": "-1 Défense, Dévastateur",
+            "en": "-1 Defense, Devastating"
           },
           "couts": {
             "troupe": 10,
             "regiment": 15
-          }
+          },
+          "groupe": "arme"
         },
         {
-          "id": "veterans",
+          "id": "marteau_deux_mains",
           "nom": {
-            "fr": "Vétérans",
-            "en": "Veterans"
+            "fr": "Armes contondantes à deux mains",
+            "en": "Two-handed blunt weapons"
           },
           "libelle": {
-            "fr": "-1 Combat",
-            "en": "-1 Combat"
+            "fr": "-1 Défense, Puissant +1",
+            "en": "-1 Defense, Powerful +1"
           },
           "couts": {
             "troupe": 15,
             "regiment": 15
-          }
+          },
+          "groupe": "arme"
         }
       ]
     },
@@ -16865,7 +16677,7 @@
             "en": "-1 Defense, Devastating"
           },
           "couts": {
-            "troupe": 5,
+            "troupe": 10,
             "regiment": 5
           },
           "groupe": "arme"
@@ -16936,18 +16748,34 @@
       ],
       "options": [
         {
-          "id": "armures_lourdes",
+          "id": "lances",
           "nom": {
-            "fr": "Armures lourdes",
-            "en": "Heavy armor"
+            "fr": "Lances",
+            "en": "Spears"
+          },
+          "libelle": {
+            "fr": "Phalange",
+            "en": "Phalanx"
+          },
+          "couts": {
+            "troupe": 10,
+            "regiment": 10
+          },
+          "groupe": "arme"
+        },
+        {
+          "id": "boucliers",
+          "nom": {
+            "fr": "Boucliers",
+            "en": "Shields"
           },
           "libelle": {
             "fr": "+1 Défense",
             "en": "+1 Defense"
           },
           "couts": {
-            "troupe": 10,
-            "regiment": 15
+            "troupe": 15,
+            "regiment": 20
           }
         }
       ]
@@ -16968,7 +16796,7 @@
       "mouvement": 6,
       "tir": null,
       "combat": 4,
-      "defense": 2,
+      "defense": 3,
       "capacites": [
         {
           "id": "puissant",
@@ -16996,7 +16824,7 @@
           "puissance": 1,
           "attaques": 8,
           "moral": 6,
-          "points": 65
+          "points": 75
         },
         {
           "id": "regiment",
@@ -17009,39 +16837,41 @@
           "puissance": 3,
           "attaques": 14,
           "moral": 10,
-          "points": 90
+          "points": 105
         }
       ],
       "options": [
         {
-          "id": "armures_lourdes",
+          "id": "arme_deux_mains",
           "nom": {
-            "fr": "Armures lourdes",
-            "en": "Heavy armor"
+            "fr": "Armes tranchantes à deux mains",
+            "en": "Two-handed bladed weapons"
           },
           "libelle": {
-            "fr": "+1 Défense",
-            "en": "+1 Defense"
-          },
-          "couts": {
-            "troupe": 10,
-            "regiment": 20
-          }
-        },
-        {
-          "id": "veterans",
-          "nom": {
-            "fr": "Vétérans",
-            "en": "Veterans"
-          },
-          "libelle": {
-            "fr": "-1 Combat",
-            "en": "-1 Combat"
+            "fr": "-1 Défense, Dévastateur",
+            "en": "-1 Defense, Devastating"
           },
           "couts": {
             "troupe": 15,
             "regiment": 20
-          }
+          },
+          "groupe": "arme"
+        },
+        {
+          "id": "marteau_deux_mains",
+          "nom": {
+            "fr": "Armes contondantes à deux mains",
+            "en": "Two-handed blunt weapons"
+          },
+          "libelle": {
+            "fr": "-1 Défense, Puissant +1",
+            "en": "-1 Defense, Powerful +1"
+          },
+          "couts": {
+            "troupe": 10,
+            "regiment": 15
+          },
+          "groupe": "arme"
         }
       ]
     },
@@ -17105,82 +16935,40 @@
           "points": 160
         }
       ],
-      "options": []
-    },
-    "inf_monstre_elite_2mains": {
-      "id": "inf_monstre_elite_2mains",
-      "faction": "generique",
-      "type": "infanterie_monstrueuse",
-      "taille": 2,
-      "nom": {
-        "fr": "Monstres élite à armes à deux mains",
-        "en": "Elite Monsters with two-handed weapons"
-      },
-      "lore": {
-        "fr": "C'est un très gros hachoir qu'il a dans les mains là non?",
-        "en": "That's a pretty massive cleaver he's holding there, isn't it?"
-      },
-      "mouvement": 6,
-      "tir": null,
-      "combat": 3,
-      "defense": 4,
-      "capacites": [
+      "options": [
         {
-          "id": "devastateur",
-          "val": null,
-          "qual": null,
+          "id": "arme_deux_mains",
           "nom": {
-            "fr": "Dévastateur",
-            "en": "Devastating"
+            "fr": "Armes tranchantes à deux mains",
+            "en": "Two-handed bladed weapons"
           },
-          "texte": {
-            "fr": "Après avoir divisé les touches par la Défense adverse pour obtenir des blessures, gagnez une touche supplémentaire par blessure obtenue (à diviser ensuite par la Défense). N'affecte pas les nouvelles blessures. Intervient avant Coup précis.",
-            "en": "After dividing hits by the target's Defense to obtain wounds, gain one extra hit per wound obtained (to be divided again by Defense). Does not affect the new wounds. Applies before Precise strike."
-          }
+          "libelle": {
+            "fr": "-1 Défense, Dévastateur",
+            "en": "-1 Defense, Devastating"
+          },
+          "couts": {
+            "troupe": 25,
+            "regiment": 30
+          },
+          "groupe": "arme"
         },
         {
-          "id": "puissant",
-          "val": 1,
-          "qual": null,
+          "id": "marteau_deux_mains",
           "nom": {
-            "fr": "Puissant",
-            "en": "Powerful"
+            "fr": "Armes contondantes à deux mains",
+            "en": "Two-handed blunt weapons"
           },
-          "texte": {
-            "fr": "Réduit le seuil de Défense de la cible de 1 jusqu'à un minimum de 1. Peut être qualifié (Mêlée ou Tir).",
-            "en": "Reduces the target's Defense threshold by 1 to a minimum of 1. May be qualified (Melee or Shooting)."
-          }
+          "libelle": {
+            "fr": "-1 Défense, Puissant +1",
+            "en": "-1 Defense, Powerful +1"
+          },
+          "couts": {
+            "troupe": 20,
+            "regiment": 25
+          },
+          "groupe": "arme"
         }
-      ],
-      "formats": [
-        {
-          "id": "troupe",
-          "nom": {
-            "fr": "Troupe",
-            "en": "Troop"
-          },
-          "socle": "150 x 50",
-          "taille": 2,
-          "puissance": 1,
-          "attaques": 8,
-          "moral": 6,
-          "points": 135
-        },
-        {
-          "id": "regiment",
-          "nom": {
-            "fr": "Régiment",
-            "en": "Regiment"
-          },
-          "socle": "150 x 100",
-          "taille": 2,
-          "puissance": 3,
-          "attaques": 14,
-          "moral": 10,
-          "points": 190
-        }
-      ],
-      "options": []
+      ]
     },
     "inf_rangers": {
       "id": "inf_rangers",

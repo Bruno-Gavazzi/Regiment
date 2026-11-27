@@ -241,21 +241,16 @@ pub fn cout_format(p: &Profil, format: FormatId, meta: &Meta) -> Result<u32, Err
 /// Politique v1 (recalibrée) : diff des coûts bruts, puis taxe Troupe,
 /// puis UN SEUL arrondi à 5. L'ancien diff-sur-arrondis produisait du bruit
 /// d'arrondi (Vétérans +5 en Troupe) : éliminé au lieu d'être conservé.
+/// nouveau changement v3 => cout_format à la place de cout_brut sinon j'ai des diff entre option native ou en option
 pub fn cout_option(
     base: &Profil,
     avec_option: &Profil,
     format: FormatId,
     meta: &Meta,
 ) -> Result<i32, ErreurPoints> {
-    let b_opt = cout_brut(avec_option, meta)?;
-    let b_base = cout_brut(base, meta)?;
-    let diff_brute = b_opt - b_base;
-    let taxee = if format == FormatId::Troupe {
-        diff_brute * meta.taxe_troupe
-    } else {
-        diff_brute
-    };
-    Ok(((taxee / 5.0).round() * 5.0) as i32)
+    let f_avec = cout_format(avec_option, format, meta)? as i32;
+    let f_base = cout_format(base, format, meta)? as i32;
+    Ok(f_avec - f_base)
 }
 
 #[cfg(test)]

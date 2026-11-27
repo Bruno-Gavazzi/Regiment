@@ -1,6 +1,7 @@
 id = "brise_lignes"
 faction = "ligue"
-archetype = "inf_elite_2mains"
+archetype = "inf_elite"
+options_forcees = ["marteau_deux_mains"]
 nom = { fr = "Brise-lignes", en = "Linebreakers" }
 
 [lore]
@@ -9,14 +10,8 @@ en = "..."
 
 
 [[capacites]]
-id = "puissant"
-val = 1
-
-[[capacites]]
 id = "infiltration"
 
-[[capacites]]
-id = "inspiration"
 
 [formats.troupe]
 [formats.regiment]

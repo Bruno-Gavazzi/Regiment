@@ -109,3 +109,7 @@ nom = { fr = "Armes contondantes à deux mains", en = "Two-handed blunt weapons"
 groupe = "arme"
 exclut = ["boucliers"]
 patch = { defense = { delta = -1 }, capacites_ajoutees = [{ id = "puissant", val = 1 }] }
+
+[options.vol]
+nom = { fr = "Vol", en = "Fly" }
+patch = {capacites_ajoutees = [{ id = "vol" }] }

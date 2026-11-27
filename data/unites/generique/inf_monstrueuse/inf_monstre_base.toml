@@ -4,8 +4,8 @@ type = "infanterie_monstrueuse"
 nom = { fr = "Monstres standards", en = "Standard monsters" }
 mouvement = 6
 combat = 4
-defense = 2
-options = ["armures_lourdes", "veterans"]
+defense = 3
+options = ["arme_deux_mains","marteau_deux_mains"]
 
 [lore]
 fr = "Minotaures, ogres, troll ou autres gros machin, avec arme à \"une\" main, et une armure légère (ou carapace)"

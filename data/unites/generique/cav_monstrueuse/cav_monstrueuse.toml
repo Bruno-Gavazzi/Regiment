@@ -5,7 +5,7 @@ nom = { fr = "Cavalerie monstrueuse", en = "Monstrous Cavalery"  }
 mouvement = 8
 combat = 4
 defense = 5
-options = ["veterans"]
+options = ["vol"]
 
 [lore]
 fr = "à dos d'ours, araignées géantes ou autres gros machins"

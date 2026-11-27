@@ -5,6 +5,7 @@ nom = { fr = "Infanterie d'élite", en = "Elite Infantry" }
 mouvement = 5
 combat = 3
 defense = 4
+options = ["lances","arme_deux_mains","marteau_deux_mains"]
 
 [lore]
 fr = "Le top du top, la crème de la crème, l'élite de l'élite. Dotés d'armure lourdes et d'armes de qualité, et du meilleur entrainement."
