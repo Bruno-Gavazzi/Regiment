@@ -1,6 +1,6 @@
 {
-  "version_livre": "0.5.0",
-  "formule_version": 2,
+  "version_livre": "0.5.1",
+  "formule_version": 3,
   "libelles": {
     "format": {
       "troupe": {
@@ -15088,7 +15088,7 @@
           "puissance": 1,
           "attaques": 12,
           "moral": 6,
-          "points": 95
+          "points": 90
         },
         {
           "id": "regiment",
@@ -15176,7 +15176,7 @@
           "puissance": 1,
           "attaques": 12,
           "moral": 7,
-          "points": 155
+          "points": 145
         },
         {
           "id": "regiment",
@@ -15290,7 +15290,7 @@
           "puissance": 1,
           "attaques": 9,
           "moral": 6,
-          "points": 215
+          "points": 205
         },
         {
           "id": "regiment",
@@ -15413,7 +15413,7 @@
           "puissance": 1,
           "attaques": 9,
           "moral": 6,
-          "points": 70
+          "points": 65
         },
         {
           "id": "regiment",
@@ -15519,7 +15519,7 @@
           "puissance": 1,
           "attaques": 9,
           "moral": 6,
-          "points": 95
+          "points": 90
         },
         {
           "id": "regiment",
@@ -15581,7 +15581,7 @@
           "puissance": 1,
           "attaques": 9,
           "moral": 6,
-          "points": 110
+          "points": 105
         },
         {
           "id": "regiment",
@@ -15656,7 +15656,7 @@
           "puissance": 1,
           "attaques": 8,
           "moral": 6,
-          "points": 130
+          "points": 120
         },
         {
           "id": "regiment",
@@ -15734,7 +15734,7 @@
           "puissance": 1,
           "attaques": 9,
           "moral": 6,
-          "points": 75
+          "points": 70
         },
         {
           "id": "regiment",
@@ -15838,7 +15838,7 @@
           "puissance": 1,
           "attaques": 9,
           "moral": 6,
-          "points": 110
+          "points": 105
         },
         {
           "id": "regiment",
@@ -15913,7 +15913,7 @@
           "puissance": 1,
           "attaques": 8,
           "moral": 6,
-          "points": 160
+          "points": 150
         },
         {
           "id": "regiment",
@@ -16001,7 +16001,7 @@
           "puissance": 1,
           "attaques": 12,
           "moral": 6,
-          "points": 135
+          "points": 125
         },
         {
           "id": "regiment",
@@ -16488,7 +16488,7 @@
           "puissance": 1,
           "attaques": 15,
           "moral": 6,
-          "points": 85
+          "points": 80
         },
         {
           "id": "regiment",
@@ -16536,7 +16536,7 @@
           "puissance": 1,
           "attaques": 12,
           "moral": 7,
-          "points": 105
+          "points": 100
         },
         {
           "id": "regiment",
@@ -16564,7 +16564,7 @@
             "en": "Phalanx"
           },
           "couts": {
-            "troupe": 10,
+            "troupe": 5,
             "regiment": 10
           },
           "groupe": "arme"
@@ -16596,7 +16596,7 @@
             "en": "-1 Defense, Powerful +1"
           },
           "couts": {
-            "troupe": 15,
+            "troupe": 10,
             "regiment": 15
           },
           "groupe": "arme"
@@ -16633,7 +16633,7 @@
           "puissance": 1,
           "attaques": 12,
           "moral": 6,
-          "points": 70
+          "points": 65
         },
         {
           "id": "regiment",
@@ -16758,7 +16758,7 @@
             "en": "Phalanx"
           },
           "couts": {
-            "troupe": 10,
+            "troupe": 5,
             "regiment": 10
           },
           "groupe": "arme"
@@ -16774,7 +16774,7 @@
             "en": "+1 Defense"
           },
           "couts": {
-            "troupe": 15,
+            "troupe": 10,
             "regiment": 20
           }
         }
@@ -16824,7 +16824,7 @@
           "puissance": 1,
           "attaques": 8,
           "moral": 6,
-          "points": 75
+          "points": 70
         },
         {
           "id": "regiment",
@@ -16919,7 +16919,7 @@
           "puissance": 1,
           "attaques": 8,
           "moral": 6,
-          "points": 110
+          "points": 105
         },
         {
           "id": "regiment",
@@ -16947,7 +16947,7 @@
             "en": "-1 Defense, Devastating"
           },
           "couts": {
-            "troupe": 25,
+            "troupe": 20,
             "regiment": 30
           },
           "groupe": "arme"
@@ -16963,7 +16963,7 @@
             "en": "-1 Defense, Powerful +1"
           },
           "couts": {
-            "troupe": 20,
+            "troupe": 15,
             "regiment": 25
           },
           "groupe": "arme"
@@ -17027,7 +17027,7 @@
           "puissance": 1,
           "attaques": 12,
           "moral": 6,
-          "points": 110
+          "points": 105
         },
         {
           "id": "regiment",
@@ -17089,7 +17089,7 @@
           "puissance": 1,
           "attaques": 12,
           "moral": 6,
-          "points": 95
+          "points": 85
         },
         {
           "id": "regiment",
@@ -17193,7 +17193,7 @@
           "puissance": 1,
           "attaques": 12,
           "moral": 6,
-          "points": 110
+          "points": 105
         },
         {
           "id": "regiment",
@@ -17221,7 +17221,7 @@
             "en": "+1 Defense"
           },
           "couts": {
-            "troupe": 10,
+            "troupe": 5,
             "regiment": 15
           }
         }
@@ -17343,7 +17343,7 @@
           "puissance": 1,
           "attaques": 12,
           "moral": 6,
-          "points": 90
+          "points": 85
         },
         {
           "id": "regiment",
