@@ -1409,7 +1409,7 @@
                     },
                     {
                       "t": "texte",
-                      "v": ": upon contact, drop a perpendicular line from the charger's "
+                      "v": ": upon contact, the target's arc containing the charger's "
                     },
                     {
                       "t": "emph",
@@ -1427,7 +1427,7 @@
                     },
                     {
                       "t": "texte",
-                      "v": " to the target's base. The facing of the target's base touched by this perpendicular is the "
+                      "v": " determines the "
                     },
                     {
                       "t": "emph",
@@ -1445,7 +1445,25 @@
                     },
                     {
                       "t": "texte",
-                      "v": ". If the perpendicular falls on a corner of the target's base, the facing allowing fewer attacks is chosen (for example, the front facing if the corner is between the front and a flank)."
+                      "v": ". If the "
+                    },
+                    {
+                      "t": "emph",
+                      "c": [
+                        {
+                          "t": "gras",
+                          "c": [
+                            {
+                              "t": "texte",
+                              "v": "reference point"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "t": "texte",
+                      "v": " lies directly on a line separating the front arc from a flank, the front arc is chosen; if it lies directly on a line separating a flank from the rear arc, the flank is chosen."
                     }
                   ]
                 }
@@ -8638,7 +8656,7 @@
                     },
                     {
                       "t": "texte",
-                      "v": " : au contact, tracez la perpendiculaire depuis le "
+                      "v": " : au moment du contact, l'arc de la cible dans lequel se trouve le "
                     },
                     {
                       "t": "emph",
@@ -8656,7 +8674,7 @@
                     },
                     {
                       "t": "texte",
-                      "v": " du chargeur jusqu'au socle de la cible. La face du socle de la cible touchée par cette perpendiculaire est la "
+                      "v": " du chargeur détermine la "
                     },
                     {
                       "t": "emph",
@@ -8674,7 +8692,25 @@
                     },
                     {
                       "t": "texte",
-                      "v": ". Si la perpendiculaire tombe sur un coin du socle de la cible, la face permettant le plus faible nombre d'attaques est retenue (par exemple la face avant si le coin est entre l'avant et un flanc)."
+                      "v": ". Si le "
+                    },
+                    {
+                      "t": "emph",
+                      "c": [
+                        {
+                          "t": "gras",
+                          "c": [
+                            {
+                              "t": "texte",
+                              "v": "point de référence"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "t": "texte",
+                      "v": " est exactement sur une ligne séparant arc avant d'un flanc, l'arc avant est retenu, et si il est exactement sur la ligne séparant un flanc et l'arrière, le flanc est retenu."
                     }
                   ]
                 }
