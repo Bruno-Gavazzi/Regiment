@@ -48,13 +48,15 @@ On appelle ***désengagement*** toute action de mouvement d'une unité engagée 
 ## La Charge
 La **Charge** est une action de mouvement déclarée contre une unité ennemie, appelée la **cible**. Elle se résout strictement dans l'ordre suivant :
 
-1. **Déclaration** : votre unité possède une **[[libelle:ligne_vue]]** valide sur sa cible.
+1. **Déclaration** : votre unité possède une **[[libelle:ligne_vue]]** valide sur sa cible **OU** est déjà ***engagée*** par celle ci sur une de ses faces.
 2. **Validité** : la distance entre les unités est inférieure ou égale à 2 x M pouces, et il est possible d'effectuer un trajet sans traverser aucun socle ennemi ou terrain infranchissable à l'aide d'une manoeuvre initiale (roue jusqu'à 90 degrés) puis d'une ligne droite.
 3. **Exécution** : le chargeur effectue sa roue annoncée, puis se déplace en ligne droite jusqu'au contact de la cible. Aucune mesure n'est effectuée pendant l'exécution.
 4. **Face attaquée** : au moment du contact, l'arc de la cible dans lequel se trouve le ***point de référence*** du chargeur détermine la ***face attaquée***. Si le ***point de référence*** est exactement sur une ligne séparant arc avant d'un flanc, l'arc avant est retenu, et si il est exactement sur la ligne séparant un flanc et l'arrière, le flanc est retenu.
 5. **Fermeture de porte** : le chargeur aligne la face avant de son socle avec la face visée de la cible contre la face pour maximiser la longueur de contact avec la face attaquée, tout en recouvrant le point de contact initial, sans déplacer la cible et sans traverser d'autre unité ou terrain infranchissable. La face attaquée est ensuite ***verrouillée***.
 
-Une unité peut effectuer une **Charge** alors qu'elle est engagée au début de son activation : sur une unité éligible avec laquelle déjà engagée afin de se réaligner pour maximiser le contact, ou sur une autre cible éligible en quittant le ou les contacts existant. Il s'agit alors d'un ***désengagement*** qui déclenche les attaques d'opportunité associées.
+Une unité peut effectuer une **Charge** alors qu'elle est engagée au début de son activation : 
+- sur une unité éligible avec laquelle déjà engagée afin de se réaligner pour maximiser le contact, 
+- ou sur une autre cible éligible en quittant le ou les contacts existant. Il s'agit alors d'un ***désengagement*** qui déclenche les attaques d'opportunité associées.
 
 ### Multi-charge
 

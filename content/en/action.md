@@ -48,13 +48,15 @@ Only a **Charge** action (see **The Charge**) can create an engagement. No other
 ## The Charge
 A **Charge** is a movement action declared against an enemy unit, called the **target**. It is resolved strictly in the following order:
 
-1. **Declaration**: your unit has a valid **[[libelle:ligne_vue]]** to its target.
+1. **Declaration**: your unit has a valid **[[libelle:ligne_vue]]** to its target **OR** is already ***engaged*** with it on one of its facings.
 2. **Validity**: the distance between the units is less than or equal to 2 x M inches, and a path can be made without moving through any enemy base or impassable terrain using an initial maneuver (a wheel of up to 90 degrees) followed by a straight line.
 3. **Execution**: the charger performs its announced wheel, then moves in a straight line until it contacts the target. No measurements are taken during execution.
 4. **Targeted facing**: upon contact, the target's arc containing the charger's ***reference point*** determines the ***targeted facing***. If the ***reference point*** lies directly on a line separating the front arc from a flank, the front arc is chosen; if it lies directly on a line separating a flank from the rear arc, the flank is chosen.
 5. **Closing the door**: The charger aligns the front facing of its base against the targeted facing to maximize the contact length with it, while covering the initial contact point, without moving the target and without passing through another unit or impassable terrain. The targeted facing is then ***locked***.
 
-A unit may perform a **Charge** while already engaged at the start of its activation: against an eligible unit it is already engaged with in order to realign and maximize contact, or against another eligible target by leaving its existing contact(s). Doing so counts as ***disengaging***, and triggers the associated opportunity attacks.
+A unit may perform a **Charge** while already engaged at the start of its activation: 
+- against an eligible unit it is already engaged with in order to realign and maximize contact, 
+- or against another eligible target by leaving its existing contact(s). Doing so counts as ***disengaging***, and triggers the associated opportunity attacks.
 
 ### Multi-charge
 

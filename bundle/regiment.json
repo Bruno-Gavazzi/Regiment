@@ -1349,7 +1349,38 @@
                     },
                     {
                       "t": "texte",
-                      "v": " to its target."
+                      "v": " to its target "
+                    },
+                    {
+                      "t": "gras",
+                      "c": [
+                        {
+                          "t": "texte",
+                          "v": "OR"
+                        }
+                      ]
+                    },
+                    {
+                      "t": "texte",
+                      "v": " is already "
+                    },
+                    {
+                      "t": "emph",
+                      "c": [
+                        {
+                          "t": "gras",
+                          "c": [
+                            {
+                              "t": "texte",
+                              "v": "engaged"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "t": "texte",
+                      "v": " with it on one of its facings."
                     }
                   ]
                 }
@@ -1526,26 +1557,54 @@
               },
               {
                 "t": "texte",
-                "v": " while already engaged at the start of its activation: against an eligible unit it is already engaged with in order to realign and maximize contact, or against another eligible target by leaving its existing contact(s). Doing so counts as "
-              },
-              {
-                "t": "emph",
-                "c": [
-                  {
-                    "t": "gras",
-                    "c": [
-                      {
-                        "t": "texte",
-                        "v": "disengaging"
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "t": "texte",
-                "v": ", and triggers the associated opportunity attacks."
+                "v": " while already engaged at the start of its activation:"
               }
+            ]
+          },
+          {
+            "t": "liste",
+            "ordonnee": false,
+            "items": [
+              [
+                {
+                  "t": "para",
+                  "c": [
+                    {
+                      "t": "texte",
+                      "v": "against an eligible unit it is already engaged with in order to realign and maximize contact,"
+                    }
+                  ]
+                }
+              ],
+              [
+                {
+                  "t": "para",
+                  "c": [
+                    {
+                      "t": "texte",
+                      "v": "or against another eligible target by leaving its existing contact(s). Doing so counts as "
+                    },
+                    {
+                      "t": "emph",
+                      "c": [
+                        {
+                          "t": "gras",
+                          "c": [
+                            {
+                              "t": "texte",
+                              "v": "disengaging"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "t": "texte",
+                      "v": ", and triggers the associated opportunity attacks."
+                    }
+                  ]
+                }
+              ]
             ]
           },
           {
@@ -5409,7 +5468,38 @@
               },
               {
                 "t": "texte",
-                "v": " of the target's contacted face (for example, in the presence of another unit or obstructing scenery), the attacking unit suffers a -1 penalty to hit."
+                "v": " of the target's "
+              },
+              {
+                "t": "gras",
+                "c": [
+                  {
+                    "t": "texte",
+                    "v": "AND"
+                  }
+                ]
+              },
+              {
+                "t": "texte",
+                "v": " the attacker's contacted face  (for example, in the presence of another unit or obstructing scenery or a "
+              },
+              {
+                "t": "emph",
+                "c": [
+                  {
+                    "t": "gras",
+                    "c": [
+                      {
+                        "t": "texte",
+                        "v": "Multi-charge"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "texte",
+                "v": "), the attacking unit suffers a -1 penalty to hit."
               }
             ]
           },
@@ -8596,7 +8686,38 @@
                     },
                     {
                       "t": "texte",
-                      "v": " valide sur sa cible."
+                      "v": " valide sur sa cible "
+                    },
+                    {
+                      "t": "gras",
+                      "c": [
+                        {
+                          "t": "texte",
+                          "v": "OU"
+                        }
+                      ]
+                    },
+                    {
+                      "t": "texte",
+                      "v": " est déjà "
+                    },
+                    {
+                      "t": "emph",
+                      "c": [
+                        {
+                          "t": "gras",
+                          "c": [
+                            {
+                              "t": "texte",
+                              "v": "engagée"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "t": "texte",
+                      "v": " par celle ci sur une de ses faces."
                     }
                   ]
                 }
@@ -8773,26 +8894,54 @@
               },
               {
                 "t": "texte",
-                "v": " alors qu'elle est engagée au début de son activation : sur une unité éligible avec laquelle déjà engagée afin de se réaligner pour maximiser le contact, ou sur une autre cible éligible en quittant le ou les contacts existant. Il s'agit alors d'un "
-              },
-              {
-                "t": "emph",
-                "c": [
-                  {
-                    "t": "gras",
-                    "c": [
-                      {
-                        "t": "texte",
-                        "v": "désengagement"
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "t": "texte",
-                "v": " qui déclenche les attaques d'opportunité associées."
+                "v": " alors qu'elle est engagée au début de son activation :"
               }
+            ]
+          },
+          {
+            "t": "liste",
+            "ordonnee": false,
+            "items": [
+              [
+                {
+                  "t": "para",
+                  "c": [
+                    {
+                      "t": "texte",
+                      "v": "sur une unité éligible avec laquelle déjà engagée afin de se réaligner pour maximiser le contact,"
+                    }
+                  ]
+                }
+              ],
+              [
+                {
+                  "t": "para",
+                  "c": [
+                    {
+                      "t": "texte",
+                      "v": "ou sur une autre cible éligible en quittant le ou les contacts existant. Il s'agit alors d'un "
+                    },
+                    {
+                      "t": "emph",
+                      "c": [
+                        {
+                          "t": "gras",
+                          "c": [
+                            {
+                              "t": "texte",
+                              "v": "désengagement"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "t": "texte",
+                      "v": " qui déclenche les attaques d'opportunité associées."
+                    }
+                  ]
+                }
+              ]
             ]
           },
           {
@@ -12619,7 +12768,38 @@
               },
               {
                 "t": "texte",
-                "v": " de la face contactée de la cible (par exemple en présence d'une autre unité ou de décors obstruants), l'unité attaquante subit un malus de -1 pour toucher."
+                "v": " de la face contactée de la cible "
+              },
+              {
+                "t": "gras",
+                "c": [
+                  {
+                    "t": "texte",
+                    "v": "ET"
+                  }
+                ]
+              },
+              {
+                "t": "texte",
+                "v": " celle de l'attaquant (par exemple en présence d'une autre unité ou de décors obstruants ou une "
+              },
+              {
+                "t": "emph",
+                "c": [
+                  {
+                    "t": "gras",
+                    "c": [
+                      {
+                        "t": "texte",
+                        "v": "Multi-charge"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "texte",
+                "v": "), l'unité attaquante subit un malus de -1 pour toucher."
               }
             ]
           },

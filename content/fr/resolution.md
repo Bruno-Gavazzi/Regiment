@@ -32,7 +32,7 @@ Les attaques de flanc et d'arrière sont dévastatrices dans **REGIMENT** et don
 - **Flancs** : Modificateur de +1 pour toucher, chaque blessure infligée pendant la résolution compte double (comme 2 blessures).
 - **Arrière** : Modificateur de +1 pour toucher, chaque blessure infligée pendant la résolution compte triple (comme 3 blessures).
 
-Néanmoins, si la largeur en contact couvre **strictement moins de la moitié** de la face contactée de la cible (par exemple en présence d'une autre unité ou de décors obstruants), l'unité attaquante subit un malus de -1 pour toucher.
+Néanmoins, si la largeur en contact couvre **strictement moins de la moitié** de la face contactée de la cible **ET** celle de l'attaquant (par exemple en présence d'une autre unité ou de décors obstruants ou une ***Multi-charge***), l'unité attaquante subit un malus de -1 pour toucher.
 
 ## La Résolution du [[libelle:moral]]
 

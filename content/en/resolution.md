@@ -32,7 +32,7 @@ Flank and rear attacks are devastating in **REGIMENT** and grant the following b
 - **Flanks**: +1 modifier to hit, each wound inflicted during resolution counts double (as 2 wounds).
 - **Rear**: +1 modifier to hit, each wound inflicted during resolution counts triple (as 3 wounds).
 
-However, if the contact width covers **strictly less than half** of the target's contacted face (for example, in the presence of another unit or obstructing scenery), the attacking unit suffers a -1 penalty to hit.
+However, if the contact width covers **strictly less than half** of the target's **AND** the attacker's contacted face  (for example, in the presence of another unit or obstructing scenery or a ***Multi-charge***), the attacking unit suffers a -1 penalty to hit.
 
 ## [[libelle:moral]] Resolution
 

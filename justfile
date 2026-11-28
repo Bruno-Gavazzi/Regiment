@@ -4,8 +4,8 @@ gen:
 
 # Compile le livre FR et EN (dépend de gen)
 book: gen
-    typst compile --root . livre/main.typ build/REGIMENT-fr.pdf
-    typst compile --root . livre/main.typ build/REGIMENT-en.pdf --input lang=en
+    typst compile --root . livre/main.typ "build/REGIMENT-fr-v$(jq -r .version_livre bundle/regiment.json).pdf"
+    typst compile --root . livre/main.typ "build/REGIMENT-en-v$(jq -r .version_livre bundle/regiment.json).pdf" --input lang=en
 
 # Lance l'app web (nécessite python)
 app: gen
