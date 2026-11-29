@@ -40,7 +40,7 @@ titre_livre = { fr = "REGIMENT — Livre des règles", en = "REGIMENT — Rulebo
 [livre]
 titre_jeu        = { fr = "Le Jeu de Batailles Régimentaires", en = "The Regimental Wargame" }
 version          = { fr = "Version", en = "Version" }
-auteur           = { fr = "Bruno « BrG » Gavazzi", en = "Bruno « BrG » Gavazzi" }
+auteur_label     = { fr = "Auteur", en = "Author" }
 table_matieres   = { fr = "Table des Matières", en = "Table of Contents" }
 partie           = { fr = "PARTIE", en = "PART" }
 partie_regles    = { fr = "Les Règles du Jeu", en = "The Rules of the Game" }
@@ -48,5 +48,6 @@ partie_generique = { fr = "Jeu Générique", en = "Generic Game" }
 partie_factions  = { fr = "Cadre de Jeu - Listes d'armée", en = "Game Setting - Army Lists" }
 archetypes       = { fr = "Archétypes", en = "Archetypes" }
 glossaire        = { fr = "Glossaire", en = "Glossary" }
+testeurs         = { fr = "Testeurs", en = "Playtesters" }
 attention        = { fr = "⚠️ ATTENTION :", en = "⚠️ WARNING:" }
 manquant         = { fr = "Le chapitre « {id} » n'est pas traduit en anglais (`en/{id}.md` manquant). Affichage de la version française à la place.", en = "The chapter “{id}” is not translated in English (`en/{id}.md` missing). Displaying the French version instead." }

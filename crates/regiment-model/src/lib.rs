@@ -881,6 +881,16 @@ pub fn avertissements_i18n(unites: &[Unite], catalogue: &Catalogue) -> Vec<Strin
     a
 }
 
+/// meta données de crédits du jeu, pour l'instant auteur et testeurs,
+/// à incrémenter si besoin, exporté dans le bundle json
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct Credits {
+    #[serde(default)]
+    pub auteur: String,
+    #[serde(default)]
+    pub testeurs: Vec<String>,
+}
+
 #[cfg(test)]
 mod tests_patch {
     use super::*;

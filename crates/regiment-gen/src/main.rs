@@ -21,6 +21,8 @@ use livre::charger_livre;
 #[derive(Debug, Deserialize)]
 struct MetaVue {
     version_livre: String,
+    #[serde(default)]
+    credits: Credits,
     #[serde(flatten)]
     balance: regiment_points::Meta,
 }
@@ -29,6 +31,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     //1. Chargement
     let MetaVue {
         version_livre,
+        credits,
         balance: meta,
     } = regiment_model::lire_toml::<MetaVue>(Path::new("data/meta.toml"))?;
     let libelles: Libelles = lire_toml(Path::new("data/libelles.toml"))?;
@@ -136,6 +139,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         &catalogue,
         &unites,
         &calculs,
+        &credits,
     )?;
     let nb_chapitres = livre.hors_partie.len()
         + livre.partie_regles.len()

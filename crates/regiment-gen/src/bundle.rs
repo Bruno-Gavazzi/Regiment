@@ -20,6 +20,7 @@ pub struct CalculFormat {
 pub struct Bundle {
     pub version_livre: String,
     pub formule_version: u32,
+    pub credits: Credits,
     pub libelles: Libelles,
     pub factions: BTreeMap<String, Faction>,
     pub glossaire: BTreeMap<String, Terme>,
@@ -92,6 +93,7 @@ pub fn ecrire_bundle(
     catalogue: &Catalogue,
     unites: &[Unite],
     calculs: &BTreeMap<String, BTreeMap<FormatId, CalculFormat>>,
+    credits: &Credits,
 ) -> Result<(), Box<dyn std::error::Error>> {
     // Sommaires : l'ordre du livre par faction = type, puis nom.
     // Décision d'édition, précalculée ici, jamais en Typst.
@@ -212,6 +214,7 @@ pub fn ecrire_bundle(
     let bundle = Bundle {
         version_livre: version_livre.to_string(),
         formule_version: meta.formule_version,
+        credits: credits.clone(),
         libelles: libelles.clone(),
         factions: factions.clone(),
         glossaire: glossaire.clone(),

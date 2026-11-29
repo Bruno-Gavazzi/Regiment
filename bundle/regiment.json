@@ -1,6 +1,13 @@
 {
   "version_livre": "0.5.2",
   "formule_version": 3,
+  "credits": {
+    "auteur": "Bruno Gavazzi",
+    "testeurs": [
+      "Arthur Vaïsse-Lesteven",
+      "Sylvain Lebel"
+    ]
+  },
   "libelles": {
     "format": {
       "troupe": {
@@ -135,9 +142,9 @@
         "fr": "⚠️ ATTENTION :",
         "en": "⚠️ WARNING:"
       },
-      "auteur": {
-        "fr": "Bruno « BrG » Gavazzi",
-        "en": "Bruno « BrG » Gavazzi"
+      "auteur_label": {
+        "fr": "Auteur",
+        "en": "Author"
       },
       "glossaire": {
         "fr": "Glossaire",
@@ -166,6 +173,10 @@
       "table_matieres": {
         "fr": "Table des Matières",
         "en": "Table of Contents"
+      },
+      "testeurs": {
+        "fr": "Testeurs",
+        "en": "Playtesters"
       },
       "titre_jeu": {
         "fr": "Le Jeu de Batailles Régimentaires",

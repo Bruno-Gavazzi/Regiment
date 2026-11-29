@@ -14,3 +14,10 @@ defense = 3
 attaques = 20
 moral = 10
 cout_cible = 100.0
+
+[credits]
+auteur = "Bruno Gavazzi"
+testeurs = [
+    "Arthur Vaïsse-Lesteven",
+    "Sylvain Lebel"
+]

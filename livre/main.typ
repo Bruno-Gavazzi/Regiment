@@ -20,7 +20,13 @@
   #v(1.5fr)
   #text(size: 14pt, weight: "bold")[#lbl("version") #regiment-version]
   #v(2fr)
-  #text(size: 12pt)[#lbl("auteur")]
+  #text(size: 12pt)[#lbl("auteur_label") : #data.credits.auteur]
+  #if data.credits.testeurs.len() > 0 [
+    #v(0.4cm)
+    #text(size: 10pt, style: "italic", fill: gray)[
+      #lbl("testeurs") : #data.credits.testeurs.join(", ")
+    ]
+  ]
   #v(0.3cm)
   #text(fill: rgb("b8860b"), weight: "bold")[#date-locale(lang)]
   #v(1fr)
