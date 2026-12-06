@@ -19,5 +19,6 @@ cout_cible = 100.0
 auteur = "Bruno Gavazzi"
 testeurs = [
     "Arthur Vaïsse-Lesteven",
+    "Bruno Gavazzi",
     "Sylvain Lebel"
 ]

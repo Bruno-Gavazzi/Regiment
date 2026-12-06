@@ -5,6 +5,7 @@
     "auteur": "Bruno Gavazzi",
     "testeurs": [
       "Arthur Vaïsse-Lesteven",
+      "Bruno Gavazzi",
       "Sylvain Lebel"
     ]
   },
@@ -693,7 +694,7 @@
                     },
                     {
                       "t": "texte",
-                      "v": ": the unit can perform a wheel on one of its front corners, up to a maximum of 90 degrees."
+                      "v": ": the unit can perform a wheel on one of its front corners, up to a maximum of 90 degrees. Cannot be performed on two different corners during the same turn."
                     }
                   ]
                 }
@@ -5854,87 +5855,8 @@
             "c": [
               {
                 "t": "texte",
-                "v": "If the unit is removed following a melee, the attacking unit(s) no longer engaged can perform one of the following post-combat reformations:"
+                "v": "If the unit is removed following a melee, the attacking unit(s) which are not longer engaged and have performed only one action during the turn may perform a movement action of their choice."
               }
-            ]
-          },
-          {
-            "t": "liste",
-            "ordonnee": false,
-            "items": [
-              [
-                {
-                  "t": "para",
-                  "c": [
-                    {
-                      "t": "gras",
-                      "c": [
-                        {
-                          "t": "texte",
-                          "v": "Advance"
-                        }
-                      ]
-                    },
-                    {
-                      "t": "texte",
-                      "v": ": by 1D6."
-                    }
-                  ]
-                }
-              ],
-              [
-                {
-                  "t": "para",
-                  "c": [
-                    {
-                      "t": "gras",
-                      "c": [
-                        {
-                          "t": "texte",
-                          "v": "Sidestep"
-                        }
-                      ]
-                    },
-                    {
-                      "t": "texte",
-                      "v": " or "
-                    },
-                    {
-                      "t": "gras",
-                      "c": [
-                        {
-                          "t": "texte",
-                          "v": "Retreat"
-                        }
-                      ]
-                    },
-                    {
-                      "t": "texte",
-                      "v": ": by 1D3 (roll 1D6, on 1-2 = 1; 3-4 = 2; 5-6 = 3)."
-                    }
-                  ]
-                }
-              ],
-              [
-                {
-                  "t": "para",
-                  "c": [
-                    {
-                      "t": "gras",
-                      "c": [
-                        {
-                          "t": "texte",
-                          "v": "Pivot"
-                        }
-                      ]
-                    },
-                    {
-                      "t": "texte",
-                      "v": ": of the unit (maximum 90° on the leader point)."
-                    }
-                  ]
-                }
-              ]
             ]
           }
         ]
@@ -7959,7 +7881,43 @@
                     },
                     {
                       "t": "texte",
-                      "v": " (voir phase de résolution) qui devient infranchissable."
+                      "v": " ou "
+                    },
+                    {
+                      "t": "emph",
+                      "c": [
+                        {
+                          "t": "gras",
+                          "c": [
+                            {
+                              "t": "texte",
+                              "v": "engagée"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "t": "texte",
+                      "v": " (voir "
+                    },
+                    {
+                      "t": "emph",
+                      "c": [
+                        {
+                          "t": "gras",
+                          "c": [
+                            {
+                              "t": "texte",
+                              "v": "phase de Résolution"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "t": "texte",
+                      "v": ") qui devient infranchissable."
                     }
                   ]
                 }
@@ -8026,7 +7984,7 @@
                     },
                     {
                       "t": "texte",
-                      "v": " : l'unité peut réaliser une roue sur l'un de ses coins avant, jusqu'à un maximum de 90 degrés."
+                      "v": " : l'unité peut réaliser une roue sur l'un de ses coins avant, jusqu'à un maximum de 90 degrés. Ne peut pas être effectué sur deux coins différents durant un même tour."
                     }
                   ]
                 }
@@ -13158,87 +13116,8 @@
             "c": [
               {
                 "t": "texte",
-                "v": "Si l'unité est retirée suite à une mêlée, la ou les unités attaquantes n'étant plus engagée(s) peuvent effectuer un des regroupements post-combat suivants :"
+                "v": "Si l'unité est retirée suite à une mêlée, la ou les unités attaquantes n'étant plus engagée(s) et n'ayant effectué qu'une seule action durant le tour peuvent effectuer une action de mouvement de leur choix."
               }
-            ]
-          },
-          {
-            "t": "liste",
-            "ordonnee": false,
-            "items": [
-              [
-                {
-                  "t": "para",
-                  "c": [
-                    {
-                      "t": "gras",
-                      "c": [
-                        {
-                          "t": "texte",
-                          "v": "Avance"
-                        }
-                      ]
-                    },
-                    {
-                      "t": "texte",
-                      "v": " : d'1D6."
-                    }
-                  ]
-                }
-              ],
-              [
-                {
-                  "t": "para",
-                  "c": [
-                    {
-                      "t": "gras",
-                      "c": [
-                        {
-                          "t": "texte",
-                          "v": "Pas de côté"
-                        }
-                      ]
-                    },
-                    {
-                      "t": "texte",
-                      "v": " ou "
-                    },
-                    {
-                      "t": "gras",
-                      "c": [
-                        {
-                          "t": "texte",
-                          "v": "Repli"
-                        }
-                      ]
-                    },
-                    {
-                      "t": "texte",
-                      "v": " : d'1D3 (lancer 1D6, sur 1-2 = 1 ; 3-4 = 2 ; 5-6 = 3)."
-                    }
-                  ]
-                }
-              ],
-              [
-                {
-                  "t": "para",
-                  "c": [
-                    {
-                      "t": "gras",
-                      "c": [
-                        {
-                          "t": "texte",
-                          "v": "Pivot"
-                        }
-                      ]
-                    },
-                    {
-                      "t": "texte",
-                      "v": " : de l'unité (maximum 90° sur le point de leader)."
-                    }
-                  ]
-                }
-              ]
             ]
           }
         ]

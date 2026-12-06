@@ -5,14 +5,14 @@ La guerre se gagne par le positionnement. Dans **REGIMENT**, chaque unité dispo
 ## Socle et Interpénétration
 
 - **Le socle** : Les unités se déplacent en gardant leur socle rectangulaire, les mouvements se mesurent depuis la position initiale vers la finale (avant vers avant ou arrière vers arrière, on n'additionne pas la taille du socle au mouvement).
-- **Interpénétration** : Tant que la position finale est libre, vos unités peuvent toujours se traverser **SAUF** dans le cas d'une unité ***choquée*** (voir phase de résolution) qui devient infranchissable.
+- **Interpénétration** : Tant que la position finale est libre, vos unités peuvent toujours se traverser **SAUF** dans le cas d'une unité ***choquée*** ou ***engagée*** (voir ***phase de Résolution***) qui devient infranchissable.
 
 ## Listes des Actions
 
 ### Actions de Mouvement
 Toutes les actions de mouvement peuvent être utilisées plusieurs fois par une même unité durant son tour.
 - **Avance** : l'unité se déplace tout droit vers l'avant jusqu'à M pouces
-- **Manoeuvre** : l'unité peut réaliser une roue sur l'un de ses coins avant, jusqu'à un maximum de 90 degrés.
+- **Manoeuvre** : l'unité peut réaliser une roue sur l'un de ses coins avant, jusqu'à un maximum de 90 degrés. Ne peut pas être effectué sur deux coins différents durant un même tour.
 - **Pas de côté** : l'unité se déplace vers la droite ou la gauche jusqu'à M/2 pouces.
 - **Repli** : l'unité se déplace vers l'arrière jusqu'à M/2 pouces. L'unité subit également un malus de -1 pour toucher au [[libelle:tir]] pendant ce tour.
 

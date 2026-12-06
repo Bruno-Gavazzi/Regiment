@@ -49,7 +49,4 @@ Certain rules and effects may modify this resolution: in the case of a test with
 A ***Shaken*** unit has its ***[[libelle:attaques]]*** characteristic halved (rounded down), becomes impassable to friendly units, and can perform no other action than attacking the units with which it is possibly engaged. A unit loses its ***shaken*** status at the end of its own turn.
 
 ### Post-combat Reformation
-If the unit is removed following a melee, the attacking unit(s) no longer engaged can perform one of the following post-combat reformations:
-- **Advance**: by 1D6.
-- **Sidestep** or **Retreat**: by 1D3 (roll 1D6, on 1-2 = 1; 3-4 = 2; 5-6 = 3).
-- **Pivot**: of the unit (maximum 90° on the leader point).
+If the unit is removed following a melee, the attacking unit(s) which are not longer engaged and have performed only one action during the turn may perform a movement action of their choice.

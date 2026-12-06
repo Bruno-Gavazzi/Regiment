@@ -12,7 +12,7 @@ War is won through positioning. In **REGIMENT**, each unit has ***2 Actions*** t
 ### Movement Actions
 All movement actions can be used multiple times by the same unit during its turn.
 - **Advance**: the unit moves straight forward up to M inches.
-- **Maneuver**: the unit can perform a wheel on one of its front corners, up to a maximum of 90 degrees.
+- **Maneuver**: the unit can perform a wheel on one of its front corners, up to a maximum of 90 degrees. Cannot be performed on two different corners during the same turn.
 - **Sidestep**: the unit moves to the right or left up to M/2 inches.
 - **Retreat**: the unit moves backward up to M/2 inches. The unit also suffers a -1 penalty to hit with [[libelle:tir]] during this turn.
 
