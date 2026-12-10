@@ -274,8 +274,8 @@
         "en": "Infiltrate"
       },
       "texte": {
-        "fr": "À la place du déploiement normal, peut se déployer après la phase de déploiement initiale, à plus de 12\" de toute unité ennemie.",
-        "en": "Instead of normal deployment, may deploy after the initial deployment phase, more than 12\" from any enemy unit."
+        "fr": "Au tour 2 ou 3, au lieu d'entrer par son bord, l'unité peut apparaître n'importe où à plus de 12\" de toute unité ennemie, orientée au choix.",
+        "en": "On turn 2 or 3, instead of entering from the edge, the unit may appear anywhere more than 12\" from any enemy unit, facing any direction."
       }
     },
     "inspiration": {
@@ -284,8 +284,8 @@
         "en": "Inspiration"
       },
       "texte": {
-        "fr": "Chaque test de moral de cette unité et de celles alliées à {val}\" ou moins est effectué avec avantage (retenez le dé le plus bas à la place du dé médian). En l'absence de X, la règle ne s'applique qu'à l'unité elle-même.",
-        "en": "Each morale test for this unit and allied units within {val}\" or less is rolled with advantage (keep the lowest die instead of the median). Without X, the rule only applies to the unit itself."
+        "fr": "Chaque test de moral contre cette unité et de celles alliées à {val}\" ou moins est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian). En l'absence de X, la règle ne s'applique qu'à l'unité elle-même.",
+        "en": "Each morale test against this unit and allied units within {val}\" or less is rolled with disadvantage (keep the lowest die instead of the median). Without X, the rule only applies to the unit itself."
       },
       "texte_sans_val": {
         "fr": "Chaque test de moral de cette unité est effectué avec avantage (retenez le dé le plus bas à la place du dé médian).",
@@ -609,7 +609,7 @@
                     },
                     {
                       "t": "texte",
-                      "v": " in the case of a "
+                      "v": " in two cases: a unit becomes impassable when it starts its turn "
                     },
                     {
                       "t": "emph",
@@ -627,7 +627,43 @@
                     },
                     {
                       "t": "texte",
-                      "v": " unit (see resolution phase) which becomes impassable."
+                      "v": " (see resolution phase) or "
+                    },
+                    {
+                      "t": "emph",
+                      "c": [
+                        {
+                          "t": "gras",
+                          "c": [
+                            {
+                              "t": "texte",
+                              "v": "engaged"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "t": "texte",
+                      "v": " (see "
+                    },
+                    {
+                      "t": "emph",
+                      "c": [
+                        {
+                          "t": "gras",
+                          "c": [
+                            {
+                              "t": "texte",
+                              "v": "Engagement"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "t": "texte",
+                      "v": ")."
                     }
                   ]
                 }
@@ -1254,7 +1290,7 @@
                     "c": [
                       {
                         "t": "texte",
-                        "v": "disadvantage"
+                        "v": "advantage"
                       }
                     ]
                   }
@@ -3848,7 +3884,7 @@
               },
               {
                 "t": "texte",
-                "v": " uses three types of terrain. For a standard 6x4 feet (183x122 cm) battle table, it is recommended to place 1 to 3 pieces of each type."
+                "v": " uses three types of terrain. Depending on the size of the table and your terrain pieces, it is recommended to place 1 to 3 pieces of each type."
               }
             ]
           },
@@ -5750,7 +5786,7 @@
                     },
                     {
                       "t": "texte",
-                      "v": ", keep the die with the lowest result instead of the median die during the test. Conversely, in the case of a test with "
+                      "v": ", keep the die with the highest result instead of the median die during the test. Conversely, in the case of a test with "
                     },
                     {
                       "t": "emph",
@@ -5768,7 +5804,7 @@
                     },
                     {
                       "t": "texte",
-                      "v": ", keep only the die with the highest result."
+                      "v": ", keep only the die with the lowest result."
                     }
                   ]
                 }
@@ -5909,6 +5945,118 @@
             ]
           },
           {
+            "t": "para",
+            "c": [
+              {
+                "t": "texte",
+                "v": "Before starting the game, players agree on a "
+              },
+              {
+                "t": "gras",
+                "c": [
+                  {
+                    "t": "texte",
+                    "v": "point budget"
+                  }
+                ]
+              },
+              {
+                "t": "texte",
+                "v": " for building their army lists. For example, in a 1,500-point game, each player must select units whose combined cost does not exceed 1,500 points."
+              }
+            ]
+          },
+          {
+            "t": "titre",
+            "id": "",
+            "niveau": 2,
+            "texte": "Game Table Dimensions"
+          },
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "gras",
+                "c": [
+                  {
+                    "t": "texte",
+                    "v": "REGIMENT"
+                  }
+                ]
+              },
+              {
+                "t": "texte",
+                "v": " is designed to be played on tables that are 3 feet (approx. 90 cm) deep, making it suitable for use on many dining or living room tables. The recommended width depends on the point budget allocated for building army lists:"
+              }
+            ]
+          },
+          {
+            "t": "liste",
+            "ordonnee": false,
+            "items": [
+              [
+                {
+                  "t": "para",
+                  "c": [
+                    {
+                      "t": "gras",
+                      "c": [
+                        {
+                          "t": "texte",
+                          "v": "6 feet"
+                        }
+                      ]
+                    },
+                    {
+                      "t": "texte",
+                      "v": " (approx. 180 cm) for games of 1,500 points or more,"
+                    }
+                  ]
+                }
+              ],
+              [
+                {
+                  "t": "para",
+                  "c": [
+                    {
+                      "t": "gras",
+                      "c": [
+                        {
+                          "t": "texte",
+                          "v": "4 feet"
+                        }
+                      ]
+                    },
+                    {
+                      "t": "texte",
+                      "v": " (approx. 120 cm) for games between 1,000 and 1,500 points,"
+                    }
+                  ]
+                }
+              ],
+              [
+                {
+                  "t": "para",
+                  "c": [
+                    {
+                      "t": "gras",
+                      "c": [
+                        {
+                          "t": "texte",
+                          "v": "3 feet"
+                        }
+                      ]
+                    },
+                    {
+                      "t": "texte",
+                      "v": " (approx. 90 cm) for games up to 1,000 points."
+                    }
+                  ]
+                }
+              ]
+            ]
+          },
+          {
             "t": "titre",
             "id": "",
             "niveau": 2,
@@ -5942,11 +6090,7 @@
                     },
                     {
                       "t": "texte",
-                      "v": " 6 Game Turns. 7th on 4+ at the end of the 6th "
-                    },
-                    {
-                      "t": "texte",
-                      "v": "."
+                      "v": " 6 Game Turns. 7th on 4+ at the end of the 6th."
                     }
                   ]
                 }
@@ -5960,13 +6104,13 @@
                       "c": [
                         {
                           "t": "texte",
-                          "v": "Table edge choice:"
+                          "v": "Table edge choice and initiative:"
                         }
                       ]
                     },
                     {
                       "t": "texte",
-                      "v": " Each player rolls a die; the highest result chooses their table edge."
+                      "v": " Each player rolls a die; the highest result chooses their table edge and then play first."
                     }
                   ]
                 }
@@ -5980,26 +6124,79 @@
                       "c": [
                         {
                           "t": "texte",
-                          "v": "Deployment:"
+                          "v": "Reserves:"
                         }
                       ]
                     },
                     {
                       "t": "texte",
-                      "v": " Players alternately deploy their units (except for the "
+                      "v": " All units start in "
                     },
                     {
-                      "t": "emph",
+                      "t": "gras",
                       "c": [
                         {
                           "t": "texte",
-                          "v": "Infiltration"
+                          "v": "reserve"
                         }
                       ]
                     },
                     {
                       "t": "texte",
-                      "v": " rule) one by one more than 12'' from the table's center line, starting with the player who chose their table edge."
+                      "v": " off the table."
+                    }
+                  ]
+                }
+              ],
+              [
+                {
+                  "t": "para",
+                  "c": [
+                    {
+                      "t": "gras",
+                      "c": [
+                        {
+                          "t": "texte",
+                          "v": "Entering the Game:"
+                        }
+                      ]
+                    },
+                    {
+                      "t": "texte",
+                      "v": " Bringing a unit into play costs 2 actions. Place it off the table, with its front edge touching your table edge, and move it straight up to M inches. The base must end up entirely on the table. An "
+                    },
+                    {
+                      "t": "gras",
+                      "c": [
+                        {
+                          "t": "texte",
+                          "v": "individual"
+                        }
+                      ]
+                    },
+                    {
+                      "t": "texte",
+                      "v": " enters with the unit he has joined."
+                    }
+                  ]
+                }
+              ],
+              [
+                {
+                  "t": "para",
+                  "c": [
+                    {
+                      "t": "gras",
+                      "c": [
+                        {
+                          "t": "texte",
+                          "v": "Entry Limit:"
+                        }
+                      ]
+                    },
+                    {
+                      "t": "texte",
+                      "v": " You may bring your units onto the table as you wish during the action phase of your turns 1 through 3. Units still in reserve after turn 3 are considered destroyed."
                     }
                   ]
                 }
@@ -6019,7 +6216,7 @@
                     },
                     {
                       "t": "texte",
-                      "v": " After the initial deployment above, each player rolls a die again; the highest places their first Infiltration unit, then players alternate as during initial deployment."
+                      "v": " On turn 2 or 3, instead of entering from the edge, the unit may appear anywhere more than 12\" from any enemy unit, facing any direction. This takes up its entire activation."
                     }
                   ]
                 }
@@ -6103,7 +6300,7 @@
               },
               {
                 "t": "texte",
-                "v": " entirely within the enemy's half."
+                "v": " entirely within the enemy's half (more than 18 inches from your table edge)."
               }
             ]
           },
@@ -6132,7 +6329,7 @@
             "c": [
               {
                 "t": "texte",
-                "v": "Before choosing table edges, place an objective in the center of the table, then players take turns placing the remaining objectives until a total of 5 (including the central objective) are placed. Objectives must be placed more than 12\" from another objective and more than 4\" from impassable terrain or the table edge. At the end of the game, score one scenario point per controlled objective."
+                "v": "Before choosing table edges, place an objective in the center of the table, then players take turns placing the remaining objectives until a total of 5 (including the central objective) are placed. Objectives must be placed more than 9\" from another objective and more than 4\" from impassable terrain or the table edge. At the end of the game, score one scenario point per controlled objective."
               }
             ]
           },
@@ -6161,7 +6358,7 @@
             "c": [
               {
                 "t": "texte",
-                "v": "Before choosing table edges, place an objective in the center of the table, then players take turns placing the remaining objectives until a total of 5 (including the central objective) are placed. Objectives must be placed more than 12\" from another objective and more than 4\" from impassable terrain or the table edge."
+                "v": "Before choosing table edges, place an objective in the center of the table, then players take turns placing the remaining objectives until a total of 5 (including the central objective) are placed. Objectives must be placed more than 9\" from another objective and more than 4\" from impassable terrain or the table edge."
               }
             ]
           },
@@ -6170,20 +6367,20 @@
             "c": [
               {
                 "t": "texte",
-                "v": "At the end of each of your turns, if you control an objective, you automatically pick it up (give it to one of the units participating in the control). A unit carrying an objective this way has its "
+                "v": "At the end of each of your turns, if you control an objective, you automatically pick it up (give it to one of the units participating in the control). A unit carrying an objective in this manner has its movement characteristic "
               },
               {
-                "t": "emph",
+                "t": "gras",
                 "c": [
                   {
                     "t": "texte",
-                    "v": "Advance"
+                    "v": "M"
                   }
                 ]
               },
               {
                 "t": "texte",
-                "v": " movement limited to M/2 inches (instead of M). An unengaged unit may place an objective token in contact with its base before receiving a movement order. You can only recover a carried objective by killing the unit carrying it (the objective is then transferred to one of the attacking units). A unit can only carry one objective. At the end of the game, score one scenario point per objective carried by your units."
+                "v": " halved until it drops it. An unengaged unit may drop an objective token in contact with its base before receiving a movement order. You can only recover a carried objective by killing the unit carrying it (the objective is then transferred to one of the attacking units). A unit can only carry one objective. At the end of the game, score one scenario point per objective carried by your units."
               }
             ]
           },
@@ -6212,7 +6409,7 @@
             "c": [
               {
                 "t": "texte",
-                "v": "Place 5 objectives on the center line, spaced as evenly as possible (on a 6x4 table, this will be every 12\", measuring the first spacing from the table edge). One scenario point per controlled objective at the end of the game."
+                "v": "Place 5 objectives on the center line, spaced as evenly as possible (On a 6-foot table, this will be every 12\", with the first spacing measured from the edge of the table; every 8\" on a 4-foot table; and every 6\" on a 3-foot table). One scenario point per controlled objective at the end of the game."
               }
             ]
           },
@@ -6249,7 +6446,7 @@
               },
               {
                 "t": "texte",
-                "v": " entirely within a central 24\" square."
+                "v": " entirely within a central 18\" square."
               }
             ]
           },
@@ -6278,7 +6475,7 @@
             "c": [
               {
                 "t": "texte",
-                "v": "At the end of the game, divide the table into four equal quarters (36x24 on a 6x4 table) and a central circle 12\" in diameter. For each zone (the central circle and the rest of each quarter), add up the "
+                "v": "At the end of the game, divide the table into four equal quarters (36x18 on a 6x3 table) and a central circle 12\" in diameter. For each zone (the central circle and the rest of each quarter), add up the "
               },
               {
                 "t": "label",
@@ -6294,15 +6491,7 @@
               },
               {
                 "t": "texte",
-                "v": " controls that quarter. One scenario point per controlled quarter. Controlling the quarter with the most total "
-              },
-              {
-                "t": "label",
-                "cle": "pu_court"
-              },
-              {
-                "t": "texte",
-                "v": " (both opponents combined) grants an additional scenario point. In case of a tie between two or more quarters, this additional point is not awarded."
+                "v": " controls that zone. One scenario point per controlled zone."
               }
             ]
           },
@@ -6319,10 +6508,6 @@
                 ]
               }
             ]
-          },
-          {
-            "t": "texte",
-            "v": "To be considered; perhaps vary the number of turns per scenario, but keep the idea of a random last turn."
           }
         ]
       },
@@ -7863,7 +8048,7 @@
                     },
                     {
                       "t": "texte",
-                      "v": " dans le cas d'une unité "
+                      "v": " dans deux cas ou une unité devient infranchissable : quand elle commence son tour "
                     },
                     {
                       "t": "emph",
@@ -7881,7 +8066,25 @@
                     },
                     {
                       "t": "texte",
-                      "v": " ou "
+                      "v": " (voir "
+                    },
+                    {
+                      "t": "emph",
+                      "c": [
+                        {
+                          "t": "gras",
+                          "c": [
+                            {
+                              "t": "texte",
+                              "v": "phase de Résolution"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "t": "texte",
+                      "v": ") ou "
                     },
                     {
                       "t": "emph",
@@ -7909,7 +8112,7 @@
                           "c": [
                             {
                               "t": "texte",
-                              "v": "phase de Résolution"
+                              "v": "Engagement"
                             }
                           ]
                         }
@@ -7917,7 +8120,7 @@
                     },
                     {
                       "t": "texte",
-                      "v": ") qui devient infranchissable."
+                      "v": ")."
                     }
                   ]
                 }
@@ -8548,7 +8751,7 @@
                     "c": [
                       {
                         "t": "texte",
-                        "v": "désavantage"
+                        "v": "avantage"
                       }
                     ]
                   }
@@ -11122,7 +11325,7 @@
               },
               {
                 "t": "texte",
-                "v": " utilise trois types de terrains. Pour une bataille sur table standard de 6x4 pieds (183x122 cm), il est recommandé de placer 1 à 3 terrains de chaque type."
+                "v": " utilise trois types de terrains. En fonction de la dimension de la table et des terrains, il est recommandé de placer 1 à 3 terrains de chaque type."
               }
             ]
           },
@@ -13011,7 +13214,7 @@
                     },
                     {
                       "t": "texte",
-                      "v": ", gardez le dé au résultat le plus bas plutôt que le dé médian lors du test. Inversement, en cas de test avec "
+                      "v": ", gardez le dé au résultat le plus haut plutôt que le dé médian lors du test. Inversement, en cas de test avec "
                     },
                     {
                       "t": "emph",
@@ -13029,7 +13232,7 @@
                     },
                     {
                       "t": "texte",
-                      "v": ", ne gardez que le dé au résultat le plus haut."
+                      "v": ", ne gardez que le dé au résultat le plus bas."
                     }
                   ]
                 }
@@ -13170,6 +13373,118 @@
             ]
           },
           {
+            "t": "para",
+            "c": [
+              {
+                "t": "texte",
+                "v": "Avant de lancer la partie, les joueurs s'accordent sur un "
+              },
+              {
+                "t": "gras",
+                "c": [
+                  {
+                    "t": "texte",
+                    "v": "budget en points"
+                  }
+                ]
+              },
+              {
+                "t": "texte",
+                "v": " afin de constituer leurs listes d'armée. Par exemple pour une partie à 1500 points, chaque joueur doit sélectionner des unités dont l'addition des coûts ne dépasse pas 1500 points."
+              }
+            ]
+          },
+          {
+            "t": "titre",
+            "id": "",
+            "niveau": 2,
+            "texte": "Dimension de la table de jeu"
+          },
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "gras",
+                "c": [
+                  {
+                    "t": "texte",
+                    "v": "REGIMENT"
+                  }
+                ]
+              },
+              {
+                "t": "texte",
+                "v": " est conçu pour être joué sur des tables de 3 pieds (approx. 90 cm) de profondeur, ce qui permet d'être joué sur de nombreuses tables à manger ou de salon. La largeur recommendée dépend du budget de points dépensé pour construire les listes d'armée :"
+              }
+            ]
+          },
+          {
+            "t": "liste",
+            "ordonnee": false,
+            "items": [
+              [
+                {
+                  "t": "para",
+                  "c": [
+                    {
+                      "t": "gras",
+                      "c": [
+                        {
+                          "t": "texte",
+                          "v": "6 pieds"
+                        }
+                      ]
+                    },
+                    {
+                      "t": "texte",
+                      "v": " (approx. 180 cm) pour des parties à 1500 points et plus,"
+                    }
+                  ]
+                }
+              ],
+              [
+                {
+                  "t": "para",
+                  "c": [
+                    {
+                      "t": "gras",
+                      "c": [
+                        {
+                          "t": "texte",
+                          "v": "4 pieds"
+                        }
+                      ]
+                    },
+                    {
+                      "t": "texte",
+                      "v": " (approx. 120 cm) pour des parties entre 1000 et 1500 points,"
+                    }
+                  ]
+                }
+              ],
+              [
+                {
+                  "t": "para",
+                  "c": [
+                    {
+                      "t": "gras",
+                      "c": [
+                        {
+                          "t": "texte",
+                          "v": "3 pieds"
+                        }
+                      ]
+                    },
+                    {
+                      "t": "texte",
+                      "v": " (approx. 90 cm) pour des parties jusqu'à 1000 points."
+                    }
+                  ]
+                }
+              ]
+            ]
+          },
+          {
             "t": "titre",
             "id": "",
             "niveau": 2,
@@ -13203,11 +13518,7 @@
                     },
                     {
                       "t": "texte",
-                      "v": " 6 Tours de jeu. 7ème sur 4+ à la fin du 6ème "
-                    },
-                    {
-                      "t": "texte",
-                      "v": "."
+                      "v": " 6 Tours de jeu. 7ème sur 4+ à la fin du 6ème."
                     }
                   ]
                 }
@@ -13221,13 +13532,13 @@
                       "c": [
                         {
                           "t": "texte",
-                          "v": "Choix du bord de table :"
+                          "v": "Choix du bord de table et initiative :"
                         }
                       ]
                     },
                     {
                       "t": "texte",
-                      "v": " Lancez chacun un dé, le plus haut résultat choisit son bord de table."
+                      "v": " Lancez chacun un dé, le plus haut résultat choisit son bord de table puis joue en premier."
                     }
                   ]
                 }
@@ -13241,26 +13552,79 @@
                       "c": [
                         {
                           "t": "texte",
-                          "v": "Déploiement :"
+                          "v": "Réserves :"
                         }
                       ]
                     },
                     {
                       "t": "texte",
-                      "v": " Les joueurs déploient de façon alternée leurs unités (sauf règle "
+                      "v": " Toutes les unités commencent en "
                     },
                     {
-                      "t": "emph",
+                      "t": "gras",
                       "c": [
                         {
                           "t": "texte",
-                          "v": "Infiltration"
+                          "v": "réserve"
                         }
                       ]
                     },
                     {
                       "t": "texte",
-                      "v": ") une à une à plus de 12'' de la ligne médiane de la table, en commençant par le joueur ayant choisi le bord de table."
+                      "v": " hors de la table."
+                    }
+                  ]
+                }
+              ],
+              [
+                {
+                  "t": "para",
+                  "c": [
+                    {
+                      "t": "gras",
+                      "c": [
+                        {
+                          "t": "texte",
+                          "v": "Entrée en jeu :"
+                        }
+                      ]
+                    },
+                    {
+                      "t": "texte",
+                      "v": " faire rentrer une unité coûte ses 2 actions. Placez-la hors table, face avant touchant votre bord de table, et faite un mouvement droit jusqu'à M pouces. Le socle doit finir entièrement sur la table. Un "
+                    },
+                    {
+                      "t": "gras",
+                      "c": [
+                        {
+                          "t": "texte",
+                          "v": "individuel"
+                        }
+                      ]
+                    },
+                    {
+                      "t": "texte",
+                      "v": " entre avec l'unité qu'il a rejointe."
+                    }
+                  ]
+                }
+              ],
+              [
+                {
+                  "t": "para",
+                  "c": [
+                    {
+                      "t": "gras",
+                      "c": [
+                        {
+                          "t": "texte",
+                          "v": "Limite d'entrée :"
+                        }
+                      ]
+                    },
+                    {
+                      "t": "texte",
+                      "v": " chaque unité peut entrer en jeu lors d'une phase d'action d'un de vos tours 1 à 3, selon la répartition de votre choix. Les unités encore en réserve après le tour 3 sont considérées comme détruites."
                     }
                   ]
                 }
@@ -13280,7 +13644,7 @@
                     },
                     {
                       "t": "texte",
-                      "v": " Après le déploiement initial ci-dessus, relancez chacun un dé, le plus haut pose sa première unité d'Infiltration, puis les joueurs alternent comme lors du déploiement initial."
+                      "v": " au tour 2 ou 3, au lieu d'entrer par son bord, l'unité peut apparaître n'importe où à plus de 12\" de toute unité ennemie, orientée au choix. Cela occupe toute son activation."
                     }
                   ]
                 }
@@ -13364,7 +13728,7 @@
               },
               {
                 "t": "texte",
-                "v": " totalement dans la moitié adverse."
+                "v": " totalement dans la moitié adverse (au delà de 18 pouces de votre bord de table)."
               }
             ]
           },
@@ -13393,7 +13757,7 @@
             "c": [
               {
                 "t": "texte",
-                "v": "Avant de choisir le bord de table, placez un objectif au centre de la table, puis les joueurs placent à tour de rôle les objectifs restants jusqu'à un total de 5 (en comptant l'objectif central). Les objectifs doivent être impérativement placés à plus de 12\" d'un autre objectif et plus de 4\" d'un terrain infranchissable ou bord de table. À la fin de la partie comptez un point de scénario par objectif contrôlé."
+                "v": "Avant de choisir le bord de table, placez un objectif au centre de la table, puis les joueurs placent à tour de rôle les objectifs restants jusqu'à un total de 5 (en comptant l'objectif central). Les objectifs doivent être impérativement placés à plus de 9\" d'un autre objectif et plus de 4\" d'un terrain infranchissable ou bord de table. À la fin de la partie comptez un point de scénario par objectif contrôlé."
               }
             ]
           },
@@ -13422,7 +13786,7 @@
             "c": [
               {
                 "t": "texte",
-                "v": "Avant de choisir le bord de table, placez un objectif au centre de la table, puis les joueurs placent à tour de rôle les objectifs restants jusqu'à un total de 5 (en comptant l'objectif central). Les objectifs doivent être impérativement placés à plus de 12\" d'un autre objectif et plus de 4\" d'un terrain infranchissable ou bord de table."
+                "v": "Avant de choisir le bord de table, placez un objectif au centre de la table, puis les joueurs placent à tour de rôle les objectifs restants jusqu'à un total de 5 (en comptant l'objectif central). Les objectifs doivent être impérativement placés à plus de 9\" d'un autre objectif et plus de 4\" d'un terrain infranchissable ou bord de table."
               }
             ]
           },
@@ -13431,20 +13795,20 @@
             "c": [
               {
                 "t": "texte",
-                "v": "À la fin de chacun de vos tours, si vous contrôlez un objectif vous le ramassez automatiquement (donnez-le à une des unités qui participe au contrôle). Une unité portant ainsi un objectif voit son mouvement d'"
+                "v": "À la fin de chacun de vos tours, si vous contrôlez un objectif vous le ramassez automatiquement (donnez-le à une des unités qui participe au contrôle). Une unité portant ainsi un objectif voit sa caractéristique de mouvement "
               },
               {
-                "t": "emph",
+                "t": "gras",
                 "c": [
                   {
                     "t": "texte",
-                    "v": "Avance"
+                    "v": "M"
                   }
                 ]
               },
               {
                 "t": "texte",
-                "v": " limité à M/2 pouces (et non M). Une unité non engagée peut poser un jeton objectif en contact avec son socle avant de recevoir un ordre de mouvement. Vous ne pouvez récupérer un objectif porté qu'en tuant l'unité la portant (l'objectif est alors transféré à l'une des unités attaquantes). Une unité ne peut porter qu'un seul objectif. À la fin de la partie comptez un point de scénario par objectif porté par vos unités."
+                "v": " divisée par 2 jusqu'à ce qu'elle le pose. Une unité non engagée peut poser un jeton objectif en contact avec son socle avant de recevoir un ordre de mouvement. Vous ne pouvez récupérer un objectif porté qu'en tuant l'unité la portant (l'objectif est alors transféré à l'une des unités attaquantes). Une unité ne peut porter qu'un seul objectif. À la fin de la partie comptez un point de scénario par objectif porté par vos unités."
               }
             ]
           },
@@ -13473,7 +13837,7 @@
             "c": [
               {
                 "t": "texte",
-                "v": "Placez 5 objectifs sur la ligne centrale avec un espacement le plus équidistant possible (sur une table de 6x4 ce sera tous les 12\" en mesurant le premier espacement depuis le bord de table). Un point de scénario par objectif contrôlé en fin de partie."
+                "v": "Placez 5 objectifs sur la ligne centrale avec un espacement le plus équidistant possible (sur une table de 6 pieds ce sera tous les 12\" en mesurant le premier espacement depuis le bord de table, tous les 8\" sur une table de 4 pieds et tous les 6\" sur une table de 3 pieds). Un point de scénario par objectif contrôlé en fin de partie."
               }
             ]
           },
@@ -13510,7 +13874,7 @@
               },
               {
                 "t": "texte",
-                "v": " totalement dans un carré central de 24\" de côté."
+                "v": " totalement dans un carré central de 18\" de côté."
               }
             ]
           },
@@ -13539,7 +13903,7 @@
             "c": [
               {
                 "t": "texte",
-                "v": "À la fin de la partie, divisez la table en quatre quarts équivalents (36x24 sur une table de 6x4) et un cercle central de 12\" de diamètre. Pour chaque zone (le cercle central et le reste de chaque quart), additionnez la "
+                "v": "À la fin de la partie, divisez la table en quatre quarts équivalents (36x18 sur une table de 6x3) et un cercle central de 12\" de diamètre. Pour chaque zone (le cercle central et le reste de chaque quart), additionnez la "
               },
               {
                 "t": "label",
@@ -13555,15 +13919,7 @@
               },
               {
                 "t": "texte",
-                "v": " contrôle ce quart. Un point de scénario par quart contrôlé. Le contrôle du quart avec le plus de "
-              },
-              {
-                "t": "label",
-                "cle": "pu_court"
-              },
-              {
-                "t": "texte",
-                "v": " au total (deux opposants additionnés) rapporte un point de scénario supplémentaire. En cas d'égalité entre deux quarts ou plusieurs quarts, ce point supplémentaire n'est pas attribué."
+                "v": " contrôle cette zone. Un point de scénario par zone contrôlée."
               }
             ]
           },
@@ -13580,10 +13936,6 @@
                 ]
               }
             ]
-          },
-          {
-            "t": "texte",
-            "v": "À étudier, peut-être varier le nombre de tours par scénario, mais garder l'idée de dernier tour aléatoire."
           }
         ]
       },
@@ -15265,8 +15617,8 @@
             "en": "Infiltrate"
           },
           "texte": {
-            "fr": "À la place du déploiement normal, peut se déployer après la phase de déploiement initiale, à plus de 12\" de toute unité ennemie.",
-            "en": "Instead of normal deployment, may deploy after the initial deployment phase, more than 12\" from any enemy unit."
+            "fr": "Au tour 2 ou 3, au lieu d'entrer par son bord, l'unité peut apparaître n'importe où à plus de 12\" de toute unité ennemie, orientée au choix.",
+            "en": "On turn 2 or 3, instead of entering from the edge, the unit may appear anywhere more than 12\" from any enemy unit, facing any direction."
           }
         }
       ],
@@ -15379,8 +15731,8 @@
             "en": "Infiltrate"
           },
           "texte": {
-            "fr": "À la place du déploiement normal, peut se déployer après la phase de déploiement initiale, à plus de 12\" de toute unité ennemie.",
-            "en": "Instead of normal deployment, may deploy after the initial deployment phase, more than 12\" from any enemy unit."
+            "fr": "Au tour 2 ou 3, au lieu d'entrer par son bord, l'unité peut apparaître n'importe où à plus de 12\" de toute unité ennemie, orientée au choix.",
+            "en": "On turn 2 or 3, instead of entering from the edge, the unit may appear anywhere more than 12\" from any enemy unit, facing any direction."
           }
         }
       ],
@@ -15438,8 +15790,8 @@
             "en": "Inspiration"
           },
           "texte": {
-            "fr": "Chaque test de moral de cette unité et de celles alliées à 6\" ou moins est effectué avec avantage (retenez le dé le plus bas à la place du dé médian). En l'absence de X, la règle ne s'applique qu'à l'unité elle-même.",
-            "en": "Each morale test for this unit and allied units within 6\" or less is rolled with advantage (keep the lowest die instead of the median). Without X, the rule only applies to the unit itself."
+            "fr": "Chaque test de moral contre cette unité et de celles alliées à 6\" ou moins est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian). En l'absence de X, la règle ne s'applique qu'à l'unité elle-même.",
+            "en": "Each morale test against this unit and allied units within 6\" or less is rolled with disadvantage (keep the lowest die instead of the median). Without X, the rule only applies to the unit itself."
           }
         }
       ],
@@ -15927,8 +16279,8 @@
             "en": "Infiltrate"
           },
           "texte": {
-            "fr": "À la place du déploiement normal, peut se déployer après la phase de déploiement initiale, à plus de 12\" de toute unité ennemie.",
-            "en": "Instead of normal deployment, may deploy after the initial deployment phase, more than 12\" from any enemy unit."
+            "fr": "Au tour 2 ou 3, au lieu d'entrer par son bord, l'unité peut apparaître n'importe où à plus de 12\" de toute unité ennemie, orientée au choix.",
+            "en": "On turn 2 or 3, instead of entering from the edge, the unit may appear anywhere more than 12\" from any enemy unit, facing any direction."
           }
         }
       ],
@@ -16064,8 +16416,8 @@
             "en": "Infiltrate"
           },
           "texte": {
-            "fr": "À la place du déploiement normal, peut se déployer après la phase de déploiement initiale, à plus de 12\" de toute unité ennemie.",
-            "en": "Instead of normal deployment, may deploy after the initial deployment phase, more than 12\" from any enemy unit."
+            "fr": "Au tour 2 ou 3, au lieu d'entrer par son bord, l'unité peut apparaître n'importe où à plus de 12\" de toute unité ennemie, orientée au choix.",
+            "en": "On turn 2 or 3, instead of entering from the edge, the unit may appear anywhere more than 12\" from any enemy unit, facing any direction."
           }
         },
         {
@@ -16149,8 +16501,8 @@
             "en": "Inspiration"
           },
           "texte": {
-            "fr": "Chaque test de moral de cette unité et de celles alliées à 9\" ou moins est effectué avec avantage (retenez le dé le plus bas à la place du dé médian). En l'absence de X, la règle ne s'applique qu'à l'unité elle-même.",
-            "en": "Each morale test for this unit and allied units within 9\" or less is rolled with advantage (keep the lowest die instead of the median). Without X, the rule only applies to the unit itself."
+            "fr": "Chaque test de moral contre cette unité et de celles alliées à 9\" ou moins est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian). En l'absence de X, la règle ne s'applique qu'à l'unité elle-même.",
+            "en": "Each morale test against this unit and allied units within 9\" or less is rolled with disadvantage (keep the lowest die instead of the median). Without X, the rule only applies to the unit itself."
           }
         }
       ],
@@ -16210,8 +16562,8 @@
             "en": "Inspiration"
           },
           "texte": {
-            "fr": "Chaque test de moral de cette unité et de celles alliées à 12\" ou moins est effectué avec avantage (retenez le dé le plus bas à la place du dé médian). En l'absence de X, la règle ne s'applique qu'à l'unité elle-même.",
-            "en": "Each morale test for this unit and allied units within 12\" or less is rolled with advantage (keep the lowest die instead of the median). Without X, the rule only applies to the unit itself."
+            "fr": "Chaque test de moral contre cette unité et de celles alliées à 12\" ou moins est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian). En l'absence de X, la règle ne s'applique qu'à l'unité elle-même.",
+            "en": "Each morale test against this unit and allied units within 12\" or less is rolled with disadvantage (keep the lowest die instead of the median). Without X, the rule only applies to the unit itself."
           }
         }
       ],
@@ -16297,8 +16649,8 @@
             "en": "Inspiration"
           },
           "texte": {
-            "fr": "Chaque test de moral de cette unité et de celles alliées à 6\" ou moins est effectué avec avantage (retenez le dé le plus bas à la place du dé médian). En l'absence de X, la règle ne s'applique qu'à l'unité elle-même.",
-            "en": "Each morale test for this unit and allied units within 6\" or less is rolled with advantage (keep the lowest die instead of the median). Without X, the rule only applies to the unit itself."
+            "fr": "Chaque test de moral contre cette unité et de celles alliées à 6\" ou moins est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian). En l'absence de X, la règle ne s'applique qu'à l'unité elle-même.",
+            "en": "Each morale test against this unit and allied units within 6\" or less is rolled with disadvantage (keep the lowest die instead of the median). Without X, the rule only applies to the unit itself."
           }
         }
       ],
@@ -16384,8 +16736,8 @@
             "en": "Inspiration"
           },
           "texte": {
-            "fr": "Chaque test de moral de cette unité et de celles alliées à 6\" ou moins est effectué avec avantage (retenez le dé le plus bas à la place du dé médian). En l'absence de X, la règle ne s'applique qu'à l'unité elle-même.",
-            "en": "Each morale test for this unit and allied units within 6\" or less is rolled with advantage (keep the lowest die instead of the median). Without X, the rule only applies to the unit itself."
+            "fr": "Chaque test de moral contre cette unité et de celles alliées à 6\" ou moins est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian). En l'absence de X, la règle ne s'applique qu'à l'unité elle-même.",
+            "en": "Each morale test against this unit and allied units within 6\" or less is rolled with disadvantage (keep the lowest die instead of the median). Without X, the rule only applies to the unit itself."
           }
         },
         {
@@ -16456,8 +16808,8 @@
             "en": "Inspiration"
           },
           "texte": {
-            "fr": "Chaque test de moral de cette unité et de celles alliées à 6\" ou moins est effectué avec avantage (retenez le dé le plus bas à la place du dé médian). En l'absence de X, la règle ne s'applique qu'à l'unité elle-même.",
-            "en": "Each morale test for this unit and allied units within 6\" or less is rolled with advantage (keep the lowest die instead of the median). Without X, the rule only applies to the unit itself."
+            "fr": "Chaque test de moral contre cette unité et de celles alliées à 6\" ou moins est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian). En l'absence de X, la règle ne s'applique qu'à l'unité elle-même.",
+            "en": "Each morale test against this unit and allied units within 6\" or less is rolled with disadvantage (keep the lowest die instead of the median). Without X, the rule only applies to the unit itself."
           }
         },
         {
@@ -16528,8 +16880,8 @@
             "en": "Inspiration"
           },
           "texte": {
-            "fr": "Chaque test de moral de cette unité et de celles alliées à 6\" ou moins est effectué avec avantage (retenez le dé le plus bas à la place du dé médian). En l'absence de X, la règle ne s'applique qu'à l'unité elle-même.",
-            "en": "Each morale test for this unit and allied units within 6\" or less is rolled with advantage (keep the lowest die instead of the median). Without X, the rule only applies to the unit itself."
+            "fr": "Chaque test de moral contre cette unité et de celles alliées à 6\" ou moins est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian). En l'absence de X, la règle ne s'applique qu'à l'unité elle-même.",
+            "en": "Each morale test against this unit and allied units within 6\" or less is rolled with disadvantage (keep the lowest die instead of the median). Without X, the rule only applies to the unit itself."
           }
         }
       ],
@@ -17103,8 +17455,8 @@
             "en": "Infiltrate"
           },
           "texte": {
-            "fr": "À la place du déploiement normal, peut se déployer après la phase de déploiement initiale, à plus de 12\" de toute unité ennemie.",
-            "en": "Instead of normal deployment, may deploy after the initial deployment phase, more than 12\" from any enemy unit."
+            "fr": "Au tour 2 ou 3, au lieu d'entrer par son bord, l'unité peut apparaître n'importe où à plus de 12\" de toute unité ennemie, orientée au choix.",
+            "en": "On turn 2 or 3, instead of entering from the edge, the unit may appear anywhere more than 12\" from any enemy unit, facing any direction."
           }
         },
         {

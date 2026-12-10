@@ -67,7 +67,7 @@ These units must be attached to other non-***Individual*** units. A unit can onl
 
 ## Terrain
 
-Terrain influences strategy by modifying lines of sight, movement, and combat. **REGIMENT** uses three types of terrain. For a standard 6x4 feet (183x122 cm) battle table, it is recommended to place 1 to 3 pieces of each type.
+Terrain influences strategy by modifying lines of sight, movement, and combat. **REGIMENT** uses three types of terrain. Depending on the size of the table and your terrain pieces, it is recommended to place 1 to 3 pieces of each type.
 
 ### Difficult
 Forests ([[libelle:taille]] 6), ruins/crops ([[libelle:taille]] 1), or swamps/plowed fields ([[libelle:taille]] 0). These areas slow down armies and offer protection.

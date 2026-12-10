@@ -43,7 +43,7 @@ L'ordre importe peu, tous les événements de cette phase sont considérés comm
 ### Le Test
 1. Si le nombre de ***Blessures*** accumulées dépasse la valeur de ***[[libelle:moral]]***, l'unité est automatiquement retirée sans jet de dés.
 2. Sinon, lancez 3D6, retirez les deux dés extrêmes (le maximum et le minimum) pour ne garder que le dé médian et additionnez sa valeur au nombre de ***Blessures*** accumulées par l'unité. Si ce résultat est inférieur à la valeur de ***[[libelle:moral]]*** de l'unité, elle tient bon. Si le résultat est supérieur, elle est retirée du jeu. Si le résultat est égal à la valeur de ***[[libelle:moral]]***, l'unité est ***Choquée*** (voir ci-après).
-Certaines règles et effets peuvent modifier cette résolution : en cas de test avec ***Avantage***, gardez le dé au résultat le plus bas plutôt que le dé médian lors du test. Inversement, en cas de test avec ***Désavantage***, ne gardez que le dé au résultat le plus haut.
+Certaines règles et effets peuvent modifier cette résolution : en cas de test avec ***Avantage***, gardez le dé au résultat le plus haut plutôt que le dé médian lors du test. Inversement, en cas de test avec ***Désavantage***, ne gardez que le dé au résultat le plus bas.
 
 ### Unité Choquée
 Une unité ***Choquée*** voit sa caractéristique d'***[[libelle:attaques]]*** divisée par 2 (arrondi à l'inférieur), devient infranchissable par les unités amies et ne peut effectuer d'autre action que d'attaquer les unités avec lesquelles elle est éventuellement engagée. Une unité perd son statut ***choquée*** à la fin de son propre tour.

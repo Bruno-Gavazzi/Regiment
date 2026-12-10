@@ -67,7 +67,7 @@ Ces unités doivent être adjointes à d'autres unités non ***Individuel***. Un
 
 ## Les Terrains
 
-Les terrains influencent la stratégie en modifiant les lignes de vue, les déplacements et les combats. **REGIMENT** utilise trois types de terrains. Pour une bataille sur table standard de 6x4 pieds (183x122 cm), il est recommandé de placer 1 à 3 terrains de chaque type.
+Les terrains influencent la stratégie en modifiant les lignes de vue, les déplacements et les combats. **REGIMENT** utilise trois types de terrains. En fonction de la dimension de la table et des terrains, il est recommandé de placer 1 à 3 terrains de chaque type.
 
 ### Difficiles
 Forêts ([[libelle:taille]] 6), ruines/cultures ([[libelle:taille]] 1) ou marais/champs labourés ([[libelle:taille]] 0). Ces zones ralentissent les armées et offrent une protection.

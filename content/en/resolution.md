@@ -43,7 +43,7 @@ The order does not matter; all events in this phase are considered simultaneous.
 ### The Test
 1. If the number of accumulated ***Wounds*** exceeds the ***[[libelle:moral]]*** value, the unit is automatically removed without a dice roll.
 2. Otherwise, roll 3D6, discard the two extreme dice (the highest and the lowest) to keep only the median die, and add its value to the number of ***Wounds*** accumulated by the unit. If this result is less than the unit's ***[[libelle:moral]]*** value, it holds. If the result is greater, it is removed from the game. If the result is equal to the ***[[libelle:moral]]*** value, the unit is ***Shaken*** (see below).
-Certain rules and effects may modify this resolution: in the case of a test with ***Advantage***, keep the die with the lowest result instead of the median die during the test. Conversely, in the case of a test with ***Disadvantage***, keep only the die with the highest result.
+Certain rules and effects may modify this resolution: in the case of a test with ***Advantage***, keep the die with the highest result instead of the median die during the test. Conversely, in the case of a test with ***Disadvantage***, keep only the die with the lowest result.
 
 ### Shaken Unit
 A ***Shaken*** unit has its ***[[libelle:attaques]]*** characteristic halved (rounded down), becomes impassable to friendly units, and can perform no other action than attacking the units with which it is possibly engaged. A unit loses its ***shaken*** status at the end of its own turn.

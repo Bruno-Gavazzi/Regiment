@@ -22,8 +22,8 @@ en = "In melee, reduce the target's Defense by {val} to a minimum of 1. Cancelle
 [capacites.inspiration]
 nom = { fr = "Inspiration", en = "Inspiration" }
 [capacites.inspiration.texte]
-fr = "Chaque test de moral de cette unité et de celles alliées à {val}\" ou moins est effectué avec avantage (retenez le dé le plus bas à la place du dé médian). En l'absence de X, la règle ne s'applique qu'à l'unité elle-même."
-en = "Each morale test for this unit and allied units within {val}\" or less is rolled with advantage (keep the lowest die instead of the median). Without X, the rule only applies to the unit itself."
+fr = "Chaque test de moral contre cette unité et de celles alliées à {val}\" ou moins est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian). En l'absence de X, la règle ne s'applique qu'à l'unité elle-même."
+en = "Each morale test against this unit and allied units within {val}\" or less is rolled with disadvantage (keep the lowest die instead of the median). Without X, the rule only applies to the unit itself."
 [capacites.inspiration.texte_sans_val]
 fr = "Chaque test de moral de cette unité est effectué avec avantage (retenez le dé le plus bas à la place du dé médian)."
 en = "Each morale test for this unit is rolled with advantage (keep the lowest die instead of the median)."
@@ -31,8 +31,8 @@ en = "Each morale test for this unit is rolled with advantage (keep the lowest d
 [capacites.infiltration]
 nom = { fr = "Infiltration", en = "Infiltrate" }
 [capacites.infiltration.texte]
-fr = "À la place du déploiement normal, peut se déployer après la phase de déploiement initiale, à plus de 12\" de toute unité ennemie."
-en = "Instead of normal deployment, may deploy after the initial deployment phase, more than 12\" from any enemy unit."
+fr = "Au tour 2 ou 3, au lieu d'entrer par son bord, l'unité peut apparaître n'importe où à plus de 12\" de toute unité ennemie, orientée au choix."
+en = "On turn 2 or 3, instead of entering from the edge, the unit may appear anywhere more than 12\" from any enemy unit, facing any direction."
 
 [capacites.phalange]
 nom = { fr = "Phalange", en = "Phalanx" }

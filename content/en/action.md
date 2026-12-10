@@ -5,7 +5,7 @@ War is won through positioning. In **REGIMENT**, each unit has ***2 Actions*** t
 ## Base and Interpenetration
 
 - **The base**: Units move while keeping their rectangular base; movements are measured from the initial position to the final one (front to front or rear to rear, the base size is not added to the movement).
-- **Interpenetration**: As long as the final position is clear, your units can always move through each other **EXCEPT** in the case of a ***shaken*** unit (see resolution phase) which becomes impassable.
+- **Interpenetration**: As long as the final position is clear, your units can always move through each other **EXCEPT** in two cases: a unit becomes impassable when it starts its turn ***shaken*** (see resolution phase) or ***engaged*** (see ***Engagement***).
 
 ## Action List
 
@@ -43,7 +43,7 @@ Two units are ***in contact*** if any point of their bases touches. Two enemy un
 Only a **Charge** action (see **The Charge**) can create an engagement. No other movement can end in contact with an enemy base: such a final position is invalid, and the unit must choose another action.
 
 ### Disengagement
-***Disengagement*** refers to any movement action by an engaged unit that ends its contact with an enemy unit. A unit that disengages suffers an ***attack of opportunity*** from each unit whose contact it leaves: a ***[[libelle:moral]]*** test with ***disadvantage*** against it, as described later in the ***[[libelle:moral]] Resolution*** section.
+***Disengagement*** refers to any movement action by an engaged unit that ends its contact with an enemy unit. A unit that disengages suffers an ***attack of opportunity*** from each unit whose contact it leaves: a ***[[libelle:moral]]*** test with ***advantage*** against it, as described later in the ***[[libelle:moral]] Resolution*** section.
 
 ## The Charge
 A **Charge** is a movement action declared against an enemy unit, called the **target**. It is resolved strictly in the following order:
