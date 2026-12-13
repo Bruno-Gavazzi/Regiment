@@ -25,8 +25,8 @@ nom = { fr = "Inspiration", en = "Inspiration" }
 fr = "Chaque test de moral contre cette unité et de celles alliées à {val}\" ou moins est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian). En l'absence de X, la règle ne s'applique qu'à l'unité elle-même."
 en = "Each morale test against this unit and allied units within {val}\" or less is rolled with disadvantage (keep the lowest die instead of the median). Without X, the rule only applies to the unit itself."
 [capacites.inspiration.texte_sans_val]
-fr = "Chaque test de moral de cette unité est effectué avec avantage (retenez le dé le plus bas à la place du dé médian)."
-en = "Each morale test for this unit is rolled with advantage (keep the lowest die instead of the median)."
+fr = "Chaque test de moral contre cette unité est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian)."
+en = "Each morale test against this unit is rolled with disadvantage (keep the lowest die instead of the median)."
 
 [capacites.infiltration]
 nom = { fr = "Infiltration", en = "Infiltrate" }

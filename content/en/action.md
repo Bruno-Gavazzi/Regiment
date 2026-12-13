@@ -14,7 +14,7 @@ All movement actions can be used multiple times by the same unit during its turn
 - **Advance**: the unit moves straight forward up to M inches.
 - **Maneuver**: the unit can perform a wheel on one of its front corners, up to a maximum of 90 degrees. Cannot be performed on two different corners during the same turn.
 - **Sidestep**: the unit moves to the right or left up to M/2 inches.
-- **Retreat**: the unit moves backward up to M/2 inches. The unit also suffers a -1 penalty to hit with [[libelle:tir]] during this turn.
+- **Retreat**: the unit moves backward up to M/2 inches. 
 
 ### Charge Action
 - **Charge**: the unit rushes toward an enemy unit to engage it (complete procedure in the **Charge** section). It can only be combined with the ***Melee*** [[libelle:combat]] action.
@@ -46,17 +46,40 @@ Only a **Charge** action (see **The Charge**) can create an engagement. No other
 ***Disengagement*** refers to any movement action by an engaged unit that ends its contact with an enemy unit. A unit that disengages suffers an ***attack of opportunity*** from each unit whose contact it leaves: a ***[[libelle:moral]]*** test with ***advantage*** against it, as described later in the ***[[libelle:moral]] Resolution*** section.
 
 ## The Charge
-A **Charge** is a movement action declared against an enemy unit, called the **target**. It is resolved strictly in the following order:
+A **Charge** is a movement action declared against an enemy unit, called the **target**. It is resolved strictly in the following order: ***Declaration***, ***Validity***, ***Execution***, and ***Closing the door***.
 
-1. **Declaration**: your unit has a valid **[[libelle:ligne_vue]]** to its target **OR** is already ***engaged*** with it on one of its facings.
-2. **Validity**: the distance between the units is less than or equal to 2 x M inches, and a path can be made without moving through any enemy base or impassable terrain using an initial maneuver (a wheel of up to 90 degrees) followed by a straight line.
-3. **Execution**: the charger performs its announced wheel, then moves in a straight line until it contacts the target. No measurements are taken during execution.
-4. **Targeted facing**: upon contact, the target's arc containing the charger's ***reference point*** determines the ***targeted facing***. If the ***reference point*** lies directly on a line separating the front arc from a flank, the front arc is chosen; if it lies directly on a line separating a flank from the rear arc, the flank is chosen.
-5. **Closing the door**: The charger aligns the front facing of its base against the targeted facing to maximize the contact length with it, while covering the initial contact point, without moving the target and without passing through another unit or impassable terrain. The targeted facing is then ***locked***.
+### Déclaration
+Choose a ***target*** and its targeted facing. Your unit must either:
+1. have a valid **[[libelle:ligne_vue]]** to its target,
+2. already be ***engaged*** with it on one of its facing.
 
-A unit may perform a **Charge** while already engaged at the start of its activation: 
-- against an eligible unit it is already engaged with in order to realign and maximize contact, 
-- or against another eligible target by leaving its existing contact(s). Doing so counts as ***disengaging***, and triggers the associated opportunity attacks.
+**Target Facing**: If your unit's ***reference point*** lies within one of the target's ***axes***, only the corresponding face can be targeted. If it lies between two ***axes***, both faces of the adjacent ***axes*** can be targeted.
+
+### Validity
+Three cases apply:
+1. the target is already engaged,
+2. the distance between the units is less than or equal to 2 x M inches and it is possible to make contact with the targeted facing of the target unit using a straight path,
+3. the distance between the units is less than or equal to M inches and it is possible to make contact with the targeted facing of the target unit using an initial maneuver (a wheel of up to 90 degrees) followed by a straight line.
+
+### Execution
+The charger performs the announced movement until it contacts the targeted facing of the target. No measurements are taken during execution.
+
+### Closing the door
+The charger aligns the front facing of its base with the targeted facing of the target to maximize the contact length with it, while covering the initial contact point, without moving the target and without passing through another unit or impassable terrain. The attacked facing is then ***locked***.
+
+### Charge Bonus (Flank / Rear)
+The target's arc containing your reference point at the start of your activation may grant a charge bonus.
+
+- **Frontal Charge** : If your reference point started in the target's front arc, you receive no bonus, even if you end up contacting its flank (this is referred to as an **outflank***).
+
+- **Flank/rear charge** : If your reference point started in the target's flank or rear arc, you receive the corresponding bonus (see ***Resolution Phase***).
+
+- **Marker** : Since combats are resolved after all actions have been declared, it is recommended to place a marker next to your unit to indicate the bonus gained (Flank or Rear) until the ***Resolution Phase***.
+
+### Charging While Already Engaged
+A unit may perform a ***Charge*** while already engaged at the start of its activation: 
+- against a unit it is already engaged with in order to realign and maximize contact,
+- or against another eligible target by leaving its existing contact(s). This counts as ***disengaging*** and triggers the associated ***opportunity attacks***.
 
 ### Multi-charge
 

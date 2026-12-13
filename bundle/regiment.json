@@ -288,8 +288,8 @@
         "en": "Each morale test against this unit and allied units within {val}\" or less is rolled with disadvantage (keep the lowest die instead of the median). Without X, the rule only applies to the unit itself."
       },
       "texte_sans_val": {
-        "fr": "Chaque test de moral de cette unité est effectué avec avantage (retenez le dé le plus bas à la place du dé médian).",
-        "en": "Each morale test for this unit is rolled with advantage (keep the lowest die instead of the median)."
+        "fr": "Chaque test de moral contre cette unité est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian).",
+        "en": "Each morale test against this unit is rolled with disadvantage (keep the lowest die instead of the median)."
       }
     },
     "phalange": {
@@ -770,15 +770,7 @@
                     },
                     {
                       "t": "texte",
-                      "v": ": the unit moves backward up to M/2 inches. The unit also suffers a -1 penalty to hit with "
-                    },
-                    {
-                      "t": "label",
-                      "cle": "tir"
-                    },
-                    {
-                      "t": "texte",
-                      "v": " during this turn."
+                      "v": ": the unit moves backward up to M/2 inches."
                     }
                   ]
                 }
@@ -1361,7 +1353,112 @@
               },
               {
                 "t": "texte",
-                "v": ". It is resolved strictly in the following order:"
+                "v": ". It is resolved strictly in the following order: "
+              },
+              {
+                "t": "emph",
+                "c": [
+                  {
+                    "t": "gras",
+                    "c": [
+                      {
+                        "t": "texte",
+                        "v": "Declaration"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "texte",
+                "v": ", "
+              },
+              {
+                "t": "emph",
+                "c": [
+                  {
+                    "t": "gras",
+                    "c": [
+                      {
+                        "t": "texte",
+                        "v": "Validity"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "texte",
+                "v": ", "
+              },
+              {
+                "t": "emph",
+                "c": [
+                  {
+                    "t": "gras",
+                    "c": [
+                      {
+                        "t": "texte",
+                        "v": "Execution"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "texte",
+                "v": ", and "
+              },
+              {
+                "t": "emph",
+                "c": [
+                  {
+                    "t": "gras",
+                    "c": [
+                      {
+                        "t": "texte",
+                        "v": "Closing the door"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "texte",
+                "v": "."
+              }
+            ]
+          },
+          {
+            "t": "titre",
+            "id": "",
+            "niveau": 3,
+            "texte": "Déclaration"
+          },
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "texte",
+                "v": "Choose a "
+              },
+              {
+                "t": "emph",
+                "c": [
+                  {
+                    "t": "gras",
+                    "c": [
+                      {
+                        "t": "texte",
+                        "v": "target"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "texte",
+                "v": " and its targeted facing. Your unit must either:"
               }
             ]
           },
@@ -1374,17 +1471,8 @@
                   "t": "para",
                   "c": [
                     {
-                      "t": "gras",
-                      "c": [
-                        {
-                          "t": "texte",
-                          "v": "Declaration"
-                        }
-                      ]
-                    },
-                    {
                       "t": "texte",
-                      "v": ": your unit has a valid "
+                      "v": "have a valid "
                     },
                     {
                       "t": "gras",
@@ -1397,20 +1485,18 @@
                     },
                     {
                       "t": "texte",
-                      "v": " to its target "
-                    },
-                    {
-                      "t": "gras",
-                      "c": [
-                        {
-                          "t": "texte",
-                          "v": "OR"
-                        }
-                      ]
-                    },
+                      "v": " to its target,"
+                    }
+                  ]
+                }
+              ],
+              [
+                {
+                  "t": "para",
+                  "c": [
                     {
                       "t": "texte",
-                      "v": " is already "
+                      "v": "already be "
                     },
                     {
                       "t": "emph",
@@ -1428,7 +1514,253 @@
                     },
                     {
                       "t": "texte",
-                      "v": " with it on one of its facings."
+                      "v": " with it on one of its facing."
+                    }
+                  ]
+                }
+              ]
+            ]
+          },
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "gras",
+                "c": [
+                  {
+                    "t": "texte",
+                    "v": "Target Facing"
+                  }
+                ]
+              },
+              {
+                "t": "texte",
+                "v": ": If your unit's "
+              },
+              {
+                "t": "emph",
+                "c": [
+                  {
+                    "t": "gras",
+                    "c": [
+                      {
+                        "t": "texte",
+                        "v": "reference point"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "texte",
+                "v": " lies within one of the target's "
+              },
+              {
+                "t": "emph",
+                "c": [
+                  {
+                    "t": "gras",
+                    "c": [
+                      {
+                        "t": "texte",
+                        "v": "axes"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "texte",
+                "v": ", only the corresponding face can be targeted. If it lies between two "
+              },
+              {
+                "t": "emph",
+                "c": [
+                  {
+                    "t": "gras",
+                    "c": [
+                      {
+                        "t": "texte",
+                        "v": "axes"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "texte",
+                "v": ", both faces of the adjacent "
+              },
+              {
+                "t": "emph",
+                "c": [
+                  {
+                    "t": "gras",
+                    "c": [
+                      {
+                        "t": "texte",
+                        "v": "axes"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "texte",
+                "v": " can be targeted."
+              }
+            ]
+          },
+          {
+            "t": "titre",
+            "id": "",
+            "niveau": 3,
+            "texte": "Validity"
+          },
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "texte",
+                "v": "Three cases apply:"
+              }
+            ]
+          },
+          {
+            "t": "liste",
+            "ordonnee": true,
+            "items": [
+              [
+                {
+                  "t": "para",
+                  "c": [
+                    {
+                      "t": "texte",
+                      "v": "the target is already engaged,"
+                    }
+                  ]
+                }
+              ],
+              [
+                {
+                  "t": "para",
+                  "c": [
+                    {
+                      "t": "texte",
+                      "v": "the distance between the units is less than or equal to 2 x M inches and it is possible to make contact with the targeted facing of the target unit using a straight path,"
+                    }
+                  ]
+                }
+              ],
+              [
+                {
+                  "t": "para",
+                  "c": [
+                    {
+                      "t": "texte",
+                      "v": "the distance between the units is less than or equal to M inches and it is possible to make contact with the targeted facing of the target unit using an initial maneuver (a wheel of up to 90 degrees) followed by a straight line."
+                    }
+                  ]
+                }
+              ]
+            ]
+          },
+          {
+            "t": "titre",
+            "id": "",
+            "niveau": 3,
+            "texte": "Execution"
+          },
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "texte",
+                "v": "The charger performs the announced movement until it contacts the targeted facing of the target. No measurements are taken during execution."
+              }
+            ]
+          },
+          {
+            "t": "titre",
+            "id": "",
+            "niveau": 3,
+            "texte": "Closing the door"
+          },
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "texte",
+                "v": "The charger aligns the front facing of its base with the targeted facing of the target to maximize the contact length with it, while covering the initial contact point, without moving the target and without passing through another unit or impassable terrain. The attacked facing is then "
+              },
+              {
+                "t": "emph",
+                "c": [
+                  {
+                    "t": "gras",
+                    "c": [
+                      {
+                        "t": "texte",
+                        "v": "locked"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "texte",
+                "v": "."
+              }
+            ]
+          },
+          {
+            "t": "titre",
+            "id": "",
+            "niveau": 3,
+            "texte": "Charge Bonus (Flank / Rear)"
+          },
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "texte",
+                "v": "The target's arc containing your reference point at the start of your activation may grant a charge bonus."
+              }
+            ]
+          },
+          {
+            "t": "liste",
+            "ordonnee": false,
+            "items": [
+              [
+                {
+                  "t": "para",
+                  "c": [
+                    {
+                      "t": "gras",
+                      "c": [
+                        {
+                          "t": "texte",
+                          "v": "Frontal Charge"
+                        }
+                      ]
+                    },
+                    {
+                      "t": "texte",
+                      "v": " : If your reference point started in the target's front arc, you receive no bonus, even if you end up contacting its flank (this is referred to as an "
+                    },
+                    {
+                      "t": "gras",
+                      "c": [
+                        {
+                          "t": "texte",
+                          "v": "outflank"
+                        }
+                      ]
+                    },
+                    {
+                      "t": "texte",
+                      "v": "*)."
                     }
                   ]
                 }
@@ -1442,53 +1774,13 @@
                       "c": [
                         {
                           "t": "texte",
-                          "v": "Validity"
+                          "v": "Flank/rear charge"
                         }
                       ]
                     },
                     {
                       "t": "texte",
-                      "v": ": the distance between the units is less than or equal to 2 x M inches, and a path can be made without moving through any enemy base or impassable terrain using an initial maneuver (a wheel of up to 90 degrees) followed by a straight line."
-                    }
-                  ]
-                }
-              ],
-              [
-                {
-                  "t": "para",
-                  "c": [
-                    {
-                      "t": "gras",
-                      "c": [
-                        {
-                          "t": "texte",
-                          "v": "Execution"
-                        }
-                      ]
-                    },
-                    {
-                      "t": "texte",
-                      "v": ": the charger performs its announced wheel, then moves in a straight line until it contacts the target. No measurements are taken during execution."
-                    }
-                  ]
-                }
-              ],
-              [
-                {
-                  "t": "para",
-                  "c": [
-                    {
-                      "t": "gras",
-                      "c": [
-                        {
-                          "t": "texte",
-                          "v": "Targeted facing"
-                        }
-                      ]
-                    },
-                    {
-                      "t": "texte",
-                      "v": ": upon contact, the target's arc containing the charger's "
+                      "v": " : If your reference point started in the target's flank or rear arc, you receive the corresponding bonus (see "
                     },
                     {
                       "t": "emph",
@@ -1498,7 +1790,7 @@
                           "c": [
                             {
                               "t": "texte",
-                              "v": "reference point"
+                              "v": "Resolution Phase"
                             }
                           ]
                         }
@@ -1506,43 +1798,7 @@
                     },
                     {
                       "t": "texte",
-                      "v": " determines the "
-                    },
-                    {
-                      "t": "emph",
-                      "c": [
-                        {
-                          "t": "gras",
-                          "c": [
-                            {
-                              "t": "texte",
-                              "v": "targeted facing"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "t": "texte",
-                      "v": ". If the "
-                    },
-                    {
-                      "t": "emph",
-                      "c": [
-                        {
-                          "t": "gras",
-                          "c": [
-                            {
-                              "t": "texte",
-                              "v": "reference point"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "t": "texte",
-                      "v": " lies directly on a line separating the front arc from a flank, the front arc is chosen; if it lies directly on a line separating a flank from the rear arc, the flank is chosen."
+                      "v": ")."
                     }
                   ]
                 }
@@ -1556,13 +1812,13 @@
                       "c": [
                         {
                           "t": "texte",
-                          "v": "Closing the door"
+                          "v": "Marker"
                         }
                       ]
                     },
                     {
                       "t": "texte",
-                      "v": ": The charger aligns the front facing of its base against the targeted facing to maximize the contact length with it, while covering the initial contact point, without moving the target and without passing through another unit or impassable terrain. The targeted facing is then "
+                      "v": " : Since combats are resolved after all actions have been declared, it is recommended to place a marker next to your unit to indicate the bonus gained (Flank or Rear) until the "
                     },
                     {
                       "t": "emph",
@@ -1572,7 +1828,7 @@
                           "c": [
                             {
                               "t": "texte",
-                              "v": "locked"
+                              "v": "Resolution Phase"
                             }
                           ]
                         }
@@ -1588,6 +1844,12 @@
             ]
           },
           {
+            "t": "titre",
+            "id": "",
+            "niveau": 3,
+            "texte": "Charging While Already Engaged"
+          },
+          {
             "t": "para",
             "c": [
               {
@@ -1595,11 +1857,16 @@
                 "v": "A unit may perform a "
               },
               {
-                "t": "gras",
+                "t": "emph",
                 "c": [
                   {
-                    "t": "texte",
-                    "v": "Charge"
+                    "t": "gras",
+                    "c": [
+                      {
+                        "t": "texte",
+                        "v": "Charge"
+                      }
+                    ]
                   }
                 ]
               },
@@ -1619,7 +1886,7 @@
                   "c": [
                     {
                       "t": "texte",
-                      "v": "against an eligible unit it is already engaged with in order to realign and maximize contact,"
+                      "v": "against a unit it is already engaged with in order to realign and maximize contact,"
                     }
                   ]
                 }
@@ -1630,7 +1897,7 @@
                   "c": [
                     {
                       "t": "texte",
-                      "v": "or against another eligible target by leaving its existing contact(s). Doing so counts as "
+                      "v": "or against another eligible target by leaving its existing contact(s). This counts as "
                     },
                     {
                       "t": "emph",
@@ -1648,7 +1915,25 @@
                     },
                     {
                       "t": "texte",
-                      "v": ", and triggers the associated opportunity attacks."
+                      "v": " and triggers the associated "
+                    },
+                    {
+                      "t": "emph",
+                      "c": [
+                        {
+                          "t": "gras",
+                          "c": [
+                            {
+                              "t": "texte",
+                              "v": "opportunity attacks"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "t": "texte",
+                      "v": "."
                     }
                   ]
                 }
@@ -2758,14 +3043,14 @@
             "t": "titre",
             "id": "",
             "niveau": 3,
-            "texte": "Faces and arcs"
+            "texte": "Faces, arcs and axes"
           },
           {
             "t": "para",
             "c": [
               {
                 "t": "texte",
-                "v": "Each unit has 4 faces: front, rear, right flank, and left flank. Its associated arc is delimited by drawing the extension lines of each face:"
+                "v": "Each unit has 4 sides: front (including corners), back (excluding corners), right flank, and left flank. The extensions of these sides define two distinct concepts on the table:"
               }
             ]
           },
@@ -2782,14 +3067,76 @@
                       "c": [
                         {
                           "t": "texte",
-                          "v": "Front arc"
+                          "v": "Arcs"
                         }
                       ]
-                    },
-                    {
-                      "t": "texte",
-                      "v": ": Delimited by the front face line."
                     }
+                  ]
+                },
+                {
+                  "t": "liste",
+                  "ordonnee": false,
+                  "items": [
+                    [
+                      {
+                        "t": "para",
+                        "c": [
+                          {
+                            "t": "gras",
+                            "c": [
+                              {
+                                "t": "texte",
+                                "v": "Front Arc"
+                              }
+                            ]
+                          },
+                          {
+                            "t": "texte",
+                            "v": ": Bounded by the front line."
+                          }
+                        ]
+                      }
+                    ],
+                    [
+                      {
+                        "t": "para",
+                        "c": [
+                          {
+                            "t": "gras",
+                            "c": [
+                              {
+                                "t": "texte",
+                                "v": "Flank Arcs"
+                              }
+                            ]
+                          },
+                          {
+                            "t": "texte",
+                            "v": ": Bounded by both the front line and the associated flank line."
+                          }
+                        ]
+                      }
+                    ],
+                    [
+                      {
+                        "t": "para",
+                        "c": [
+                          {
+                            "t": "gras",
+                            "c": [
+                              {
+                                "t": "texte",
+                                "v": "Rear Arc"
+                              }
+                            ]
+                          },
+                          {
+                            "t": "texte",
+                            "v": ": Bounded by the rear line and the flank lines."
+                          }
+                        ]
+                      }
+                    ]
                   ]
                 }
               ],
@@ -2802,33 +3149,13 @@
                       "c": [
                         {
                           "t": "texte",
-                          "v": "Flank arcs"
+                          "v": "Axes"
                         }
                       ]
                     },
                     {
                       "t": "texte",
-                      "v": ": Delimited by both the front line and the associated flank line."
-                    }
-                  ]
-                }
-              ],
-              [
-                {
-                  "t": "para",
-                  "c": [
-                    {
-                      "t": "gras",
-                      "c": [
-                        {
-                          "t": "texte",
-                          "v": "Rear arc"
-                        }
-                      ]
-                    },
-                    {
-                      "t": "texte",
-                      "v": ": Delimited by the rear line and the flank lines."
+                      "v": ": Extensions of each face."
                     }
                   ]
                 }
@@ -2842,7 +3169,18 @@
                 "t": "figure",
                 "id": "",
                 "src": "content/en/assets_en/arcs_ptref.png",
-                "legende": "Representation of the arcs and reference point of a unit (blue)"
+                "legende": "Illustration of the arcs and reference point of a unit (blue)"
+              }
+            ]
+          },
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "figure",
+                "id": "",
+                "src": "content/en/assets_en/axes_ptref.png",
+                "legende": "Illustration of the axes and reference point of a unit (blue)"
               }
             ]
           },
@@ -8822,7 +9160,103 @@
               },
               {
                 "t": "texte",
-                "v": ". Elle se résout strictement dans l'ordre suivant :"
+                "v": ". Elle se résout strictement dans l'ordre suivant : "
+              },
+              {
+                "t": "emph",
+                "c": [
+                  {
+                    "t": "gras",
+                    "c": [
+                      {
+                        "t": "texte",
+                        "v": "Déclaration"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "texte",
+                "v": ", "
+              },
+              {
+                "t": "emph",
+                "c": [
+                  {
+                    "t": "gras",
+                    "c": [
+                      {
+                        "t": "texte",
+                        "v": "Validité"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "texte",
+                "v": ", "
+              },
+              {
+                "t": "emph",
+                "c": [
+                  {
+                    "t": "gras",
+                    "c": [
+                      {
+                        "t": "texte",
+                        "v": "Exécution"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "texte",
+                "v": " et "
+              },
+              {
+                "t": "emph",
+                "c": [
+                  {
+                    "t": "gras",
+                    "c": [
+                      {
+                        "t": "texte",
+                        "v": "Fermeture de porte"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "t": "titre",
+            "id": "",
+            "niveau": 3,
+            "texte": "Déclaration"
+          },
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "texte",
+                "v": "Choisissez une "
+              },
+              {
+                "t": "gras",
+                "c": [
+                  {
+                    "t": "texte",
+                    "v": "cible"
+                  }
+                ]
+              },
+              {
+                "t": "texte",
+                "v": " et sa face visée. Votre unité doit soit :"
               }
             ]
           },
@@ -8835,17 +9269,8 @@
                   "t": "para",
                   "c": [
                     {
-                      "t": "gras",
-                      "c": [
-                        {
-                          "t": "texte",
-                          "v": "Déclaration"
-                        }
-                      ]
-                    },
-                    {
                       "t": "texte",
-                      "v": " : votre unité possède une "
+                      "v": "posséder une "
                     },
                     {
                       "t": "gras",
@@ -8858,20 +9283,18 @@
                     },
                     {
                       "t": "texte",
-                      "v": " valide sur sa cible "
-                    },
-                    {
-                      "t": "gras",
-                      "c": [
-                        {
-                          "t": "texte",
-                          "v": "OU"
-                        }
-                      ]
-                    },
+                      "v": " valide sur sa cible,"
+                    }
+                  ]
+                }
+              ],
+              [
+                {
+                  "t": "para",
+                  "c": [
                     {
                       "t": "texte",
-                      "v": " est déjà "
+                      "v": "être déjà "
                     },
                     {
                       "t": "emph",
@@ -8893,7 +9316,220 @@
                     }
                   ]
                 }
+              ]
+            ]
+          },
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "gras",
+                "c": [
+                  {
+                    "t": "texte",
+                    "v": "Face visée"
+                  }
+                ]
+              },
+              {
+                "t": "texte",
+                "v": " : Si le "
+              },
+              {
+                "t": "emph",
+                "c": [
+                  {
+                    "t": "gras",
+                    "c": [
+                      {
+                        "t": "texte",
+                        "v": "point de référence"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "texte",
+                "v": " de votre unité se trouve dans un des "
+              },
+              {
+                "t": "emph",
+                "c": [
+                  {
+                    "t": "gras",
+                    "c": [
+                      {
+                        "t": "texte",
+                        "v": "axes"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "texte",
+                "v": " de la cible, seule la face correspondante peux être visée. S'il se trouve entre deux "
+              },
+              {
+                "t": "emph",
+                "c": [
+                  {
+                    "t": "gras",
+                    "c": [
+                      {
+                        "t": "texte",
+                        "v": "axes"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "texte",
+                "v": " les deux faces des "
+              },
+              {
+                "t": "emph",
+                "c": [
+                  {
+                    "t": "gras",
+                    "c": [
+                      {
+                        "t": "texte",
+                        "v": "axes"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "texte",
+                "v": " adjacents peuvent être visés."
+              }
+            ]
+          },
+          {
+            "t": "titre",
+            "id": "",
+            "niveau": 3,
+            "texte": "Validité"
+          },
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "texte",
+                "v": "Trois cas de figure :"
+              }
+            ]
+          },
+          {
+            "t": "liste",
+            "ordonnee": true,
+            "items": [
+              [
+                {
+                  "t": "para",
+                  "c": [
+                    {
+                      "t": "texte",
+                      "v": "la cible est déjà engagée,"
+                    }
+                  ]
+                }
               ],
+              [
+                {
+                  "t": "para",
+                  "c": [
+                    {
+                      "t": "texte",
+                      "v": "la distance entre les unités est inférieure ou égale à 2 x M pouces et il est possible de venir contacter la face visée de l'unité cible à l'aide d'un trajet droit,"
+                    }
+                  ]
+                }
+              ],
+              [
+                {
+                  "t": "para",
+                  "c": [
+                    {
+                      "t": "texte",
+                      "v": "la distance entre les unités est inférieure ou égale à M pouces et il est possible de venir contacter la face visée de l'unité cible à l'aide d'une manoeuvre initiale (roue jusqu'à 90 degrés) puis d'une ligne droite."
+                    }
+                  ]
+                }
+              ]
+            ]
+          },
+          {
+            "t": "titre",
+            "id": "",
+            "niveau": 3,
+            "texte": "Exécution"
+          },
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "texte",
+                "v": "Le chargeur effectue le mouvement annoncé jusqu'au contact avec la face visée de la cible. Aucune mesure n'est effectuée pendant l'exécution."
+              }
+            ]
+          },
+          {
+            "t": "titre",
+            "id": "",
+            "niveau": 3,
+            "texte": "Fermeture de porte"
+          },
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "texte",
+                "v": "Le chargeur aligne la face avant de son socle avec la face visée de la cible pour maximiser la longueur de contact avec celle ci, tout en recouvrant le point de contact initial, sans déplacer la cible et sans traverser d'autre unité ou terrain infranchissable. La face attaquée est ensuite "
+              },
+              {
+                "t": "emph",
+                "c": [
+                  {
+                    "t": "gras",
+                    "c": [
+                      {
+                        "t": "texte",
+                        "v": "verrouillée"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "texte",
+                "v": "."
+              }
+            ]
+          },
+          {
+            "t": "titre",
+            "id": "",
+            "niveau": 3,
+            "texte": "Bonus de Charge (Flanc / Arrière)"
+          },
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "texte",
+                "v": "L'arc de la cible où se trouve votre point de référence au début de votre activation peut procurer un bonus de charge."
+              }
+            ]
+          },
+          {
+            "t": "liste",
+            "ordonnee": false,
+            "items": [
               [
                 {
                   "t": "para",
@@ -8903,13 +9539,13 @@
                       "c": [
                         {
                           "t": "texte",
-                          "v": "Validité"
+                          "v": "Charge frontale"
                         }
                       ]
                     },
                     {
                       "t": "texte",
-                      "v": " : la distance entre les unités est inférieure ou égale à 2 x M pouces, et il est possible d'effectuer un trajet sans traverser aucun socle ennemi ou terrain infranchissable à l'aide d'une manoeuvre initiale (roue jusqu'à 90 degrés) puis d'une ligne droite."
+                      "v": " : Si votre point de référence a commencé dans l'arc avant de la cible, vous ne bénéficiez d'aucun bonus, même si vous contactez finalement son flanc (on parle alors de débordement)."
                     }
                   ]
                 }
@@ -8923,13 +9559,31 @@
                       "c": [
                         {
                           "t": "texte",
-                          "v": "Exécution"
+                          "v": "Charge de flanc/arrière"
                         }
                       ]
                     },
                     {
                       "t": "texte",
-                      "v": " : le chargeur effectue sa roue annoncée, puis se déplace en ligne droite jusqu'au contact de la cible. Aucune mesure n'est effectuée pendant l'exécution."
+                      "v": " : Si votre point de référence a commencé dans l'arc de flanc ou arrière de la cible, vous bénéficiez du bonus correspondant (voir "
+                    },
+                    {
+                      "t": "emph",
+                      "c": [
+                        {
+                          "t": "gras",
+                          "c": [
+                            {
+                              "t": "texte",
+                              "v": "Phase de Résolution"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "t": "texte",
+                      "v": " )."
                     }
                   ]
                 }
@@ -8943,13 +9597,13 @@
                       "c": [
                         {
                           "t": "texte",
-                          "v": "Face attaquée"
+                          "v": "Marqueur"
                         }
                       ]
                     },
                     {
                       "t": "texte",
-                      "v": " : au moment du contact, l'arc de la cible dans lequel se trouve le "
+                      "v": " : Puisque les combats sont résolus après que toutes les actions aient été annoncées, il est recommandé de placer un marqueur à côté de votre unité pour indiquer le bonus acquis (Flanc ou Arrière) jusqu'à la "
                     },
                     {
                       "t": "emph",
@@ -8959,81 +9613,7 @@
                           "c": [
                             {
                               "t": "texte",
-                              "v": "point de référence"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "t": "texte",
-                      "v": " du chargeur détermine la "
-                    },
-                    {
-                      "t": "emph",
-                      "c": [
-                        {
-                          "t": "gras",
-                          "c": [
-                            {
-                              "t": "texte",
-                              "v": "face attaquée"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "t": "texte",
-                      "v": ". Si le "
-                    },
-                    {
-                      "t": "emph",
-                      "c": [
-                        {
-                          "t": "gras",
-                          "c": [
-                            {
-                              "t": "texte",
-                              "v": "point de référence"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "t": "texte",
-                      "v": " est exactement sur une ligne séparant arc avant d'un flanc, l'arc avant est retenu, et si il est exactement sur la ligne séparant un flanc et l'arrière, le flanc est retenu."
-                    }
-                  ]
-                }
-              ],
-              [
-                {
-                  "t": "para",
-                  "c": [
-                    {
-                      "t": "gras",
-                      "c": [
-                        {
-                          "t": "texte",
-                          "v": "Fermeture de porte"
-                        }
-                      ]
-                    },
-                    {
-                      "t": "texte",
-                      "v": " : le chargeur aligne la face avant de son socle avec la face visée de la cible contre la face pour maximiser la longueur de contact avec la face attaquée, tout en recouvrant le point de contact initial, sans déplacer la cible et sans traverser d'autre unité ou terrain infranchissable. La face attaquée est ensuite "
-                    },
-                    {
-                      "t": "emph",
-                      "c": [
-                        {
-                          "t": "gras",
-                          "c": [
-                            {
-                              "t": "texte",
-                              "v": "verrouillée"
+                              "v": "Phase de Résolution"
                             }
                           ]
                         }
@@ -9047,6 +9627,12 @@
                 }
               ]
             ]
+          },
+          {
+            "t": "titre",
+            "id": "",
+            "niveau": 3,
+            "texte": "Charge d'une unité déjà engagée"
           },
           {
             "t": "para",
@@ -9080,7 +9666,7 @@
                   "c": [
                     {
                       "t": "texte",
-                      "v": "sur une unité éligible avec laquelle déjà engagée afin de se réaligner pour maximiser le contact,"
+                      "v": "sur une unité avec laquelle elle est déjà engagée afin de se réaligner pour maximiser le contact,"
                     }
                   ]
                 }
@@ -9109,7 +9695,25 @@
                     },
                     {
                       "t": "texte",
-                      "v": " qui déclenche les attaques d'opportunité associées."
+                      "v": " qui déclenche les "
+                    },
+                    {
+                      "t": "emph",
+                      "c": [
+                        {
+                          "t": "gras",
+                          "c": [
+                            {
+                              "t": "texte",
+                              "v": "attaques d'opportunité"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "t": "texte",
+                      "v": " associées."
                     }
                   ]
                 }
@@ -9119,7 +9723,7 @@
           {
             "t": "titre",
             "id": "",
-            "niveau": 3,
+            "niveau": 2,
             "texte": "Multi-charge"
           },
           {
@@ -10290,14 +10894,14 @@
             "t": "titre",
             "id": "",
             "niveau": 3,
-            "texte": "Faces et arcs"
+            "texte": "Faces, arcs et axes"
           },
           {
             "t": "para",
             "c": [
               {
                 "t": "texte",
-                "v": "Chaque unité a 4 faces : avant, arrière, flanc droit et flanc gauche. Son arc associé est délimité en traçant les lignes de prolongement de chaque face :"
+                "v": "Chaque unité a 4 faces : avant (incluant les coins avant), arrière (excluant tout coin), flanc droit et flanc gauche. Les prolongements de ces faces définissent deux notions distinctes sur la table :"
               }
             ]
           },
@@ -10314,14 +10918,76 @@
                       "c": [
                         {
                           "t": "texte",
-                          "v": "Arc avant"
+                          "v": "Les Arcs"
                         }
                       ]
-                    },
-                    {
-                      "t": "texte",
-                      "v": " : Délimité par la ligne de la face avant."
                     }
+                  ]
+                },
+                {
+                  "t": "liste",
+                  "ordonnee": false,
+                  "items": [
+                    [
+                      {
+                        "t": "para",
+                        "c": [
+                          {
+                            "t": "gras",
+                            "c": [
+                              {
+                                "t": "texte",
+                                "v": "Arc avant"
+                              }
+                            ]
+                          },
+                          {
+                            "t": "texte",
+                            "v": " : Délimité par la ligne de la face avant."
+                          }
+                        ]
+                      }
+                    ],
+                    [
+                      {
+                        "t": "para",
+                        "c": [
+                          {
+                            "t": "gras",
+                            "c": [
+                              {
+                                "t": "texte",
+                                "v": "Arcs de flanc"
+                              }
+                            ]
+                          },
+                          {
+                            "t": "texte",
+                            "v": " : Délimités à la fois par la ligne avant et par la ligne du flanc associé."
+                          }
+                        ]
+                      }
+                    ],
+                    [
+                      {
+                        "t": "para",
+                        "c": [
+                          {
+                            "t": "gras",
+                            "c": [
+                              {
+                                "t": "texte",
+                                "v": "Arc arrière"
+                              }
+                            ]
+                          },
+                          {
+                            "t": "texte",
+                            "v": " : Délimité par la ligne arrière et les lignes de flanc."
+                          }
+                        ]
+                      }
+                    ]
                   ]
                 }
               ],
@@ -10334,33 +11000,13 @@
                       "c": [
                         {
                           "t": "texte",
-                          "v": "Arcs de flanc"
+                          "v": "Les Axes"
                         }
                       ]
                     },
                     {
                       "t": "texte",
-                      "v": " : Délimités à la fois par la ligne avant et par la ligne du flanc associé."
-                    }
-                  ]
-                }
-              ],
-              [
-                {
-                  "t": "para",
-                  "c": [
-                    {
-                      "t": "gras",
-                      "c": [
-                        {
-                          "t": "texte",
-                          "v": "Arc arrière"
-                        }
-                      ]
-                    },
-                    {
-                      "t": "texte",
-                      "v": " : Délimité par la ligne arrière et les lignes de flanc."
+                      "v": " : prolongement de chaque face."
                     }
                   ]
                 }
@@ -10375,6 +11021,17 @@
                 "id": "",
                 "src": "content/fr/assets/arcs_ptref.png",
                 "legende": "Représentation des arcs et du point de référence d'une unité (bleue)"
+              }
+            ]
+          },
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "figure",
+                "id": "",
+                "src": "content/fr/assets/axes_ptref.png",
+                "legende": "Représentation des axes et du point de référence d'une unité (bleue)"
               }
             ]
           },
@@ -15441,8 +16098,8 @@
             "en": "Inspiration"
           },
           "texte": {
-            "fr": "Chaque test de moral de cette unité est effectué avec avantage (retenez le dé le plus bas à la place du dé médian).",
-            "en": "Each morale test for this unit is rolled with advantage (keep the lowest die instead of the median)."
+            "fr": "Chaque test de moral contre cette unité est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian).",
+            "en": "Each morale test against this unit is rolled with disadvantage (keep the lowest die instead of the median)."
           }
         },
         {
@@ -15516,8 +16173,8 @@
             "en": "Inspiration"
           },
           "texte": {
-            "fr": "Chaque test de moral de cette unité est effectué avec avantage (retenez le dé le plus bas à la place du dé médian).",
-            "en": "Each morale test for this unit is rolled with advantage (keep the lowest die instead of the median)."
+            "fr": "Chaque test de moral contre cette unité est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian).",
+            "en": "Each morale test against this unit is rolled with disadvantage (keep the lowest die instead of the median)."
           }
         },
         {
@@ -15591,8 +16248,8 @@
             "en": "Inspiration"
           },
           "texte": {
-            "fr": "Chaque test de moral de cette unité est effectué avec avantage (retenez le dé le plus bas à la place du dé médian).",
-            "en": "Each morale test for this unit is rolled with advantage (keep the lowest die instead of the median)."
+            "fr": "Chaque test de moral contre cette unité est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian).",
+            "en": "Each morale test against this unit is rolled with disadvantage (keep the lowest die instead of the median)."
           }
         },
         {
@@ -15692,8 +16349,8 @@
             "en": "Inspiration"
           },
           "texte": {
-            "fr": "Chaque test de moral de cette unité est effectué avec avantage (retenez le dé le plus bas à la place du dé médian).",
-            "en": "Each morale test for this unit is rolled with advantage (keep the lowest die instead of the median)."
+            "fr": "Chaque test de moral contre cette unité est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian).",
+            "en": "Each morale test against this unit is rolled with disadvantage (keep the lowest die instead of the median)."
           }
         },
         {
@@ -16266,8 +16923,8 @@
             "en": "Inspiration"
           },
           "texte": {
-            "fr": "Chaque test de moral de cette unité est effectué avec avantage (retenez le dé le plus bas à la place du dé médian).",
-            "en": "Each morale test for this unit is rolled with advantage (keep the lowest die instead of the median)."
+            "fr": "Chaque test de moral contre cette unité est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian).",
+            "en": "Each morale test against this unit is rolled with disadvantage (keep the lowest die instead of the median)."
           }
         },
         {
@@ -16354,8 +17011,8 @@
             "en": "Inspiration"
           },
           "texte": {
-            "fr": "Chaque test de moral de cette unité est effectué avec avantage (retenez le dé le plus bas à la place du dé médian).",
-            "en": "Each morale test for this unit is rolled with advantage (keep the lowest die instead of the median)."
+            "fr": "Chaque test de moral contre cette unité est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian).",
+            "en": "Each morale test against this unit is rolled with disadvantage (keep the lowest die instead of the median)."
           }
         }
       ],
@@ -16442,8 +17099,8 @@
             "en": "Inspiration"
           },
           "texte": {
-            "fr": "Chaque test de moral de cette unité est effectué avec avantage (retenez le dé le plus bas à la place du dé médian).",
-            "en": "Each morale test for this unit is rolled with advantage (keep the lowest die instead of the median)."
+            "fr": "Chaque test de moral contre cette unité est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian).",
+            "en": "Each morale test against this unit is rolled with disadvantage (keep the lowest die instead of the median)."
           }
         }
       ],
@@ -17738,8 +18395,8 @@
             "en": "Inspiration"
           },
           "texte": {
-            "fr": "Chaque test de moral de cette unité est effectué avec avantage (retenez le dé le plus bas à la place du dé médian).",
-            "en": "Each morale test for this unit is rolled with advantage (keep the lowest die instead of the median)."
+            "fr": "Chaque test de moral contre cette unité est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian).",
+            "en": "Each morale test against this unit is rolled with disadvantage (keep the lowest die instead of the median)."
           }
         }
       ],
@@ -17784,8 +18441,8 @@
             "en": "Inspiration"
           },
           "texte": {
-            "fr": "Chaque test de moral de cette unité est effectué avec avantage (retenez le dé le plus bas à la place du dé médian).",
-            "en": "Each morale test for this unit is rolled with advantage (keep the lowest die instead of the median)."
+            "fr": "Chaque test de moral contre cette unité est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian).",
+            "en": "Each morale test against this unit is rolled with disadvantage (keep the lowest die instead of the median)."
           }
         }
       ],

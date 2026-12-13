@@ -19,14 +19,18 @@ The game is designed with different unit base sizes that define their ground foo
 ### Reference point
 It is recommended to mark the middle of the front face, also called the ***reference point*** (or unit leader marker), which is crucial for determining what the unit can see or do.
 
-### Faces and arcs
-Each unit has 4 faces: front, rear, right flank, and left flank. Its associated arc is delimited by drawing the extension lines of each face:
+### Faces, arcs and axes
+Each unit has 4 sides: front (including corners), back (excluding corners), right flank, and left flank. The extensions of these sides define two distinct concepts on the table:
+- **Arcs**
+  - **Front Arc**: Bounded by the front line.
+  - **Flank Arcs**: Bounded by both the front line and the associated flank line.
+  - **Rear Arc**: Bounded by the rear line and the flank lines.
+- **Axes**: Extensions of each face.
 
-- **Front arc**: Delimited by the front face line.
-- **Flank arcs**: Delimited by both the front line and the associated flank line.
-- **Rear arc**: Delimited by the rear line and the flank lines.
+![Illustration of the arcs and reference point of a unit (blue)](content/en/assets_en/arcs_ptref.png)
 
-![Representation of the arcs and reference point of a unit (blue)](content/en/assets_en/arcs_ptref.png)
+![Illustration of the axes and reference point of a unit (blue)](content/en/assets_en/axes_ptref.png)
+
 
 ### Types
 There are several unit types in **REGIMENT**: ***Infantry***, ***Cavalry***, ***Monstrous Infantry***, ***Monstrous Cavalry***, ***Titans***, and ***War Machines*** (as well as a special unit type: ***Individuals***). The type determines the base archetype (for example, infantry has more attacks but less strength than monstrous infantry) and its ***[[libelle:taille]]***.

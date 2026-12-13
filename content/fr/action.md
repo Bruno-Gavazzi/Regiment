@@ -46,19 +46,42 @@ Seule une action de **Charge** (voir **La Charge**) peut créer un engagement. A
 On appelle ***désengagement*** toute action de mouvement d'une unité engagée qui met fin à son contact avec une unité ennemie. Une unité qui se désengage subit une ***attaque d'opportunité*** de la part de chaque unité dont elle quitte le contact : un test de ***[[libelle:moral]]*** avec ***avantage*** contre elle, comme décrit plus loin dans la section ***Résolution du [[libelle:moral]]***.
 
 ## La Charge
-La **Charge** est une action de mouvement déclarée contre une unité ennemie, appelée la **cible**. Elle se résout strictement dans l'ordre suivant :
+La **Charge** est une action de mouvement déclarée contre une unité ennemie, appelée la **cible**. Elle se résout strictement dans l'ordre suivant : ***Déclaration***, ***Validité***, ***Exécution*** et ***Fermeture de porte***
 
-1. **Déclaration** : votre unité possède une **[[libelle:ligne_vue]]** valide sur sa cible **OU** est déjà ***engagée*** par celle ci sur une de ses faces.
-2. **Validité** : la distance entre les unités est inférieure ou égale à 2 x M pouces, et il est possible d'effectuer un trajet sans traverser aucun socle ennemi ou terrain infranchissable à l'aide d'une manoeuvre initiale (roue jusqu'à 90 degrés) puis d'une ligne droite.
-3. **Exécution** : le chargeur effectue sa roue annoncée, puis se déplace en ligne droite jusqu'au contact de la cible. Aucune mesure n'est effectuée pendant l'exécution.
-4. **Face attaquée** : au moment du contact, l'arc de la cible dans lequel se trouve le ***point de référence*** du chargeur détermine la ***face attaquée***. Si le ***point de référence*** est exactement sur une ligne séparant arc avant d'un flanc, l'arc avant est retenu, et si il est exactement sur la ligne séparant un flanc et l'arrière, le flanc est retenu.
-5. **Fermeture de porte** : le chargeur aligne la face avant de son socle avec la face visée de la cible contre la face pour maximiser la longueur de contact avec la face attaquée, tout en recouvrant le point de contact initial, sans déplacer la cible et sans traverser d'autre unité ou terrain infranchissable. La face attaquée est ensuite ***verrouillée***.
+### Déclaration
+Choisissez une **cible** et sa face visée. Votre unité doit soit :
+1. posséder une **[[libelle:ligne_vue]]** valide sur sa cible,
+2. être déjà ***engagée*** par celle ci sur une de ses faces.
 
+**Face visée** : Si le ***point de référence*** de votre unité se trouve dans un des ***axes*** de la cible, seule la face correspondante peux être visée. S'il se trouve entre deux ***axes*** les deux faces des ***axes*** adjacents peuvent être visés.
+
+### Validité
+Trois cas de figure :
+1. la cible est déjà engagée,
+2. la distance entre les unités est inférieure ou égale à 2 x M pouces et il est possible de venir contacter la face visée de l'unité cible à l'aide d'un trajet droit,
+3. la distance entre les unités est inférieure ou égale à M pouces et il est possible de venir contacter la face visée de l'unité cible à l'aide d'une manoeuvre initiale (roue jusqu'à 90 degrés) puis d'une ligne droite.
+
+### Exécution
+Le chargeur effectue le mouvement annoncé jusqu'au contact avec la face visée de la cible. Aucune mesure n'est effectuée pendant l'exécution.
+
+### Fermeture de porte
+Le chargeur aligne la face avant de son socle avec la face visée de la cible pour maximiser la longueur de contact avec celle ci, tout en recouvrant le point de contact initial, sans déplacer la cible et sans traverser d'autre unité ou terrain infranchissable. La face attaquée est ensuite ***verrouillée***.
+
+### Bonus de Charge (Flanc / Arrière)
+L'arc de la cible où se trouve votre point de référence au début de votre activation peut procurer un bonus de charge.
+
+- **Charge frontale** : Si votre point de référence a commencé dans l'arc avant de la cible, vous ne bénéficiez d'aucun bonus, même si vous contactez finalement son flanc (on parle alors de débordement).
+
+- **Charge de flanc/arrière** : Si votre point de référence a commencé dans l'arc de flanc ou arrière de la cible, vous bénéficiez du bonus correspondant (voir ***Phase de Résolution*** ).
+
+- **Marqueur** : Puisque les combats sont résolus après que toutes les actions aient été annoncées, il est recommandé de placer un marqueur à côté de votre unité pour indiquer le bonus acquis (Flanc ou Arrière) jusqu'à la ***Phase de Résolution***.
+
+### Charge d'une unité déjà engagée
 Une unité peut effectuer une **Charge** alors qu'elle est engagée au début de son activation : 
-- sur une unité éligible avec laquelle déjà engagée afin de se réaligner pour maximiser le contact, 
-- ou sur une autre cible éligible en quittant le ou les contacts existant. Il s'agit alors d'un ***désengagement*** qui déclenche les attaques d'opportunité associées.
+- sur une unité avec laquelle elle est déjà engagée afin de se réaligner pour maximiser le contact, 
+- ou sur une autre cible éligible en quittant le ou les contacts existant. Il s'agit alors d'un ***désengagement*** qui déclenche les ***attaques d'opportunité*** associées.
 
-### Multi-charge
+## Multi-charge
 
 Plusieurs unités peuvent effectuer une charge contre une même cible, sur la même face ou sur des faces différentes. Ces charges sont simultanées : les chargeurs s'ignorent mutuellement lors de la déclaration, de la validation et de l'exécution de leur déplacement. La ***Multi-charge*** suit les mêmes étapes qu'une Charge simple, à l'exception de la ***Fermeture de porte*** qui est résolue simultanément pour tous les chargeurs d'une même face : 
 

@@ -19,14 +19,17 @@ Le jeu est conçu avec différentes tailles de ***socle d'unité*** qui définis
 ### Point de référence
 Il est recommandé de marquer le milieu de la face avant, appelé aussi le ***point de référence*** (ou repère du chef de l'unité), qui est crucial pour déterminer ce que l'unité peut voir ou faire.
 
-### Faces et arcs
-Chaque unité a 4 faces : avant, arrière, flanc droit et flanc gauche. Son arc associé est délimité en traçant les lignes de prolongement de chaque face :
-
-- **Arc avant** : Délimité par la ligne de la face avant.
-- **Arcs de flanc** : Délimités à la fois par la ligne avant et par la ligne du flanc associé.
-- **Arc arrière** : Délimité par la ligne arrière et les lignes de flanc.
+### Faces, arcs et axes
+Chaque unité a 4 faces : avant (incluant les coins avant), arrière (excluant tout coin), flanc droit et flanc gauche. Les prolongements de ces faces définissent deux notions distinctes sur la table :
+- **Les Arcs** 
+  - **Arc avant** : Délimité par la ligne de la face avant.
+  - **Arcs de flanc** : Délimités à la fois par la ligne avant et par la ligne du flanc associé.
+  - **Arc arrière** : Délimité par la ligne arrière et les lignes de flanc.
+- **Les Axes** : prolongement de chaque face.
 
 ![Représentation des arcs et du point de référence d'une unité (bleue)](content/fr/assets/arcs_ptref.png)
+
+![Représentation des axes et du point de référence d'une unité (bleue)](content/fr/assets/axes_ptref.png)
 
 ### Types
 Il existe plusieurs types d'unités dans **REGIMENT** : ***Infanterie***, ***Cavalerie***, ***Infanterie Monstrueuse***, ***Cavalerie Monstrueuse***, ***Titans*** et ***Machines de Guerre*** (ainsi qu'un type d'unité spéciale : les ***Individuels***). Le type détermine l'archétype de base (par exemple, l'infanterie a plus d'attaques mais moins de force que l'infanterie monstrueuse) et sa ***[[libelle:taille]]***.

@@ -7,7 +7,7 @@
    viewBox="0 0 116.71383 53.206075"
    version="1.1"
    id="svg5"
-   inkscape:version="1.2.2 (b0a8486541, 2022-12-01)"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
    sodipodi:docname="arcs_ptref.svg"
    inkscape:export-filename="arcs_ptref.png"
    inkscape:export-xdpi="300"
@@ -28,10 +28,10 @@
      inkscape:document-units="mm"
      showgrid="true"
      inkscape:zoom="1.4734708"
-     inkscape:cx="145.23532"
+     inkscape:cx="145.91399"
      inkscape:cy="52.596902"
      inkscape:window-width="1920"
-     inkscape:window-height="1008"
+     inkscape:window-height="1022"
      inkscape:window-x="0"
      inkscape:window-y="0"
      inkscape:window-maximized="1"
@@ -40,7 +40,10 @@
        type="xygrid"
        id="grid132"
        originx="-44.962677"
-       originy="-195.52837" />
+       originy="-195.52837"
+       spacingy="1"
+       spacingx="1"
+       units="mm" />
   </sodipodi:namedview>
   <defs
      id="defs2">
@@ -191,52 +194,52 @@
        xml:space="preserve"
        transform="matrix(0.26458333,0,0,0.26458333,33.734376,-15.797042)"
        id="text3303"
-       style="font-weight:bold;font-size:13.3333px;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold';text-align:center;white-space:pre;shape-inside:url(#rect3305);display:inline;fill:#2d4b73;fill-opacity:0.5;stroke:none;stroke-width:0.188976;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"><tspan
-         x="237.78671"
-         y="847.13164"
-         id="tspan11378"><tspan
+       style="font-weight:bold;font-size:10.6667px;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold';text-align:center;white-space:pre;shape-inside:url(#rect3305);display:inline;fill:#2d4b73;fill-opacity:0.5;stroke:none;stroke-width:0.188976;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"><tspan
+         x="237.17725"
+         y="844.70537"
+         id="tspan2"><tspan
            style="font-family:'EB Garamond';-inkscape-font-specification:'EB Garamond Bold';fill:#000000;fill-opacity:1"
-           id="tspan11376">Arc avant</tspan></tspan></text>
+           id="tspan1">Arc avant</tspan></tspan></text>
     <text
        xml:space="preserve"
        transform="matrix(0.26458333,0,0,0.26458333,33.734376,-3.8907919)"
        id="text3303-7"
-       style="font-weight:bold;font-size:13.3333px;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold';text-align:center;white-space:pre;shape-inside:url(#rect3305-3);display:inline;fill:#2d4b73;fill-opacity:0.5;stroke:none;stroke-width:0.188976;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"><tspan
-         x="215.94676"
-         y="847.13164"
-         id="tspan11382"><tspan
+       style="font-weight:bold;font-size:10.6667px;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold';text-align:center;white-space:pre;shape-inside:url(#rect3305-3);display:inline;fill:#2d4b73;fill-opacity:0.5;stroke:none;stroke-width:0.188976;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"><tspan
+         x="213.57718"
+         y="844.70537"
+         id="tspan4"><tspan
            style="font-family:'EB Garamond';-inkscape-font-specification:'EB Garamond Bold';fill:#ffffff;fill-opacity:1"
-           id="tspan11380">Point de référence</tspan></tspan></text>
+           id="tspan3">Point de référence</tspan></tspan></text>
     <text
        xml:space="preserve"
        transform="matrix(0.26458333,0,0,0.26458333,33.734376,19.279747)"
        id="text3303-9"
-       style="font-weight:bold;font-size:13.3333px;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold';text-align:center;white-space:pre;shape-inside:url(#rect3305-6);display:inline;fill:#2d4b73;fill-opacity:0.5;stroke:none;stroke-width:0.188976;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"><tspan
-         x="234.96005"
-         y="847.13164"
-         id="tspan11386"><tspan
+       style="font-weight:bold;font-size:10.6667px;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold';text-align:center;white-space:pre;shape-inside:url(#rect3305-6);display:inline;fill:#2d4b73;fill-opacity:0.5;stroke:none;stroke-width:0.188976;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"><tspan
+         x="234.19056"
+         y="844.70537"
+         id="tspan6"><tspan
            style="font-family:'EB Garamond';-inkscape-font-specification:'EB Garamond Bold';fill:#000000;fill-opacity:1"
-           id="tspan11384">Arc arrière</tspan></tspan></text>
+           id="tspan5">Arc arrière</tspan></tspan></text>
     <text
        xml:space="preserve"
        transform="matrix(0.26458333,0,0,0.26458333,61.515626,0.07795807)"
        id="text3303-9-5"
-       style="font-weight:bold;font-size:13.3333px;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold';text-align:center;white-space:pre;shape-inside:url(#rect3305-6-4);display:inline;fill:#2d4b73;fill-opacity:0.5;stroke:none;stroke-width:0.188976;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"><tspan
-         x="238.92672"
-         y="847.13164"
-         id="tspan11390"><tspan
+       style="font-weight:bold;font-size:10.6667px;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold';text-align:center;white-space:pre;shape-inside:url(#rect3305-6-4);display:inline;fill:#2d4b73;fill-opacity:0.5;stroke:none;stroke-width:0.188976;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"><tspan
+         x="239.50259"
+         y="844.70537"
+         id="tspan8"><tspan
            style="font-family:'EB Garamond';-inkscape-font-specification:'EB Garamond Bold';fill:#000000;fill-opacity:1"
-           id="tspan11388">Arc droit</tspan></tspan></text>
+           id="tspan7">Arc droit</tspan></tspan></text>
     <text
        xml:space="preserve"
        transform="matrix(0.26458333,0,0,0.26458333,4.6302093,0.07795807)"
        id="text3303-9-5-5"
-       style="font-weight:bold;font-size:13.3333px;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold';text-align:center;white-space:pre;shape-inside:url(#rect3305-6-4-2);display:inline;fill:#2d4b73;fill-opacity:0.5;stroke:none;stroke-width:0.188976;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"><tspan
-         x="233.90005"
-         y="847.13164"
-         id="tspan11394"><tspan
+       style="font-weight:bold;font-size:10.6667px;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold';text-align:center;white-space:pre;shape-inside:url(#rect3305-6-4-2);display:inline;fill:#2d4b73;fill-opacity:0.5;stroke:none;stroke-width:0.188976;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"><tspan
+         x="232.95857"
+         y="844.70537"
+         id="tspan10"><tspan
            style="font-family:'EB Garamond';-inkscape-font-specification:'EB Garamond Bold';fill:#000000;fill-opacity:1"
-           id="tspan11392">Arc gauche</tspan></tspan></text>
+           id="tspan9">Arc gauche</tspan></tspan></text>
     <path
        style="fill:#2d6273;fill-opacity:0.5;stroke:#ffffff;stroke-width:0.353553;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
        d="m 102.97099,216.95833 v -2.64582"
