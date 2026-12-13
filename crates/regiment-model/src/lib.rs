@@ -524,28 +524,51 @@ pub struct DefCapacite {
     pub texte: Texte,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub texte_sans_val: Option<Texte>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub note_glossaire: Option<Texte>,
+}
+
+impl Qualification {
+    pub fn nom(&self, locale: Locale) -> &'static str {
+        match (self, locale) {
+            (Qualification::Melee, Locale::Fr) => "Mêlée",
+            (Qualification::Melee, Locale::En) => "Melee",
+            (Qualification::Tir, Locale::Fr) => "Tir",
+            (Qualification::Tir, Locale::En) => "Shooting",
+        }
+    }
 }
 
 impl DefCapacite {
-    /// Résout {val} et {val_x2} pour une instance donnée.
+    /// Résolution pour une instance d'unité (fiche) : `{val}` et `{val_x2}`.
+    /// Bascule sur `texte_sans_val` si `val == None` et que la variante existe.
     pub fn texte_resolu(&self, cap: &CapaciteRef, locale: Locale) -> String {
-        // Si la capacité n'a pas de valeur (ex: Inspiration seule),
-        // on utilise le texte alternatif s'il existe.
-        if cap.val.is_none() {
-            if let Some(tsv) = &self.texte_sans_val {
-                return tsv.get(locale).to_string();
-            }
-        }
+        let base = if cap.val.is_none() {
+            self.texte_sans_val
+                .as_ref()
+                .map(|t| t.get(locale))
+                .unwrap_or_else(|| self.texte.get(locale))
+        } else {
+            self.texte.get(locale)
+        };
 
-        // Sinon, on résout normalement les {val}.
-        let mut s = self.texte.get(locale).to_string();
+        let mut s = base.to_string();
         if let Some(v) = cap.val {
             s = s.replace("{val}", &v.to_string());
             s = s.replace("{val_x2}", &(v * 2).to_string());
         }
         s
     }
-    /// "Portée (12)" — le libellé affichable de l'instance.
+
+    /// Résolution pour le glossaire : `{val}` → `X`, `{val_x2}` → `2X`.
+    pub fn texte_glossaire(&self, locale: Locale) -> String {
+        self.texte
+            .get(locale)
+            .replace("{val}", "X")
+            .replace("{val_x2}", "2X")
+    }
+
+    /// "Portée (12)" — le libellé affichable de l'instance (pour les fiches).
     pub fn libelle(&self, cap: &CapaciteRef, locale: Locale) -> String {
         match cap.val {
             Some(v) => format!("{} ({})", self.nom.get(locale), v),

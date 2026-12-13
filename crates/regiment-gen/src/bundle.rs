@@ -24,7 +24,7 @@ pub struct Bundle {
     pub libelles: Libelles,
     pub factions: BTreeMap<String, Faction>,
     pub glossaire: BTreeMap<String, Terme>,
-    pub capacites: BTreeMap<CapaciteId, DefCapacite>,
+    pub capacites: BTreeMap<CapaciteId, CapaciteReference>,
     pub options: BTreeMap<String, DefOption>,
     pub livre: Livre,
     pub sommaires: BTreeMap<String, Vec<String>>,
@@ -38,6 +38,50 @@ pub struct CapaciteBundle {
     pub qual: Option<Qualification>,
     pub nom: Texte,
     pub texte: Texte,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct CapaciteReference {
+    pub id: CapaciteId,
+    pub nom: Texte,
+    /// `{val}` → `X`, `{val_x2}` → `2X`, `{qual}` → `Mêlée ou Tir`.
+    pub texte: Texte,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub texte_sans_val: Option<Texte>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub note: Option<Texte>,
+}
+
+impl CapaciteReference {
+    fn from_def(id: CapaciteId, def: &DefCapacite) -> Self {
+        // On regarde le texte brut pour savoir ce que la capacité accepte
+        let a_val = def.texte.fr.contains("{val}") || def.texte.fr.contains("{val_x2}");
+        let a_qual = def.texte.fr.contains("{qual}") || def.texte.fr.contains("{qual?");
+
+        // On construit le suffixe : (X), (Mêlée ou Tir) ou (X, Mêlée ou Tir)
+        let suffixe = match (a_val, a_qual) {
+            (true, true) => " (X, Mêlée ou Tir)",
+            (true, false) => " (X)",
+            (false, true) => " (Mêlée ou Tir)",
+            (false, false) => "",
+        };
+
+        let nom = Texte {
+            fr: format!("{}{}", def.nom.fr, suffixe),
+            en: def.nom.en.as_ref().map(|en| format!("{}{}", en, suffixe)), // Suffixe EN simplifié
+        };
+
+        Self {
+            id,
+            nom,
+            texte: Texte {
+                fr: def.texte_glossaire(Locale::Fr),
+                en: Some(def.texte_glossaire(Locale::En)),
+            },
+            texte_sans_val: def.texte_sans_val.clone(),
+            note: def.note_glossaire.clone(),
+        }
+    }
 }
 
 #[derive(Serialize)]
@@ -210,6 +254,11 @@ pub fn ecrire_bundle(
             },
         );
     }
+    let capacites_ref: BTreeMap<CapaciteId, CapaciteReference> = catalogue
+        .capacites
+        .iter()
+        .map(|(id, def)| (*id, CapaciteReference::from_def(*id, def)))
+        .collect();
 
     let bundle = Bundle {
         version_livre: version_livre.to_string(),
@@ -218,7 +267,7 @@ pub fn ecrire_bundle(
         libelles: libelles.clone(),
         factions: factions.clone(),
         glossaire: glossaire.clone(),
-        capacites: catalogue.capacites.clone(),
+        capacites: capacites_ref,
         options: catalogue.options.clone(),
         livre: livre.clone(),
         sommaires,

@@ -31,7 +31,18 @@
 
 #let cap_compact(cap, lang) = {
   let nom = txt(cap.nom, lang)
-  if cap.val != none { nom + " (" + str(cap.val) + ")" } else { nom }
+  let parts = ()
+
+  // Ajoute la valeur (ex: 1)
+  if cap.val != none { parts.push(str(cap.val)) }
+
+  // Ajoute la qualification (ex: Mêlée)
+  if cap.qual != none {
+    let q = if cap.qual == "melee" { "Mêlée" } else if cap.qual == "tir" { "Tir" } else { cap.qual }
+    parts.push(q)
+  }
+
+  if parts.len() > 0 { nom + " (" + parts.join(", ") + ")" } else { nom }
 }
 
 #let option_couts(opt, lang) = {
@@ -181,20 +192,17 @@
     } else if t == "capacites" {
       list(..data.capacites.pairs().map(((id, cap)) => {
         let nom = txt(cap.nom, lang)
-        let texte_brut = txt(cap.texte, lang)
+        let texte = txt(cap.texte, lang)
+        let note = cap.at("note", default: none)
 
-        // Une capacité "prend une valeur" si son texte contient {val} ou {val_x2}
-        let a_val = texte_brut.contains("{val}")
-        let a_val_x2 = texte_brut.contains("{val_x2}")
-        let prend_val = a_val or a_val_x2
+        let contenu = [*#nom* : #texte]
 
-        let nom_affiche = if prend_val { nom + " (X)" } else { nom }
+        // On ajoute juste la note à la suite
+        if note != none {
+          contenu += [ #txt(note, lang)]
+        }
 
-        let texte_cap = texte_brut
-          .replace("{val}", "X")
-          .replace("{val_x2}", "2X")
-
-        [*#nom_affiche* : #texte_cap]
+        contenu
       }))
     } else if t == "tableau" {
       let entetes = n.at("entetes")

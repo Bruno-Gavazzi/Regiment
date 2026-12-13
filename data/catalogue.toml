@@ -22,11 +22,14 @@ en = "In melee, reduce the target's Defense by {val} to a minimum of 1. Cancelle
 [capacites.inspiration]
 nom = { fr = "Inspiration", en = "Inspiration" }
 [capacites.inspiration.texte]
-fr = "Chaque test de moral contre cette unité et de celles alliées à {val}\" ou moins est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian). En l'absence de X, la règle ne s'applique qu'à l'unité elle-même."
-en = "Each morale test against this unit and allied units within {val}\" or less is rolled with disadvantage (keep the lowest die instead of the median). Without X, the rule only applies to the unit itself."
+fr = "Chaque test de moral contre cette unité et de celles alliées à {val}\" ou moins est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian)."
+en = "Each morale test against this unit and allied units within {val}\" or less is rolled with disadvantage (keep the lowest die instead of the median)."
 [capacites.inspiration.texte_sans_val]
 fr = "Chaque test de moral contre cette unité est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian)."
 en = "Each morale test against this unit is rolled with disadvantage (keep the lowest die instead of the median)."
+[capacites.inspiration.note_glossaire]
+fr = "En l'absence de X, la règle ne s'applique qu'à l'unité elle-même."
+en = "Without X, the rule only applies to the unit itself."
 
 [capacites.infiltration]
 nom = { fr = "Infiltration", en = "Infiltrate" }
@@ -49,8 +52,11 @@ en = "Effective range of {val} inches. The unit may fire up to double range ({va
 [capacites.puissant]
 nom = { fr = "Puissant", en = "Powerful" }
 [capacites.puissant.texte]
-fr = "Réduit le seuil de Défense de la cible de {val} jusqu'à un minimum de 1. Peut être qualifié (Mêlée ou Tir)."
-en = "Reduces the target's Defense threshold by {val} to a minimum of 1. May be qualified (Melee or Shooting)."
+fr = "Réduit le seuil de Défense de la cible de {val} jusqu'à un minimum de 1."
+en = "Reduces the target's Defense threshold by {val} to a minimum of 1."
+[capacites.puissant.note_glossaire]
+fr = "Peut être qualifié (Mêlée ou Tir)."
+en = "May be qualified (Melee or Shooting)."
 
 [capacites.rechargement]
 nom = { fr = "Rechargement", en = "Reload" }

@@ -1,5 +1,5 @@
 {
-  "version_livre": "0.5.2",
+  "version_livre": "0.6.0",
   "formule_version": 3,
   "credits": {
     "auteur": "Bruno Gavazzi",
@@ -239,6 +239,7 @@
   },
   "capacites": {
     "coup_precis": {
+      "id": "coup_precis",
       "nom": {
         "fr": "Coup précis",
         "en": "Precise strike"
@@ -249,6 +250,7 @@
       }
     },
     "devastateur": {
+      "id": "devastateur",
       "nom": {
         "fr": "Dévastateur",
         "en": "Devastating"
@@ -259,16 +261,18 @@
       }
     },
     "impact": {
+      "id": "impact",
       "nom": {
-        "fr": "Impact",
-        "en": "Impact"
+        "fr": "Impact (X)",
+        "en": "Impact (X)"
       },
       "texte": {
-        "fr": "En mêlée, réduisez la valeur de Défense de la cible de {val} jusqu'à un minimum de 1. Annulé si l'unité a une partie de son socle dans un terrain difficile ou a débuté son tour engagée.",
-        "en": "In melee, reduce the target's Defense by {val} to a minimum of 1. Cancelled if the unit has part of its base in difficult terrain or started the turn engaged."
+        "fr": "En mêlée, réduisez la valeur de Défense de la cible de X jusqu'à un minimum de 1. Annulé si l'unité a une partie de son socle dans un terrain difficile ou a débuté son tour engagée.",
+        "en": "In melee, reduce the target's Defense by X to a minimum of 1. Cancelled if the unit has part of its base in difficult terrain or started the turn engaged."
       }
     },
     "infiltration": {
+      "id": "infiltration",
       "nom": {
         "fr": "Infiltration",
         "en": "Infiltrate"
@@ -279,20 +283,26 @@
       }
     },
     "inspiration": {
+      "id": "inspiration",
       "nom": {
-        "fr": "Inspiration",
-        "en": "Inspiration"
+        "fr": "Inspiration (X)",
+        "en": "Inspiration (X)"
       },
       "texte": {
-        "fr": "Chaque test de moral contre cette unité et de celles alliées à {val}\" ou moins est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian). En l'absence de X, la règle ne s'applique qu'à l'unité elle-même.",
-        "en": "Each morale test against this unit and allied units within {val}\" or less is rolled with disadvantage (keep the lowest die instead of the median). Without X, the rule only applies to the unit itself."
+        "fr": "Chaque test de moral contre cette unité et de celles alliées à X\" ou moins est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian).",
+        "en": "Each morale test against this unit and allied units within X\" or less is rolled with disadvantage (keep the lowest die instead of the median)."
       },
       "texte_sans_val": {
         "fr": "Chaque test de moral contre cette unité est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian).",
         "en": "Each morale test against this unit is rolled with disadvantage (keep the lowest die instead of the median)."
+      },
+      "note": {
+        "fr": "En l'absence de X, la règle ne s'applique qu'à l'unité elle-même.",
+        "en": "Without X, the rule only applies to the unit itself."
       }
     },
     "phalange": {
+      "id": "phalange",
       "nom": {
         "fr": "Phalange",
         "en": "Phalanx"
@@ -303,26 +313,33 @@
       }
     },
     "portee": {
+      "id": "portee",
       "nom": {
-        "fr": "Portée",
-        "en": "Range"
+        "fr": "Portée (X)",
+        "en": "Range (X)"
       },
       "texte": {
-        "fr": "Portée efficace de {val} pouces. L'unité peut tirer jusqu'à double portée ({val_x2}\") avec un malus de -1 pour toucher. Si le jet requis dépasse 6+, le tir devient impossible.",
-        "en": "Effective range of {val} inches. The unit may fire up to double range ({val_x2}\") at -1 to hit. If the required roll exceeds 6+, shooting is impossible."
+        "fr": "Portée efficace de X pouces. L'unité peut tirer jusqu'à double portée (2X\") avec un malus de -1 pour toucher. Si le jet requis dépasse 6+, le tir devient impossible.",
+        "en": "Effective range of X inches. The unit may fire up to double range (2X\") at -1 to hit. If the required roll exceeds 6+, shooting is impossible."
       }
     },
     "puissant": {
+      "id": "puissant",
       "nom": {
-        "fr": "Puissant",
-        "en": "Powerful"
+        "fr": "Puissant (X)",
+        "en": "Powerful (X)"
       },
       "texte": {
-        "fr": "Réduit le seuil de Défense de la cible de {val} jusqu'à un minimum de 1. Peut être qualifié (Mêlée ou Tir).",
-        "en": "Reduces the target's Defense threshold by {val} to a minimum of 1. May be qualified (Melee or Shooting)."
+        "fr": "Réduit le seuil de Défense de la cible de X jusqu'à un minimum de 1.",
+        "en": "Reduces the target's Defense threshold by X to a minimum of 1."
+      },
+      "note": {
+        "fr": "Peut être qualifié (Mêlée ou Tir).",
+        "en": "May be qualified (Melee or Shooting)."
       }
     },
     "rechargement": {
+      "id": "rechargement",
       "nom": {
         "fr": "Rechargement",
         "en": "Reload"
@@ -333,6 +350,7 @@
       }
     },
     "tir_indirect": {
+      "id": "tir_indirect",
       "nom": {
         "fr": "Tir indirect",
         "en": "Indirect fire"
@@ -343,6 +361,7 @@
       }
     },
     "vol": {
+      "id": "vol",
       "nom": {
         "fr": "Vol",
         "en": "Fly"
@@ -16124,8 +16143,8 @@
             "en": "Powerful"
           },
           "texte": {
-            "fr": "Réduit le seuil de Défense de la cible de 2 jusqu'à un minimum de 1. Peut être qualifié (Mêlée ou Tir).",
-            "en": "Reduces the target's Defense threshold by 2 to a minimum of 1. May be qualified (Melee or Shooting)."
+            "fr": "Réduit le seuil de Défense de la cible de 2 jusqu'à un minimum de 1.",
+            "en": "Reduces the target's Defense threshold by 2 to a minimum of 1."
           }
         }
       ],
@@ -16261,8 +16280,8 @@
             "en": "Powerful"
           },
           "texte": {
-            "fr": "Réduit le seuil de Défense de la cible de 1 jusqu'à un minimum de 1. Peut être qualifié (Mêlée ou Tir).",
-            "en": "Reduces the target's Defense threshold by 1 to a minimum of 1. May be qualified (Melee or Shooting)."
+            "fr": "Réduit le seuil de Défense de la cible de 1 jusqu'à un minimum de 1.",
+            "en": "Reduces the target's Defense threshold by 1 to a minimum of 1."
           }
         },
         {
@@ -16362,8 +16381,8 @@
             "en": "Powerful"
           },
           "texte": {
-            "fr": "Réduit le seuil de Défense de la cible de 1 jusqu'à un minimum de 1. Peut être qualifié (Mêlée ou Tir).",
-            "en": "Reduces the target's Defense threshold by 1 to a minimum of 1. May be qualified (Melee or Shooting)."
+            "fr": "Réduit le seuil de Défense de la cible de 1 jusqu'à un minimum de 1.",
+            "en": "Reduces the target's Defense threshold by 1 to a minimum of 1."
           }
         },
         {
@@ -16447,8 +16466,8 @@
             "en": "Inspiration"
           },
           "texte": {
-            "fr": "Chaque test de moral contre cette unité et de celles alliées à 6\" ou moins est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian). En l'absence de X, la règle ne s'applique qu'à l'unité elle-même.",
-            "en": "Each morale test against this unit and allied units within 6\" or less is rolled with disadvantage (keep the lowest die instead of the median). Without X, the rule only applies to the unit itself."
+            "fr": "Chaque test de moral contre cette unité et de celles alliées à 6\" ou moins est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian).",
+            "en": "Each morale test against this unit and allied units within 6\" or less is rolled with disadvantage (keep the lowest die instead of the median)."
           }
         }
       ],
@@ -16741,8 +16760,8 @@
             "en": "Powerful"
           },
           "texte": {
-            "fr": "Réduit le seuil de Défense de la cible de 1 jusqu'à un minimum de 1. Peut être qualifié (Mêlée ou Tir).",
-            "en": "Reduces the target's Defense threshold by 1 to a minimum of 1. May be qualified (Melee or Shooting)."
+            "fr": "Réduit le seuil de Défense de la cible de 1 jusqu'à un minimum de 1.",
+            "en": "Reduces the target's Defense threshold by 1 to a minimum of 1."
           }
         },
         {
@@ -16998,8 +17017,8 @@
             "en": "Powerful"
           },
           "texte": {
-            "fr": "Réduit le seuil de Défense de la cible de 2 jusqu'à un minimum de 1. Peut être qualifié (Mêlée ou Tir).",
-            "en": "Reduces the target's Defense threshold by 2 to a minimum of 1. May be qualified (Melee or Shooting)."
+            "fr": "Réduit le seuil de Défense de la cible de 2 jusqu'à un minimum de 1.",
+            "en": "Reduces the target's Defense threshold by 2 to a minimum of 1."
           }
         },
         {
@@ -17158,8 +17177,8 @@
             "en": "Inspiration"
           },
           "texte": {
-            "fr": "Chaque test de moral contre cette unité et de celles alliées à 9\" ou moins est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian). En l'absence de X, la règle ne s'applique qu'à l'unité elle-même.",
-            "en": "Each morale test against this unit and allied units within 9\" or less is rolled with disadvantage (keep the lowest die instead of the median). Without X, the rule only applies to the unit itself."
+            "fr": "Chaque test de moral contre cette unité et de celles alliées à 9\" ou moins est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian).",
+            "en": "Each morale test against this unit and allied units within 9\" or less is rolled with disadvantage (keep the lowest die instead of the median)."
           }
         }
       ],
@@ -17219,8 +17238,8 @@
             "en": "Inspiration"
           },
           "texte": {
-            "fr": "Chaque test de moral contre cette unité et de celles alliées à 12\" ou moins est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian). En l'absence de X, la règle ne s'applique qu'à l'unité elle-même.",
-            "en": "Each morale test against this unit and allied units within 12\" or less is rolled with disadvantage (keep the lowest die instead of the median). Without X, the rule only applies to the unit itself."
+            "fr": "Chaque test de moral contre cette unité et de celles alliées à 12\" ou moins est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian).",
+            "en": "Each morale test against this unit and allied units within 12\" or less is rolled with disadvantage (keep the lowest die instead of the median)."
           }
         }
       ],
@@ -17306,8 +17325,8 @@
             "en": "Inspiration"
           },
           "texte": {
-            "fr": "Chaque test de moral contre cette unité et de celles alliées à 6\" ou moins est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian). En l'absence de X, la règle ne s'applique qu'à l'unité elle-même.",
-            "en": "Each morale test against this unit and allied units within 6\" or less is rolled with disadvantage (keep the lowest die instead of the median). Without X, the rule only applies to the unit itself."
+            "fr": "Chaque test de moral contre cette unité et de celles alliées à 6\" ou moins est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian).",
+            "en": "Each morale test against this unit and allied units within 6\" or less is rolled with disadvantage (keep the lowest die instead of the median)."
           }
         }
       ],
@@ -17393,8 +17412,8 @@
             "en": "Inspiration"
           },
           "texte": {
-            "fr": "Chaque test de moral contre cette unité et de celles alliées à 6\" ou moins est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian). En l'absence de X, la règle ne s'applique qu'à l'unité elle-même.",
-            "en": "Each morale test against this unit and allied units within 6\" or less is rolled with disadvantage (keep the lowest die instead of the median). Without X, the rule only applies to the unit itself."
+            "fr": "Chaque test de moral contre cette unité et de celles alliées à 6\" ou moins est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian).",
+            "en": "Each morale test against this unit and allied units within 6\" or less is rolled with disadvantage (keep the lowest die instead of the median)."
           }
         },
         {
@@ -17406,8 +17425,8 @@
             "en": "Powerful"
           },
           "texte": {
-            "fr": "Réduit le seuil de Défense de la cible de 1 jusqu'à un minimum de 1. Peut être qualifié (Mêlée ou Tir).",
-            "en": "Reduces the target's Defense threshold by 1 to a minimum of 1. May be qualified (Melee or Shooting)."
+            "fr": "Réduit le seuil de Défense de la cible de 1 jusqu'à un minimum de 1.",
+            "en": "Reduces the target's Defense threshold by 1 to a minimum of 1."
           }
         }
       ],
@@ -17465,8 +17484,8 @@
             "en": "Inspiration"
           },
           "texte": {
-            "fr": "Chaque test de moral contre cette unité et de celles alliées à 6\" ou moins est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian). En l'absence de X, la règle ne s'applique qu'à l'unité elle-même.",
-            "en": "Each morale test against this unit and allied units within 6\" or less is rolled with disadvantage (keep the lowest die instead of the median). Without X, the rule only applies to the unit itself."
+            "fr": "Chaque test de moral contre cette unité et de celles alliées à 6\" ou moins est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian).",
+            "en": "Each morale test against this unit and allied units within 6\" or less is rolled with disadvantage (keep the lowest die instead of the median)."
           }
         },
         {
@@ -17478,8 +17497,8 @@
             "en": "Powerful"
           },
           "texte": {
-            "fr": "Réduit le seuil de Défense de la cible de 1 jusqu'à un minimum de 1. Peut être qualifié (Mêlée ou Tir).",
-            "en": "Reduces the target's Defense threshold by 1 to a minimum of 1. May be qualified (Melee or Shooting)."
+            "fr": "Réduit le seuil de Défense de la cible de 1 jusqu'à un minimum de 1.",
+            "en": "Reduces the target's Defense threshold by 1 to a minimum of 1."
           }
         }
       ],
@@ -17537,8 +17556,8 @@
             "en": "Inspiration"
           },
           "texte": {
-            "fr": "Chaque test de moral contre cette unité et de celles alliées à 6\" ou moins est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian). En l'absence de X, la règle ne s'applique qu'à l'unité elle-même.",
-            "en": "Each morale test against this unit and allied units within 6\" or less is rolled with disadvantage (keep the lowest die instead of the median). Without X, the rule only applies to the unit itself."
+            "fr": "Chaque test de moral contre cette unité et de celles alliées à 6\" ou moins est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian).",
+            "en": "Each morale test against this unit and allied units within 6\" or less is rolled with disadvantage (keep the lowest die instead of the median)."
           }
         }
       ],
@@ -17922,8 +17941,8 @@
             "en": "Powerful"
           },
           "texte": {
-            "fr": "Réduit le seuil de Défense de la cible de 1 jusqu'à un minimum de 1. Peut être qualifié (Mêlée ou Tir).",
-            "en": "Reduces the target's Defense threshold by 1 to a minimum of 1. May be qualified (Melee or Shooting)."
+            "fr": "Réduit le seuil de Défense de la cible de 1 jusqu'à un minimum de 1.",
+            "en": "Reduces the target's Defense threshold by 1 to a minimum of 1."
           }
         }
       ],
@@ -18017,8 +18036,8 @@
             "en": "Powerful"
           },
           "texte": {
-            "fr": "Réduit le seuil de Défense de la cible de 1 jusqu'à un minimum de 1. Peut être qualifié (Mêlée ou Tir).",
-            "en": "Reduces the target's Defense threshold by 1 to a minimum of 1. May be qualified (Melee or Shooting)."
+            "fr": "Réduit le seuil de Défense de la cible de 1 jusqu'à un minimum de 1.",
+            "en": "Reduces the target's Defense threshold by 1 to a minimum of 1."
           }
         }
       ],
@@ -18278,8 +18297,8 @@
             "en": "Powerful"
           },
           "texte": {
-            "fr": "Réduit le seuil de Défense de la cible de 1 jusqu'à un minimum de 1. Peut être qualifié (Mêlée ou Tir).",
-            "en": "Reduces the target's Defense threshold by 1 to a minimum of 1. May be qualified (Melee or Shooting)."
+            "fr": "Réduit le seuil de Défense de la cible de 1 jusqu'à un minimum de 1.",
+            "en": "Reduces the target's Defense threshold by 1 to a minimum of 1."
           }
         },
         {
@@ -18369,8 +18388,8 @@
             "en": "Powerful"
           },
           "texte": {
-            "fr": "Réduit le seuil de Défense de la cible de 3 jusqu'à un minimum de 1. Peut être qualifié (Mêlée ou Tir).",
-            "en": "Reduces the target's Defense threshold by 3 to a minimum of 1. May be qualified (Melee or Shooting)."
+            "fr": "Réduit le seuil de Défense de la cible de 3 jusqu'à un minimum de 1.",
+            "en": "Reduces the target's Defense threshold by 3 to a minimum of 1."
           }
         },
         {
@@ -18503,8 +18522,8 @@
             "en": "Powerful"
           },
           "texte": {
-            "fr": "Réduit le seuil de Défense de la cible de 2 jusqu'à un minimum de 1. Peut être qualifié (Mêlée ou Tir).",
-            "en": "Reduces the target's Defense threshold by 2 to a minimum of 1. May be qualified (Melee or Shooting)."
+            "fr": "Réduit le seuil de Défense de la cible de 2 jusqu'à un minimum de 1.",
+            "en": "Reduces the target's Defense threshold by 2 to a minimum of 1."
           }
         },
         {
@@ -18578,8 +18597,8 @@
             "en": "Powerful"
           },
           "texte": {
-            "fr": "Réduit le seuil de Défense de la cible de 3 jusqu'à un minimum de 1. Peut être qualifié (Mêlée ou Tir).",
-            "en": "Reduces the target's Defense threshold by 3 to a minimum of 1. May be qualified (Melee or Shooting)."
+            "fr": "Réduit le seuil de Défense de la cible de 3 jusqu'à un minimum de 1.",
+            "en": "Reduces the target's Defense threshold by 3 to a minimum of 1."
           }
         },
         {
@@ -18666,8 +18685,8 @@
             "en": "Powerful"
           },
           "texte": {
-            "fr": "Réduit le seuil de Défense de la cible de 2 jusqu'à un minimum de 1. Peut être qualifié (Mêlée ou Tir).",
-            "en": "Reduces the target's Defense threshold by 2 to a minimum of 1. May be qualified (Melee or Shooting)."
+            "fr": "Réduit le seuil de Défense de la cible de 2 jusqu'à un minimum de 1.",
+            "en": "Reduces the target's Defense threshold by 2 to a minimum of 1."
           }
         },
         {
@@ -18767,8 +18786,8 @@
             "en": "Powerful"
           },
           "texte": {
-            "fr": "Réduit le seuil de Défense de la cible de 1 jusqu'à un minimum de 1. Peut être qualifié (Mêlée ou Tir).",
-            "en": "Reduces the target's Defense threshold by 1 to a minimum of 1. May be qualified (Melee or Shooting)."
+            "fr": "Réduit le seuil de Défense de la cible de 1 jusqu'à un minimum de 1.",
+            "en": "Reduces the target's Defense threshold by 1 to a minimum of 1."
           }
         },
         {
@@ -18855,8 +18874,8 @@
             "en": "Powerful"
           },
           "texte": {
-            "fr": "Réduit le seuil de Défense de la cible de 3 jusqu'à un minimum de 1. Peut être qualifié (Mêlée ou Tir).",
-            "en": "Reduces the target's Defense threshold by 3 to a minimum of 1. May be qualified (Melee or Shooting)."
+            "fr": "Réduit le seuil de Défense de la cible de 3 jusqu'à un minimum de 1.",
+            "en": "Reduces the target's Defense threshold by 3 to a minimum of 1."
           }
         },
         {
@@ -18932,8 +18951,8 @@
             "en": "Powerful"
           },
           "texte": {
-            "fr": "Réduit le seuil de Défense de la cible de 3 jusqu'à un minimum de 1. Peut être qualifié (Mêlée ou Tir).",
-            "en": "Reduces the target's Defense threshold by 3 to a minimum of 1. May be qualified (Melee or Shooting)."
+            "fr": "Réduit le seuil de Défense de la cible de 3 jusqu'à un minimum de 1.",
+            "en": "Reduces the target's Defense threshold by 3 to a minimum of 1."
           }
         },
         {
