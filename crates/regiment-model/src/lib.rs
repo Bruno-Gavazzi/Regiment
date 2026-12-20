@@ -628,9 +628,19 @@ pub fn patch_libelle(
             .get(&cap.id)
             .map(|d| d.nom.get(locale).to_string())
             .unwrap_or_else(|| format!("{:?}", cap.id));
-        match cap.val {
-            Some(v) => parties.push(format!("{nom} {v:+}")),
-            None => parties.push(nom),
+
+        let mut details: Vec<String> = Vec::new();
+        if let Some(v) = cap.val {
+            details.push(v.to_string());
+        }
+        if let Some(q) = cap.qual {
+            details.push(q.nom(locale).to_string());
+        }
+
+        if details.is_empty() {
+            parties.push(nom);
+        } else {
+            parties.push(format!("{} [{}]", nom, details.join(", ")));
         }
     }
     parties.join(", ")

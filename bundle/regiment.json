@@ -475,6 +475,22 @@
         "boucliers"
       ]
     },
+    "pistoles": {
+      "nom": {
+        "fr": "Pistoles",
+        "en": "Pistols"
+      },
+      "patch": {
+        "capacites_ajoutees": [
+          {
+            "id": "puissant",
+            "val": 1,
+            "qual": "tir"
+          }
+        ]
+      },
+      "groupe": "arme de tir"
+    },
     "veterans": {
       "nom": {
         "fr": "Vétérans",
@@ -16045,6 +16061,7 @@
       "inf_meute",
       "inf_milice",
       "inf_rangers",
+      "inf_tirailleurs",
       "cav_standard",
       "cav_lourde",
       "cav_legere",
@@ -16586,8 +16603,8 @@
             "en": "Cavalry lances"
           },
           "libelle": {
-            "fr": "Impact +1",
-            "en": "Impact +1"
+            "fr": "Impact [1]",
+            "en": "Impact [1]"
           },
           "couts": {
             "troupe": 10,
@@ -16892,8 +16909,8 @@
             "en": "Cavalry lances"
           },
           "libelle": {
-            "fr": "Impact +1",
-            "en": "Impact +1"
+            "fr": "Impact [1]",
+            "en": "Impact [1]"
           },
           "couts": {
             "troupe": 10,
@@ -17353,8 +17370,8 @@
             "en": "Cavalry lances"
           },
           "libelle": {
-            "fr": "Impact +1",
-            "en": "Impact +1"
+            "fr": "Impact [1]",
+            "en": "Impact [1]"
           },
           "couts": {
             "unique": 5
@@ -17726,8 +17743,8 @@
             "en": "Two-handed blunt weapons"
           },
           "libelle": {
-            "fr": "-1 Défense, Puissant +1",
-            "en": "-1 Defense, Powerful +1"
+            "fr": "-1 Défense, Puissant [1]",
+            "en": "-1 Defense, Powerful [1]"
           },
           "couts": {
             "troupe": 10,
@@ -17823,8 +17840,8 @@
             "en": "Two-handed blunt weapons"
           },
           "libelle": {
-            "fr": "-1 Défense, Puissant +1",
-            "en": "-1 Defense, Powerful +1"
+            "fr": "-1 Défense, Puissant [1]",
+            "en": "-1 Defense, Powerful [1]"
           },
           "couts": {
             "troupe": 10,
@@ -18048,8 +18065,8 @@
             "en": "Two-handed blunt weapons"
           },
           "libelle": {
-            "fr": "-1 Défense, Puissant +1",
-            "en": "-1 Defense, Powerful +1"
+            "fr": "-1 Défense, Puissant [1]",
+            "en": "-1 Defense, Powerful [1]"
           },
           "couts": {
             "troupe": 10,
@@ -18143,8 +18160,8 @@
             "en": "Two-handed blunt weapons"
           },
           "libelle": {
-            "fr": "-1 Défense, Puissant +1",
-            "en": "-1 Defense, Powerful +1"
+            "fr": "-1 Défense, Puissant [1]",
+            "en": "-1 Defense, Powerful [1]"
           },
           "couts": {
             "troupe": 15,
@@ -18408,6 +18425,85 @@
             "troupe": 5,
             "regiment": 15
           }
+        }
+      ]
+    },
+    "inf_tirailleurs": {
+      "id": "inf_tirailleurs",
+      "faction": "generique",
+      "type": "infanterie",
+      "taille": 1,
+      "nom": {
+        "fr": "Tirailleurs",
+        "en": "Skirmishers"
+      },
+      "lore": {
+        "fr": "Léger, mobiles et équipés d'armes de jet à courte portée pour harceler l'ennemi",
+        "en": "Light, nimble and equiped of short range weapon to harass the enemy"
+      },
+      "mouvement": 6,
+      "tir": 4,
+      "combat": 5,
+      "defense": 2,
+      "capacites": [
+        {
+          "id": "portee",
+          "val": 6,
+          "qual": null,
+          "nom": {
+            "fr": "Portée",
+            "en": "Range"
+          },
+          "texte": {
+            "fr": "Portée efficace de 6 pouces. L'unité peut tirer jusqu'à double portée (12\") avec un malus de -1 pour toucher. Si le jet requis dépasse 6+, le tir devient impossible.",
+            "en": "Effective range of 6 inches. The unit may fire up to double range (12\") at -1 to hit. If the required roll exceeds 6+, shooting is impossible."
+          }
+        }
+      ],
+      "formats": [
+        {
+          "id": "troupe",
+          "nom": {
+            "fr": "Troupe",
+            "en": "Troop"
+          },
+          "socle": "125 x 50",
+          "taille": 1,
+          "puissance": 1,
+          "attaques": 12,
+          "moral": 6,
+          "points": 80
+        }
+      ],
+      "options": [
+        {
+          "id": "boucliers",
+          "nom": {
+            "fr": "Boucliers",
+            "en": "Shields"
+          },
+          "libelle": {
+            "fr": "+1 Défense",
+            "en": "+1 Defense"
+          },
+          "couts": {
+            "troupe": 10
+          }
+        },
+        {
+          "id": "pistoles",
+          "nom": {
+            "fr": "Pistoles",
+            "en": "Pistols"
+          },
+          "libelle": {
+            "fr": "Puissant [1, Tir]",
+            "en": "Powerful [1, Shooting]"
+          },
+          "couts": {
+            "troupe": 25
+          },
+          "groupe": "arme de tir"
         }
       ]
     },

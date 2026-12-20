@@ -21,9 +21,9 @@ Le projet REGIMENT regroupe le moteur de règles, la génération des fiches d'u
 
 - [Rust](https://rustup.rs/) (dernière version stable)
 - [Typst](https://typst.app/) (pour compiler le livre)
-- [just](https://github.com/casey/just) (optionnel, mais recommandé)
+- [just](https://github.com/casey/just) (optionnel, pour faciliter les commandes)
 - Python 3 (pour servir l'app web en local)
-- Un navigateur web moderne
+- Un navigateur web
 
 ## Commandes (just)
 
@@ -35,7 +35,7 @@ just --list
 ### Régénérer le bundle depuis les TOML et Markdown
 just gen
 
-### Compiler les 2 PDF (FR et EN) — régénère aussi le bundle
+### Compiler les 2 PDF (FR et EN) (régénère aussi le bundle)
 just book
 
 ### Lancer l'app web locale (http://localhost:8000)

@@ -119,3 +119,8 @@ patch = { defense = { delta = -1 }, capacites_ajoutees = [{ id = "puissant", val
 [options.vol]
 nom = { fr = "Vol", en = "Fly" }
 patch = {capacites_ajoutees = [{ id = "vol" }] }
+
+[options.pistoles]
+nom = { fr = "Pistoles", en = "Pistols" }
+groupe = "arme de tir"
+patch = { capacites_ajoutees = [{ id = "puissant", val = 1, qual = "tir" }] }
