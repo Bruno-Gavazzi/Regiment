@@ -1,0 +1,17 @@
+id = "inf_meute"
+faction = "generique"
+type = "infanterie"
+nom = { fr = "Meute", en = "Beast pack" }
+mouvement = 8
+combat = 4
+defense = 2
+options = ["vol"]
+
+[lore]
+fr = "Bêtes de guerre : rapides, nombreuses et sans pitié, ces bêtes harcèlent les flancs et achèvent les isolés"
+en = "Beast of war : fast, numerous and merciless, they harry the flanks and run down stragglers"
+
+
+[formats.troupe]
+attaques = 15
+moral = 6

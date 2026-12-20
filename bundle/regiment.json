@@ -16042,6 +16042,7 @@
       "inf_tir",
       "inf_tir_lourd",
       "inf_ligne",
+      "inf_meute",
       "inf_milice",
       "inf_rangers",
       "cav_standard",
@@ -16068,7 +16069,6 @@
       "brigades",
       "brise_lignes",
       "franc_tireurs",
-      "legionnaires",
       "brise_lignes_montes",
       "coureurs_cretes",
       "foreuses_meca",
@@ -17834,6 +17834,56 @@
         }
       ]
     },
+    "inf_meute": {
+      "id": "inf_meute",
+      "faction": "generique",
+      "type": "infanterie",
+      "taille": 1,
+      "nom": {
+        "fr": "Meute",
+        "en": "Beast pack"
+      },
+      "lore": {
+        "fr": "Bêtes de guerre : rapides, nombreuses et sans pitié, ces bêtes harcèlent les flancs et achèvent les isolés",
+        "en": "Beast of war : fast, numerous and merciless, they harry the flanks and run down stragglers"
+      },
+      "mouvement": 8,
+      "tir": null,
+      "combat": 4,
+      "defense": 2,
+      "capacites": [],
+      "formats": [
+        {
+          "id": "troupe",
+          "nom": {
+            "fr": "Troupe",
+            "en": "Troop"
+          },
+          "socle": "125 x 50",
+          "taille": 1,
+          "puissance": 1,
+          "attaques": 15,
+          "moral": 6,
+          "points": 75
+        }
+      ],
+      "options": [
+        {
+          "id": "vol",
+          "nom": {
+            "fr": "Vol",
+            "en": "Fly"
+          },
+          "libelle": {
+            "fr": "Vol",
+            "en": "Fly"
+          },
+          "couts": {
+            "troupe": 15
+          }
+        }
+      ]
+    },
     "inf_milice": {
       "id": "inf_milice",
       "faction": "generique",
@@ -18432,65 +18482,6 @@
           "attaques": 6,
           "moral": 13,
           "points": 240
-        }
-      ],
-      "options": []
-    },
-    "legionnaires": {
-      "id": "legionnaires",
-      "faction": "ligue",
-      "type": "infanterie",
-      "taille": 1,
-      "nom": {
-        "fr": "Légionnaires",
-        "en": "Legionaries"
-      },
-      "lore": null,
-      "mouvement": 5,
-      "tir": null,
-      "combat": 4,
-      "defense": 3,
-      "capacites": [
-        {
-          "id": "inspiration",
-          "val": null,
-          "qual": null,
-          "nom": {
-            "fr": "Inspiration",
-            "en": "Inspiration"
-          },
-          "texte": {
-            "fr": "Chaque test de moral contre cette unité est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian).",
-            "en": "Each morale test against this unit is rolled with disadvantage (keep the lowest die instead of the median)."
-          }
-        }
-      ],
-      "formats": [
-        {
-          "id": "troupe",
-          "nom": {
-            "fr": "Troupe",
-            "en": "Troop"
-          },
-          "socle": "125 x 50",
-          "taille": 1,
-          "puissance": 1,
-          "attaques": 12,
-          "moral": 6,
-          "points": 85
-        },
-        {
-          "id": "regiment",
-          "nom": {
-            "fr": "Régiment",
-            "en": "Regiment"
-          },
-          "socle": "125 x 100",
-          "taille": 1,
-          "puissance": 3,
-          "attaques": 20,
-          "moral": 10,
-          "points": 115
         }
       ],
       "options": []
