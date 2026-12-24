@@ -123,15 +123,15 @@
 }
 
 // --- PAGE DE GLOSSAIRE ---
-#pagebreak()
-#heading(level: 1, outlined: true)[#lbl("glossaire")]
-#v(1em)
+//#pagebreak()
+//#heading(level: 1, outlined: true)[#lbl("glossaire")]
+//#v(1em)
 
-#for (id, terme) in data.glossaire [
-  #let nom = if lang == "en" { terme.en } else { terme.fr }
-  #let definition = txt(terme.def, lang)
+//#for (id, terme) in data.glossaire [
+//  #let nom = if lang == "en" { terme.en } else { terme.fr }
+//  #let definition = txt(terme.def, lang)
 
-  #block(breakable: false, below: 1.5em)[
-    #text(weight: "bold", fill: regimentred)[#nom] : #definition
-  ]
-]
+//  #block(breakable: false, below: 1.5em)[
+//    #text(weight: "bold", fill: regimentred)[#nom] : #definition
+//  ]
+// ]
