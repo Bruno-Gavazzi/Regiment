@@ -1,4 +1,4 @@
-version_livre = "0.6.0"
+version_livre = "0.6.1"
 formule_version = 3
 taxe_troupe = 1.25    # à terme : 4.0/3.0 exact
 
