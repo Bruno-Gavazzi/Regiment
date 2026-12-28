@@ -35,9 +35,20 @@ pub enum ErreurFusion {
         unite: String,
         option: String,
     },
-    PatchHorsBornes {
+    Equipement {
         unite: String,
-        cause: String,
+        cause: ErreurEquipement,
+    },
+    ForcedGroupeConflit {
+        unite: String,
+        groupe: String,
+        option_a: String,
+        option_b: String,
+    },
+    ForcedExclusion {
+        unite: String,
+        option_a: String,
+        option_b: String,
     },
 }
 
@@ -75,9 +86,15 @@ impl std::fmt::Display for ErreurFusion {
                     "{unite} : option « {option} » inconnue dans le catalogue"
                 )
             }
-            Self::PatchHorsBornes { unite, cause } => {
-                write!(f, "{unite} : patch hors bornes ({cause})")
-            }
+            Self::Equipement { unite, cause } => write!(f, "{unite} : {cause}"),
+            Self::ForcedGroupeConflit { unite, groupe, option_a, option_b } => write!(
+                f,
+                "{unite} : options forcées « {option_a} » et « {option_b} » dans le même groupe « {groupe} »"
+            ),
+            Self::ForcedExclusion { unite, option_a, option_b } => write!(
+                f,
+                "{unite} : option forcée « {option_a} » exclut « {option_b} »"
+            ),
         }
     }
 }
@@ -89,6 +106,7 @@ pub fn fusionner(
     archetypes: &BTreeMap<String, Archetype>,
     factions: &BTreeMap<String, Faction>,
     catalogue: &Catalogue,
+    defaults: &DefaultsStats,
 ) -> Result<Unite, ErreurFusion> {
     let id = p.id.clone().ok_or(ErreurFusion::IdManquant)?;
     let standalone = p.archetype.is_none();
@@ -129,7 +147,7 @@ pub fn fusionner(
             champ: "type",
         })?;
 
-    // Vérifs override/écart
+    // Vérifs override/écart (defense : retiré, vient de l'équipement)
     for (champ, o, e) in [
         (
             "mouvement",
@@ -138,7 +156,6 @@ pub fn fusionner(
         ),
         ("tir", p.tir.is_some(), p.ecarts.tir.is_some()),
         ("combat", p.combat.is_some(), p.ecarts.combat.is_some()),
-        ("defense", p.defense.is_some(), p.ecarts.defense.is_some()),
     ] {
         if o && e {
             return Err(ErreurFusion::EcartEtOverride {
@@ -156,33 +173,108 @@ pub fn fusionner(
                 champ: "mouvement",
             })?;
 
+    // === ÉQUIPEMENT : merge archétype < fiche, puis calcul de la défense ===
+    let mut eq = merge_equipement(&archetype.equipement, &p.equipement);
+
     let mut profil = Profil {
         mouvement,
         tir: p.tir.or(archetype.tir),
         combat: p.combat.or(archetype.combat),
-        defense: p.defense.or(archetype.defense),
+        defense: None,
         attaques: None,
         moral: None,
         capacites: archetype.capacites.clone(),
     };
     let mut formats = archetype.formats.clone();
 
-    // ÉTAPE 1 : Faction
-    if let Some(f) = faction {
-        for cap in &f.capacites_faction {
-            if let Some(existing) = profil
-                .capacites
-                .iter_mut()
-                .find(|c| c.id == cap.id && c.qual == cap.qual)
-            {
-                *existing = existing.fusionner(cap);
-            } else {
-                profil.capacites.push(cap.clone());
+    // Override des stats de format par la fiche
+    for (fmt, stats) in &p.formats {
+        let entry = formats.entry(*fmt).or_default();
+
+        // Bonus d'abord (l'absolu prend precedence plus bas)
+        if stats.attaques_bonus.is_some() && stats.attaques.is_none() {
+            entry.attaques_bonus = stats.attaques_bonus;
+            entry.attaques = None; // le bonus remplace l'absolu de l'archétype
+        }
+        if stats.moral_bonus.is_some() && stats.moral.is_none() {
+            entry.moral_bonus = stats.moral_bonus;
+            entry.moral = None;
+        }
+
+        // Absolu (prioritaire sur bonus)
+        if stats.attaques.is_some() {
+            entry.attaques = stats.attaques;
+            entry.attaques_bonus = None;
+        }
+        if stats.moral.is_some() {
+            entry.moral = stats.moral;
+            entry.moral_bonus = None;
+        }
+    }
+
+    // Défauts type × format + application des bonus
+    if let Some(par_type) = defaults.get(&type_final) {
+        for (fmt, stats) in formats.iter_mut() {
+            if let Some(d) = par_type.get(fmt) {
+                if stats.attaques.is_none() {
+                    if let Some(d_att) = d.attaques {
+                        let bonus = stats.attaques_bonus.unwrap_or(0);
+                        let v = d_att as i32 + bonus;
+                        if v < 0 {
+                            return Err(ErreurFusion::EcartHorsBornes {
+                                unite: id.clone(),
+                                champ: "attaques",
+                                delta: bonus,
+                            });
+                        }
+                        stats.attaques = Some(v as u32);
+                    } else if stats.attaques_bonus.is_some() {
+                        return Err(ErreurFusion::EcartHorsBornes {
+                            unite: id.clone(),
+                            champ: "attaques_bonus",
+                            delta: stats.attaques_bonus.unwrap(),
+                        });
+                    }
+                }
+                if stats.moral.is_none() {
+                    if let Some(d_mrl) = d.moral {
+                        let bonus = stats.moral_bonus.unwrap_or(0);
+                        let v = d_mrl as i32 + bonus;
+                        if v < 0 {
+                            return Err(ErreurFusion::EcartHorsBornes {
+                                unite: id.clone(),
+                                champ: "moral",
+                                delta: bonus,
+                            });
+                        }
+                        stats.moral = Some(v as u32);
+                    } else if stats.moral_bonus.is_some() {
+                        return Err(ErreurFusion::EcartHorsBornes {
+                            unite: id.clone(),
+                            champ: "moral_bonus",
+                            delta: stats.moral_bonus.unwrap(),
+                        });
+                    }
+                }
             }
         }
     }
 
-    // ÉTAPE 2 : Options forcées
+    // Bonus résolus → on les efface (Unite.formats n'a que des absolus)
+    for stats in formats.values_mut() {
+        stats.attaques_bonus = None;
+        stats.moral_bonus = None;
+    }
+
+    // ÉTAPE 1 : Faction
+    if let Some(f) = faction {
+        for cap in &f.capacites_faction {
+            fusionner_capacite(&mut profil, cap);
+        }
+    }
+
+    // ÉTAPE 2 : Options forcées (profile patch + equipment patch + retire)
+    verifier_conflits_forced(&p.options_forcees, catalogue, &id)?;
     for opt_id in &p.options_forcees {
         let def = catalogue
             .options
@@ -191,11 +283,24 @@ pub fn fusionner(
                 unite: id.clone(),
                 option: opt_id.clone(),
             })?;
+        // Equipment
+        eq = merge_equipement(&eq, &def.patch_equipement);
+        for slot in &def.retire_equipement {
+            match slot {
+                SlotEquipement::Armure => eq.armure = None,
+                SlotEquipement::Bouclier => eq.bouclier = None,
+                SlotEquipement::ArmeMelee => eq.arme_melee = None,
+                SlotEquipement::ArmeTir => eq.arme_tir = None,
+            }
+        }
+        // Profile
         profil = profil
             .appliquer(&def.patch)
-            .map_err(|e| ErreurFusion::PatchHorsBornes {
+            .map_err(|e| ErreurFusion::Equipement {
                 unite: id.clone(),
-                cause: e.to_string(),
+                cause: ErreurEquipement::PatchHorsBornes {
+                    cause: e.to_string(),
+                },
             })?;
         appliquer_bonus_formats(&mut formats, &def.patch, &id)?;
     }
@@ -204,26 +309,44 @@ pub fn fusionner(
     let patch_ecarts = p.ecarts.to_patch();
     profil = profil
         .appliquer(&patch_ecarts)
-        .map_err(|e| ErreurFusion::PatchHorsBornes {
+        .map_err(|e| ErreurFusion::Equipement {
             unite: id.clone(),
-            cause: e.to_string(),
+            cause: ErreurEquipement::PatchHorsBornes {
+                cause: e.to_string(),
+            },
         })?;
     appliquer_bonus_formats(&mut formats, &patch_ecarts, &id)?;
 
-    // ÉTAPE 4 : Capacités directes (sauf en standalone)
+    // ÉTAPE 4 : Capacités directes (écrasent l'héritée)
     if !standalone {
         for cap in &p.capacites {
-            if let Some(existing) = profil
+            profil
                 .capacites
-                .iter_mut()
-                .find(|c| c.id == cap.id && c.qual == cap.qual)
-            {
-                *existing = existing.fusionner(cap);
-            } else {
-                profil.capacites.push(cap.clone());
-            }
+                .retain(|c| !(c.id == cap.id && c.qual == cap.qual));
+            profil.capacites.push(cap.clone());
         }
     }
+
+    // === Snapshot pré-armes pour avec_equipement ===
+    let capacites_sans_armes = profil.capacites.clone();
+
+    // === Defense + mains + armes ===
+    let defense =
+        calculer_defense(&eq, &catalogue.equipement).map_err(|c| ErreurFusion::Equipement {
+            unite: id.clone(),
+            cause: c,
+        })?;
+    verifier_mains(&eq, &catalogue.equipement).map_err(|c| ErreurFusion::Equipement {
+        unite: id.clone(),
+        cause: c,
+    })?;
+    profil.defense = Some(defense);
+    appliquer_armes(&eq, &catalogue.equipement, &mut profil).map_err(|c| {
+        ErreurFusion::Equipement {
+            unite: id.clone(),
+            cause: c,
+        }
+    })?;
 
     let nom = p.nom.clone().ok_or_else(|| ErreurFusion::ChampRequis {
         unite: id.clone(),
@@ -239,11 +362,59 @@ pub fn fusionner(
         mouvement: profil.mouvement,
         tir: profil.tir,
         combat: profil.combat,
-        defense: profil.defense,
+        defense,
+        equipement: eq,
         capacites: profil.capacites,
+        capacites_sans_armes, // AJOUT
         options: p.options.clone(),
         formats,
     })
+}
+
+fn verifier_conflits_forced(
+    forced: &[String],
+    catalogue: &Catalogue,
+    unite_id: &str,
+) -> Result<(), ErreurFusion> {
+    for (i, o1) in forced.iter().enumerate() {
+        let def1 = catalogue
+            .options
+            .get(o1)
+            .ok_or_else(|| ErreurFusion::OptionInconnue {
+                unite: unite_id.to_string(),
+                option: o1.clone(),
+            })?;
+        if let Some(g1) = &def1.groupe {
+            for o2 in &forced[i + 1..] {
+                let def2 =
+                    catalogue
+                        .options
+                        .get(o2)
+                        .ok_or_else(|| ErreurFusion::OptionInconnue {
+                            unite: unite_id.to_string(),
+                            option: o2.clone(),
+                        })?;
+                if def2.groupe.as_ref() == Some(g1) {
+                    return Err(ErreurFusion::ForcedGroupeConflit {
+                        unite: unite_id.to_string(),
+                        groupe: g1.clone(),
+                        option_a: o1.clone(),
+                        option_b: o2.clone(),
+                    });
+                }
+            }
+        }
+        for exclu in &def1.exclut {
+            if forced.contains(exclu) {
+                return Err(ErreurFusion::ForcedExclusion {
+                    unite: unite_id.to_string(),
+                    option_a: o1.clone(),
+                    option_b: exclu.clone(),
+                });
+            }
+        }
+    }
+    Ok(())
 }
 
 fn appliquer_bonus_formats(
@@ -285,13 +456,45 @@ fn appliquer_bonus_formats(
 #[cfg(test)]
 mod tests {
     use super::*;
+    fn txt(s: &str) -> Texte {
+        Texte {
+            fr: s.to_string(),
+            en: None,
+        }
+    }
+    fn def_armure(d: u32) -> DefArmure {
+        DefArmure {
+            nom: txt("Armure"),
+            defense: d,
+        }
+    }
+    fn def_bouclier(d: u32) -> DefBouclier {
+        DefBouclier {
+            nom: txt("Bouclier"),
+            defense: d,
+        }
+    }
+    fn def_arme_melee(mains: u32) -> DefArmeMelee {
+        DefArmeMelee {
+            nom: txt("Arme"),
+            mains,
+            patch: Patch::default(),
+        }
+    }
+    fn def_arme_tir(mains: u32, portee: u32) -> DefArmeTir {
+        DefArmeTir {
+            nom: txt("Arme"),
+            mains,
+            portee: Some(portee),
+            patch: Patch::default(),
+        }
+    }
 
     fn arch_base() -> Archetype {
         Archetype {
             r#type: Some(TypeUnite::Infanterie),
             mouvement: Some(5),
             combat: Some(4),
-            defense: Some(3),
             formats: {
                 let mut m = BTreeMap::new();
                 m.insert(
@@ -299,6 +502,7 @@ mod tests {
                     FormatStats {
                         attaques: Some(10),
                         moral: Some(6),
+                        ..Default::default()
                     },
                 );
                 m.insert(
@@ -306,6 +510,7 @@ mod tests {
                     FormatStats {
                         attaques: Some(20),
                         moral: Some(10),
+                        ..Default::default()
                     },
                 );
                 m
@@ -349,11 +554,18 @@ mod tests {
     }
 
     fn catalogue_vide() -> Catalogue {
-        Catalogue::default()
+        let mut c = Catalogue::default();
+        c.equipement
+            .armure
+            .insert("base".to_string(), def_armure(2));
+        c.equipement
+            .arme_melee
+            .insert("arme_de_base".to_string(), def_arme_melee(1));
+        c
     }
 
     fn catalogue_avec_lances() -> Catalogue {
-        let mut c = Catalogue::default();
+        let mut c = catalogue_vide();
         c.options.insert(
             "lances".to_string(),
             DefOption {
@@ -362,7 +574,6 @@ mod tests {
                     en: None,
                 },
                 patch: Patch {
-                    defense: Some(Modif::Delta(-1)),
                     capacites_ajoutees: vec![CapaciteRef {
                         id: CapaciteId::Phalange,
                         val: None,
@@ -370,6 +581,8 @@ mod tests {
                     }],
                     ..Default::default()
                 },
+                patch_equipement: Equipement::default(),
+                retire_equipement: vec![],
                 groupe: None,
                 exclut: vec![],
             },
@@ -377,14 +590,18 @@ mod tests {
         c
     }
 
+    fn defaults_vide() -> DefaultsStats {
+        BTreeMap::new()
+    }
+
     #[test]
     fn fusion_simple() {
         let (arch, fac) = maps();
         let cat = catalogue_vide();
-        let u = fusionner(fiche("u1"), &arch, &fac, &cat).unwrap();
+        let u = fusionner(fiche("u1"), &arch, &fac, &cat, &defaults_vide()).unwrap();
         assert_eq!(u.id, "u1");
         assert_eq!(u.mouvement, 5);
-        assert_eq!(u.defense, Some(3));
+        assert_eq!(u.defense, 2);
         assert!(u.capacites.is_empty());
         assert!(u.options.is_empty());
     }
@@ -398,7 +615,7 @@ mod tests {
             qual: None,
         }];
         let cat = catalogue_vide();
-        let u = fusionner(fiche("u1"), &arch, &fac, &cat).unwrap();
+        let u = fusionner(fiche("u1"), &arch, &fac, &cat, &defaults_vide()).unwrap();
         assert!(u.capacites.iter().any(|c| c.id == CapaciteId::Inspiration));
     }
 
@@ -409,7 +626,7 @@ mod tests {
         let mut p = fiche("u1");
         p.combat = Some(5);
         p.ecarts.combat = Some(1);
-        let err = fusionner(p, &arch, &fac, &cat).unwrap_err();
+        let err = fusionner(p, &arch, &fac, &cat, &defaults_vide()).unwrap_err();
         assert!(matches!(err, ErreurFusion::EcartEtOverride { .. }));
     }
 
@@ -418,9 +635,9 @@ mod tests {
         let (arch, fac) = maps();
         let cat = catalogue_vide();
         let mut p = fiche("u1");
-        p.options = vec!["lances".to_string(), "armes_deux_mains".to_string()];
-        let u = fusionner(p, &arch, &fac, &cat).unwrap();
-        assert_eq!(u.options, vec!["lances", "armes_deux_mains"]);
+        p.options = vec!["lances".to_string(), "arme_deux_mains".to_string()];
+        let u = fusionner(p, &arch, &fac, &cat, &defaults_vide()).unwrap();
+        assert_eq!(u.options, vec!["lances", "arme_deux_mains"]);
     }
 
     #[test]
@@ -429,7 +646,7 @@ mod tests {
         let cat = catalogue_vide();
         let mut p = fiche("u1");
         p.ecarts.combat = Some(-1);
-        let u = fusionner(p, &arch, &fac, &cat).unwrap();
+        let u = fusionner(p, &arch, &fac, &cat, &defaults_vide()).unwrap();
         assert_eq!(u.combat, Some(3));
     }
 
@@ -443,7 +660,7 @@ mod tests {
             val: None,
             qual: None,
         }];
-        let u = fusionner(p, &arch, &fac, &cat).unwrap();
+        let u = fusionner(p, &arch, &fac, &cat, &defaults_vide()).unwrap();
         assert!(u.capacites.iter().any(|c| c.id == CapaciteId::CoupPrecis));
     }
 
@@ -453,8 +670,8 @@ mod tests {
         let cat = catalogue_avec_lances();
         let mut p = fiche("u1");
         p.options_forcees = vec!["lances".to_string()];
-        let u = fusionner(p, &arch, &fac, &cat).unwrap();
-        assert_eq!(u.defense, Some(2)); // -1 appliqué par le patch lances
+        let u = fusionner(p, &arch, &fac, &cat, &defaults_vide()).unwrap();
+        assert_eq!(u.defense, 2);
         assert!(u.capacites.iter().any(|c| c.id == CapaciteId::Phalange));
     }
 
@@ -464,7 +681,289 @@ mod tests {
         let cat = catalogue_vide(); // pas de lances dans le catalogue
         let mut p = fiche("u1");
         p.options_forcees = vec!["lances".to_string()];
-        let err = fusionner(p, &arch, &fac, &cat).unwrap_err();
+        let err = fusionner(p, &arch, &fac, &cat, &defaults_vide()).unwrap_err();
         assert!(matches!(err, ErreurFusion::OptionInconnue { .. }));
+    }
+
+    #[test]
+    fn fusion_remplit_defaults_et_fiche_override() {
+        // Archétype avec Troupe vide, fiche qui override attaques
+        let mut arch = BTreeMap::new();
+        arch.insert(
+            "inf_vide".to_string(),
+            Archetype {
+                r#type: Some(TypeUnite::Infanterie),
+                mouvement: Some(5),
+                combat: Some(4),
+                formats: {
+                    let mut m = BTreeMap::new();
+                    m.insert(FormatId::Troupe, FormatStats::default());
+                    m.insert(FormatId::Regiment, FormatStats::default());
+                    m
+                },
+                capacites: vec![],
+                ..Default::default()
+            },
+        );
+        let mut fac = BTreeMap::new();
+        fac.insert("f1".to_string(), faction_vide());
+
+        let mut defaults = BTreeMap::new();
+        defaults.insert(TypeUnite::Infanterie, {
+            let mut m = BTreeMap::new();
+            m.insert(
+                FormatId::Troupe,
+                FormatStats {
+                    attaques: Some(12),
+                    moral: Some(6),
+                    ..Default::default()
+                },
+            );
+            m.insert(
+                FormatId::Regiment,
+                FormatStats {
+                    attaques: Some(20),
+                    moral: Some(10),
+                    ..Default::default()
+                },
+            );
+            m
+        });
+
+        let p = UnitePartiel {
+            id: Some("u1".to_string()),
+            faction: Some("f1".to_string()),
+            archetype: Some("inf_vide".to_string()),
+            nom: Some(Texte {
+                fr: "u1".to_string(),
+                en: None,
+            }),
+            formats: {
+                let mut m = BTreeMap::new();
+                m.insert(
+                    FormatId::Troupe,
+                    FormatStats {
+                        attaques: Some(15),
+                        moral: None,
+                        ..Default::default()
+                    },
+                );
+                m
+            },
+            ..Default::default()
+        };
+        let u = fusionner(p, &arch, &fac, &catalogue_vide(), &defaults).unwrap();
+
+        // Fiche override attaques, defaults fill moral
+        let t = u.formats.get(&FormatId::Troupe).unwrap();
+        assert_eq!(t.attaques, Some(15));
+        assert_eq!(t.moral, Some(6));
+
+        // Régiment : rien dans la fiche, tout du default
+        let r = u.formats.get(&FormatId::Regiment).unwrap();
+        assert_eq!(r.attaques, Some(20));
+        assert_eq!(r.moral, Some(10));
+    }
+    #[test]
+    fn fusion_defense_depuis_armure() {
+        let (arch, fac) = maps();
+        let mut cat = catalogue_vide();
+        cat.equipement
+            .armure
+            .insert("lourde".to_string(), def_armure(3));
+        cat.equipement
+            .bouclier
+            .insert("bouclier".to_string(), def_bouclier(1));
+
+        // Armure lourde seule → 3
+        let mut p = fiche("u1");
+        p.equipement.armure = Some("lourde".to_string());
+        let u = fusionner(p, &arch, &fac, &cat, &defaults_vide()).unwrap();
+        assert_eq!(u.defense, 3);
+
+        // Armure lourde + bouclier → 4
+        let mut p2 = fiche("u2");
+        p2.equipement.armure = Some("lourde".to_string());
+        p2.equipement.bouclier = Some("bouclier".to_string());
+        let u2 = fusionner(p2, &arch, &fac, &cat, &defaults_vide()).unwrap();
+        assert_eq!(u2.defense, 4);
+
+        // Armure lourde + bouclier + bonus 1 → 5
+        let mut p3 = fiche("u3");
+        p3.equipement.armure = Some("lourde".to_string());
+        p3.equipement.bouclier = Some("bouclier".to_string());
+        p3.equipement.bonus_defense = Some(1);
+        let u3 = fusionner(p3, &arch, &fac, &cat, &defaults_vide()).unwrap();
+        assert_eq!(u3.defense, 5);
+
+        // Armure lourde + bouclier + bonus 3 → 7 → erreur
+        let mut p4 = fiche("u4");
+        p4.equipement.armure = Some("lourde".to_string());
+        p4.equipement.bouclier = Some("bouclier".to_string());
+        p4.equipement.bonus_defense = Some(3);
+        let err = fusionner(p4, &arch, &fac, &cat, &defaults_vide()).unwrap_err();
+        assert!(matches!(
+            err,
+            ErreurFusion::Equipement {
+                cause: ErreurEquipement::DefenseHorsBornes { valeur: 7 },
+                ..
+            }
+        ));
+    }
+
+    #[test]
+    fn fusion_mains_deux_mains_plus_bouclier() {
+        let (arch, fac) = maps();
+        let mut cat = catalogue_vide();
+        cat.equipement
+            .arme_melee
+            .insert("tranchant_deux_mains".to_string(), def_arme_melee(2));
+        cat.equipement
+            .bouclier
+            .insert("bouclier".to_string(), def_bouclier(1));
+
+        let mut p = fiche("u1");
+        p.equipement.arme_melee = Some("tranchant_deux_mains".to_string());
+        p.equipement.bouclier = Some("bouclier".to_string());
+        let err = fusionner(p, &arch, &fac, &cat, &defaults_vide()).unwrap_err();
+        assert!(matches!(
+            err,
+            ErreurFusion::Equipement {
+                cause: ErreurEquipement::MainsDepassees {
+                    budget: "mêlée",
+                    utilisees: 3
+                },
+                ..
+            }
+        ));
+    }
+
+    #[test]
+    fn fusion_portee_arme_tir() {
+        let (arch, fac) = maps();
+        let mut cat = catalogue_vide();
+        cat.equipement
+            .arme_tir
+            .insert("arc".to_string(), def_arme_tir(2, 18));
+
+        let mut p = fiche("u1");
+        p.equipement.arme_tir = Some("arc".to_string());
+        let u = fusionner(p, &arch, &fac, &cat, &defaults_vide()).unwrap();
+
+        let portee = u
+            .capacites
+            .iter()
+            .find(|c| c.id == CapaciteId::Portee)
+            .expect("Portee manquante");
+        assert_eq!(portee.val, Some(18));
+    }
+
+    #[test]
+    fn fusion_arme_tir_patch_applique() {
+        let (arch, fac) = maps();
+        let mut cat = catalogue_vide();
+        cat.equipement.arme_tir.insert(
+            "lourd".to_string(),
+            DefArmeTir {
+                nom: Texte {
+                    fr: "Lourd".into(),
+                    en: None,
+                },
+                mains: 2,
+                portee: Some(12),
+                patch: Patch {
+                    capacites_ajoutees: vec![
+                        CapaciteRef {
+                            id: CapaciteId::Puissant,
+                            val: Some(1),
+                            qual: Some(Qualification::Tir),
+                        },
+                        CapaciteRef {
+                            id: CapaciteId::Rechargement,
+                            val: None,
+                            qual: None,
+                        },
+                    ],
+                    ..Default::default()
+                },
+            },
+        );
+
+        let mut p = fiche("u1");
+        p.equipement.arme_tir = Some("lourd".to_string());
+        let u = fusionner(p, &arch, &fac, &cat, &defaults_vide()).unwrap();
+
+        assert!(u
+            .capacites
+            .iter()
+            .any(|c| c.id == CapaciteId::Puissant && c.qual == Some(Qualification::Tir)));
+        assert!(u.capacites.iter().any(|c| c.id == CapaciteId::Rechargement));
+    }
+    #[test]
+    fn fusion_mains_arme_de_base_plus_bouclier() {
+        let (arch, fac) = maps();
+        let mut cat = catalogue_vide();
+        cat.equipement
+            .bouclier
+            .insert("bouclier".to_string(), def_bouclier(1));
+
+        // Implicite + bouclier
+        let mut p = fiche("u1");
+        p.equipement.bouclier = Some("bouclier".to_string());
+        let u = fusionner(p, &arch, &fac, &cat, &defaults_vide()).unwrap();
+        assert_eq!(u.defense, 3); // base 2 + bouclier 1
+
+        // Explicite + bouclier
+        let mut p2 = fiche("u2");
+        p2.equipement.arme_melee = Some("arme_de_base".to_string());
+        p2.equipement.bouclier = Some("bouclier".to_string());
+        let _ = fusionner(p2, &arch, &fac, &cat, &defaults_vide()).unwrap();
+    }
+
+    #[test]
+    fn fusion_mains_tir_deux_mains_plus_bouclier() {
+        let (arch, fac) = maps();
+        let mut cat = catalogue_vide();
+        cat.equipement
+            .arme_tir
+            .insert("arc_lourd".to_string(), def_arme_tir(2, 12));
+        cat.equipement
+            .bouclier
+            .insert("bouclier".to_string(), def_bouclier(1));
+
+        let mut p = fiche("u1");
+        p.equipement.arme_tir = Some("arc_lourd".to_string());
+        p.equipement.bouclier = Some("bouclier".to_string());
+        let err = fusionner(p, &arch, &fac, &cat, &defaults_vide()).unwrap_err();
+        assert!(matches!(
+            err,
+            ErreurFusion::Equipement {
+                cause: ErreurEquipement::MainsDepassees {
+                    budget: "tir",
+                    utilisees: 3
+                },
+                ..
+            }
+        ));
+    }
+    #[test]
+    fn fusion_mains_deux_mains_melee_et_tir_ok() {
+        let (arch, fac) = maps();
+        let mut cat = catalogue_vide();
+        cat.equipement
+            .arme_melee
+            .insert("tranchant_deux_mains".to_string(), def_arme_melee(2));
+        cat.equipement
+            .arme_tir
+            .insert("arc_lourd".to_string(), def_arme_tir(2, 12));
+
+        let mut p = fiche("u1");
+        p.equipement.arme_melee = Some("tranchant_deux_mains".to_string());
+        p.equipement.arme_tir = Some("arc_lourd".to_string());
+        let u = fusionner(p, &arch, &fac, &cat, &defaults_vide()).unwrap();
+        assert!(u
+            .capacites
+            .iter()
+            .any(|c| c.id == CapaciteId::Portee && c.val == Some(12)));
     }
 }

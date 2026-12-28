@@ -4,7 +4,10 @@ type = "machine_de_guerre"
 nom = { fr = "Canon", en = "Canon" }
 mouvement = 4
 tir = 4
-defense = 1
+
+[equipement]
+armure = "base"
+arme_melee = "arme_de_base"
 
 [lore]
 fr = "BOOM!"
@@ -25,5 +28,3 @@ val = 24
 id = "rechargement"
 
 [formats.large]
-attaques = 5
-moral = 5

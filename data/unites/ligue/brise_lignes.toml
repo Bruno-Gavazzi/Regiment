@@ -4,6 +4,9 @@ archetype = "inf_elite"
 options_forcees = ["marteau_deux_mains"]
 nom = { fr = "Brise-lignes", en = "Linebreakers" }
 
+[equipement]
+armure = "lourde"
+
 [lore]
 fr = "Les brise-lignes sont les unités d’élite de la confédération, spécialisés dans l’assaut et la guerilla : taper vite, fort, de façon inattendue, et infliger le maximum de dégâts. Engoncés dans des armures lourdes et équipés de massifs marteaux de mine, leurs charges sont toujours précédées de lancés d’explosifs d’assaut permettant de destabiliser la ligne adverse"
 en = "..."

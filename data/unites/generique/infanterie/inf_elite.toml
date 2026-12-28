@@ -4,17 +4,19 @@ type = "infanterie"
 nom = { fr = "Infanterie d'élite", en = "Elite Infantry" }
 mouvement = 5
 combat = 3
-defense = 4
 options = ["lances","arme_deux_mains","marteau_deux_mains"]
+
+[equipement]
+armure = "maitre"
+bouclier = "bouclier"
+arme_melee = "arme_de_base"
 
 [lore]
 fr = "Le top du top, la crème de la crème, l'élite de l'élite. Dotés d'armure lourdes et d'armes de qualité, et du meilleur entrainement."
 en = "The cream of the crop, the absolute best, the elite of the elite. Equipped with heavy armor and masterwork weapons, backed by the finest training"
 
 [formats.regiment]
-attaques = 20
-moral = 11
+moral_bonus = 1
 
 [formats.troupe]
-attaques = 12
-moral = 7
+moral_bonus = 1

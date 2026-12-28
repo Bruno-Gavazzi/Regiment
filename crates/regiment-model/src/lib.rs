@@ -96,6 +96,7 @@ pub enum FormatId {
 // Capacités : référence structurée CAR DE L'ORDRE NAIT LA LIBERTE
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct CapaciteRef {
     pub id: CapaciteId,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -106,7 +107,7 @@ pub struct CapaciteRef {
 
 /// Capacités dont la valeur s'additionne quand plusieurs sources l'ajoutent.
 /// Toutes les autres gardent la plus grande valeur.
-fn est_additive(id: CapaciteId) -> bool {
+pub fn est_additive(id: CapaciteId) -> bool {
     matches!(id, CapaciteId::Impact | CapaciteId::Puissant)
 }
 
@@ -198,12 +199,21 @@ impl FormatId {
 // Profil = l'entrée de la formule (indépendante des formats)
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct FormatStats {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub attaques: Option<u32>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub moral: Option<u32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub attaques_bonus: Option<i32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub moral_bonus: Option<i32>,
 }
+
+/// Defaults de stats par type × format. Remplit les valeurs laissées `None`
+/// par les fiches (archétype + fiche) lors de la fusion.
+pub type DefaultsStats = BTreeMap<TypeUnite, BTreeMap<FormatId, FormatStats>>;
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Profil {
@@ -227,6 +237,7 @@ pub struct Profil {
 
 /// [ecarts] : deltas signés relatifs à l'archétype
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Ecarts {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub mouvement: Option<i32>,
@@ -234,13 +245,17 @@ pub struct Ecarts {
     pub tir: Option<i32>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub combat: Option<i32>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub defense: Option<i32>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub formats: BTreeMap<FormatId, EcartsFormat>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub capacites_bonus: Vec<CapaciteRef>,
+    /// Capacités héritées à retirer (suppression complète).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub capacites_retirees: Vec<CapaciteRetiree>,
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct EcartsFormat {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub attaques: Option<i32>,
@@ -265,9 +280,10 @@ impl Ecarts {
             mouvement: self.mouvement.map(Modif::Delta),
             tir: self.tir.map(Modif::Delta),
             combat: self.combat.map(Modif::Delta),
-            defense: self.defense.map(Modif::Delta),
             attaques_bonus,
             moral_bonus,
+            capacites_ajoutees: self.capacites_bonus.clone(),
+            capacites_retirees: self.capacites_retirees.clone(),
             ..Default::default()
         }
     }
@@ -275,6 +291,7 @@ impl Ecarts {
 
 /// Fiche d'unité telle que lue sur disque : tout est Option, la fiche n'écrit que ce qu'elle précise
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct UnitePartiel {
     pub id: Option<String>,
     pub faction: Option<String>,
@@ -292,9 +309,9 @@ pub struct UnitePartiel {
     #[serde(default)]
     pub combat: Option<u32>,
     #[serde(default)]
-    pub defense: Option<u32>,
-    #[serde(default)]
     pub capacites: Vec<CapaciteRef>,
+    #[serde(default)]
+    pub equipement: Equipement,
     #[serde(default)]
     pub options: Vec<String>,
     #[serde(default)]
@@ -309,6 +326,7 @@ pub struct UnitePartiel {
 /// Existe uniquement parce que le fichier a une clé racine `archetype`.
 /// À terme contiendra des `Archetype` directement (pas des `UnitePartiel`).
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct ArchetypesFile {
     #[serde(default)]
     pub archetype: BTreeMap<String, UnitePartiel>,
@@ -327,8 +345,8 @@ pub struct Archetype {
     pub tir: Option<u32>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub combat: Option<u32>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub defense: Option<u32>,
+    #[serde(default)]
+    pub equipement: Equipement,
     #[serde(default)]
     pub formats: BTreeMap<FormatId, FormatStats>,
     #[serde(default)]
@@ -349,10 +367,13 @@ pub struct Unite {
     pub tir: Option<u32>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub combat: Option<u32>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub defense: Option<u32>,
+    pub defense: u32,
+    #[serde(default)]
+    pub equipement: Equipement,
     #[serde(default)]
     pub capacites: Vec<CapaciteRef>,
+    #[serde(skip)]
+    pub capacites_sans_armes: Vec<CapaciteRef>,
     #[serde(default)]
     pub options: Vec<String>,
     pub formats: BTreeMap<FormatId, FormatStats>,
@@ -368,7 +389,7 @@ impl UnitePartiel {
             mouvement: self.mouvement,
             tir: self.tir,
             combat: self.combat,
-            defense: self.defense,
+            equipement: self.equipement.clone(),
             formats: self.formats.clone(),
             capacites: self.capacites.clone(),
         }
@@ -383,11 +404,48 @@ impl Unite {
             mouvement: self.mouvement,
             tir: self.tir,
             combat: self.combat,
-            defense: self.defense,
+            defense: Some(self.defense),
             attaques: f.and_then(|f| f.attaques),
             moral: f.and_then(|f| f.moral),
             capacites: self.capacites.clone(),
         }
+    }
+
+    pub fn avec_equipement(
+        &self,
+        patch: &Equipement,
+        retire: &[SlotEquipement],
+        cat_eq: &CatalogueEquipement,
+    ) -> Result<Unite, ErreurEquipement> {
+        let mut eq = merge_equipement(&self.equipement, patch);
+        for slot in retire {
+            match slot {
+                SlotEquipement::Armure => eq.armure = None,
+                SlotEquipement::Bouclier => eq.bouclier = None,
+                SlotEquipement::ArmeMelee => eq.arme_melee = None,
+                SlotEquipement::ArmeTir => eq.arme_tir = None,
+            }
+        }
+        let defense = calculer_defense(&eq, cat_eq)?;
+        verifier_mains(&eq, cat_eq)?;
+
+        let mut profil = Profil {
+            mouvement: self.mouvement,
+            tir: self.tir,
+            combat: self.combat,
+            defense: Some(defense),
+            attaques: None,
+            moral: None,
+            capacites: self.capacites_sans_armes.clone(),
+        };
+        appliquer_armes(&eq, cat_eq, &mut profil)?;
+
+        Ok(Unite {
+            equipement: eq,
+            defense,
+            capacites: profil.capacites,
+            ..self.clone()
+        })
     }
 }
 
@@ -404,13 +462,12 @@ pub enum Modif {
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Patch {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub mouvement: Option<Modif>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub combat: Option<Modif>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub defense: Option<Modif>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub tir: Option<Modif>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
@@ -476,15 +533,6 @@ impl Profil {
             let v = borne(v, 2, 6, "combat")?;
             p.combat = Some(v);
         }
-        if let Some(m) = patch.defense {
-            let base = p.defense.map(|d| d as i64).unwrap_or(0);
-            let v = match m {
-                Modif::Fixe(x) => x as i64,
-                Modif::Delta(d) => base + d as i64,
-            };
-            let v = borne(v, 1, 6, "defense")?;
-            p.defense = Some(v);
-        }
         if let Some(m) = patch.tir {
             let base = p.tir.map(|t| t as i64).unwrap_or(0);
             let v = match m {
@@ -493,6 +541,11 @@ impl Profil {
             };
             let v = borne(v, 2, 6, "tir")?;
             p.tir = Some(v);
+        }
+
+        for retiree in &patch.capacites_retirees {
+            p.capacites
+                .retain(|c| !(c.id == retiree.id && c.qual == retiree.qual));
         }
 
         for cap in &patch.capacites_ajoutees {
@@ -506,11 +559,6 @@ impl Profil {
                 p.capacites.push(cap.clone());
             }
         }
-
-        for retiree in &patch.capacites_retirees {
-            p.capacites
-                .retain(|c| !(c.id == retiree.id && c.qual == retiree.qual));
-        }
         Ok(p)
     }
 }
@@ -519,6 +567,7 @@ impl Profil {
 // Catalogue (capacités + options) et libellés dérivés
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct DefCapacite {
     pub nom: Texte,
     pub texte: Texte,
@@ -570,30 +619,162 @@ impl DefCapacite {
 
     /// "Portée (12)" — le libellé affichable de l'instance (pour les fiches).
     pub fn libelle(&self, cap: &CapaciteRef, locale: Locale) -> String {
-        match cap.val {
-            Some(v) => format!("{} ({})", self.nom.get(locale), v),
-            None => self.nom.get(locale).to_string(),
+        let mut parts: Vec<String> = Vec::new();
+        if let Some(v) = cap.val {
+            parts.push(v.to_string());
+        }
+        if let Some(q) = cap.qual {
+            parts.push(q.nom(locale).to_string());
+        }
+        if parts.is_empty() {
+            self.nom.get(locale).to_string()
+        } else {
+            format!("{} ({})", self.nom.get(locale), parts.join(", "))
         }
     }
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct DefOption {
     pub nom: Texte,
     #[serde(default)]
     pub patch: Patch,
-    /// Groupe d'exclusivité : deux options du même groupe ne peuvent coexister.
+    #[serde(default)]
+    pub patch_equipement: Equipement,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub retire_equipement: Vec<SlotEquipement>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub groupe: Option<String>,
-    /// Options que cette option interdit (par id).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub exclut: Vec<String>,
 }
 
+// ============================================================
+// Équipement : armures, boucliers, armes (mêlée + tir)
+// Les fiches référencent ces ids par nom. Un catalogue = une SoT.
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct CatalogueEquipement {
+    #[serde(default)]
+    pub armure: BTreeMap<String, DefArmure>,
+    #[serde(default)]
+    pub bouclier: BTreeMap<String, DefBouclier>,
+    #[serde(default)]
+    pub arme_melee: BTreeMap<String, DefArmeMelee>,
+    #[serde(default)]
+    pub arme_tir: BTreeMap<String, DefArmeTir>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum SlotEquipement {
+    Armure,
+    Bouclier,
+    ArmeMelee,
+    ArmeTir,
+}
+
+#[derive(Debug)]
+pub enum ErreurEquipement {
+    EquipementInconnu {
+        categorie: &'static str,
+        id: String,
+    },
+    EquipementRequis {
+        categorie: &'static str,
+    },
+    MainsDepassees {
+        budget: &'static str,
+        utilisees: u32,
+    },
+    DefenseHorsBornes {
+        valeur: i32,
+    },
+    PatchHorsBornes {
+        cause: String,
+    },
+}
+impl std::fmt::Display for ErreurEquipement {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::EquipementInconnu { categorie, id } => {
+                write!(f, "{categorie} inconnu·e « {id} »")
+            }
+            Self::EquipementRequis { categorie } => {
+                write!(f, "{categorie} requise mais absente")
+            }
+            Self::MainsDepassees { budget, utilisees } => {
+                write!(f, "{utilisees} mains en {budget} (max 2)")
+            }
+            Self::DefenseHorsBornes { valeur } => {
+                write!(f, "défense {valeur} hors bornes 1..=6")
+            }
+            Self::PatchHorsBornes { cause } => {
+                write!(f, "patch hors bornes ({cause})")
+            }
+        }
+    }
+}
+impl std::error::Error for ErreurEquipement {}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct DefArmure {
+    pub nom: Texte,
+    pub defense: u32,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct DefBouclier {
+    pub nom: Texte,
+    pub defense: u32,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct DefArmeMelee {
+    pub nom: Texte,
+    pub mains: u32,
+    #[serde(default)]
+    pub patch: Patch,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct DefArmeTir {
+    pub nom: Texte,
+    pub mains: u32,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub portee: Option<u32>,
+    #[serde(default)]
+    pub patch: Patch,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Equipement {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub armure: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub bouclier: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub arme_melee: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub arme_tir: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub bonus_defense: Option<i32>,
+}
+
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct Catalogue {
+    #[serde(default)]
     pub capacites: BTreeMap<CapaciteId, DefCapacite>,
+    #[serde(default)]
     pub options: BTreeMap<String, DefOption>,
+    #[serde(default)]
+    pub equipement: CatalogueEquipement,
 }
 
 /// Libellé d'affichage d'un patch, DÉRIVÉ du patch (jamais saisi à la main).
@@ -617,10 +798,8 @@ pub fn patch_libelle(
         Some(Modif::Delta(d)) => parties.push(format!("{} {d:+}", stat("mouvement"))),
         None => {}
     }
-    for (cle, modif) in [("combat", patch.combat), ("defense", patch.defense)] {
-        if let Some(Modif::Delta(d)) = modif {
-            parties.push(format!("{d:+} {}", stat(cle)));
-        }
+    if let Some(Modif::Delta(d)) = patch.combat {
+        parties.push(format!("{d:+} {}", stat("combat")));
     }
     for cap in &patch.capacites_ajoutees {
         let nom = catalogue
@@ -924,6 +1103,156 @@ pub struct Credits {
     pub testeurs: Vec<String>,
 }
 
+// ============================================================
+// Helpers d'équipement (partagés entre gen et la méthode avec_equipement)
+
+pub fn merge_equipement(archetype: &Equipement, fiche: &Equipement) -> Equipement {
+    Equipement {
+        armure: fiche.armure.clone().or_else(|| archetype.armure.clone()),
+        bouclier: fiche
+            .bouclier
+            .clone()
+            .or_else(|| archetype.bouclier.clone()),
+        arme_melee: fiche
+            .arme_melee
+            .clone()
+            .or_else(|| archetype.arme_melee.clone()),
+        arme_tir: fiche
+            .arme_tir
+            .clone()
+            .or_else(|| archetype.arme_tir.clone()),
+        bonus_defense: fiche.bonus_defense.or(archetype.bonus_defense),
+    }
+}
+
+pub fn calculer_defense(
+    eq: &Equipement,
+    catalogue_eq: &CatalogueEquipement,
+) -> Result<u32, ErreurEquipement> {
+    let mut def: i32 =
+        match &eq.armure {
+            Some(id) => {
+                let armure = catalogue_eq.armure.get(id).ok_or_else(|| {
+                    ErreurEquipement::EquipementInconnu {
+                        categorie: "armure",
+                        id: id.clone(),
+                    }
+                })?;
+                armure.defense as i32
+            }
+            None => 1,
+        };
+    if let Some(b_id) = &eq.bouclier {
+        let b =
+            catalogue_eq
+                .bouclier
+                .get(b_id)
+                .ok_or_else(|| ErreurEquipement::EquipementInconnu {
+                    categorie: "bouclier",
+                    id: b_id.clone(),
+                })?;
+        def += b.defense as i32;
+    }
+    def += eq.bonus_defense.unwrap_or(0);
+    if !(1..=6).contains(&def) {
+        return Err(ErreurEquipement::DefenseHorsBornes { valeur: def });
+    }
+    Ok(def as u32)
+}
+
+pub fn verifier_mains(eq: &Equipement, cat: &CatalogueEquipement) -> Result<(), ErreurEquipement> {
+    let shield = if eq.bouclier.is_some() { 1 } else { 0 };
+    let melee_id = eq.arme_melee.as_deref().unwrap_or("arme_de_base");
+    let arme_melee =
+        cat.arme_melee
+            .get(melee_id)
+            .ok_or_else(|| ErreurEquipement::EquipementInconnu {
+                categorie: "arme de mêlée",
+                id: melee_id.to_string(),
+            })?;
+    if shield + arme_melee.mains > 2 {
+        return Err(ErreurEquipement::MainsDepassees {
+            budget: "mêlée",
+            utilisees: shield + arme_melee.mains,
+        });
+    }
+    if let Some(id) = &eq.arme_tir {
+        let shooting = cat
+            .arme_tir
+            .get(id)
+            .ok_or_else(|| ErreurEquipement::EquipementInconnu {
+                categorie: "arme de tir",
+                id: id.clone(),
+            })?
+            .mains;
+        if shield + shooting > 2 {
+            return Err(ErreurEquipement::MainsDepassees {
+                budget: "tir",
+                utilisees: shield + shooting,
+            });
+        }
+    }
+    Ok(())
+}
+
+pub fn fusionner_capacite(profil: &mut Profil, cap: &CapaciteRef) {
+    if let Some(existing) = profil
+        .capacites
+        .iter_mut()
+        .find(|c| c.id == cap.id && c.qual == cap.qual)
+    {
+        *existing = existing.fusionner(cap);
+    } else {
+        profil.capacites.push(cap.clone());
+    }
+}
+
+pub fn appliquer_armes(
+    eq: &Equipement,
+    catalogue_eq: &CatalogueEquipement,
+    profil: &mut Profil,
+) -> Result<(), ErreurEquipement> {
+    if let Some(arme_id) = &eq.arme_melee {
+        if arme_id != "arme_de_base" {
+            let arme = catalogue_eq.arme_melee.get(arme_id).ok_or_else(|| {
+                ErreurEquipement::EquipementInconnu {
+                    categorie: "arme de mêlée",
+                    id: arme_id.clone(),
+                }
+            })?;
+            *profil = profil.clone().appliquer(&arme.patch).map_err(|e| {
+                ErreurEquipement::PatchHorsBornes {
+                    cause: e.to_string(),
+                }
+            })?;
+        }
+    }
+    if let Some(arme_id) = &eq.arme_tir {
+        let arme = catalogue_eq.arme_tir.get(arme_id).ok_or_else(|| {
+            ErreurEquipement::EquipementInconnu {
+                categorie: "arme de tir",
+                id: arme_id.clone(),
+            }
+        })?;
+        if let Some(portee) = arme.portee {
+            fusionner_capacite(
+                profil,
+                &CapaciteRef {
+                    id: CapaciteId::Portee,
+                    val: Some(portee),
+                    qual: None,
+                },
+            );
+        }
+        *profil = profil.clone().appliquer(&arme.patch).map_err(|e| {
+            ErreurEquipement::PatchHorsBornes {
+                cause: e.to_string(),
+            }
+        })?;
+    }
+    Ok(())
+}
+
 #[cfg(test)]
 mod tests_patch {
     use super::*;
@@ -1154,7 +1483,10 @@ mod tests_archetype {
             r#type: Some(TypeUnite::Infanterie),
             mouvement: Some(5),
             combat: Some(4),
-            defense: Some(3),
+            equipement: Equipement {
+                armure: Some("lourde".to_string()),
+                ..Default::default()
+            },
             nom: Some(Texte {
                 fr: "U1".to_string(),
                 en: None,
@@ -1165,7 +1497,7 @@ mod tests_archetype {
         assert_eq!(a.r#type, Some(TypeUnite::Infanterie));
         assert_eq!(a.mouvement, Some(5));
         assert_eq!(a.combat, Some(4));
-        assert_eq!(a.defense, Some(3));
+        assert_eq!(a.equipement.armure, Some("lourde".to_string()))
     }
 
     #[test]
@@ -1173,7 +1505,6 @@ mod tests_archetype {
         let e = Ecarts {
             mouvement: Some(1),
             combat: Some(-1),
-            defense: None,
             formats: {
                 let mut m = BTreeMap::new();
                 m.insert(
@@ -1190,7 +1521,104 @@ mod tests_archetype {
         let patch = e.to_patch();
         assert_eq!(patch.mouvement, Some(Modif::Delta(1)));
         assert_eq!(patch.combat, Some(Modif::Delta(-1)));
-        assert_eq!(patch.defense, None);
         assert_eq!(patch.attaques_bonus.get(&FormatId::Troupe), Some(&2));
+    }
+}
+
+#[cfg(test)]
+mod tests_equipement {
+    use super::*;
+
+    #[test]
+    fn deser_equipement() {
+        let toml = r#"
+[armures.base]
+nom = { fr = "Armure de base", en = "Standard armor" }
+defense = 2
+
+[armures.lourde]
+nom = { fr = "Armure lourde", en = "Heavy armor" }
+defense = 3
+
+[armures.maitre]
+nom = { fr = "Armure de maître", en = "Masterwork armor" }
+defense = 4
+
+[boucliers.bouclier]
+nom = { fr = "Bouclier", en = "Shield" }
+defense = 1
+
+[armes_melee.arme_de_base]
+nom = { fr = "Arme de base", en = "Standard weapon" }
+mains = 1
+
+[armes_melee.tranchant_deux_mains]
+nom = { fr = "Arme tranchante à deux mains", en = "Two-handed bladed weapon" }
+mains = 2
+patch = { capacites_ajoutees = [{ id = "devastateur" }] }
+
+[armes_tir.leger]
+nom = { fr = "Arc/Arbalète", en = "Bow/Crossbow" }
+mains = 2
+portee = 12
+
+[armes_tir.lourd]
+nom = { fr = "Arbalète lourde/Fusil", en = "Heavy crossbow/Rifle" }
+mains = 2
+portee = 12
+patch = { capacites_ajoutees = [{ id = "puissant", val = 1, qual = "tir" }, { id = "rechargement" }] }
+"#;
+        let eq: CatalogueEquipement = toml::from_str(toml).unwrap();
+
+        assert_eq!(eq.armure.len(), 3);
+        assert_eq!(eq.armure.get("maitre").unwrap().defense, 4);
+
+        assert_eq!(eq.bouclier.len(), 1);
+        assert_eq!(eq.bouclier.get("bouclier").unwrap().defense, 1);
+
+        assert_eq!(eq.arme_melee.get("tranchant_deux_mains").unwrap().mains, 2);
+        assert_eq!(
+            eq.arme_melee
+                .get("tranchant_deux_mains")
+                .unwrap()
+                .patch
+                .capacites_ajoutees
+                .len(),
+            1
+        );
+
+        let leger = eq.arme_tir.get("leger").unwrap();
+        assert_eq!(leger.mains, 2);
+        assert_eq!(leger.portee, Some(12));
+
+        // lourd : deux capacités + portée, c'est le cas non trivial
+        let lourd = eq.arme_tir.get("lourd").unwrap();
+        assert_eq!(lourd.portee, Some(12));
+        assert_eq!(lourd.patch.capacites_ajoutees.len(), 2);
+        assert!(lourd
+            .patch
+            .capacites_ajoutees
+            .iter()
+            .any(|c| c.id == CapaciteId::Puissant && c.qual == Some(Qualification::Tir)));
+        assert!(lourd
+            .patch
+            .capacites_ajoutees
+            .iter()
+            .any(|c| c.id == CapaciteId::Rechargement));
+    }
+
+    #[test]
+    fn catalogue_equipement_par_defaut() {
+        // Un Catalogue sans section equipement reste désérialisable (rétro-compat)
+        let toml = r#"
+[options.veterans]
+nom = { fr = "Vétérans", en = "Veterans" }
+patch = { combat = { delta = -1 } }
+"#;
+        let c: Catalogue = toml::from_str(toml).unwrap();
+        assert!(c.equipement.armure.is_empty());
+        assert!(c.equipement.bouclier.is_empty());
+        assert!(c.equipement.arme_melee.is_empty());
+        assert!(c.equipement.arme_tir.is_empty());
     }
 }

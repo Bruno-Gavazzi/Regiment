@@ -5,21 +5,18 @@ nom = { fr = "Infanterie de Tir", en = "Shooting Infantry" }
 mouvement = 5
 tir = 4
 combat = 5
-defense = 2
-options = ["armures_lourdes"]
+options = ["tir_lourd"]
+
+[equipement]
+armure = "base"
+arme_melee = "arme_de_base"
+arme_tir = "base"
 
 [lore]
 fr = "Archers, arbalétriers, toute unité avec arme de tir à distance à rechargement rapide, portant une armure légère"
 en = "Archers, crossbowmen, any fast-reloading ranged unit in light armor"
 
-[[capacites]]
-id = "portee"
-val = 12
 
 [formats.regiment]
-attaques = 20
-moral = 10
 
 [formats.troupe]
-attaques = 12
-moral = 6

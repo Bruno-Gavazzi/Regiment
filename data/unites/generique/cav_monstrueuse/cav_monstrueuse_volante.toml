@@ -1,0 +1,34 @@
+id = "cav_monstrueuse_volante"
+faction = "generique"
+type = "cavalerie_monstrueuse"
+nom = { fr = "Cavalerie monstrueuse volante", en = "Flying monstrous Cavalery"  }
+mouvement = 8
+combat = 4
+
+[equipement]
+armure = "base"
+arme_melee = "arme_de_base"
+bonus_defense = 1
+
+
+[lore]
+fr = "à dos de gros machins, mais qui volent"
+en = "Mounted on big beasts, but flying ones"
+[[capacites]]
+id = "puissant"
+val = 1
+
+[[capacites]]
+id = "impact"
+val = 2
+
+[[capacites]]
+id = "vol"
+
+[formats.regiment]
+attaques = 14
+moral = 10
+
+[formats.troupe]
+attaques = 8
+moral = 6

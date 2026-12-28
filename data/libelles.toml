@@ -36,6 +36,16 @@ options     = { fr = "Options", en = "Options" }
 formats     = { fr = "Formats", en = "Formats" }
 version     = { fr = "Version", en = "Version" }
 titre_livre = { fr = "REGIMENT — Livre des règles", en = "REGIMENT — Rulebook" }
+remplace = { fr = "Remplace", en = "Replaces" }
+par      = { fr = "par", en = "with" }
+ajoute   = { fr = "Ajoute", en = "Adds" }
+retire   = { fr = "Retire", en = "Removes" }
+effets   = { fr = "effets", en = "effects" }
+exclut   = { fr = "exclut", en = "excludes" }
+equipement = { fr = "Équipement", en = "Equipment" }
+pour =  { fr = "pour", en = "for" }
+heros = { fr = "Héros", en = "Heroes"}
+
 
 [livre]
 titre_jeu        = { fr = "Le Jeu de Batailles Régimentaires", en = "The Regimental Wargame" }

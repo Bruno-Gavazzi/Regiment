@@ -3,12 +3,13 @@ faction = "ligue"
 archetype = "titan"
 nom = { fr = "La Grande Foreuse", en = "The Great Drill" }
 
+[equipement]
+armure = "maitre"
+
 [lore]
 fr = "BRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
 en = "BRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
 
-[ecarts]
-defense = 2
 
 [[capacites]]
 id = "inspiration"

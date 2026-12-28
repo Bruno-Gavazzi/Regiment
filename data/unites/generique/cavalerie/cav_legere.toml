@@ -4,8 +4,12 @@ type = "cavalerie"
 nom = { fr = "Cavalerie légère", en = "Light Cavalry" }
 mouvement = 9
 combat = 4
-defense = 2
-options = ["boucliers", "lances_de_cavalerie"]
+
+options = ["boucliers", "lances_de_cavalerie","pistoles_cav"]
+
+[equipement]
+armure = "base"
+arme_melee = "arme_de_base"
 
 [lore]
 fr = "Rapides, légers, harcelant les flancs"
@@ -16,9 +20,4 @@ id = "impact"
 val = 1
 
 [formats.regiment]
-attaques = 16
-moral = 10
-
 [formats.troupe]
-attaques = 9
-moral = 6

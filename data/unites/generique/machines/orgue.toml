@@ -4,7 +4,10 @@ type = "machine_de_guerre"
 nom = { fr = "Canon Orgue", en = "Organ gun" }
 mouvement = 4
 tir = 4
-defense = 1
+
+[equipement]
+armure = "base"
+arme_melee = "arme_de_base"
 
 [lore]
 fr = "Une batterie de tubes ou de petits canons qui crache un déluge de projectiles à courte portée. Redoutable contre les cibles peu armorées"
@@ -17,15 +20,12 @@ val = 1
 
 [[capacites]]
 id = "portee"
-val = 12
+val = 18
 
 [[capacites]]
 id = "rechargement"
 
-[[capacites]]
-id = "tir_indirect"
 
 
 [formats.large]
-attaques = 10
-moral = 5
+attaques_bonus = 5

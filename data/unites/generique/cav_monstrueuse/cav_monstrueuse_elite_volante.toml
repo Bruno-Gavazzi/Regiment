@@ -1,0 +1,34 @@
+id = "cav_monstrueuse_elite_vol"
+faction = "generique"
+type = "cavalerie_monstrueuse"
+nom = { fr = "Cavalerie monstrueuse d'élite volante", en = "Flyning elite monstrous Cavalery"  }
+mouvement = 8
+combat = 3
+
+[equipement]
+armure = "maitre"
+arme_melee = "arme_de_base"
+bonus_defense = 1
+
+
+[lore]
+fr = "Ils arrivent du ciel"
+en = "They are coming from the sky!"
+[[capacites]]
+id = "puissant"
+val = 1
+
+[[capacites]]
+id = "impact"
+val = 2
+
+[[capacites]]
+id = "vol"
+
+[formats.regiment]
+attaques = 14
+moral = 10
+
+[formats.troupe]
+attaques = 8
+moral = 6

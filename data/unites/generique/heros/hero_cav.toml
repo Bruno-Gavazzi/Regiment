@@ -4,8 +4,12 @@ type = "cavalerie"
 nom = { fr = "Héro monté", en = "Mounted Hero" }
 mouvement = 8
 combat = 3
-defense = 4
-options = ["lances_de_cavalerie"]
+
+options = ["boucliers","lances_de_cavalerie"]
+
+[equipement]
+armure = "maitre"
+arme_melee = "arme_de_base"
 
 [[capacites]]
 id = "coup_precis"
@@ -19,5 +23,3 @@ id = "inspiration"
 val = 6
 
 [formats.unique]
-attaques = 5
-moral = 7

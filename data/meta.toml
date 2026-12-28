@@ -1,13 +1,13 @@
-version_livre = "0.6.1"
+version_livre = "0.6.2"
 formule_version = 3
-taxe_troupe = 1.25    # à terme : 4.0/3.0 exact
+taxe_troupe = 1.25
 
 poids_meta_defense = [0.05, 0.15, 0.50, 0.15, 0.10, 0.05]
 occurrences_medians = [0.0, 16.0, 40.0, 52.0, 52.0, 40.0, 16.0]   # médian 3d6 / 216
 
 [etalon]
 # L'étalon EST le profil Régiment de l'infanterie de ligne :
-# le pivot du calibrage — cout_format(étalon, Régiment) = 100 pile.
+# le pivot du calibrage => cout_format(étalon, Régiment) = 100 pile.
 mouvement = 5
 combat = 4
 defense = 3
@@ -15,6 +15,59 @@ attaques = 20
 moral = 10
 cout_cible = 100.0
 
+# ============================================================
+# Defaults de stats par type × format
+
+[defaults_stats.infanterie.troupe]
+attaques = 12
+moral = 6
+[defaults_stats.infanterie.regiment]
+attaques = 20
+moral = 10
+[defaults_stats.infanterie.unique]
+attaques = 5
+moral = 7
+
+[defaults_stats.infanterie_monstrueuse.troupe]
+attaques = 8
+moral = 6
+[defaults_stats.infanterie_monstrueuse.regiment]
+attaques = 14
+moral = 10
+[defaults_stats.infanterie_monstrueuse.unique]
+attaques = 5
+moral = 7
+
+[defaults_stats.cavalerie.troupe]
+attaques = 9
+moral = 6
+[defaults_stats.cavalerie.regiment]
+attaques = 16
+moral = 10
+[defaults_stats.cavalerie.unique]
+attaques = 5
+moral = 7
+
+[defaults_stats.cavalerie_monstrueuse.troupe]
+attaques = 8
+moral = 6
+[defaults_stats.cavalerie_monstrueuse.regiment]
+attaques = 14
+moral = 10
+[defaults_stats.cavalerie_monstrueuse.unique]
+attaques = 5
+moral = 7
+
+[defaults_stats.titan.large]
+attaques = 6
+moral = 13
+
+[defaults_stats.machine_de_guerre.large]
+attaques = 5
+moral = 6
+
+# ============================================================
+# Les crédits
 [credits]
 auteur = "Bruno Gavazzi"
 testeurs = [

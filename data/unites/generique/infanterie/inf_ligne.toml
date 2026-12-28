@@ -4,17 +4,16 @@ type = "infanterie"
 nom = { fr = "Infanterie de ligne", en = "Line infantry" }
 mouvement = 5
 combat = 4
-defense = 3
 options = ["lances","arme_deux_mains","marteau_deux_mains"]
 
+[equipement]
+armure = "base"
+arme_melee = "arme_de_base"
+bouclier = "bouclier"
+
 [lore]
-fr = "Des soldats bien entrainés et motivés, équipé d'armures lourdes et boucliers, ainsi que d'une arme de corps à corps, prêt à tenir la ligne!"
-en = "Well trained and motivated soldiers, equiped with heavy armor and shields, ready to hold the line!"
+fr = "Des soldats bien entrainés et motivés, équipé d'armures et boucliers, ainsi que d'une arme de corps à corps, prêt à tenir la ligne!"
+en = "Well trained and motivated soldiers, equiped with armor and shields, ready to hold the line!"
 
 [formats.regiment]
-attaques = 20
-moral = 10
-
 [formats.troupe]
-attaques = 12
-moral = 6

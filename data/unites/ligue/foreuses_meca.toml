@@ -3,11 +3,16 @@ faction = "ligue"
 archetype = "inf_monstre_elite"
 nom = { fr = "Foreuses mécanisées", en = "Mechanized drills" }
 
+[equipement]
+bonus_defense = 2
+
 [lore]
 fr = "Les foreuses mécanisées sont issues de l’équipement minier lourd, renforcé et adapté pour le combat rapproché. Extrêmement résistantes, elles utilisent leurs forets pour penetrer les armures les plus massives. Leur faible cadence d’attaque est compensée par leur puissance, en faisant des unités spécialisées dans la neutralisation des cibles lourdes."
 en = "The mechanized drills are derived from heavy mining equipment, reinforced and adapted for close combat. Extremely resistant, they use their drills to pierce the most massive armors. Their low attack rate is offset by their power, making them units specialized in neutralizing heavy targets."
 
-[[capacites]]
+
+
+[[ecarts.capacites_bonus]]
 id = "puissant"
 val = 1
 

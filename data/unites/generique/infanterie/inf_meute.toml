@@ -4,8 +4,11 @@ type = "infanterie"
 nom = { fr = "Meute", en = "Beast pack" }
 mouvement = 8
 combat = 4
-defense = 2
 options = ["vol"]
+
+[equipement]
+arme_melee = "arme_naturelle"
+bonus_defense = 1
 
 [lore]
 fr = "Bêtes de guerre : rapides, nombreuses et sans pitié, ces bêtes harcèlent les flancs et achèvent les isolés"
@@ -13,5 +16,4 @@ en = "Beast of war : fast, numerous and merciless, they harry the flanks and run
 
 
 [formats.troupe]
-attaques = 15
-moral = 6
+attaques_bonus = 3

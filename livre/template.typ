@@ -249,21 +249,65 @@
 #let option_couts_str(opt, lang) = {
   opt.couts.pairs()
     .map(((k, v)) =>
-      txt(data.libelles.format.at(k), lang) + " " + if v >= 0 { "+" + str(v) } else { str(v) }
+      strong((if v >= 0 { "+" } else { "" }) + str(v)) + " pts (" + txt(data.libelles.format.at(k), lang) + ")"
     )
-    .join(" / ") + " pts"
+    .join(" / ")
+}
+
+#let titre_equipement(ee, lang) = {
+  let l_remplace = txt(data.libelles.fiche.at("remplace"), lang)
+  let l_par      = txt(data.libelles.fiche.at("par"), lang)
+  let l_ajoute   = txt(data.libelles.fiche.at("ajoute"), lang)
+  let l_retire   = txt(data.libelles.fiche.at("retire"), lang)
+
+  let noms_retire = ee.retire.map(t => strong(txt(t, lang))).join(", ")
+  let noms_ajoute = ee.ajoute.map(t => strong(txt(t, lang))).join(", ")
+
+  if ee.retire.len() > 0 and ee.ajoute.len() > 0 {
+    [#l_remplace #noms_retire #l_par #noms_ajoute]
+  } else if ee.retire.len() > 0 {
+    [#l_retire #noms_retire]
+  } else if ee.ajoute.len() > 0 {
+    [#l_ajoute #noms_ajoute]
+  } else {
+    []
+  }
 }
 
 #let option_inline(opt, lang) = {
-  let nom = txt(opt.nom, lang)
-  let libelle = txt(opt.libelle, lang)
-  let exclut = opt.at("exclut", default: ())
-  let descr = if exclut.len() > 0 {
-    libelle + ", exclut " + exclut.map(e => txt(e, lang)).join(", ")
+  let ee = opt.at("effets_equipement", default: none)
+  let a_equip = ee != none and (ee.retire.len() > 0 or ee.ajoute.len() > 0)
+
+  let titre = if a_equip {
+    titre_equipement(ee, lang)
   } else {
-    libelle
+    strong(txt(opt.nom, lang))
   }
-  [#text(size: 0.75em)[*#nom* (#descr) — #option_couts_str(opt, lang)]]
+
+  let details = ()
+  if ee != none and ee.effets.len() > 0 {
+    let l_effets = txt(data.libelles.fiche.at("effets"), lang)
+    let effets_fmt = ee.effets.map(t => strong(txt(t, lang))).join(", ")
+    details.push(l_effets + " : " + effets_fmt)
+  }
+  let libelle = txt(opt.libelle, lang)
+  let skip_libelle = ee != none and ee.ajoute.any(t => txt(t, lang) == libelle)
+  if libelle != "" and not skip_libelle { details.push(libelle) }
+  let exclut = opt.at("exclut", default: ())
+  if exclut.len() > 0 {
+    let l_exclut = txt(data.libelles.fiche.at("exclut"), lang)
+    let exclut_fmt = exclut.map(e => strong(txt(e, lang))).join(", ")
+    details.push(l_exclut + " " + exclut_fmt)
+  }
+  let couts = option_couts_str(opt, lang)
+  let l_pour = txt(data.libelles.fiche.at("pour"), lang)
+
+  if details.len() == 0 {
+    [#text(size: 0.75em)[#titre #l_pour #couts]]
+  } else {
+    let descr = details.join(" ; ")
+    [#text(size: 0.75em)[#titre \[#descr\] #l_pour #couts]]
+  }
 }
 
 #let option_puce(opt, lang) = {
@@ -273,30 +317,7 @@
   ]
 }
 
-#let option_ou(opt, lang) = {
-  block(above: 0pt, below: 3pt, inset: (left: 10pt))[
-    #set par(justify: false)
-    ou #option_inline(opt, lang)
-  ]
-}
 
-// Construit les blocs à afficher dans l'ordre original :
-// un bloc par option libre, un bloc par groupe (avec toutes ses options).
-#let construire_blocs_options(options) = {
-  let blocs = ()
-  let groupes_vus = ()
-  for opt in options {
-    let groupe = opt.at("groupe", default: none)
-    if groupe == none {
-      blocs.push(("libre", (opt,)))
-    } else if groupe not in groupes_vus {
-      groupes_vus.push(groupe)
-      let opts_groupe = options.filter(o => o.at("groupe", default: none) == groupe)
-      blocs.push(("groupe", opts_groupe))
-    }
-  }
-  blocs
-}
 
 //
 #let profil_unite(u, lang: "fr") = {
@@ -352,6 +373,8 @@
         ],
       )
 
+
+
       // Table formats
       #v(6pt)
       #table(
@@ -372,11 +395,52 @@
           text(size: 0.8em, weight: "bold")[#f.points pts],
         )).flatten(),
       )
+      // ÉQUIPEMENT
+      #{
+        let eq = u.equipement
+        let parts = ()
 
+        // Armure (optionnelle : rien affiché si absente)
+        let armure_id = eq.at("armure", default: none)
+        if armure_id != none {
+          let a = data.equipement.armure.at(armure_id, default: none)
+          if a != none { parts.push(txt(a.nom, lang)) }
+        }
+
+        // Bouclier (optionnel)
+        let bouclier_id = eq.at("bouclier", default: none)
+        if bouclier_id != none {
+          let b = data.equipement.bouclier.at(bouclier_id, default: none)
+          if b != none { parts.push(txt(b.nom, lang)) }
+        }
+
+        // Arme de mêlée (optionnelle : rien affiché si absente)
+        let arme_id = eq.at("arme_melee", default: none)
+        if arme_id != none {
+          let am = data.equipement.arme_melee.at(arme_id, default: none)
+          if am != none { parts.push(txt(am.nom, lang)) }
+        }
+
+        // Arme de tir (optionnelle)
+        let tir_id = eq.at("arme_tir", default: none)
+        if tir_id != none {
+          let at = data.equipement.arme_tir.at(tir_id, default: none)
+          if at != none { parts.push(txt(at.nom, lang)) }
+        }
+
+
+
+        if parts.len() > 0 [
+          #v(6pt)
+          #section_header(txt(data.libelles.fiche.at("equipement"), lang))
+          #v(4pt)
+          #text(size: 0.75em)[#parts.join(" • ")]
+        ]
+      }
       // CAPACITÉS
       #if u.capacites.len() > 0 [
         #v(6pt)
-        #section_header("Capacités")
+       #section_header(txt(data.libelles.fiche.at("capacites"), lang))
         #v(4pt)
         #for (i, cap) in u.capacites.enumerate() [
           #block(
@@ -395,16 +459,8 @@
         #v(6pt)
         #section_header("Options")
         #v(4pt)
-        #let blocs = construire_blocs_options(u.options)
-        #for (type, opts) in blocs {
-          if type == "libre" {
-            option_puce(opts.at(0), lang)
-          } else {
-            option_puce(opts.at(0), lang)
-            for i in range(1, opts.len()) {
-              option_ou(opts.at(i), lang)
-            }
-          }
+        #for opt in u.options {
+          option_puce(opt, lang)
         }
       ]
 
@@ -423,17 +479,20 @@
 // Afficher les fiches groupées par type
 // ============================================================
 #let afficher_fiches_par_type(ids, lang: "fr") = {
-  // 1. Grouper les IDs par type
+  // 1. Grouper par catégorie : héros (format unique + type != individuel) ou type
   let par_type = (:)
   for id in ids {
     let u = data.unites.at(id)
-    if u.type not in par_type {
-      par_type.insert(u.type, ())
+    let a_unique = u.formats.filter(f => f.id == "unique").len() > 0
+    let est_hero = u.type != "individuel" and a_unique
+    let cat = if est_hero { "heros" } else { u.type }
+    if cat not in par_type {
+      par_type.insert(cat, ())
     }
-    par_type.at(u.type).push(id)
+    par_type.at(cat).push(id)
   }
 
-  // 2. Ordre canonique des types
+  // 2. Ordre canonique
   let ordre_types = (
     "infanterie",
     "infanterie_monstrueuse",
@@ -441,13 +500,18 @@
     "cavalerie_monstrueuse",
     "titan",
     "machine_de_guerre",
+    "heros",
     "individuel",
   )
 
-  // 3. Afficher dans l'ordre
+  // 3. Afficher
   for type_id in ordre_types {
     if type_id in par_type {
-      let nom_type = txt(data.libelles.type.at(type_id), lang)
+      let nom_type = if type_id == "heros" {
+        txt(data.libelles.fiche.at("heros"), lang)
+      } else {
+        txt(data.libelles.type.at(type_id), lang)
+      }
       heading(level: 2, outlined: false)[#upper(nom_type)]
       v(4pt)
       for id in par_type.at(type_id) [

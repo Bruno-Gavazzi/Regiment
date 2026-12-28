@@ -4,7 +4,10 @@ type = "machine_de_guerre"
 nom = { fr = "Mortier", en = "Mortar" }
 mouvement = 4
 tir = 4
-defense = 1
+
+[equipement]
+armure = "base"
+arme_melee = "arme_de_base"
 
 [lore]
 fr = "Une pièce d'artillerie lourde à tir en cloche, idéale pour déloger l'infanterie retranchée derrière des murets ou terrée dans des terrains difficiles en faisant pleuvoir des grosses pierres ou charges explosifs"
@@ -28,5 +31,3 @@ id = "rechargement"
 id = "tir_indirect"
 
 [formats.large]
-attaques = 5
-moral = 5

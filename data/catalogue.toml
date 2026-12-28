@@ -78,14 +78,19 @@ fr = "L'unité ignore le malus de couvert lorsqu'elle tire. Les autres modificat
 en = "The unit ignores the cover penalty when shooting. Other shooting modifiers (arc, range, retreat) apply normally."
 
 
-# ---- Options : des patches déclaratifs ----
+# ---- Options : patches déclaratifs ----
+# patch = modifie le Profil (combat, mouvement, capacités...)
+# patch_equipement = override l'équipement (arme, armure, bouclier...)
+# retire_equipement = retire un slot d'équipement (bouclier, etc.)
+
 [options.armures_lourdes]
 nom = { fr = "Armures lourdes", en = "Heavy armor" }
-patch = { defense = { delta = 1 } }
+patch_equipement = { armure = "lourde" }
 
 [options.boucliers]
 nom = { fr = "Boucliers", en = "Shields" }
-patch = { defense = { delta = 1 } }
+patch_equipement = { bouclier = "bouclier" }
+exclut = ["arme_deux_mains", "marteau_deux_mains", "pistoles_cav"]
 
 [options.destrier]
 nom = { fr = "Monter sur destrier", en = "Ride a warhorse" }
@@ -93,7 +98,8 @@ patch = { mouvement = { fixe = 8 } }
 
 [options.lances_de_cavalerie]
 nom = { fr = "Lances de cavalerie", en = "Cavalry lances" }
-patch = { capacites_ajoutees = [{ id = "impact", val = 1 }] }
+groupe = "arme"
+patch_equipement = { arme_melee = "lance_de_cavalerie" }
 
 [options.veterans]
 nom = { fr = "Vétérans", en = "Veterans" }
@@ -102,25 +108,38 @@ patch = { combat = { delta = -1 } }
 [options.lances]
 nom = { fr = "Lances", en = "Spears" }
 groupe = "arme"
-patch = {capacites_ajoutees = [{ id = "phalange" }] }
+patch_equipement = { arme_melee = "lance" }
 
 [options.arme_deux_mains]
 nom = { fr = "Armes tranchantes à deux mains", en = "Two-handed bladed weapons" }
 groupe = "arme"
 exclut = ["boucliers"]
-patch = { defense = { delta = -1 }, capacites_ajoutees = [{ id = "devastateur" }] }
+patch_equipement = { arme_melee = "tranchant_deux_mains" }
+retire_equipement = ["bouclier"]
 
 [options.marteau_deux_mains]
 nom = { fr = "Armes contondantes à deux mains", en = "Two-handed blunt weapons" }
 groupe = "arme"
 exclut = ["boucliers"]
-patch = { defense = { delta = -1 }, capacites_ajoutees = [{ id = "puissant", val = 1 }] }
+patch_equipement = { arme_melee = "contondant_deux_mains" }
+retire_equipement = ["bouclier"]
 
 [options.vol]
 nom = { fr = "Vol", en = "Fly" }
-patch = {capacites_ajoutees = [{ id = "vol" }] }
+patch = { capacites_ajoutees = [{ id = "vol" }] }
 
 [options.pistoles]
 nom = { fr = "Pistoles", en = "Pistols" }
 groupe = "arme de tir"
-patch = { capacites_ajoutees = [{ id = "puissant", val = 1, qual = "tir" }] }
+patch_equipement = { arme_tir = "pistole" }
+
+[options.pistoles_cav]
+nom = { fr = "Pistoles", en = "Pistols" }
+groupe = "arme de tir"
+exclut = ["boucliers", "lances_de_cavalerie"]
+patch_equipement = { arme_tir = "pistole" }
+
+[options.tir_lourd]
+nom = { fr = "Tir lourd", en = "Heavy shooting" }
+groupe = "arme de tir"
+patch_equipement = { arme_tir = "lourd" }

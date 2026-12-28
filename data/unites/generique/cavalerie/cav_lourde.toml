@@ -3,8 +3,14 @@ faction = "generique"
 type = "cavalerie"
 nom = { fr = "Cavalerie Lourde", en = "Heavy Cavalry" }
 mouvement = 7
-combat = 3
-defense = 4
+combat = 4
+options = ["lances_de_cavalerie"]
+
+
+[equipement]
+armure = "lourde"
+arme_melee = "arme_de_base"
+bouclier = "bouclier"
 
 [lore]
 fr = "Le chevalier lourd en armure lourde, avec un cheval en armure, même pas peur"
@@ -12,12 +18,9 @@ en = "Heavy knights in heavy armor, riding armored horses!"
 
 [[capacites]]
 id = "impact"
-val = 2
+val = 1
 
 [formats.regiment]
-attaques = 16
-moral = 10
+
 
 [formats.troupe]
-attaques = 9
-moral = 6

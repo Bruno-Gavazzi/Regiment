@@ -5,17 +5,16 @@ nom = { fr = "Tirailleurs", en = "Skirmishers" }
 mouvement = 6
 combat = 5
 tir = 4
-defense = 2
-options = ["boucliers","pistoles"]
+options = ["pistoles"]
+
+[equipement]
+armure = "base"
+arme_melee = "arme_de_base"
+arme_tir = "leger"
 
 [lore]
 fr = "Léger, mobiles et équipés d'armes de jet à courte portée pour harceler l'ennemi"
 en = "Light, nimble and equiped of short range weapon to harass the enemy"
 
-[[capacites]]
-id = "portee"
-val = 6
 
 [formats.troupe]
-attaques = 12
-moral = 6

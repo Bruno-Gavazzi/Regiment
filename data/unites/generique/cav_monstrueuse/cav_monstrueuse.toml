@@ -4,8 +4,12 @@ type = "cavalerie_monstrueuse"
 nom = { fr = "Cavalerie monstrueuse", en = "Monstrous Cavalery"  }
 mouvement = 8
 combat = 4
-defense = 5
-options = ["vol"]
+
+[equipement]
+armure = "base"
+arme_melee = "arme_de_base"
+bonus_defense = 1
+
 
 [lore]
 fr = "à dos d'ours, araignées géantes ou autres gros machins"

@@ -9,6 +9,8 @@ pub struct Meta {
     pub poids_meta_defense: [f64; 6],
     pub occurrences_medians: [f64; 7],
     pub etalon: Etalon,
+    #[serde(default)]
+    pub defaults_stats: DefaultsStats,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -260,7 +262,7 @@ mod tests {
     fn meta_test() -> Meta {
         Meta {
             formule_version: 1,
-            taxe_troupe: 1.3333333333333333,
+            taxe_troupe: 1.333333,
             poids_meta_defense: [0.05, 0.15, 0.50, 0.15, 0.10, 0.05],
             occurrences_medians: [0.0, 16.0, 40.0, 52.0, 52.0, 40.0, 16.0],
             etalon: Etalon {
@@ -271,6 +273,7 @@ mod tests {
                 moral: 10,
                 cout_cible: 100.0,
             },
+            defaults_stats: Default::default(),
         }
     }
 
@@ -308,94 +311,36 @@ mod tests {
         }
     }
     #[test]
-    fn debug_couts_options_legionnaires() {
+    fn devastateur_augmente_cout_brut() {
         let m = meta_test();
-        let base_troupe = infanterie_ligne(10, 6, 4);
-        let base_regiment = infanterie_ligne(20, 10, 4);
+        let base = infanterie_ligne(10, 6, 4);
+        let avec = base
+            .appliquer(&Patch {
+                capacites_ajoutees: vec![CapaciteRef {
+                    id: CapaciteId::Devastateur,
+                    val: None,
+                    qual: None,
+                }],
+                ..Default::default()
+            })
+            .unwrap();
+        assert!(cout_brut(&avec, &m).unwrap() > cout_brut(&base, &m).unwrap());
+    }
 
-        let lances = Patch {
-            defense: Some(Modif::Delta(-1)),
-            capacites_ajoutees: vec![CapaciteRef {
-                id: CapaciteId::Phalange,
-                val: None,
-                qual: None,
-            }],
-            ..Default::default()
-        };
-        let armes_deux_mains = Patch {
-            defense: Some(Modif::Delta(-1)),
-            capacites_ajoutees: vec![CapaciteRef {
-                id: CapaciteId::Devastateur,
-                val: None,
-                qual: None,
-            }],
-            ..Default::default()
-        };
-
-        println!("--- LANCES ---");
-        println!(
-            "brut troupe base : {}",
-            cout_brut(&base_troupe, &m).unwrap()
-        );
-        println!(
-            "brut troupe +lances : {}",
-            cout_brut(&base_troupe.appliquer(&lances).unwrap(), &m).unwrap()
-        );
-        println!(
-            "brut regiment base : {}",
-            cout_brut(&base_regiment, &m).unwrap()
-        );
-        println!(
-            "brut regiment +lances : {}",
-            cout_brut(&base_regiment.appliquer(&lances).unwrap(), &m).unwrap()
-        );
-
-        println!("--- ARMES DEUX MAINS ---");
-        println!(
-            "brut troupe +2mains : {}",
-            cout_brut(&base_troupe.appliquer(&armes_deux_mains).unwrap(), &m).unwrap()
-        );
-        println!(
-            "brut regiment +2mains : {}",
-            cout_brut(&base_regiment.appliquer(&armes_deux_mains).unwrap(), &m).unwrap()
-        );
-
-        // Compare avec cout_option
-        println!(
-            "cout_option troupe lances : {:?}",
-            cout_option(
-                &base_troupe,
-                &base_troupe.appliquer(&lances).unwrap(),
-                FormatId::Troupe,
-                &m
-            )
-        );
-        println!(
-            "cout_option regiment lances : {:?}",
-            cout_option(
-                &base_regiment,
-                &base_regiment.appliquer(&lances).unwrap(),
-                FormatId::Regiment,
-                &m
-            )
-        );
-        println!(
-            "cout_option troupe 2mains : {:?}",
-            cout_option(
-                &base_troupe,
-                &base_troupe.appliquer(&armes_deux_mains).unwrap(),
-                FormatId::Troupe,
-                &m
-            )
-        );
-        println!(
-            "cout_option regiment 2mains : {:?}",
-            cout_option(
-                &base_regiment,
-                &base_regiment.appliquer(&armes_deux_mains).unwrap(),
-                FormatId::Regiment,
-                &m
-            )
-        );
+    #[test]
+    fn phalange_augmente_cout_brut() {
+        let m = meta_test();
+        let base = infanterie_ligne(10, 6, 4);
+        let avec = base
+            .appliquer(&Patch {
+                capacites_ajoutees: vec![CapaciteRef {
+                    id: CapaciteId::Phalange,
+                    val: None,
+                    qual: None,
+                }],
+                ..Default::default()
+            })
+            .unwrap();
+        assert!(cout_brut(&avec, &m).unwrap() > cout_brut(&base, &m).unwrap());
     }
 }

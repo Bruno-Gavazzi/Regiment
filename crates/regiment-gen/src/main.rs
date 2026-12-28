@@ -35,7 +35,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         balance: meta,
     } = regiment_model::lire_toml::<MetaVue>(Path::new("data/meta.toml"))?;
     let libelles: Libelles = lire_toml(Path::new("data/libelles.toml"))?;
-    let catalogue: Catalogue = lire_toml(Path::new("data/catalogue.toml"))?;
+    let catalogue: Catalogue = {
+        let mut c: Catalogue = lire_toml(Path::new("data/catalogue.toml"))?;
+        c.equipement = lire_toml(Path::new("data/equipement.toml"))?;
+        c
+    };
     let factions = charger_factions(Path::new("data/factions"))?;
     let glossaire_full: Glossaire = lire_toml(Path::new("data/glossaire.toml"))?;
     let glossaire = glossaire_full.terme;
@@ -79,7 +83,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut unites = Vec::new();
     let mut erreurs_fusion = Vec::new();
     for p in partiels {
-        match fusionner(p, &hereditables, &factions, &catalogue) {
+        match fusionner(
+            p,
+            &hereditables,
+            &factions,
+            &catalogue,
+            &meta.defaults_stats,
+        ) {
             Ok(u) => unites.push(u),
             Err(e) => erreurs_fusion.push(e),
         }
@@ -113,8 +123,24 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let mut couts_options = BTreeMap::new();
             for id_opt in &u.options {
                 let def = catalogue.options.get(id_opt).expect("validé plus haut");
-                let avec = base.appliquer(&def.patch)?;
-                couts_options.insert(id_opt.clone(), cout_option(&base, &avec, *format, &meta)?);
+                let avec_profil = if def.patch_equipement != Equipement::default()
+                    || !def.retire_equipement.is_empty()
+                {
+                    let u_avec = u
+                        .avec_equipement(
+                            &def.patch_equipement,
+                            &def.retire_equipement,
+                            &catalogue.equipement,
+                        )
+                        .map_err(|e| format!("{} : option {id_opt} : {e}", u.id))?;
+                    u_avec.profil(*format).appliquer(&def.patch)?
+                } else {
+                    base.appliquer(&def.patch)?
+                };
+                couts_options.insert(
+                    id_opt.clone(),
+                    cout_option(&base, &avec_profil, *format, &meta)?,
+                );
             }
             par_format.insert(
                 *format,
@@ -151,4 +177,76 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         nb_chapitres
     );
     Ok(())
+}
+
+#[cfg(test)]
+mod tests_deser {
+    use super::*;
+    use std::path::{Path, PathBuf};
+
+    fn workspace_root() -> PathBuf {
+        // CARGO_MANIFEST_DIR = crates/regiment-gen
+        // → parent = crates, parent.parent = workspace root
+        let manifest = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+        manifest.parent().unwrap().parent().unwrap().to_path_buf()
+    }
+
+    fn walk(dir: &Path, out: &mut Vec<PathBuf>) {
+        let entries =
+            std::fs::read_dir(dir).unwrap_or_else(|e| panic!("read_dir({}): {e}", dir.display()));
+        for entry in entries.flatten() {
+            let p = entry.path();
+            if p.is_dir() {
+                walk(&p, out);
+            } else if p.extension().and_then(|e| e.to_str()) == Some("toml") {
+                out.push(p);
+            }
+        }
+    }
+
+    #[test]
+    fn deser_all_units() {
+        let units_dir = workspace_root().join("data/unites");
+        assert!(
+            units_dir.exists(),
+            "dossier introuvable : {} (cwd: {:?})",
+            units_dir.display(),
+            std::env::current_dir().ok()
+        );
+
+        let mut paths = Vec::new();
+        walk(&units_dir, &mut paths);
+        paths.sort();
+        assert!(
+            !paths.is_empty(),
+            "aucun TOML trouvé dans {}",
+            units_dir.display()
+        );
+
+        let mut erreurs: Vec<String> = Vec::new();
+        for p in &paths {
+            if let Err(e) = lire_toml::<UnitePartiel>(p) {
+                let full = format!("{}", e);
+                let msg = full
+                    .lines()
+                    .find(|l| {
+                        l.contains("unknown field")
+                            || l.contains("expected")
+                            || l.contains("at line")
+                    })
+                    .or_else(|| full.lines().nth(1))
+                    .unwrap_or("?")
+                    .trim()
+                    .to_string();
+                erreurs.push(format!("  {} — {}", p.display(), msg));
+            }
+        }
+        if !erreurs.is_empty() {
+            panic!(
+                "{} fichier(s) à migrer :\n{}",
+                erreurs.len(),
+                erreurs.join("\n")
+            );
+        }
+    }
 }

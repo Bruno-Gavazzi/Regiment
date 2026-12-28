@@ -4,8 +4,12 @@ type = "infanterie_monstrueuse"
 nom = { fr = "Monstres élite", en = "Elite Monsters" }
 mouvement = 6
 combat = 3
-defense = 5
-options = ["arme_deux_mains","marteau_deux_mains"]
+options = ["arme_deux_mains","marteau_deux_mains","boucliers"]
+
+[equipement]
+armure = "lourde"
+arme_melee = "arme_de_base"
+bonus_defense = 1
 
 [lore]
 fr = "Qui a mis les ogres en harnois plein?"
@@ -16,9 +20,5 @@ id = "puissant"
 val = 1
 
 [formats.regiment]
-attaques = 14
-moral = 10
 
 [formats.troupe]
-attaques = 8
-moral = 6

@@ -4,8 +4,14 @@ type = "cavalerie"
 nom = { fr = "Cavalerie", en = "Cavalry" }
 mouvement = 8
 combat = 4
-defense = 3
+
 options = ["lances_de_cavalerie"]
+
+[equipement]
+armure = "base"
+arme_melee = "arme_de_base"
+bouclier = "bouclier"
+
 
 [lore]
 fr = "L'infanterie montée, armure lourde, bouclier, le stéréotype du cavalier cherchant à utiliser son impact"
@@ -16,9 +22,4 @@ id = "impact"
 val = 1
 
 [formats.regiment]
-attaques = 16
-moral = 10
-
 [formats.troupe]
-attaques = 9
-moral = 6

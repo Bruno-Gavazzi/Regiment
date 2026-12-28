@@ -4,7 +4,10 @@ type = "machine_de_guerre"
 nom = { fr = "Baliste", en = "Ballista" }
 mouvement = 4
 tir = 4
-defense = 1
+
+[equipement]
+armure = "base"
+arme_melee = "arme_de_base"
 
 [lore]
 fr = "Une arme de siège montée sur affût, précise et mortelle contre les grosses cibles. Moins destructrice qu’un canon, mais également moins coûteuse et plus simple à produire"
@@ -23,5 +26,3 @@ val = 24
 id = "rechargement"
 
 [formats.large]
-attaques = 5
-moral = 5

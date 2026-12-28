@@ -4,7 +4,13 @@ type = "cavalerie_monstrueuse"
 nom = { fr = "Héro monté sur monstre", en = "Monster-Mounted Hero" }
 mouvement = 8
 combat = 3
-defense = 5
+options = ["boucliers"]
+
+
+[equipement]
+armure = "maitre"
+arme_melee = "arme_de_base"
+bonus_defense = 1
 
 [[capacites]]
 id = "coup_precis"
@@ -22,5 +28,3 @@ id = "puissant"
 val = 1
 
 [formats.unique]
-attaques = 5
-moral = 7

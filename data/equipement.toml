@@ -1,0 +1,79 @@
+# SoT de l'équipement (armures, boucliers, armes).
+#
+# Mapping catalogue → fiche d'unité :
+#   [armure.<id>]      → dans la fiche : [equipement] armure = "<id>"
+#   [bouclier.<id>]    → dans la fiche : [equipement] bouclier = "<id>"
+#   [arme_melee.<id>]  → dans la fiche : [equipement] arme_melee = "<id>"
+#   [arme_tir.<id>]    → dans la fiche : [equipement] arme_tir = "<id>"
+#
+# Le nom du slot dans la fiche est IDENTIQUE au nom de la section ci-dessous.
+
+# Armures : defense de base de l'unité
+[armure.base]
+nom = { fr = "Armure de base", en = "Standard armor" }
+defense = 2
+
+[armure.lourde]
+nom = { fr = "Armure lourde", en = "Heavy armor" }
+defense = 3
+
+[armure.maitre]
+nom = { fr = "Armure de maître", en = "Masterwork armor" }
+defense = 4
+
+# Boucliers (additif à l'armure)
+[bouclier.bouclier]
+nom = { fr = "Bouclier", en = "Shield" }
+defense = 1
+
+# Armes de mêlée
+[arme_melee.arme_naturelle]
+nom = { fr = "Armes naturelles", en = "Natural weapons" }
+mains = 2
+
+[arme_melee.arme_de_base]
+nom = { fr = "Arme de base", en = "Standard weapon" }
+mains = 1
+
+[arme_melee.lance]
+nom = { fr = "Lance", en = "Spear" }
+mains = 1
+patch = { capacites_ajoutees = [{ id = "phalange" }] }
+
+[arme_melee.lance_de_cavalerie]
+nom = { fr = "Lance de cavalerie", en = "Cavalry lance" }
+mains = 1
+patch = { capacites_ajoutees = [{ id = "impact", val = 1 }] }
+
+[arme_melee.tranchant_deux_mains]
+nom = { fr = "Arme tranchante à deux mains", en = "Two-handed bladed weapon" }
+mains = 2
+patch = { capacites_ajoutees = [{ id = "devastateur" }] }
+
+[arme_melee.contondant_deux_mains]
+nom = { fr = "Arme contondante à deux mains", en = "Two-handed blunt weapon" }
+mains = 2
+patch = { capacites_ajoutees = [{ id = "puissant", val = 1 }] }
+
+# Armes de tir
+[arme_tir.leger]
+nom = { fr = "Arme de tir légère", en = "Light ranged weapon" }
+mains = 1
+portee = 6
+
+[arme_tir.base]
+nom = { fr = "Arme de tir", en = "Ranged weapon" }
+mains = 2
+portee = 12
+
+[arme_tir.lourd]
+nom = { fr = "Arme de tir lourd", en = "Heavy ranged weapon" }
+mains = 2
+portee = 12
+patch = { capacites_ajoutees = [{ id = "puissant", val = 1, qual = "tir" },{ id = "rechargement"}] }
+
+[arme_tir.pistole]
+nom = { fr = "Pistole", en = "Pistol" }
+mains = 1
+portee = 6
+patch = { capacites_ajoutees = [{ id = "puissant", val = 1}] }

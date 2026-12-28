@@ -4,8 +4,12 @@ type = "titan"
 nom = { fr = "Titan", en = "Titan" }
 mouvement = 6
 combat = 4
-defense = 4
 options = ["armures_lourdes"]
+
+[equipement]
+armure = "base"
+arme_melee = "arme_de_base"
+bonus_defense = 2
 
 [lore]
 fr = "Géant, golem ou autre gros patapouf"
@@ -19,5 +23,3 @@ val = 3
 id = "devastateur"
 
 [formats.large]
-attaques = 6
-moral = 13

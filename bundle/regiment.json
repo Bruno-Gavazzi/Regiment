@@ -1,5 +1,5 @@
 {
-  "version_livre": "0.6.1",
+  "version_livre": "0.6.2",
   "formule_version": 3,
   "credits": {
     "auteur": "Bruno Gavazzi",
@@ -113,17 +113,53 @@
       }
     },
     "fiche": {
+      "ajoute": {
+        "fr": "Ajoute",
+        "en": "Adds"
+      },
       "capacites": {
         "fr": "Capacités",
         "en": "Abilities"
+      },
+      "effets": {
+        "fr": "effets",
+        "en": "effects"
+      },
+      "equipement": {
+        "fr": "Équipement",
+        "en": "Equipment"
+      },
+      "exclut": {
+        "fr": "exclut",
+        "en": "excludes"
       },
       "formats": {
         "fr": "Formats",
         "en": "Formats"
       },
+      "heros": {
+        "fr": "Héros",
+        "en": "Heroes"
+      },
       "options": {
         "fr": "Options",
         "en": "Options"
+      },
+      "par": {
+        "fr": "par",
+        "en": "with"
+      },
+      "pour": {
+        "fr": "pour",
+        "en": "for"
+      },
+      "remplace": {
+        "fr": "Remplace",
+        "en": "Replaces"
+      },
+      "retire": {
+        "fr": "Retire",
+        "en": "Removes"
       },
       "titre_livre": {
         "fr": "REGIMENT — Livre des règles",
@@ -217,6 +253,172 @@
           "id": "inspiration"
         }
       ]
+    }
+  },
+  "equipement": {
+    "armure": {
+      "base": {
+        "nom": {
+          "fr": "Armure de base",
+          "en": "Standard armor"
+        },
+        "defense": 2
+      },
+      "lourde": {
+        "nom": {
+          "fr": "Armure lourde",
+          "en": "Heavy armor"
+        },
+        "defense": 3
+      },
+      "maitre": {
+        "nom": {
+          "fr": "Armure de maître",
+          "en": "Masterwork armor"
+        },
+        "defense": 4
+      }
+    },
+    "bouclier": {
+      "bouclier": {
+        "nom": {
+          "fr": "Bouclier",
+          "en": "Shield"
+        },
+        "defense": 1
+      }
+    },
+    "arme_melee": {
+      "arme_de_base": {
+        "nom": {
+          "fr": "Arme de base",
+          "en": "Standard weapon"
+        },
+        "mains": 1,
+        "patch": {}
+      },
+      "arme_naturelle": {
+        "nom": {
+          "fr": "Armes naturelles",
+          "en": "Natural weapons"
+        },
+        "mains": 2,
+        "patch": {}
+      },
+      "contondant_deux_mains": {
+        "nom": {
+          "fr": "Arme contondante à deux mains",
+          "en": "Two-handed blunt weapon"
+        },
+        "mains": 2,
+        "patch": {
+          "capacites_ajoutees": [
+            {
+              "id": "puissant",
+              "val": 1
+            }
+          ]
+        }
+      },
+      "lance": {
+        "nom": {
+          "fr": "Lance",
+          "en": "Spear"
+        },
+        "mains": 1,
+        "patch": {
+          "capacites_ajoutees": [
+            {
+              "id": "phalange"
+            }
+          ]
+        }
+      },
+      "lance_de_cavalerie": {
+        "nom": {
+          "fr": "Lance de cavalerie",
+          "en": "Cavalry lance"
+        },
+        "mains": 1,
+        "patch": {
+          "capacites_ajoutees": [
+            {
+              "id": "impact",
+              "val": 1
+            }
+          ]
+        }
+      },
+      "tranchant_deux_mains": {
+        "nom": {
+          "fr": "Arme tranchante à deux mains",
+          "en": "Two-handed bladed weapon"
+        },
+        "mains": 2,
+        "patch": {
+          "capacites_ajoutees": [
+            {
+              "id": "devastateur"
+            }
+          ]
+        }
+      }
+    },
+    "arme_tir": {
+      "base": {
+        "nom": {
+          "fr": "Arme de tir",
+          "en": "Ranged weapon"
+        },
+        "mains": 2,
+        "portee": 12,
+        "patch": {}
+      },
+      "leger": {
+        "nom": {
+          "fr": "Arme de tir légère",
+          "en": "Light ranged weapon"
+        },
+        "mains": 1,
+        "portee": 6,
+        "patch": {}
+      },
+      "lourd": {
+        "nom": {
+          "fr": "Arme de tir lourd",
+          "en": "Heavy ranged weapon"
+        },
+        "mains": 2,
+        "portee": 12,
+        "patch": {
+          "capacites_ajoutees": [
+            {
+              "id": "puissant",
+              "val": 1,
+              "qual": "tir"
+            },
+            {
+              "id": "rechargement"
+            }
+          ]
+        }
+      },
+      "pistole": {
+        "nom": {
+          "fr": "Pistole",
+          "en": "Pistol"
+        },
+        "mains": 1,
+        "portee": 6,
+        "patch": {
+          "capacites_ajoutees": [
+            {
+              "id": "puissant",
+              "val": 1
+            }
+          ]
+        }
+      }
     }
   },
   "glossaire": {
@@ -378,16 +580,13 @@
         "fr": "Armes tranchantes à deux mains",
         "en": "Two-handed bladed weapons"
       },
-      "patch": {
-        "defense": {
-          "delta": -1
-        },
-        "capacites_ajoutees": [
-          {
-            "id": "devastateur"
-          }
-        ]
+      "patch": {},
+      "patch_equipement": {
+        "arme_melee": "tranchant_deux_mains"
       },
+      "retire_equipement": [
+        "bouclier"
+      ],
       "groupe": "arme",
       "exclut": [
         "boucliers"
@@ -398,10 +597,9 @@
         "fr": "Armures lourdes",
         "en": "Heavy armor"
       },
-      "patch": {
-        "defense": {
-          "delta": 1
-        }
+      "patch": {},
+      "patch_equipement": {
+        "armure": "lourde"
       }
     },
     "boucliers": {
@@ -409,11 +607,15 @@
         "fr": "Boucliers",
         "en": "Shields"
       },
-      "patch": {
-        "defense": {
-          "delta": 1
-        }
-      }
+      "patch": {},
+      "patch_equipement": {
+        "bouclier": "bouclier"
+      },
+      "exclut": [
+        "arme_deux_mains",
+        "marteau_deux_mains",
+        "pistoles_cav"
+      ]
     },
     "destrier": {
       "nom": {
@@ -424,19 +626,17 @@
         "mouvement": {
           "fixe": 8
         }
-      }
+      },
+      "patch_equipement": {}
     },
     "lances": {
       "nom": {
         "fr": "Lances",
         "en": "Spears"
       },
-      "patch": {
-        "capacites_ajoutees": [
-          {
-            "id": "phalange"
-          }
-        ]
+      "patch": {},
+      "patch_equipement": {
+        "arme_melee": "lance"
       },
       "groupe": "arme"
     },
@@ -445,31 +645,24 @@
         "fr": "Lances de cavalerie",
         "en": "Cavalry lances"
       },
-      "patch": {
-        "capacites_ajoutees": [
-          {
-            "id": "impact",
-            "val": 1
-          }
-        ]
-      }
+      "patch": {},
+      "patch_equipement": {
+        "arme_melee": "lance_de_cavalerie"
+      },
+      "groupe": "arme"
     },
     "marteau_deux_mains": {
       "nom": {
         "fr": "Armes contondantes à deux mains",
         "en": "Two-handed blunt weapons"
       },
-      "patch": {
-        "defense": {
-          "delta": -1
-        },
-        "capacites_ajoutees": [
-          {
-            "id": "puissant",
-            "val": 1
-          }
-        ]
+      "patch": {},
+      "patch_equipement": {
+        "arme_melee": "contondant_deux_mains"
       },
+      "retire_equipement": [
+        "bouclier"
+      ],
       "groupe": "arme",
       "exclut": [
         "boucliers"
@@ -480,14 +673,35 @@
         "fr": "Pistoles",
         "en": "Pistols"
       },
-      "patch": {
-        "capacites_ajoutees": [
-          {
-            "id": "puissant",
-            "val": 1,
-            "qual": "tir"
-          }
-        ]
+      "patch": {},
+      "patch_equipement": {
+        "arme_tir": "pistole"
+      },
+      "groupe": "arme de tir"
+    },
+    "pistoles_cav": {
+      "nom": {
+        "fr": "Pistoles",
+        "en": "Pistols"
+      },
+      "patch": {},
+      "patch_equipement": {
+        "arme_tir": "pistole"
+      },
+      "groupe": "arme de tir",
+      "exclut": [
+        "boucliers",
+        "lances_de_cavalerie"
+      ]
+    },
+    "tir_lourd": {
+      "nom": {
+        "fr": "Tir lourd",
+        "en": "Heavy shooting"
+      },
+      "patch": {},
+      "patch_equipement": {
+        "arme_tir": "lourd"
       },
       "groupe": "arme de tir"
     },
@@ -500,7 +714,8 @@
         "combat": {
           "delta": -1
         }
-      }
+      },
+      "patch_equipement": {}
     },
     "vol": {
       "nom": {
@@ -513,7 +728,8 @@
             "id": "vol"
           }
         ]
-      }
+      },
+      "patch_equipement": {}
     }
   },
   "livre": {
@@ -4969,7 +5185,7 @@
               },
               {
                 "t": "texte",
-                "v": " is a game that aims to be coherent and readable through a strong internal logic. This section aims to explain the design choices made for the game."
+                "v": " is a game that aims to be coherent and readable through a strong internal logic. This section aims to explain the choices made in the game's design."
               }
             ]
           },
@@ -4998,7 +5214,7 @@
                     },
                     {
                       "t": "texte",
-                      "v": ": 5 represents the movement speed of an infantry unit in formation, 6 for a more flexible/light unit (berserker or ranger type) or monstrous infantry (they have long legs), 7 for heavy cavalry, 8 for standard cavalry, and 9 for light cavalry."
+                      "v": ": 5 represents the movement speed of an infantry unit in formation, 6 for a more flexible/light unit or monstrous infantry (which has the undeniable advantage of long legs), 7 for heavy cavalry, 8 for standard cavalry, and 9 for light cavalry."
                     }
                   ]
                 }
@@ -5018,7 +5234,7 @@
                     },
                     {
                       "t": "texte",
-                      "v": ": Shooting skill depends on training: 4+ represents the regularly trained soldier, 5+ basic training (militia type), and 3+ advanced expertise and years of experience."
+                      "v": ": Shooting skill depends on training: 4+ represents the regularly trained soldier, 5+ basic training (militia type), and 3+ advanced expertise honed by years of experience."
                     }
                   ]
                 }
@@ -5058,7 +5274,7 @@
                     },
                     {
                       "t": "texte",
-                      "v": ": Depends on armor and formation/general defense capability:"
+                      "v": ": A unit's ability to absorb or avoid wounds. Rather than guessing whether a mail hauberk beats a torso glistening with oil, Defense is defined by the very accounting-like sum of three components:"
                     }
                   ]
                 },
@@ -5071,22 +5287,156 @@
                         "t": "para",
                         "c": [
                           {
-                            "t": "emph",
+                            "t": "gras",
                             "c": [
                               {
-                                "t": "gras",
-                                "c": [
-                                  {
-                                    "t": "texte",
-                                    "v": "1 - Unarmored"
-                                  }
-                                ]
+                                "t": "texte",
+                                "v": "Equipped armor"
                               }
                             ]
                           },
                           {
                             "t": "texte",
-                            "v": ": represents combatants devoid of any material protection or particularly vulnerable, such as swarms of rats, zombies, or peasants armed with pitchforks."
+                            "v": " (the base):"
+                          }
+                        ]
+                      },
+                      {
+                        "t": "liste",
+                        "ordonnee": false,
+                        "items": [
+                          [
+                            {
+                              "t": "para",
+                              "c": [
+                                {
+                                  "t": "emph",
+                                  "c": [
+                                    {
+                                      "t": "gras",
+                                      "c": [
+                                        {
+                                          "t": "texte",
+                                          "v": "(1) Unarmored"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "t": "texte",
+                                  "v": ", the subtle art of not being there when the blow lands, or relying on enthusiasm or advanced putrefaction."
+                                }
+                              ]
+                            }
+                          ],
+                          [
+                            {
+                              "t": "para",
+                              "c": [
+                                {
+                                  "t": "emph",
+                                  "c": [
+                                    {
+                                      "t": "gras",
+                                      "c": [
+                                        {
+                                          "t": "texte",
+                                          "v": "(2) Basic Armor"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "t": "texte",
+                                  "v": ", the great regulatory catch-all: tanned leather, gambeson, dubious furs, or well-oiled pectorals up to the professional soldier's mail hauberk and brigandine. Anything that decently protects the rank without stopping it from climbing an embankment."
+                                }
+                              ]
+                            }
+                          ],
+                          [
+                            {
+                              "t": "para",
+                              "c": [
+                                {
+                                  "t": "emph",
+                                  "c": [
+                                    {
+                                      "t": "gras",
+                                      "c": [
+                                        {
+                                          "t": "texte",
+                                          "v": "(3) Heavy Armor"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "t": "texte",
+                                  "v": ", serious ironmongery, with partial plates and/or thick mail. You step away from the uniform and enter protection that makes blows bounce off and turns falling into a river into a very final event."
+                                }
+                              ]
+                            }
+                          ],
+                          [
+                            {
+                              "t": "para",
+                              "c": [
+                                {
+                                  "t": "emph",
+                                  "c": [
+                                    {
+                                      "t": "gras",
+                                      "c": [
+                                        {
+                                          "t": "texte",
+                                          "v": "(4) Master Armor"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "t": "texte",
+                                  "v": ", a masterpiece of tempered steel, perfectly fitted. The pinnacle of craftsmanship, this gear turns a soldier into a walking tank at the cost of a small fortune that requires being financially comfortable."
+                                }
+                              ]
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    [
+                      {
+                        "t": "para",
+                        "c": [
+                          {
+                            "t": "gras",
+                            "c": [
+                              {
+                                "t": "texte",
+                                "v": "Shield"
+                              }
+                            ]
+                          },
+                          {
+                            "t": "texte",
+                            "v": ": adds "
+                          },
+                          {
+                            "t": "gras",
+                            "c": [
+                              {
+                                "t": "texte",
+                                "v": "+1"
+                              }
+                            ]
+                          },
+                          {
+                            "t": "texte",
+                            "v": " if carried. A banded wooden plank, a sublime piece of steel, or any object judged wide enough to come between a weapon and its target."
                           }
                         ]
                       }
@@ -5096,122 +5446,17 @@
                         "t": "para",
                         "c": [
                           {
-                            "t": "emph",
+                            "t": "gras",
                             "c": [
                               {
-                                "t": "gras",
-                                "c": [
-                                  {
-                                    "t": "texte",
-                                    "v": "2 - Light Armor"
-                                  }
-                                ]
+                                "t": "texte",
+                                "v": "Potential bonuses"
                               }
                             ]
                           },
                           {
                             "t": "texte",
-                            "v": ": represents basic protection or one based on dodging and freedom of movement (leather, furs, prominent oiled pectorals)."
-                          }
-                        ]
-                      }
-                    ],
-                    [
-                      {
-                        "t": "para",
-                        "c": [
-                          {
-                            "t": "emph",
-                            "c": [
-                              {
-                                "t": "gras",
-                                "c": [
-                                  {
-                                    "t": "texte",
-                                    "v": "3 - Medium Armor"
-                                  }
-                                ]
-                              }
-                            ]
-                          },
-                          {
-                            "t": "texte",
-                            "v": ": the standard military protection of the professional soldier (chainmail hauberk or brigandine with a shield, or partial plate armor without a shield)."
-                          }
-                        ]
-                      }
-                    ],
-                    [
-                      {
-                        "t": "para",
-                        "c": [
-                          {
-                            "t": "emph",
-                            "c": [
-                              {
-                                "t": "gras",
-                                "c": [
-                                  {
-                                    "t": "texte",
-                                    "v": "4 - Heavy Armor"
-                                  }
-                                ]
-                              }
-                            ]
-                          },
-                          {
-                            "t": "texte",
-                            "v": ": high-quality protection reserved for elite troops or those particularly privileged with wealth (full plate armor, heavy mail and shield)."
-                          }
-                        ]
-                      }
-                    ],
-                    [
-                      {
-                        "t": "para",
-                        "c": [
-                          {
-                            "t": "emph",
-                            "c": [
-                              {
-                                "t": "gras",
-                                "c": [
-                                  {
-                                    "t": "texte",
-                                    "v": "5 - Master Armor"
-                                  }
-                                ]
-                              }
-                            ]
-                          },
-                          {
-                            "t": "texte",
-                            "v": ": a full harness of tempered steel crafted by a master artisan, generally reserved for the absolute elite of the nobility. This protection costs a fortune."
-                          }
-                        ]
-                      }
-                    ],
-                    [
-                      {
-                        "t": "para",
-                        "c": [
-                          {
-                            "t": "emph",
-                            "c": [
-                              {
-                                "t": "gras",
-                                "c": [
-                                  {
-                                    "t": "texte",
-                                    "v": "6 - Walking Fortress"
-                                  }
-                                ]
-                              }
-                            ]
-                          },
-                          {
-                            "t": "texte",
-                            "v": ": reserved for creatures and constructions ultra-resistant by nature (stone golems, ancient dragons, steam tanks) OR the superposition of massive biological force and a full master harness."
+                            "v": " that can stack on top of the whole: thick skin, carapace, agility, particular formation…"
                           }
                         ]
                       }
@@ -5219,6 +5464,15 @@
                   ]
                 }
               ]
+            ]
+          },
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "texte",
+                "v": "In practice: an infantryman in basic armor with a shield has Défense 3, the elite in master armor with a shield climbs to 5, and the \"I am a geological problem\" at 6 is a walking fortress."
+              }
             ]
           }
         ]
@@ -12741,7 +12995,7 @@
                     },
                     {
                       "t": "texte",
-                      "v": " : 5 représente la vitesse de déplacement d'une unité de piétons en formation, 6 d'une unité plus souple/légère (type berserkers ou rangers) ou de l'infanterie monstrueuse (ils ont des grandes jambes), 7 la cavalerie lourde, 8 de la cavalerie standard et 9 de la cavalerie légère."
+                      "v": " : 5 représente la vitesse de déplacement d'une unité de piétons en formation, 6 d'une unité plus souple/légère ou de l'infanterie monstrueuse (qui a l'avantage indéniable d'avoir de grandes jambes), 7 la cavalerie lourde, 8 de la cavalerie standard et 9 de la cavalerie légère."
                     }
                   ]
                 }
@@ -12761,7 +13015,7 @@
                     },
                     {
                       "t": "texte",
-                      "v": " : La compétence de Tir dépend de l'entraînement : 4+ représente le soldat régulièrement entraîné, 5+ un entraînement de base (type milice), et 3+ une expertise poussée et des années d'expérience."
+                      "v": " : La compétence de Tir dépend de l'entraînement : 4+ représente le soldat régulièrement entraîné, 5+ un entraînement de base (type milice), et 3+ une expertise poussée et affûtée par des années d'expérience."
                     }
                   ]
                 }
@@ -12801,7 +13055,7 @@
                     },
                     {
                       "t": "texte",
-                      "v": " : Dépend de l'armure et de la formation/capacité de défense générale :"
+                      "v": " : l'aptitude d'une unité à encaisser ou éviter les blessures. Plutôt que de deviner si une cotte de mailles vaut mieux qu'un torse luisant d'huile, la Défense est définie par l'addition très comptable de trois composantes :"
                     }
                   ]
                 },
@@ -12814,22 +13068,156 @@
                         "t": "para",
                         "c": [
                           {
-                            "t": "emph",
+                            "t": "gras",
                             "c": [
                               {
-                                "t": "gras",
-                                "c": [
-                                  {
-                                    "t": "texte",
-                                    "v": "1 - Sans Armure"
-                                  }
-                                ]
+                                "t": "texte",
+                                "v": "L'armure"
                               }
                             ]
                           },
                           {
                             "t": "texte",
-                            "v": " : représente des combattants dénués de toute protection matérielle ou particulièrement vulnérables, tel des nuées de rats, des zombies ou encore des paysans armés de fourches"
+                            "v": " équipée (la base):"
+                          }
+                        ]
+                      },
+                      {
+                        "t": "liste",
+                        "ordonnee": false,
+                        "items": [
+                          [
+                            {
+                              "t": "para",
+                              "c": [
+                                {
+                                  "t": "emph",
+                                  "c": [
+                                    {
+                                      "t": "gras",
+                                      "c": [
+                                        {
+                                          "t": "texte",
+                                          "v": "(1) Sans Armure"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "t": "texte",
+                                  "v": ", l'art subtil de ne pas être là quand le coup arrive, ou de compter sur l'enthousiasme ou une putréfaction avancée."
+                                }
+                              ]
+                            }
+                          ],
+                          [
+                            {
+                              "t": "para",
+                              "c": [
+                                {
+                                  "t": "emph",
+                                  "c": [
+                                    {
+                                      "t": "gras",
+                                      "c": [
+                                        {
+                                          "t": "texte",
+                                          "v": "(2) Armure de base"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "t": "texte",
+                                  "v": ", le grand fourre-tout réglementaire : du cuir tanné, du gambison, des fourrures douteuses ou des pectoraux bien huilés jusqu'à la cotte de mailles et la brigandine du soldat de métier. Tout ce qui protège décemment le rang sans l'empêcher de grimper un talus."
+                                }
+                              ]
+                            }
+                          ],
+                          [
+                            {
+                              "t": "para",
+                              "c": [
+                                {
+                                  "t": "emph",
+                                  "c": [
+                                    {
+                                      "t": "gras",
+                                      "c": [
+                                        {
+                                          "t": "texte",
+                                          "v": "(3) Armure lourde"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "t": "texte",
+                                  "v": ", la ferraille sérieuse, avec des plaques partielles et/ou des mailles bien épaisses. On se détache de l'uniforme pour rentrer dans la notion protection qui fait rebondir les coups et rend la chute dans une rivière très définitive."
+                                }
+                              ]
+                            }
+                          ],
+                          [
+                            {
+                              "t": "para",
+                              "c": [
+                                {
+                                  "t": "emph",
+                                  "c": [
+                                    {
+                                      "t": "gras",
+                                      "c": [
+                                        {
+                                          "t": "texte",
+                                          "v": "(4) Armure de maître"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "t": "texte",
+                                  "v": ", du chef d'oeuvre d'acier trempé, parfaitement ajusté. Summum de l'artisanat, cet équipement permet de transformer un soldat en tank ambulant au prix d'une petite fortune qui nécessite d'être à l'aise financièrement."
+                                }
+                              ]
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    [
+                      {
+                        "t": "para",
+                        "c": [
+                          {
+                            "t": "gras",
+                            "c": [
+                              {
+                                "t": "texte",
+                                "v": "Le bouclier"
+                              }
+                            ]
+                          },
+                          {
+                            "t": "texte",
+                            "v": " : qui ajoute "
+                          },
+                          {
+                            "t": "gras",
+                            "c": [
+                              {
+                                "t": "texte",
+                                "v": "+1"
+                              }
+                            ]
+                          },
+                          {
+                            "t": "texte",
+                            "v": " s'il est porté. Une planche de bois cerclée, un sublime morceau d'acier, ou tout objet jugé suffisamment large pour s'interposer entre une arme et sa cible."
                           }
                         ]
                       }
@@ -12839,122 +13227,17 @@
                         "t": "para",
                         "c": [
                           {
-                            "t": "emph",
+                            "t": "gras",
                             "c": [
                               {
-                                "t": "gras",
-                                "c": [
-                                  {
-                                    "t": "texte",
-                                    "v": "2 - Armure légère"
-                                  }
-                                ]
+                                "t": "texte",
+                                "v": "Les bonus"
                               }
                             ]
                           },
                           {
                             "t": "texte",
-                            "v": " : représente une protection sommaire ou basée sur l'esquive et la liberté de mouvement (cuir, fourrures, pectoraux huilés saillants)"
-                          }
-                        ]
-                      }
-                    ],
-                    [
-                      {
-                        "t": "para",
-                        "c": [
-                          {
-                            "t": "emph",
-                            "c": [
-                              {
-                                "t": "gras",
-                                "c": [
-                                  {
-                                    "t": "texte",
-                                    "v": "3 - Armure intermédiaire"
-                                  }
-                                ]
-                              }
-                            ]
-                          },
-                          {
-                            "t": "texte",
-                            "v": " : la protection militaire standard du soldat de métier (haubert de mailles ou brigandine accompagnée d'un bouclier, ou armure de plaques partielle sans bouclier)."
-                          }
-                        ]
-                      }
-                    ],
-                    [
-                      {
-                        "t": "para",
-                        "c": [
-                          {
-                            "t": "emph",
-                            "c": [
-                              {
-                                "t": "gras",
-                                "c": [
-                                  {
-                                    "t": "texte",
-                                    "v": "4 - Armure lourde"
-                                  }
-                                ]
-                              }
-                            ]
-                          },
-                          {
-                            "t": "texte",
-                            "v": " : une protection de haute qualité réservée aux troupes d'élite ou particulièrement privilégiées niveau possession de thunes (armure de plaques complète, mailles lourdes et bouclier)."
-                          }
-                        ]
-                      }
-                    ],
-                    [
-                      {
-                        "t": "para",
-                        "c": [
-                          {
-                            "t": "emph",
-                            "c": [
-                              {
-                                "t": "gras",
-                                "c": [
-                                  {
-                                    "t": "texte",
-                                    "v": "5 - Armure de maître"
-                                  }
-                                ]
-                              }
-                            ]
-                          },
-                          {
-                            "t": "texte",
-                            "v": " : un harnois plein d'acier trempé confectionné par un maître artisan, réservé généralement à la crème de la crème de la noblesse. Cette protection coûte une fortune."
-                          }
-                        ]
-                      }
-                    ],
-                    [
-                      {
-                        "t": "para",
-                        "c": [
-                          {
-                            "t": "emph",
-                            "c": [
-                              {
-                                "t": "gras",
-                                "c": [
-                                  {
-                                    "t": "texte",
-                                    "v": "6 - Forteresse ambulante"
-                                  }
-                                ]
-                              }
-                            ]
-                          },
-                          {
-                            "t": "texte",
-                            "v": " : réservé aux créatures et constructions ultra-résistants par nature (golems de pierre, dragons anciens, tanks à vapeur) OU à la superposition d'une force biologique massive et d'un harnois plein de maître."
+                            "v": " éventuels qui peuvent s'ajouter à l'ensemble : peau épaisse, carapace, agilité, formation particulière…"
                           }
                         ]
                       }
@@ -12962,6 +13245,15 @@
                   ]
                 }
               ]
+            ]
+          },
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "texte",
+                "v": "En pratique : un fantassin en armure de base avec bouclier affiche 3, l'élite en armure de maître avec bouclier grimpe à 5, et le « je suis un problème géologique » à 6 est une forteresse ambulante."
+              }
             ]
           }
         ]
@@ -16052,45 +16344,47 @@
   },
   "sommaires": {
     "generique": [
-      "inf_berserkers",
-      "hero_pied",
-      "inf_elite",
-      "inf_tir",
-      "inf_tir_lourd",
-      "inf_ligne",
-      "inf_meute",
       "inf_milice",
-      "inf_rangers",
-      "inf_tirailleurs",
-      "cav_standard",
-      "cav_lourde",
+      "capitaine",
       "cav_legere",
-      "cav_legere_tir",
+      "inf_ligne",
+      "mach_baliste",
+      "cav_standard",
+      "inf_monstre_base",
+      "mach_orgue",
+      "general",
+      "inf_meute",
+      "inf_berserkers",
+      "cav_lourde",
+      "inf_tirailleurs",
+      "inf_tir",
+      "grd_banniere",
+      "inf_monstre_elite",
+      "cav_lourde_elite",
+      "cav_monstrueuse",
+      "inf_rangers",
+      "cav_monstrueuse_volante",
+      "inf_elite",
+      "hero_pied",
+      "mach_canon",
+      "cav_monstrueuse_elite",
       "hero_cav",
       "hero_monstre",
-      "inf_monstre_base",
-      "inf_monstre_elite",
-      "cav_monstrueuse",
+      "cav_monstrueuse_elite_vol",
+      "mach_mortier",
       "hero_cav_monstre",
       "titan",
-      "titan_volant",
-      "mach_baliste",
-      "mach_canon",
-      "mach_orgue",
-      "mach_mortier",
-      "capitaine",
-      "grd_banniere",
-      "general"
+      "titan_volant"
     ],
     "ligue": [
       "brigades",
-      "brise_lignes",
-      "franc_tireurs",
-      "brise_lignes_montes",
       "coureurs_cretes",
+      "franc_tireurs",
+      "artilleurs",
+      "brise_lignes",
+      "brise_lignes_montes",
       "foreuses_meca",
-      "la_gde_foreuse",
-      "artilleurs"
+      "la_gde_foreuse"
     ]
   },
   "unites": {
@@ -16113,6 +16407,19 @@
       "defense": 2,
       "capacites": [
         {
+          "id": "puissant",
+          "val": 2,
+          "qual": null,
+          "nom": {
+            "fr": "Puissant",
+            "en": "Powerful"
+          },
+          "texte": {
+            "fr": "Réduit le seuil de Défense de la cible de 2 jusqu'à un minimum de 1.",
+            "en": "Reduces the target's Defense threshold by 2 to a minimum of 1."
+          }
+        },
+        {
           "id": "devastateur",
           "val": null,
           "qual": null,
@@ -16123,6 +16430,19 @@
           "texte": {
             "fr": "Après avoir divisé les touches par la Défense adverse pour obtenir des blessures, gagnez une touche supplémentaire par blessure obtenue (à diviser ensuite par la Défense). N'affecte pas les nouvelles blessures. Intervient avant Coup précis.",
             "en": "After dividing hits by the target's Defense to obtain wounds, gain one extra hit per wound obtained (to be divided again by Defense). Does not affect the new wounds. Applies before Precise strike."
+          }
+        },
+        {
+          "id": "tir_indirect",
+          "val": null,
+          "qual": null,
+          "nom": {
+            "fr": "Tir indirect",
+            "en": "Indirect fire"
+          },
+          "texte": {
+            "fr": "L'unité ignore le malus de couvert lorsqu'elle tire. Les autres modificateurs au tir (arc, portée, repli) s'appliquent normalement.",
+            "en": "The unit ignores the cover penalty when shooting. Other shooting modifiers (arc, range, retreat) apply normally."
           }
         },
         {
@@ -16150,19 +16470,6 @@
             "fr": "Portée efficace de 12 pouces. L'unité peut tirer jusqu'à double portée (24\") avec un malus de -1 pour toucher. Si le jet requis dépasse 6+, le tir devient impossible.",
             "en": "Effective range of 12 inches. The unit may fire up to double range (24\") at -1 to hit. If the required roll exceeds 6+, shooting is impossible."
           }
-        },
-        {
-          "id": "puissant",
-          "val": 2,
-          "qual": null,
-          "nom": {
-            "fr": "Puissant",
-            "en": "Powerful"
-          },
-          "texte": {
-            "fr": "Réduit le seuil de Défense de la cible de 2 jusqu'à un minimum de 1.",
-            "en": "Reduces the target's Defense threshold by 2 to a minimum of 1."
-          }
         }
       ],
       "formats": [
@@ -16175,12 +16482,16 @@
           "socle": "75 x 75",
           "taille": 1,
           "puissance": 1,
-          "attaques": 10,
-          "moral": 5,
-          "points": 200
+          "attaques": 5,
+          "moral": 6,
+          "points": 130
         }
       ],
-      "options": []
+      "options": [],
+      "equipement": {
+        "armure": "base",
+        "arme_melee": "arme_de_base"
+      }
     },
     "brigades": {
       "id": "brigades",
@@ -16255,7 +16566,12 @@
           "points": 125
         }
       ],
-      "options": []
+      "options": [],
+      "equipement": {
+        "armure": "base",
+        "bouclier": "bouclier",
+        "arme_melee": "lance"
+      }
     },
     "brise_lignes": {
       "id": "brise_lignes",
@@ -16289,19 +16605,6 @@
           }
         },
         {
-          "id": "puissant",
-          "val": 1,
-          "qual": null,
-          "nom": {
-            "fr": "Puissant",
-            "en": "Powerful"
-          },
-          "texte": {
-            "fr": "Réduit le seuil de Défense de la cible de 1 jusqu'à un minimum de 1.",
-            "en": "Reduces the target's Defense threshold by 1 to a minimum of 1."
-          }
-        },
-        {
           "id": "infiltration",
           "val": null,
           "qual": null,
@@ -16312,6 +16615,19 @@
           "texte": {
             "fr": "Au tour 2 ou 3, au lieu d'entrer par son bord, l'unité peut apparaître n'importe où à plus de 12\" de toute unité ennemie, orientée au choix.",
             "en": "On turn 2 or 3, instead of entering from the edge, the unit may appear anywhere more than 12\" from any enemy unit, facing any direction."
+          }
+        },
+        {
+          "id": "puissant",
+          "val": 1,
+          "qual": null,
+          "nom": {
+            "fr": "Puissant",
+            "en": "Powerful"
+          },
+          "texte": {
+            "fr": "Réduit le seuil de Défense de la cible de 1 jusqu'à un minimum de 1.",
+            "en": "Reduces the target's Defense threshold by 1 to a minimum of 1."
           }
         }
       ],
@@ -16343,7 +16659,11 @@
           "points": 190
         }
       ],
-      "options": []
+      "options": [],
+      "equipement": {
+        "armure": "lourde",
+        "arme_melee": "contondant_deux_mains"
+      }
     },
     "brise_lignes_montes": {
       "id": "brise_lignes_montes",
@@ -16390,32 +16710,6 @@
           }
         },
         {
-          "id": "puissant",
-          "val": 1,
-          "qual": null,
-          "nom": {
-            "fr": "Puissant",
-            "en": "Powerful"
-          },
-          "texte": {
-            "fr": "Réduit le seuil de Défense de la cible de 1 jusqu'à un minimum de 1.",
-            "en": "Reduces the target's Defense threshold by 1 to a minimum of 1."
-          }
-        },
-        {
-          "id": "devastateur",
-          "val": null,
-          "qual": null,
-          "nom": {
-            "fr": "Dévastateur",
-            "en": "Devastating"
-          },
-          "texte": {
-            "fr": "Après avoir divisé les touches par la Défense adverse pour obtenir des blessures, gagnez une touche supplémentaire par blessure obtenue (à diviser ensuite par la Défense). N'affecte pas les nouvelles blessures. Intervient avant Coup précis.",
-            "en": "After dividing hits by the target's Defense to obtain wounds, gain one extra hit per wound obtained (to be divided again by Defense). Does not affect the new wounds. Applies before Precise strike."
-          }
-        },
-        {
           "id": "infiltration",
           "val": null,
           "qual": null,
@@ -16426,6 +16720,19 @@
           "texte": {
             "fr": "Au tour 2 ou 3, au lieu d'entrer par son bord, l'unité peut apparaître n'importe où à plus de 12\" de toute unité ennemie, orientée au choix.",
             "en": "On turn 2 or 3, instead of entering from the edge, the unit may appear anywhere more than 12\" from any enemy unit, facing any direction."
+          }
+        },
+        {
+          "id": "puissant",
+          "val": 1,
+          "qual": null,
+          "nom": {
+            "fr": "Puissant",
+            "en": "Powerful"
+          },
+          "texte": {
+            "fr": "Réduit le seuil de Défense de la cible de 1 jusqu'à un minimum de 1.",
+            "en": "Reduces the target's Defense threshold by 1 to a minimum of 1."
           }
         }
       ],
@@ -16441,7 +16748,7 @@
           "puissance": 1,
           "attaques": 9,
           "moral": 6,
-          "points": 205
+          "points": 145
         },
         {
           "id": "regiment",
@@ -16454,10 +16761,14 @@
           "puissance": 3,
           "attaques": 16,
           "moral": 10,
-          "points": 285
+          "points": 200
         }
       ],
-      "options": []
+      "options": [],
+      "equipement": {
+        "armure": "lourde",
+        "arme_melee": "contondant_deux_mains"
+      }
     },
     "capitaine": {
       "id": "capitaine",
@@ -16472,7 +16783,7 @@
       "mouvement": 5,
       "tir": null,
       "combat": null,
-      "defense": null,
+      "defense": 1,
       "capacites": [
         {
           "id": "inspiration",
@@ -16518,7 +16829,8 @@
             "individuel": 10
           }
         }
-      ]
+      ],
+      "equipement": {}
     },
     "cav_legere": {
       "id": "cav_legere",
@@ -16588,13 +16900,34 @@
             "en": "Shields"
           },
           "libelle": {
-            "fr": "+1 Défense",
-            "en": "+1 Defense"
+            "fr": "",
+            "en": ""
           },
           "couts": {
             "troupe": 10,
             "regiment": 20
-          }
+          },
+          "effets_equipement": {
+            "retire": [],
+            "ajoute": [
+              {
+                "fr": "Bouclier",
+                "en": "Shield"
+              }
+            ],
+            "effets": [
+              {
+                "fr": "Défense +1",
+                "en": "Defense +1"
+              }
+            ]
+          },
+          "exclut": [
+            {
+              "fr": "Pistoles",
+              "en": "Pistols"
+            }
+          ]
         },
         {
           "id": "lances_de_cavalerie",
@@ -16603,90 +16936,85 @@
             "en": "Cavalry lances"
           },
           "libelle": {
-            "fr": "Impact [1]",
-            "en": "Impact [1]"
+            "fr": "",
+            "en": ""
           },
           "couts": {
             "troupe": 10,
             "regiment": 15
-          }
-        }
-      ]
-    },
-    "cav_legere_tir": {
-      "id": "cav_legere_tir",
-      "faction": "generique",
-      "type": "cavalerie",
-      "taille": 2,
-      "nom": {
-        "fr": "Cavalerie légère de tir",
-        "en": "Ranged light cavalry"
-      },
-      "lore": {
-        "fr": "Cavalerie légère, avec armes de tir !",
-        "en": "Ligth cavalry equipped with ranged weapons !"
-      },
-      "mouvement": 9,
-      "tir": 4,
-      "combat": 4,
-      "defense": 2,
-      "capacites": [
-        {
-          "id": "impact",
-          "val": 1,
-          "qual": null,
-          "nom": {
-            "fr": "Impact",
-            "en": "Impact"
           },
-          "texte": {
-            "fr": "En mêlée, réduisez la valeur de Défense de la cible de 1 jusqu'à un minimum de 1. Annulé si l'unité a une partie de son socle dans un terrain difficile ou a débuté son tour engagée.",
-            "en": "In melee, reduce the target's Defense by 1 to a minimum of 1. Cancelled if the unit has part of its base in difficult terrain or started the turn engaged."
-          }
+          "effets_equipement": {
+            "retire": [
+              {
+                "fr": "Arme de base",
+                "en": "Standard weapon"
+              }
+            ],
+            "ajoute": [
+              {
+                "fr": "Lance de cavalerie",
+                "en": "Cavalry lance"
+              }
+            ],
+            "effets": [
+              {
+                "fr": "Impact +1",
+                "en": "Impact +1"
+              }
+            ]
+          },
+          "groupe": "arme"
         },
         {
-          "id": "portee",
-          "val": 12,
-          "qual": null,
+          "id": "pistoles_cav",
           "nom": {
-            "fr": "Portée",
-            "en": "Range"
+            "fr": "Pistoles",
+            "en": "Pistols"
           },
-          "texte": {
-            "fr": "Portée efficace de 12 pouces. L'unité peut tirer jusqu'à double portée (24\") avec un malus de -1 pour toucher. Si le jet requis dépasse 6+, le tir devient impossible.",
-            "en": "Effective range of 12 inches. The unit may fire up to double range (24\") at -1 to hit. If the required roll exceeds 6+, shooting is impossible."
-          }
+          "libelle": {
+            "fr": "",
+            "en": ""
+          },
+          "couts": {
+            "troupe": 20,
+            "regiment": 30
+          },
+          "effets_equipement": {
+            "retire": [],
+            "ajoute": [
+              {
+                "fr": "Pistole",
+                "en": "Pistol"
+              }
+            ],
+            "effets": [
+              {
+                "fr": "Portée (6)",
+                "en": "Range (6)"
+              },
+              {
+                "fr": "Puissant +1",
+                "en": "Powerful +1"
+              }
+            ]
+          },
+          "groupe": "arme de tir",
+          "exclut": [
+            {
+              "fr": "Boucliers",
+              "en": "Shields"
+            },
+            {
+              "fr": "Lances de cavalerie",
+              "en": "Cavalry lances"
+            }
+          ]
         }
       ],
-      "formats": [
-        {
-          "id": "troupe",
-          "nom": {
-            "fr": "Troupe",
-            "en": "Troop"
-          },
-          "socle": "125 x 50",
-          "taille": 2,
-          "puissance": 1,
-          "attaques": 9,
-          "moral": 6,
-          "points": 90
-        },
-        {
-          "id": "regiment",
-          "nom": {
-            "fr": "Régiment",
-            "en": "Regiment"
-          },
-          "socle": "125 x 100",
-          "taille": 2,
-          "puissance": 3,
-          "attaques": 16,
-          "moral": 10,
-          "points": 135
-        }
-      ],
-      "options": []
+      "equipement": {
+        "armure": "base",
+        "arme_melee": "arme_de_base"
+      }
     },
     "cav_lourde": {
       "id": "cav_lourde",
@@ -16703,9 +17031,230 @@
       },
       "mouvement": 7,
       "tir": null,
-      "combat": 3,
+      "combat": 4,
       "defense": 4,
       "capacites": [
+        {
+          "id": "impact",
+          "val": 1,
+          "qual": null,
+          "nom": {
+            "fr": "Impact",
+            "en": "Impact"
+          },
+          "texte": {
+            "fr": "En mêlée, réduisez la valeur de Défense de la cible de 1 jusqu'à un minimum de 1. Annulé si l'unité a une partie de son socle dans un terrain difficile ou a débuté son tour engagée.",
+            "en": "In melee, reduce the target's Defense by 1 to a minimum of 1. Cancelled if the unit has part of its base in difficult terrain or started the turn engaged."
+          }
+        }
+      ],
+      "formats": [
+        {
+          "id": "troupe",
+          "nom": {
+            "fr": "Troupe",
+            "en": "Troop"
+          },
+          "socle": "125 x 50",
+          "taille": 2,
+          "puissance": 1,
+          "attaques": 9,
+          "moral": 6,
+          "points": 80
+        },
+        {
+          "id": "regiment",
+          "nom": {
+            "fr": "Régiment",
+            "en": "Regiment"
+          },
+          "socle": "125 x 100",
+          "taille": 2,
+          "puissance": 3,
+          "attaques": 16,
+          "moral": 10,
+          "points": 125
+        }
+      ],
+      "options": [
+        {
+          "id": "lances_de_cavalerie",
+          "nom": {
+            "fr": "Lances de cavalerie",
+            "en": "Cavalry lances"
+          },
+          "libelle": {
+            "fr": "",
+            "en": ""
+          },
+          "couts": {
+            "troupe": 10,
+            "regiment": 15
+          },
+          "effets_equipement": {
+            "retire": [
+              {
+                "fr": "Arme de base",
+                "en": "Standard weapon"
+              }
+            ],
+            "ajoute": [
+              {
+                "fr": "Lance de cavalerie",
+                "en": "Cavalry lance"
+              }
+            ],
+            "effets": [
+              {
+                "fr": "Impact +1",
+                "en": "Impact +1"
+              }
+            ]
+          },
+          "groupe": "arme"
+        }
+      ],
+      "equipement": {
+        "armure": "lourde",
+        "bouclier": "bouclier",
+        "arme_melee": "arme_de_base"
+      }
+    },
+    "cav_lourde_elite": {
+      "id": "cav_lourde_elite",
+      "faction": "generique",
+      "type": "cavalerie",
+      "taille": 2,
+      "nom": {
+        "fr": "Cavalerie Lourde d'élite",
+        "en": "Elite Heavy Cavalry"
+      },
+      "lore": {
+        "fr": "Le chevalier lourd en armure lourde, avec un cheval en armure, même pas peur",
+        "en": "Heavy knights in heavy armor, riding armored horses!"
+      },
+      "mouvement": 7,
+      "tir": null,
+      "combat": 3,
+      "defense": 5,
+      "capacites": [
+        {
+          "id": "impact",
+          "val": 1,
+          "qual": null,
+          "nom": {
+            "fr": "Impact",
+            "en": "Impact"
+          },
+          "texte": {
+            "fr": "En mêlée, réduisez la valeur de Défense de la cible de 1 jusqu'à un minimum de 1. Annulé si l'unité a une partie de son socle dans un terrain difficile ou a débuté son tour engagée.",
+            "en": "In melee, reduce the target's Defense by 1 to a minimum of 1. Cancelled if the unit has part of its base in difficult terrain or started the turn engaged."
+          }
+        }
+      ],
+      "formats": [
+        {
+          "id": "troupe",
+          "nom": {
+            "fr": "Troupe",
+            "en": "Troop"
+          },
+          "socle": "125 x 50",
+          "taille": 2,
+          "puissance": 1,
+          "attaques": 9,
+          "moral": 6,
+          "points": 100
+        },
+        {
+          "id": "regiment",
+          "nom": {
+            "fr": "Régiment",
+            "en": "Regiment"
+          },
+          "socle": "125 x 100",
+          "taille": 2,
+          "puissance": 3,
+          "attaques": 16,
+          "moral": 10,
+          "points": 160
+        }
+      ],
+      "options": [
+        {
+          "id": "lances_de_cavalerie",
+          "nom": {
+            "fr": "Lances de cavalerie",
+            "en": "Cavalry lances"
+          },
+          "libelle": {
+            "fr": "",
+            "en": ""
+          },
+          "couts": {
+            "troupe": 15,
+            "regiment": 20
+          },
+          "effets_equipement": {
+            "retire": [
+              {
+                "fr": "Arme de base",
+                "en": "Standard weapon"
+              }
+            ],
+            "ajoute": [
+              {
+                "fr": "Lance de cavalerie",
+                "en": "Cavalry lance"
+              }
+            ],
+            "effets": [
+              {
+                "fr": "Impact +1",
+                "en": "Impact +1"
+              }
+            ]
+          },
+          "groupe": "arme"
+        }
+      ],
+      "equipement": {
+        "armure": "maitre",
+        "bouclier": "bouclier",
+        "arme_melee": "arme_de_base"
+      }
+    },
+    "cav_monstrueuse": {
+      "id": "cav_monstrueuse",
+      "faction": "generique",
+      "type": "cavalerie_monstrueuse",
+      "taille": 3,
+      "nom": {
+        "fr": "Cavalerie monstrueuse",
+        "en": "Monstrous Cavalery"
+      },
+      "lore": {
+        "fr": "à dos d'ours, araignées géantes ou autres gros machins",
+        "en": "Mounted on bears, giant spiders, or other big beasts"
+      },
+      "mouvement": 8,
+      "tir": null,
+      "combat": 4,
+      "defense": 3,
+      "capacites": [
+        {
+          "id": "puissant",
+          "val": 1,
+          "qual": null,
+          "nom": {
+            "fr": "Puissant",
+            "en": "Powerful"
+          },
+          "texte": {
+            "fr": "Réduit le seuil de Défense de la cible de 1 jusqu'à un minimum de 1.",
+            "en": "Reduces the target's Defense threshold by 1 to a minimum of 1."
+          }
+        },
         {
           "id": "impact",
           "val": 2,
@@ -16727,12 +17276,12 @@
             "fr": "Troupe",
             "en": "Troop"
           },
-          "socle": "125 x 50",
-          "taille": 2,
+          "socle": "150 x 50",
+          "taille": 3,
           "puissance": 1,
-          "attaques": 9,
+          "attaques": 8,
           "moral": 6,
-          "points": 105
+          "points": 100
         },
         {
           "id": "regiment",
@@ -16740,24 +17289,29 @@
             "fr": "Régiment",
             "en": "Regiment"
           },
-          "socle": "125 x 100",
-          "taille": 2,
+          "socle": "150 x 100",
+          "taille": 3,
           "puissance": 3,
-          "attaques": 16,
+          "attaques": 14,
           "moral": 10,
-          "points": 160
+          "points": 150
         }
       ],
-      "options": []
+      "options": [],
+      "equipement": {
+        "armure": "base",
+        "arme_melee": "arme_de_base",
+        "bonus_defense": 1
+      }
     },
-    "cav_monstrueuse": {
-      "id": "cav_monstrueuse",
+    "cav_monstrueuse_elite": {
+      "id": "cav_monstrueuse_elite",
       "faction": "generique",
       "type": "cavalerie_monstrueuse",
       "taille": 3,
       "nom": {
-        "fr": "Cavalerie monstrueuse",
-        "en": "Monstrous Cavalery"
+        "fr": "Cavalerie monstrueuse d'élite",
+        "en": "Elite monstrous Cavalery"
       },
       "lore": {
         "fr": "à dos d'ours, araignées géantes ou autres gros machins",
@@ -16765,7 +17319,7 @@
       },
       "mouvement": 8,
       "tir": null,
-      "combat": 4,
+      "combat": 3,
       "defense": 5,
       "capacites": [
         {
@@ -16807,7 +17361,7 @@
           "puissance": 1,
           "attaques": 8,
           "moral": 6,
-          "points": 120
+          "points": 145
         },
         {
           "id": "regiment",
@@ -16820,26 +17374,201 @@
           "puissance": 3,
           "attaques": 14,
           "moral": 10,
-          "points": 190
+          "points": 220
         }
       ],
-      "options": [
+      "options": [],
+      "equipement": {
+        "armure": "maitre",
+        "arme_melee": "arme_de_base",
+        "bonus_defense": 1
+      }
+    },
+    "cav_monstrueuse_elite_vol": {
+      "id": "cav_monstrueuse_elite_vol",
+      "faction": "generique",
+      "type": "cavalerie_monstrueuse",
+      "taille": 3,
+      "nom": {
+        "fr": "Cavalerie monstrueuse d'élite volante",
+        "en": "Flyning elite monstrous Cavalery"
+      },
+      "lore": {
+        "fr": "Ils arrivent du ciel",
+        "en": "They are coming from the sky!"
+      },
+      "mouvement": 8,
+      "tir": null,
+      "combat": 3,
+      "defense": 5,
+      "capacites": [
+        {
+          "id": "puissant",
+          "val": 1,
+          "qual": null,
+          "nom": {
+            "fr": "Puissant",
+            "en": "Powerful"
+          },
+          "texte": {
+            "fr": "Réduit le seuil de Défense de la cible de 1 jusqu'à un minimum de 1.",
+            "en": "Reduces the target's Defense threshold by 1 to a minimum of 1."
+          }
+        },
+        {
+          "id": "impact",
+          "val": 2,
+          "qual": null,
+          "nom": {
+            "fr": "Impact",
+            "en": "Impact"
+          },
+          "texte": {
+            "fr": "En mêlée, réduisez la valeur de Défense de la cible de 2 jusqu'à un minimum de 1. Annulé si l'unité a une partie de son socle dans un terrain difficile ou a débuté son tour engagée.",
+            "en": "In melee, reduce the target's Defense by 2 to a minimum of 1. Cancelled if the unit has part of its base in difficult terrain or started the turn engaged."
+          }
+        },
         {
           "id": "vol",
+          "val": null,
+          "qual": null,
           "nom": {
             "fr": "Vol",
             "en": "Fly"
           },
-          "libelle": {
+          "texte": {
+            "fr": "L'unité peut se déplacer en ignorant tous les éléments de la table tant que sa position finale est libre et légale. Lignes de vue et couvert ne sont pas affectés par cette capacité.",
+            "en": "The unit can move ignoring all elements on the table as long as its final position is free. Lines of sight and cover are not affected by this ability."
+          }
+        }
+      ],
+      "formats": [
+        {
+          "id": "troupe",
+          "nom": {
+            "fr": "Troupe",
+            "en": "Troop"
+          },
+          "socle": "150 x 50",
+          "taille": 3,
+          "puissance": 1,
+          "attaques": 8,
+          "moral": 6,
+          "points": 170
+        },
+        {
+          "id": "regiment",
+          "nom": {
+            "fr": "Régiment",
+            "en": "Regiment"
+          },
+          "socle": "150 x 100",
+          "taille": 3,
+          "puissance": 3,
+          "attaques": 14,
+          "moral": 10,
+          "points": 255
+        }
+      ],
+      "options": [],
+      "equipement": {
+        "armure": "maitre",
+        "arme_melee": "arme_de_base",
+        "bonus_defense": 1
+      }
+    },
+    "cav_monstrueuse_volante": {
+      "id": "cav_monstrueuse_volante",
+      "faction": "generique",
+      "type": "cavalerie_monstrueuse",
+      "taille": 3,
+      "nom": {
+        "fr": "Cavalerie monstrueuse volante",
+        "en": "Flying monstrous Cavalery"
+      },
+      "lore": {
+        "fr": "à dos de gros machins, mais qui volent",
+        "en": "Mounted on big beasts, but flying ones"
+      },
+      "mouvement": 8,
+      "tir": null,
+      "combat": 4,
+      "defense": 3,
+      "capacites": [
+        {
+          "id": "puissant",
+          "val": 1,
+          "qual": null,
+          "nom": {
+            "fr": "Puissant",
+            "en": "Powerful"
+          },
+          "texte": {
+            "fr": "Réduit le seuil de Défense de la cible de 1 jusqu'à un minimum de 1.",
+            "en": "Reduces the target's Defense threshold by 1 to a minimum of 1."
+          }
+        },
+        {
+          "id": "impact",
+          "val": 2,
+          "qual": null,
+          "nom": {
+            "fr": "Impact",
+            "en": "Impact"
+          },
+          "texte": {
+            "fr": "En mêlée, réduisez la valeur de Défense de la cible de 2 jusqu'à un minimum de 1. Annulé si l'unité a une partie de son socle dans un terrain difficile ou a débuté son tour engagée.",
+            "en": "In melee, reduce the target's Defense by 2 to a minimum of 1. Cancelled if the unit has part of its base in difficult terrain or started the turn engaged."
+          }
+        },
+        {
+          "id": "vol",
+          "val": null,
+          "qual": null,
+          "nom": {
             "fr": "Vol",
             "en": "Fly"
           },
-          "couts": {
-            "troupe": 25,
-            "regiment": 30
+          "texte": {
+            "fr": "L'unité peut se déplacer en ignorant tous les éléments de la table tant que sa position finale est libre et légale. Lignes de vue et couvert ne sont pas affectés par cette capacité.",
+            "en": "The unit can move ignoring all elements on the table as long as its final position is free. Lines of sight and cover are not affected by this ability."
           }
         }
-      ]
+      ],
+      "formats": [
+        {
+          "id": "troupe",
+          "nom": {
+            "fr": "Troupe",
+            "en": "Troop"
+          },
+          "socle": "150 x 50",
+          "taille": 3,
+          "puissance": 1,
+          "attaques": 8,
+          "moral": 6,
+          "points": 115
+        },
+        {
+          "id": "regiment",
+          "nom": {
+            "fr": "Régiment",
+            "en": "Regiment"
+          },
+          "socle": "150 x 100",
+          "taille": 3,
+          "puissance": 3,
+          "attaques": 14,
+          "moral": 10,
+          "points": 175
+        }
+      ],
+      "options": [],
+      "equipement": {
+        "armure": "base",
+        "arme_melee": "arme_de_base",
+        "bonus_defense": 1
+      }
     },
     "cav_standard": {
       "id": "cav_standard",
@@ -16909,15 +17638,41 @@
             "en": "Cavalry lances"
           },
           "libelle": {
-            "fr": "Impact [1]",
-            "en": "Impact [1]"
+            "fr": "",
+            "en": ""
           },
           "couts": {
             "troupe": 10,
             "regiment": 15
-          }
+          },
+          "effets_equipement": {
+            "retire": [
+              {
+                "fr": "Arme de base",
+                "en": "Standard weapon"
+              }
+            ],
+            "ajoute": [
+              {
+                "fr": "Lance de cavalerie",
+                "en": "Cavalry lance"
+              }
+            ],
+            "effets": [
+              {
+                "fr": "Impact +1",
+                "en": "Impact +1"
+              }
+            ]
+          },
+          "groupe": "arme"
         }
-      ]
+      ],
+      "equipement": {
+        "armure": "base",
+        "bouclier": "bouclier",
+        "arme_melee": "arme_de_base"
+      }
     },
     "coureurs_cretes": {
       "id": "coureurs_cretes",
@@ -16935,7 +17690,7 @@
       "mouvement": 9,
       "tir": null,
       "combat": 4,
-      "defense": 2,
+      "defense": 3,
       "capacites": [
         {
           "id": "impact",
@@ -16962,19 +17717,6 @@
             "fr": "Chaque test de moral contre cette unité est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian).",
             "en": "Each morale test against this unit is rolled with disadvantage (keep the lowest die instead of the median)."
           }
-        },
-        {
-          "id": "infiltration",
-          "val": null,
-          "qual": null,
-          "nom": {
-            "fr": "Infiltration",
-            "en": "Infiltrate"
-          },
-          "texte": {
-            "fr": "Au tour 2 ou 3, au lieu d'entrer par son bord, l'unité peut apparaître n'importe où à plus de 12\" de toute unité ennemie, orientée au choix.",
-            "en": "On turn 2 or 3, instead of entering from the edge, the unit may appear anywhere more than 12\" from any enemy unit, facing any direction."
-          }
         }
       ],
       "formats": [
@@ -16989,7 +17731,7 @@
           "puissance": 1,
           "attaques": 9,
           "moral": 6,
-          "points": 105
+          "points": 110
         },
         {
           "id": "regiment",
@@ -17002,10 +17744,15 @@
           "puissance": 3,
           "attaques": 16,
           "moral": 10,
-          "points": 140
+          "points": 150
         }
       ],
-      "options": []
+      "options": [],
+      "equipement": {
+        "armure": "base",
+        "bouclier": "bouclier",
+        "arme_melee": "lance_de_cavalerie"
+      }
     },
     "foreuses_meca": {
       "id": "foreuses_meca",
@@ -17080,7 +17827,12 @@
           "points": 215
         }
       ],
-      "options": []
+      "options": [],
+      "equipement": {
+        "armure": "lourde",
+        "arme_melee": "arme_de_base",
+        "bonus_defense": 2
+      }
     },
     "franc_tireurs": {
       "id": "franc_tireurs",
@@ -17114,19 +17866,6 @@
           }
         },
         {
-          "id": "portee",
-          "val": 12,
-          "qual": null,
-          "nom": {
-            "fr": "Portée",
-            "en": "Range"
-          },
-          "texte": {
-            "fr": "Portée efficace de 12 pouces. L'unité peut tirer jusqu'à double portée (24\") avec un malus de -1 pour toucher. Si le jet requis dépasse 6+, le tir devient impossible.",
-            "en": "Effective range of 12 inches. The unit may fire up to double range (24\") at -1 to hit. If the required roll exceeds 6+, shooting is impossible."
-          }
-        },
-        {
           "id": "inspiration",
           "val": null,
           "qual": null,
@@ -17137,6 +17876,19 @@
           "texte": {
             "fr": "Chaque test de moral contre cette unité est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian).",
             "en": "Each morale test against this unit is rolled with disadvantage (keep the lowest die instead of the median)."
+          }
+        },
+        {
+          "id": "portee",
+          "val": 12,
+          "qual": null,
+          "nom": {
+            "fr": "Portée",
+            "en": "Range"
+          },
+          "texte": {
+            "fr": "Portée efficace de 12 pouces. L'unité peut tirer jusqu'à double portée (24\") avec un malus de -1 pour toucher. Si le jet requis dépasse 6+, le tir devient impossible.",
+            "en": "Effective range of 12 inches. The unit may fire up to double range (24\") at -1 to hit. If the required roll exceeds 6+, shooting is impossible."
           }
         }
       ],
@@ -17168,7 +17920,12 @@
           "points": 165
         }
       ],
-      "options": []
+      "options": [],
+      "equipement": {
+        "armure": "base",
+        "arme_melee": "arme_de_base",
+        "arme_tir": "base"
+      }
     },
     "general": {
       "id": "general",
@@ -17183,7 +17940,7 @@
       "mouvement": 5,
       "tir": null,
       "combat": null,
-      "defense": null,
+      "defense": 1,
       "capacites": [
         {
           "id": "inspiration",
@@ -17229,7 +17986,8 @@
             "individuel": 10
           }
         }
-      ]
+      ],
+      "equipement": {}
     },
     "grd_banniere": {
       "id": "grd_banniere",
@@ -17244,7 +18002,7 @@
       "mouvement": 5,
       "tir": null,
       "combat": null,
-      "defense": null,
+      "defense": 1,
       "capacites": [
         {
           "id": "inspiration",
@@ -17290,7 +18048,8 @@
             "individuel": 15
           }
         }
-      ]
+      ],
+      "equipement": {}
     },
     "hero_cav": {
       "id": "hero_cav",
@@ -17364,20 +18123,74 @@
       ],
       "options": [
         {
+          "id": "boucliers",
+          "nom": {
+            "fr": "Boucliers",
+            "en": "Shields"
+          },
+          "libelle": {
+            "fr": "",
+            "en": ""
+          },
+          "couts": {
+            "unique": 15
+          },
+          "effets_equipement": {
+            "retire": [],
+            "ajoute": [
+              {
+                "fr": "Bouclier",
+                "en": "Shield"
+              }
+            ],
+            "effets": [
+              {
+                "fr": "Défense +1",
+                "en": "Defense +1"
+              }
+            ]
+          }
+        },
+        {
           "id": "lances_de_cavalerie",
           "nom": {
             "fr": "Lances de cavalerie",
             "en": "Cavalry lances"
           },
           "libelle": {
-            "fr": "Impact [1]",
-            "en": "Impact [1]"
+            "fr": "",
+            "en": ""
           },
           "couts": {
             "unique": 5
-          }
+          },
+          "effets_equipement": {
+            "retire": [
+              {
+                "fr": "Arme de base",
+                "en": "Standard weapon"
+              }
+            ],
+            "ajoute": [
+              {
+                "fr": "Lance de cavalerie",
+                "en": "Cavalry lance"
+              }
+            ],
+            "effets": [
+              {
+                "fr": "Impact +1",
+                "en": "Impact +1"
+              }
+            ]
+          },
+          "groupe": "arme"
         }
-      ]
+      ],
+      "equipement": {
+        "armure": "maitre",
+        "arme_melee": "arme_de_base"
+      }
     },
     "hero_cav_monstre": {
       "id": "hero_cav_monstre",
@@ -17462,7 +18275,42 @@
           "points": 175
         }
       ],
-      "options": []
+      "options": [
+        {
+          "id": "boucliers",
+          "nom": {
+            "fr": "Boucliers",
+            "en": "Shields"
+          },
+          "libelle": {
+            "fr": "",
+            "en": ""
+          },
+          "couts": {
+            "unique": 10
+          },
+          "effets_equipement": {
+            "retire": [],
+            "ajoute": [
+              {
+                "fr": "Bouclier",
+                "en": "Shield"
+              }
+            ],
+            "effets": [
+              {
+                "fr": "Défense +1",
+                "en": "Defense +1"
+              }
+            ]
+          }
+        }
+      ],
+      "equipement": {
+        "armure": "maitre",
+        "arme_melee": "arme_de_base",
+        "bonus_defense": 1
+      }
     },
     "hero_monstre": {
       "id": "hero_monstre",
@@ -17534,7 +18382,134 @@
           "points": 150
         }
       ],
-      "options": []
+      "options": [
+        {
+          "id": "boucliers",
+          "nom": {
+            "fr": "Boucliers",
+            "en": "Shields"
+          },
+          "libelle": {
+            "fr": "",
+            "en": ""
+          },
+          "couts": {
+            "unique": 10
+          },
+          "effets_equipement": {
+            "retire": [],
+            "ajoute": [
+              {
+                "fr": "Bouclier",
+                "en": "Shield"
+              }
+            ],
+            "effets": [
+              {
+                "fr": "Défense +1",
+                "en": "Defense +1"
+              }
+            ]
+          },
+          "exclut": [
+            {
+              "fr": "Armes tranchantes à deux mains",
+              "en": "Two-handed bladed weapons"
+            },
+            {
+              "fr": "Armes contondantes à deux mains",
+              "en": "Two-handed blunt weapons"
+            }
+          ]
+        },
+        {
+          "id": "arme_deux_mains",
+          "nom": {
+            "fr": "Armes tranchantes à deux mains",
+            "en": "Two-handed bladed weapons"
+          },
+          "libelle": {
+            "fr": "",
+            "en": ""
+          },
+          "couts": {
+            "unique": 15
+          },
+          "effets_equipement": {
+            "retire": [
+              {
+                "fr": "Arme de base",
+                "en": "Standard weapon"
+              }
+            ],
+            "ajoute": [
+              {
+                "fr": "Arme tranchante à deux mains",
+                "en": "Two-handed bladed weapon"
+              }
+            ],
+            "effets": [
+              {
+                "fr": "Dévastateur",
+                "en": "Devastating"
+              }
+            ]
+          },
+          "groupe": "arme",
+          "exclut": [
+            {
+              "fr": "Boucliers",
+              "en": "Shields"
+            }
+          ]
+        },
+        {
+          "id": "marteau_deux_mains",
+          "nom": {
+            "fr": "Armes contondantes à deux mains",
+            "en": "Two-handed blunt weapons"
+          },
+          "libelle": {
+            "fr": "",
+            "en": ""
+          },
+          "couts": {
+            "unique": 10
+          },
+          "effets_equipement": {
+            "retire": [
+              {
+                "fr": "Arme de base",
+                "en": "Standard weapon"
+              }
+            ],
+            "ajoute": [
+              {
+                "fr": "Arme contondante à deux mains",
+                "en": "Two-handed blunt weapon"
+              }
+            ],
+            "effets": [
+              {
+                "fr": "Puissant +1",
+                "en": "Powerful +1"
+              }
+            ]
+          },
+          "groupe": "arme",
+          "exclut": [
+            {
+              "fr": "Boucliers",
+              "en": "Shields"
+            }
+          ]
+        }
+      ],
+      "equipement": {
+        "armure": "maitre",
+        "arme_melee": "arme_de_base",
+        "bonus_defense": 1
+      }
     },
     "hero_pied": {
       "id": "hero_pied",
@@ -17593,7 +18568,133 @@
           "points": 125
         }
       ],
-      "options": []
+      "options": [
+        {
+          "id": "boucliers",
+          "nom": {
+            "fr": "Boucliers",
+            "en": "Shields"
+          },
+          "libelle": {
+            "fr": "",
+            "en": ""
+          },
+          "couts": {
+            "unique": 10
+          },
+          "effets_equipement": {
+            "retire": [],
+            "ajoute": [
+              {
+                "fr": "Bouclier",
+                "en": "Shield"
+              }
+            ],
+            "effets": [
+              {
+                "fr": "Défense +1",
+                "en": "Defense +1"
+              }
+            ]
+          },
+          "exclut": [
+            {
+              "fr": "Armes tranchantes à deux mains",
+              "en": "Two-handed bladed weapons"
+            },
+            {
+              "fr": "Armes contondantes à deux mains",
+              "en": "Two-handed blunt weapons"
+            }
+          ]
+        },
+        {
+          "id": "arme_deux_mains",
+          "nom": {
+            "fr": "Armes tranchantes à deux mains",
+            "en": "Two-handed bladed weapons"
+          },
+          "libelle": {
+            "fr": "",
+            "en": ""
+          },
+          "couts": {
+            "unique": 10
+          },
+          "effets_equipement": {
+            "retire": [
+              {
+                "fr": "Arme de base",
+                "en": "Standard weapon"
+              }
+            ],
+            "ajoute": [
+              {
+                "fr": "Arme tranchante à deux mains",
+                "en": "Two-handed bladed weapon"
+              }
+            ],
+            "effets": [
+              {
+                "fr": "Dévastateur",
+                "en": "Devastating"
+              }
+            ]
+          },
+          "groupe": "arme",
+          "exclut": [
+            {
+              "fr": "Boucliers",
+              "en": "Shields"
+            }
+          ]
+        },
+        {
+          "id": "marteau_deux_mains",
+          "nom": {
+            "fr": "Armes contondantes à deux mains",
+            "en": "Two-handed blunt weapons"
+          },
+          "libelle": {
+            "fr": "",
+            "en": ""
+          },
+          "couts": {
+            "unique": 5
+          },
+          "effets_equipement": {
+            "retire": [
+              {
+                "fr": "Arme de base",
+                "en": "Standard weapon"
+              }
+            ],
+            "ajoute": [
+              {
+                "fr": "Arme contondante à deux mains",
+                "en": "Two-handed blunt weapon"
+              }
+            ],
+            "effets": [
+              {
+                "fr": "Puissant +1",
+                "en": "Powerful +1"
+              }
+            ]
+          },
+          "groupe": "arme",
+          "exclut": [
+            {
+              "fr": "Boucliers",
+              "en": "Shields"
+            }
+          ]
+        }
+      ],
+      "equipement": {
+        "armure": "maitre",
+        "arme_melee": "arme_de_base"
+      }
     },
     "inf_berserkers": {
       "id": "inf_berserkers",
@@ -17655,7 +18756,11 @@
           "points": 115
         }
       ],
-      "options": []
+      "options": [],
+      "equipement": {
+        "armure": "base",
+        "arme_melee": "arme_de_base"
+      }
     },
     "inf_elite": {
       "id": "inf_elite",
@@ -17673,7 +18778,7 @@
       "mouvement": 5,
       "tir": null,
       "combat": 3,
-      "defense": 4,
+      "defense": 5,
       "capacites": [],
       "formats": [
         {
@@ -17687,7 +18792,7 @@
           "puissance": 1,
           "attaques": 12,
           "moral": 7,
-          "points": 100
+          "points": 115
         },
         {
           "id": "regiment",
@@ -17700,7 +18805,7 @@
           "puissance": 3,
           "attaques": 20,
           "moral": 11,
-          "points": 140
+          "points": 160
         }
       ],
       "options": [
@@ -17711,12 +18816,32 @@
             "en": "Spears"
           },
           "libelle": {
-            "fr": "Phalange",
-            "en": "Phalanx"
+            "fr": "",
+            "en": ""
           },
           "couts": {
             "troupe": 5,
             "regiment": 10
+          },
+          "effets_equipement": {
+            "retire": [
+              {
+                "fr": "Arme de base",
+                "en": "Standard weapon"
+              }
+            ],
+            "ajoute": [
+              {
+                "fr": "Lance",
+                "en": "Spear"
+              }
+            ],
+            "effets": [
+              {
+                "fr": "Phalange",
+                "en": "Phalanx"
+              }
+            ]
           },
           "groupe": "arme"
         },
@@ -17727,12 +18852,40 @@
             "en": "Two-handed bladed weapons"
           },
           "libelle": {
-            "fr": "-1 Défense, Dévastateur",
-            "en": "-1 Defense, Devastating"
+            "fr": "",
+            "en": ""
           },
           "couts": {
-            "troupe": 10,
-            "regiment": 15
+            "troupe": 5,
+            "regiment": 10
+          },
+          "effets_equipement": {
+            "retire": [
+              {
+                "fr": "Bouclier",
+                "en": "Shield"
+              },
+              {
+                "fr": "Arme de base",
+                "en": "Standard weapon"
+              }
+            ],
+            "ajoute": [
+              {
+                "fr": "Arme tranchante à deux mains",
+                "en": "Two-handed bladed weapon"
+              }
+            ],
+            "effets": [
+              {
+                "fr": "Défense -1",
+                "en": "Defense -1"
+              },
+              {
+                "fr": "Dévastateur",
+                "en": "Devastating"
+              }
+            ]
           },
           "groupe": "arme"
         },
@@ -17743,16 +18896,49 @@
             "en": "Two-handed blunt weapons"
           },
           "libelle": {
-            "fr": "-1 Défense, Puissant [1]",
-            "en": "-1 Defense, Powerful [1]"
+            "fr": "",
+            "en": ""
           },
           "couts": {
             "troupe": 10,
             "regiment": 15
           },
+          "effets_equipement": {
+            "retire": [
+              {
+                "fr": "Bouclier",
+                "en": "Shield"
+              },
+              {
+                "fr": "Arme de base",
+                "en": "Standard weapon"
+              }
+            ],
+            "ajoute": [
+              {
+                "fr": "Arme contondante à deux mains",
+                "en": "Two-handed blunt weapon"
+              }
+            ],
+            "effets": [
+              {
+                "fr": "Défense -1",
+                "en": "Defense -1"
+              },
+              {
+                "fr": "Puissant +1",
+                "en": "Powerful +1"
+              }
+            ]
+          },
           "groupe": "arme"
         }
-      ]
+      ],
+      "equipement": {
+        "armure": "maitre",
+        "bouclier": "bouclier",
+        "arme_melee": "arme_de_base"
+      }
     },
     "inf_ligne": {
       "id": "inf_ligne",
@@ -17764,8 +18950,8 @@
         "en": "Line infantry"
       },
       "lore": {
-        "fr": "Des soldats bien entrainés et motivés, équipé d'armures lourdes et boucliers, ainsi que d'une arme de corps à corps, prêt à tenir la ligne!",
-        "en": "Well trained and motivated soldiers, equiped with heavy armor and shields, ready to hold the line!"
+        "fr": "Des soldats bien entrainés et motivés, équipé d'armures et boucliers, ainsi que d'une arme de corps à corps, prêt à tenir la ligne!",
+        "en": "Well trained and motivated soldiers, equiped with armor and shields, ready to hold the line!"
       },
       "mouvement": 5,
       "tir": null,
@@ -17808,12 +18994,32 @@
             "en": "Spears"
           },
           "libelle": {
-            "fr": "Phalange",
-            "en": "Phalanx"
+            "fr": "",
+            "en": ""
           },
           "couts": {
             "troupe": 5,
             "regiment": 10
+          },
+          "effets_equipement": {
+            "retire": [
+              {
+                "fr": "Arme de base",
+                "en": "Standard weapon"
+              }
+            ],
+            "ajoute": [
+              {
+                "fr": "Lance",
+                "en": "Spear"
+              }
+            ],
+            "effets": [
+              {
+                "fr": "Phalange",
+                "en": "Phalanx"
+              }
+            ]
           },
           "groupe": "arme"
         },
@@ -17824,12 +19030,40 @@
             "en": "Two-handed bladed weapons"
           },
           "libelle": {
-            "fr": "-1 Défense, Dévastateur",
-            "en": "-1 Defense, Devastating"
+            "fr": "",
+            "en": ""
           },
           "couts": {
             "troupe": 10,
             "regiment": 5
+          },
+          "effets_equipement": {
+            "retire": [
+              {
+                "fr": "Bouclier",
+                "en": "Shield"
+              },
+              {
+                "fr": "Arme de base",
+                "en": "Standard weapon"
+              }
+            ],
+            "ajoute": [
+              {
+                "fr": "Arme tranchante à deux mains",
+                "en": "Two-handed bladed weapon"
+              }
+            ],
+            "effets": [
+              {
+                "fr": "Défense -1",
+                "en": "Defense -1"
+              },
+              {
+                "fr": "Dévastateur",
+                "en": "Devastating"
+              }
+            ]
           },
           "groupe": "arme"
         },
@@ -17840,16 +19074,49 @@
             "en": "Two-handed blunt weapons"
           },
           "libelle": {
-            "fr": "-1 Défense, Puissant [1]",
-            "en": "-1 Defense, Powerful [1]"
+            "fr": "",
+            "en": ""
           },
           "couts": {
             "troupe": 10,
             "regiment": 10
           },
+          "effets_equipement": {
+            "retire": [
+              {
+                "fr": "Bouclier",
+                "en": "Shield"
+              },
+              {
+                "fr": "Arme de base",
+                "en": "Standard weapon"
+              }
+            ],
+            "ajoute": [
+              {
+                "fr": "Arme contondante à deux mains",
+                "en": "Two-handed blunt weapon"
+              }
+            ],
+            "effets": [
+              {
+                "fr": "Défense -1",
+                "en": "Defense -1"
+              },
+              {
+                "fr": "Puissant +1",
+                "en": "Powerful +1"
+              }
+            ]
+          },
           "groupe": "arme"
         }
-      ]
+      ],
+      "equipement": {
+        "armure": "base",
+        "bouclier": "bouclier",
+        "arme_melee": "arme_de_base"
+      }
     },
     "inf_meute": {
       "id": "inf_meute",
@@ -17897,9 +19164,23 @@
           },
           "couts": {
             "troupe": 15
+          },
+          "effets_equipement": {
+            "retire": [],
+            "ajoute": [
+              {
+                "fr": "Vol",
+                "en": "Fly"
+              }
+            ],
+            "effets": []
           }
         }
-      ]
+      ],
+      "equipement": {
+        "arme_melee": "arme_naturelle",
+        "bonus_defense": 1
+      }
     },
     "inf_milice": {
       "id": "inf_milice",
@@ -17949,37 +19230,39 @@
       ],
       "options": [
         {
-          "id": "lances",
-          "nom": {
-            "fr": "Lances",
-            "en": "Spears"
-          },
-          "libelle": {
-            "fr": "Phalange",
-            "en": "Phalanx"
-          },
-          "couts": {
-            "troupe": 5,
-            "regiment": 10
-          },
-          "groupe": "arme"
-        },
-        {
           "id": "boucliers",
           "nom": {
             "fr": "Boucliers",
             "en": "Shields"
           },
           "libelle": {
-            "fr": "+1 Défense",
-            "en": "+1 Defense"
+            "fr": "",
+            "en": ""
           },
           "couts": {
             "troupe": 10,
             "regiment": 20
+          },
+          "effets_equipement": {
+            "retire": [],
+            "ajoute": [
+              {
+                "fr": "Bouclier",
+                "en": "Shield"
+              }
+            ],
+            "effets": [
+              {
+                "fr": "Défense +1",
+                "en": "Defense +1"
+              }
+            ]
           }
         }
-      ]
+      ],
+      "equipement": {
+        "armure": "base"
+      }
     },
     "inf_monstre_base": {
       "id": "inf_monstre_base",
@@ -18049,14 +19332,40 @@
             "en": "Two-handed bladed weapons"
           },
           "libelle": {
-            "fr": "-1 Défense, Dévastateur",
-            "en": "-1 Defense, Devastating"
+            "fr": "",
+            "en": ""
           },
           "couts": {
-            "troupe": 15,
-            "regiment": 20
+            "troupe": 25,
+            "regiment": 40
           },
-          "groupe": "arme"
+          "effets_equipement": {
+            "retire": [
+              {
+                "fr": "Arme de base",
+                "en": "Standard weapon"
+              }
+            ],
+            "ajoute": [
+              {
+                "fr": "Arme tranchante à deux mains",
+                "en": "Two-handed bladed weapon"
+              }
+            ],
+            "effets": [
+              {
+                "fr": "Dévastateur",
+                "en": "Devastating"
+              }
+            ]
+          },
+          "groupe": "arme",
+          "exclut": [
+            {
+              "fr": "Boucliers",
+              "en": "Shields"
+            }
+          ]
         },
         {
           "id": "marteau_deux_mains",
@@ -18065,16 +19374,87 @@
             "en": "Two-handed blunt weapons"
           },
           "libelle": {
-            "fr": "-1 Défense, Puissant [1]",
-            "en": "-1 Defense, Powerful [1]"
+            "fr": "",
+            "en": ""
+          },
+          "couts": {
+            "troupe": 20,
+            "regiment": 30
+          },
+          "effets_equipement": {
+            "retire": [
+              {
+                "fr": "Arme de base",
+                "en": "Standard weapon"
+              }
+            ],
+            "ajoute": [
+              {
+                "fr": "Arme contondante à deux mains",
+                "en": "Two-handed blunt weapon"
+              }
+            ],
+            "effets": [
+              {
+                "fr": "Puissant +1",
+                "en": "Powerful +1"
+              }
+            ]
+          },
+          "groupe": "arme",
+          "exclut": [
+            {
+              "fr": "Boucliers",
+              "en": "Shields"
+            }
+          ]
+        },
+        {
+          "id": "boucliers",
+          "nom": {
+            "fr": "Boucliers",
+            "en": "Shields"
+          },
+          "libelle": {
+            "fr": "",
+            "en": ""
           },
           "couts": {
             "troupe": 10,
-            "regiment": 15
+            "regiment": 20
           },
-          "groupe": "arme"
+          "effets_equipement": {
+            "retire": [],
+            "ajoute": [
+              {
+                "fr": "Bouclier",
+                "en": "Shield"
+              }
+            ],
+            "effets": [
+              {
+                "fr": "Défense +1",
+                "en": "Defense +1"
+              }
+            ]
+          },
+          "exclut": [
+            {
+              "fr": "Armes tranchantes à deux mains",
+              "en": "Two-handed bladed weapons"
+            },
+            {
+              "fr": "Armes contondantes à deux mains",
+              "en": "Two-handed blunt weapons"
+            }
+          ]
         }
-      ]
+      ],
+      "equipement": {
+        "armure": "base",
+        "arme_melee": "arme_de_base",
+        "bonus_defense": 1
+      }
     },
     "inf_monstre_elite": {
       "id": "inf_monstre_elite",
@@ -18092,7 +19472,7 @@
       "mouvement": 6,
       "tir": null,
       "combat": 3,
-      "defense": 5,
+      "defense": 4,
       "capacites": [
         {
           "id": "puissant",
@@ -18120,7 +19500,7 @@
           "puissance": 1,
           "attaques": 8,
           "moral": 6,
-          "points": 105
+          "points": 95
         },
         {
           "id": "regiment",
@@ -18133,7 +19513,7 @@
           "puissance": 3,
           "attaques": 14,
           "moral": 10,
-          "points": 160
+          "points": 145
         }
       ],
       "options": [
@@ -18144,14 +19524,40 @@
             "en": "Two-handed bladed weapons"
           },
           "libelle": {
-            "fr": "-1 Défense, Dévastateur",
-            "en": "-1 Defense, Devastating"
+            "fr": "",
+            "en": ""
           },
           "couts": {
-            "troupe": 20,
-            "regiment": 30
+            "troupe": 30,
+            "regiment": 45
           },
-          "groupe": "arme"
+          "effets_equipement": {
+            "retire": [
+              {
+                "fr": "Arme de base",
+                "en": "Standard weapon"
+              }
+            ],
+            "ajoute": [
+              {
+                "fr": "Arme tranchante à deux mains",
+                "en": "Two-handed bladed weapon"
+              }
+            ],
+            "effets": [
+              {
+                "fr": "Dévastateur",
+                "en": "Devastating"
+              }
+            ]
+          },
+          "groupe": "arme",
+          "exclut": [
+            {
+              "fr": "Boucliers",
+              "en": "Shields"
+            }
+          ]
         },
         {
           "id": "marteau_deux_mains",
@@ -18160,16 +19566,87 @@
             "en": "Two-handed blunt weapons"
           },
           "libelle": {
-            "fr": "-1 Défense, Puissant [1]",
-            "en": "-1 Defense, Powerful [1]"
+            "fr": "",
+            "en": ""
           },
           "couts": {
-            "troupe": 15,
-            "regiment": 25
+            "troupe": 25,
+            "regiment": 40
           },
-          "groupe": "arme"
+          "effets_equipement": {
+            "retire": [
+              {
+                "fr": "Arme de base",
+                "en": "Standard weapon"
+              }
+            ],
+            "ajoute": [
+              {
+                "fr": "Arme contondante à deux mains",
+                "en": "Two-handed blunt weapon"
+              }
+            ],
+            "effets": [
+              {
+                "fr": "Puissant +1",
+                "en": "Powerful +1"
+              }
+            ]
+          },
+          "groupe": "arme",
+          "exclut": [
+            {
+              "fr": "Boucliers",
+              "en": "Shields"
+            }
+          ]
+        },
+        {
+          "id": "boucliers",
+          "nom": {
+            "fr": "Boucliers",
+            "en": "Shields"
+          },
+          "libelle": {
+            "fr": "",
+            "en": ""
+          },
+          "couts": {
+            "troupe": 10,
+            "regiment": 15
+          },
+          "effets_equipement": {
+            "retire": [],
+            "ajoute": [
+              {
+                "fr": "Bouclier",
+                "en": "Shield"
+              }
+            ],
+            "effets": [
+              {
+                "fr": "Défense +1",
+                "en": "Defense +1"
+              }
+            ]
+          },
+          "exclut": [
+            {
+              "fr": "Armes tranchantes à deux mains",
+              "en": "Two-handed bladed weapons"
+            },
+            {
+              "fr": "Armes contondantes à deux mains",
+              "en": "Two-handed blunt weapons"
+            }
+          ]
         }
-      ]
+      ],
+      "equipement": {
+        "armure": "lourde",
+        "arme_melee": "arme_de_base",
+        "bonus_defense": 1
+      }
     },
     "inf_rangers": {
       "id": "inf_rangers",
@@ -18244,7 +19721,12 @@
           "points": 150
         }
       ],
-      "options": []
+      "options": [],
+      "equipement": {
+        "armure": "base",
+        "arme_melee": "arme_de_base",
+        "arme_tir": "base"
+      }
     },
     "inf_tir": {
       "id": "inf_tir",
@@ -18308,125 +19790,51 @@
       ],
       "options": [
         {
-          "id": "armures_lourdes",
+          "id": "tir_lourd",
           "nom": {
-            "fr": "Armures lourdes",
-            "en": "Heavy armor"
+            "fr": "Tir lourd",
+            "en": "Heavy shooting"
           },
           "libelle": {
-            "fr": "+1 Défense",
-            "en": "+1 Defense"
+            "fr": "",
+            "en": ""
           },
           "couts": {
-            "troupe": 10,
-            "regiment": 15
-          }
-        }
-      ]
-    },
-    "inf_tir_lourd": {
-      "id": "inf_tir_lourd",
-      "faction": "generique",
-      "type": "infanterie",
-      "taille": 1,
-      "nom": {
-        "fr": "Infanterie de Tir Lourd",
-        "en": "Heavy Shooting Infantry"
-      },
-      "lore": {
-        "fr": "Arbalète lourde (manivelle), fusil, tout ce qui demande du temps à recharger",
-        "en": "Heavy crossbows (windlass), firearms... anything that takes time to reload."
-      },
-      "mouvement": 5,
-      "tir": 4,
-      "combat": 5,
-      "defense": 2,
-      "capacites": [
-        {
-          "id": "portee",
-          "val": 12,
-          "qual": null,
-          "nom": {
-            "fr": "Portée",
-            "en": "Range"
+            "troupe": 20,
+            "regiment": 20
           },
-          "texte": {
-            "fr": "Portée efficace de 12 pouces. L'unité peut tirer jusqu'à double portée (24\") avec un malus de -1 pour toucher. Si le jet requis dépasse 6+, le tir devient impossible.",
-            "en": "Effective range of 12 inches. The unit may fire up to double range (24\") at -1 to hit. If the required roll exceeds 6+, shooting is impossible."
-          }
-        },
-        {
-          "id": "puissant",
-          "val": 1,
-          "qual": "tir",
-          "nom": {
-            "fr": "Puissant",
-            "en": "Powerful"
+          "effets_equipement": {
+            "retire": [
+              {
+                "fr": "Arme de tir",
+                "en": "Ranged weapon"
+              }
+            ],
+            "ajoute": [
+              {
+                "fr": "Arme de tir lourd",
+                "en": "Heavy ranged weapon"
+              }
+            ],
+            "effets": [
+              {
+                "fr": "Puissant +1 (Tir)",
+                "en": "Powerful +1 (Shooting)"
+              },
+              {
+                "fr": "Rechargement",
+                "en": "Reload"
+              }
+            ]
           },
-          "texte": {
-            "fr": "Réduit le seuil de Défense de la cible de 1 jusqu'à un minimum de 1.",
-            "en": "Reduces the target's Defense threshold by 1 to a minimum of 1."
-          }
-        },
-        {
-          "id": "rechargement",
-          "val": null,
-          "qual": null,
-          "nom": {
-            "fr": "Rechargement",
-            "en": "Reload"
-          },
-          "texte": {
-            "fr": "Ne peut utiliser sa capacité de Tir que si l'unité n'a reçu aucun ordre de mouvement.",
-            "en": "May only use its Shooting capability if the unit received no movement order."
-          }
+          "groupe": "arme de tir"
         }
       ],
-      "formats": [
-        {
-          "id": "troupe",
-          "nom": {
-            "fr": "Troupe",
-            "en": "Troop"
-          },
-          "socle": "125 x 50",
-          "taille": 1,
-          "puissance": 1,
-          "attaques": 12,
-          "moral": 6,
-          "points": 105
-        },
-        {
-          "id": "regiment",
-          "nom": {
-            "fr": "Régiment",
-            "en": "Regiment"
-          },
-          "socle": "125 x 100",
-          "taille": 1,
-          "puissance": 3,
-          "attaques": 20,
-          "moral": 10,
-          "points": 145
-        }
-      ],
-      "options": [
-        {
-          "id": "armures_lourdes",
-          "nom": {
-            "fr": "Armures lourdes",
-            "en": "Heavy armor"
-          },
-          "libelle": {
-            "fr": "+1 Défense",
-            "en": "+1 Defense"
-          },
-          "couts": {
-            "troupe": 5,
-            "regiment": 15
-          }
-        }
-      ]
+      "equipement": {
+        "armure": "base",
+        "arme_melee": "arme_de_base",
+        "arme_tir": "base"
+      }
     },
     "inf_tirailleurs": {
       "id": "inf_tirailleurs",
@@ -18477,35 +19885,46 @@
       ],
       "options": [
         {
-          "id": "boucliers",
-          "nom": {
-            "fr": "Boucliers",
-            "en": "Shields"
-          },
-          "libelle": {
-            "fr": "+1 Défense",
-            "en": "+1 Defense"
-          },
-          "couts": {
-            "troupe": 10
-          }
-        },
-        {
           "id": "pistoles",
           "nom": {
             "fr": "Pistoles",
             "en": "Pistols"
           },
           "libelle": {
-            "fr": "Puissant [1, Tir]",
-            "en": "Powerful [1, Shooting]"
+            "fr": "",
+            "en": ""
           },
           "couts": {
-            "troupe": 25
+            "troupe": 30
+          },
+          "effets_equipement": {
+            "retire": [
+              {
+                "fr": "Arme de tir légère",
+                "en": "Light ranged weapon"
+              }
+            ],
+            "ajoute": [
+              {
+                "fr": "Pistole",
+                "en": "Pistol"
+              }
+            ],
+            "effets": [
+              {
+                "fr": "Puissant +1",
+                "en": "Powerful +1"
+              }
+            ]
           },
           "groupe": "arme de tir"
         }
-      ]
+      ],
+      "equipement": {
+        "armure": "base",
+        "arme_melee": "arme_de_base",
+        "arme_tir": "leger"
+      }
     },
     "la_gde_foreuse": {
       "id": "la_gde_foreuse",
@@ -18580,7 +19999,12 @@
           "points": 240
         }
       ],
-      "options": []
+      "options": [],
+      "equipement": {
+        "armure": "maitre",
+        "arme_melee": "arme_de_base",
+        "bonus_defense": 2
+      }
     },
     "mach_baliste": {
       "id": "mach_baliste",
@@ -18598,7 +20022,7 @@
       "mouvement": 4,
       "tir": 4,
       "combat": null,
-      "defense": 1,
+      "defense": 2,
       "capacites": [
         {
           "id": "puissant",
@@ -18651,11 +20075,15 @@
           "taille": 1,
           "puissance": 1,
           "attaques": 5,
-          "moral": 5,
-          "points": 60
+          "moral": 6,
+          "points": 70
         }
       ],
-      "options": []
+      "options": [],
+      "equipement": {
+        "armure": "base",
+        "arme_melee": "arme_de_base"
+      }
     },
     "mach_canon": {
       "id": "mach_canon",
@@ -18673,7 +20101,7 @@
       "mouvement": 4,
       "tir": 4,
       "combat": null,
-      "defense": 1,
+      "defense": 2,
       "capacites": [
         {
           "id": "puissant",
@@ -18739,11 +20167,15 @@
           "taille": 1,
           "puissance": 1,
           "attaques": 5,
-          "moral": 5,
-          "points": 125
+          "moral": 6,
+          "points": 135
         }
       ],
-      "options": []
+      "options": [],
+      "equipement": {
+        "armure": "base",
+        "arme_melee": "arme_de_base"
+      }
     },
     "mach_mortier": {
       "id": "mach_mortier",
@@ -18761,7 +20193,7 @@
       "mouvement": 4,
       "tir": 4,
       "combat": null,
-      "defense": 1,
+      "defense": 2,
       "capacites": [
         {
           "id": "puissant",
@@ -18840,11 +20272,15 @@
           "taille": 1,
           "puissance": 1,
           "attaques": 5,
-          "moral": 5,
-          "points": 160
+          "moral": 6,
+          "points": 170
         }
       ],
-      "options": []
+      "options": [],
+      "equipement": {
+        "armure": "base",
+        "arme_melee": "arme_de_base"
+      }
     },
     "mach_orgue": {
       "id": "mach_orgue",
@@ -18862,7 +20298,7 @@
       "mouvement": 4,
       "tir": 4,
       "combat": null,
-      "defense": 1,
+      "defense": 2,
       "capacites": [
         {
           "id": "puissant",
@@ -18879,15 +20315,15 @@
         },
         {
           "id": "portee",
-          "val": 12,
+          "val": 18,
           "qual": null,
           "nom": {
             "fr": "Portée",
             "en": "Range"
           },
           "texte": {
-            "fr": "Portée efficace de 12 pouces. L'unité peut tirer jusqu'à double portée (24\") avec un malus de -1 pour toucher. Si le jet requis dépasse 6+, le tir devient impossible.",
-            "en": "Effective range of 12 inches. The unit may fire up to double range (24\") at -1 to hit. If the required roll exceeds 6+, shooting is impossible."
+            "fr": "Portée efficace de 18 pouces. L'unité peut tirer jusqu'à double portée (36\") avec un malus de -1 pour toucher. Si le jet requis dépasse 6+, le tir devient impossible.",
+            "en": "Effective range of 18 inches. The unit may fire up to double range (36\") at -1 to hit. If the required roll exceeds 6+, shooting is impossible."
           }
         },
         {
@@ -18902,19 +20338,6 @@
             "fr": "Ne peut utiliser sa capacité de Tir que si l'unité n'a reçu aucun ordre de mouvement.",
             "en": "May only use its Shooting capability if the unit received no movement order."
           }
-        },
-        {
-          "id": "tir_indirect",
-          "val": null,
-          "qual": null,
-          "nom": {
-            "fr": "Tir indirect",
-            "en": "Indirect fire"
-          },
-          "texte": {
-            "fr": "L'unité ignore le malus de couvert lorsqu'elle tire. Les autres modificateurs au tir (arc, portée, repli) s'appliquent normalement.",
-            "en": "The unit ignores the cover penalty when shooting. Other shooting modifiers (arc, range, retreat) apply normally."
-          }
         }
       ],
       "formats": [
@@ -18928,11 +20351,15 @@
           "taille": 1,
           "puissance": 1,
           "attaques": 10,
-          "moral": 5,
-          "points": 65
+          "moral": 6,
+          "points": 75
         }
       ],
-      "options": []
+      "options": [],
+      "equipement": {
+        "armure": "base",
+        "arme_melee": "arme_de_base"
+      }
     },
     "titan": {
       "id": "titan",
@@ -19002,14 +20429,39 @@
             "en": "Heavy armor"
           },
           "libelle": {
-            "fr": "+1 Défense",
-            "en": "+1 Defense"
+            "fr": "",
+            "en": ""
           },
           "couts": {
             "large": 25
+          },
+          "effets_equipement": {
+            "retire": [
+              {
+                "fr": "Armure de base",
+                "en": "Standard armor"
+              }
+            ],
+            "ajoute": [
+              {
+                "fr": "Armure lourde",
+                "en": "Heavy armor"
+              }
+            ],
+            "effets": [
+              {
+                "fr": "Défense +1",
+                "en": "Defense +1"
+              }
+            ]
           }
         }
-      ]
+      ],
+      "equipement": {
+        "armure": "base",
+        "arme_melee": "arme_de_base",
+        "bonus_defense": 2
+      }
     },
     "titan_volant": {
       "id": "titan_volant",
@@ -19092,14 +20544,39 @@
             "en": "Heavy armor"
           },
           "libelle": {
-            "fr": "+1 Défense",
-            "en": "+1 Defense"
+            "fr": "",
+            "en": ""
           },
           "couts": {
             "large": 30
+          },
+          "effets_equipement": {
+            "retire": [
+              {
+                "fr": "Armure de base",
+                "en": "Standard armor"
+              }
+            ],
+            "ajoute": [
+              {
+                "fr": "Armure lourde",
+                "en": "Heavy armor"
+              }
+            ],
+            "effets": [
+              {
+                "fr": "Défense +1",
+                "en": "Defense +1"
+              }
+            ]
           }
         }
-      ]
+      ],
+      "equipement": {
+        "armure": "base",
+        "arme_melee": "arme_de_base",
+        "bonus_defense": 2
+      }
     }
   }
 }

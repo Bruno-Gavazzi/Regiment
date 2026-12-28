@@ -4,7 +4,13 @@ type = "infanterie_monstrueuse"
 nom = { fr = "Héro monstre", en = "Monster Hero" }
 mouvement = 6
 combat = 3
-defense = 5
+options = ["boucliers","arme_deux_mains","marteau_deux_mains"]
+
+
+[equipement]
+armure = "maitre"
+arme_melee = "arme_de_base"
+bonus_defense = 1
 
 [[capacites]]
 id = "coup_precis"
@@ -18,5 +24,3 @@ id = "puissant"
 val = 1
 
 [formats.unique]
-attaques = 5
-moral = 7

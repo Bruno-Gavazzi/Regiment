@@ -1,0 +1,31 @@
+id = "cav_monstrueuse_elite"
+faction = "generique"
+type = "cavalerie_monstrueuse"
+nom = { fr = "Cavalerie monstrueuse d'élite", en = "Elite monstrous Cavalery"  }
+mouvement = 8
+combat = 3
+
+[equipement]
+armure = "maitre"
+arme_melee = "arme_de_base"
+bonus_defense = 1
+
+
+[lore]
+fr = "à dos d'ours, araignées géantes ou autres gros machins"
+en = "Mounted on bears, giant spiders, or other big beasts"
+[[capacites]]
+id = "puissant"
+val = 1
+
+[[capacites]]
+id = "impact"
+val = 2
+
+[formats.regiment]
+attaques = 14
+moral = 10
+
+[formats.troupe]
+attaques = 8
+moral = 6

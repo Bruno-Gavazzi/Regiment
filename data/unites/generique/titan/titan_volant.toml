@@ -4,8 +4,13 @@ type = "titan"
 nom = { fr = "Titan Volant", en = "Flying Titan" }
 mouvement = 8
 combat = 4
-defense = 4
+
 options = ["armures_lourdes"]
+
+[equipement]
+armure = "base"
+arme_melee = "arme_de_base"
+bonus_defense = 2
 
 [lore]
 fr = "Dragon ou toute autre monstruosité pouvant parcourir le ciel"
@@ -22,5 +27,3 @@ id = "devastateur"
 id = "vol"
 
 [formats.large]
-attaques = 6
-moral = 13

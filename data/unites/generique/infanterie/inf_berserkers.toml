@@ -4,7 +4,10 @@ type = "infanterie"
 nom = { fr = "Berserkers", en = "Berserkers" }
 mouvement = 6
 combat = 4
-defense = 2
+
+[equipement]
+armure = "base"
+arme_melee = "arme_de_base"
 
 [lore]
 fr = "Forces d'assaut/berserkers se jettant dans la mêlée, sacrifiant la défense pour l'attaque et l'impact"
@@ -15,9 +18,7 @@ id = "impact"
 val = 1
 
 [formats.regiment]
-attaques = 25
-moral = 10
+attaques_bonus = 5
 
 [formats.troupe]
-attaques = 15
-moral = 6
+attaques_bonus = 3

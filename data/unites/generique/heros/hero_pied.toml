@@ -4,7 +4,11 @@ type = "infanterie"
 nom = { fr = "Héro à pied", en = "Hero on foot" }
 mouvement = 5
 combat = 3
-defense = 4
+options = ["boucliers","arme_deux_mains","marteau_deux_mains"]
+
+[equipement]
+armure = "maitre"
+arme_melee = "arme_de_base"
 
 [[capacites]]
 id = "coup_precis"
@@ -14,5 +18,3 @@ id = "inspiration"
 val = 6
 
 [formats.unique]
-attaques = 5
-moral = 7

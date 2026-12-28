@@ -1,29 +1,22 @@
 id = "artilleurs"
 faction = "ligue"
-type = "machine_de_guerre"
+archetype = "mach_mortier"
 nom = { fr = "Artilleurs", en = "Artillerymen" }
 mouvement = 5
-tir = 4
-defense = 2
 
-[lore]
-fr = "BOOM!"
-en = "BOOM!"
 
-[[capacites]]
-id = "devastateur"
-
-[[capacites]]
-id = "inspiration"
+[[ecarts.capacites_retirees]]
+id = "rechargement"
 
 [[capacites]]
 id = "portee"
 val = 12
 
-[[capacites]]
-id = "puissant"
-val = 2
+[lore]
+fr = "BOOM!"
+en = "BOOM!"
+
+
 
 [formats.large]
-attaques = 10
-moral = 5
+attaques = 5

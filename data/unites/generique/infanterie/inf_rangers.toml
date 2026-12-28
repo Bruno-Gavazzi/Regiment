@@ -5,7 +5,11 @@ nom = { fr = "Rangers", en = "Rangers" }
 mouvement = 6
 tir = 4
 combat = 4
-defense = 2
+
+[equipement]
+armure = "base"
+arme_melee = "arme_de_base"
+arme_tir = "base"
 
 [lore]
 fr = "Votre avant-garde/espions/infiltrateur, polyvalents, rapides, équipés d'une arme de tir légère (arc, arbalète) et d'une arme de corps à corps, ainsi que d'une armure légère"
@@ -14,14 +18,7 @@ en = "Your vanguard, spies, or infiltrators. Versatile, fast, equipped with ligh
 [[capacites]]
 id = "infiltration"
 
-[[capacites]]
-id = "portee"
-val = 12
 
 [formats.regiment]
-attaques = 20
-moral = 10
 
 [formats.troupe]
-attaques = 12
-moral = 6
