@@ -12,6 +12,10 @@ Le projet REGIMENT regroupe le moteur de règles, la génération des fiches d'u
 Licence principale du dépôt : **CC BY-NC-SA 4.0** (`LICENSE`).  
 Détails par périmètre (règles, application, univers/lore, crédits et tiers) : [`LICENSES.md`](LICENSES.md).
 
+## Je veux jouer, comment je récupère les règles ?
+
+La dernière version publiée se trouve à la racine sous le format `REGIMENT-lg-version.pdf`, où `lg` est la langue (`fr` pour le français, `en` pour l'anglais). Le dossier `archives/` contient toutes les anciennes versions publiées.
+
 
 ## Architecture
 
@@ -20,7 +24,7 @@ Détails par périmètre (règles, application, univers/lore, crédits et tiers)
 - **`content/`** : La prose du livre (règles, lore) en Markdown.
 - **`apps/companion/`** : L'application web (HTML/JS/CSS pur).
 - **`bundle/`** : (Généré) Le fichier `regiment.json` contenant toutes les données résolues pour le livre et l'app.
-- **`build/`** : (Généré) Les PDF du livre.
+- **`build/`** : (Généré) Les PDF du livre. Version de dev (non stable)
 
 ## Prérequis
 
