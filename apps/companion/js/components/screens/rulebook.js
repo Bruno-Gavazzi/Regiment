@@ -1,6 +1,6 @@
 class RuleBook extends HTMLElement {
-    get #chapitreCourant() {
-        return State.getScreenState()['chapitre'] || Regiment.chapitres()[0]?.id;
+    get #currentChapter() {
+        return State.getScreenState()['chapter'] || Regiment.chapters()[0]?.id;
     }
 
     connectedCallback() {
@@ -70,7 +70,7 @@ class RuleBook extends HTMLElement {
             margin: 1em 0;
         }
 
-        rule-book .content .centre {
+        rule-book .content .centered {
             text-align: center;
             margin: 1em 0;
             font-style: italic;
@@ -110,7 +110,7 @@ class RuleBook extends HTMLElement {
             font-size: 0.9em;
         }
 
-        rule-book .content .terme {
+        rule-book .content .term {
             font-style: italic;
             cursor: help;
             border-bottom: 1px dotted #990000;
@@ -145,75 +145,75 @@ class RuleBook extends HTMLElement {
     `;
 
     render() {
-        const chapitres = Regiment.chapitres();
-        const chapitresHtml = chapitres.map(c =>
-            `<button data-chap="${c.id}" class="${c.id === this.#chapitreCourant ? 'active' : ''}">${c.titre}</button>`
+        const chapters = Regiment.chapters();
+        const chaptersHtml = chapters.map(c =>
+            `<button data-chapter="${c.id}" class="${c.id === this.#currentChapter ? 'active' : ''}">${c.title}</button>`
         ).join('');
-        const optionsHtml = chapitres.map(c =>
-            `<option value="${c.id}" ${c.id === this.#chapitreCourant ? 'selected' : ''}>${c.titre}</option>`
+        const optionsHtml = chapters.map(c =>
+            `<option value="${c.id}" ${c.id === this.#currentChapter ? 'selected' : ''}>${c.title}</option>`
         ).join('');
 
-        const noeuds = this.#chapitreCourant ? Regiment.chapitre(this.#chapitreCourant) : [];
-        const contenuHtml = RuleBook.renderNoeuds(noeuds);
+        const nodes = this.#currentChapter ? Regiment.chapterNodes(this.#currentChapter) : [];
+        const contentHtml = RuleBook.renderNodes(nodes);
 
         this.innerHTML = RuleBook.style + `
             <div class="sidebar">
-                ${chapitresHtml}
+                ${chaptersHtml}
             </div>
             <select class="chapter-select" aria-label="${Regiment.label('rule-book', 'CHAPTER_SELECT')}">
                 ${optionsHtml}
             </select>
             <div class="content">
-                ${contenuHtml || `<p><em>${Regiment.label('rule-book', 'EMPTY_CHAPTER')}</em></p>`}
+                ${contentHtml || `<p><em>${Regiment.label('rule-book', 'EMPTY_CHAPTER')}</em></p>`}
             </div>
         `;
 
-        this.querySelectorAll('[data-chap]').forEach(btn => {
-            btn.addEventListener('click', () => this.#ouvrirChapitre(btn.dataset.chap));
+        this.querySelectorAll('[data-chapter]').forEach(btn => {
+            btn.addEventListener('click', () => this.#openChapter(btn.dataset.chapter));
         });
-        this.querySelector('.chapter-select').addEventListener('change', e => this.#ouvrirChapitre(e.target.value));
+        this.querySelector('.chapter-select').addEventListener('change', e => this.#openChapter(e.target.value));
     }
 
-    #ouvrirChapitre(id) {
-        State.setScreenState('chapitre', id);
+    #openChapter(id) {
+        State.setScreenState('chapter', id);
         this.render();
-        this.#revenirAuDebutDuChapitre();
+        this.#scrollToChapterStart();
     }
 
-    #revenirAuDebutDuChapitre() {
+    #scrollToChapterStart() {
         this.scrollIntoView();
     }
 
-    static renderNoeuds(noeuds) {
-        return noeuds.map(n => RuleBook.renderNoeud(n)).join('');
+    static renderNodes(nodes) {
+        return nodes.map(n => RuleBook.renderNode(n)).join('');
     }
 
-    static renderNoeud(n) {
+    static renderNode(n) {
         const t = n.t;
         switch (t) {
             case 'titre':
                 return `<h${n.niveau}>${n.texte}</h${n.niveau}>`;
             case 'para':
-                return `<p>${RuleBook.renderNoeuds(n.c)}</p>`;
+                return `<p>${RuleBook.renderNodes(n.c)}</p>`;
             case 'texte':
                 return n.v;
             case 'gras':
-                return `<strong>${RuleBook.renderNoeuds(n.c)}</strong>`;
+                return `<strong>${RuleBook.renderNodes(n.c)}</strong>`;
             case 'emph':
-                return `<em>${RuleBook.renderNoeuds(n.c)}</em>`;
+                return `<em>${RuleBook.renderNodes(n.c)}</em>`;
             case 'liste': {
                 const tag = n.ordonnee ? 'ol' : 'ul';
-                const items = n.items.map(item => `<li>${RuleBook.renderNoeuds(item)}</li>`).join('');
+                const items = n.items.map(item => `<li>${RuleBook.renderNodes(item)}</li>`).join('');
                 return `<${tag}>${items}</${tag}>`;
             }
             case 'encadre':
-                return `<blockquote>${RuleBook.renderNoeuds(n.c)}</blockquote>`;
+                return `<blockquote>${RuleBook.renderNodes(n.c)}</blockquote>`;
             case 'centre':
-                return `<div class="centre">${RuleBook.renderNoeuds(n.c)}</div>`;
+                return `<div class="centered">${RuleBook.renderNodes(n.c)}</div>`;
             case 'tableau': {
-                const headers = n.entetes.map(c => `<th>${RuleBook.renderNoeuds(c)}</th>`).join('');
+                const headers = n.entetes.map(c => `<th>${RuleBook.renderNodes(c)}</th>`).join('');
                 const rows = n.lignes.map(r =>
-                    `<tr>${r.map(c => `<td>${RuleBook.renderNoeuds(c)}</td>`).join('')}</tr>`
+                    `<tr>${r.map(c => `<td>${RuleBook.renderNodes(c)}</td>`).join('')}</tr>`
                 ).join('');
                 return `<table><thead><tr>${headers}</tr></thead><tbody>${rows}</tbody></table>`;
             }
@@ -223,29 +223,29 @@ class RuleBook extends HTMLElement {
                     ${n.legende ? `<figcaption>${n.legende}</figcaption>` : ''}
                 </figure>`;
             case 'terme': {
-                const terme = Regiment.terme(n.id);
-                const nom = terme ? Regiment.localized({fr: terme.fr, en: terme.en}) : n.affiche;
-                const def = terme ? Regiment.localized(terme.def) : '';
-                return `<span class="terme" title="${def.replace(/"/g, '&quot;')}">${nom}</span>`;
+                const term = Regiment.glossaryTerm(n.id);
+                const name = term ? Regiment.localized({fr: term.fr, en: term.en}) : n.affiche;
+                const definition = term ? Regiment.localized(term.def) : '';
+                return `<span class="term" title="${definition.replace(/"/g, '&quot;')}">${name}</span>`;
             }
             case 'label':
-                return Regiment.libelle(n.cle);
+                return Regiment.bundleLabel(n.cle);
             case 'capacites': {
-                const items = Regiment.capacites().map(cap => {
-                    const nom = Regiment.localized(cap.nom);
-                    const txt = Regiment.localized(cap.texte)
+                const items = Regiment.abilities().map(ability => {
+                    const name = Regiment.localized(ability.nom);
+                    const text = Regiment.localized(ability.texte)
                         .replace(/\{val\}/g, 'X')
                         .replace(/\{val_x2\}/g, '2X');
-                    const prendVal = (cap.texte?.fr || '').includes('{val}');
-                    const nomAffiche = prendVal ? `${nom} (X)` : nom;
-                    return `<li><strong>${nomAffiche}</strong> : ${txt}</li>`;
+                    const takesValue = (ability.texte?.fr || '').includes('{val}');
+                    const displayedName = takesValue ? `${name} (X)` : name;
+                    return `<li><strong>${displayedName}</strong> : ${text}</li>`;
                 }).join('');
                 return `<ul>${items}</ul>`;
             }
             case 'ref':
                 return n.affiche;
             default:
-                console.warn('[rule-book] nœud non géré :', t, n);
+                console.warn('[rule-book] unhandled node:', t, n);
                 return '';
         }
     }

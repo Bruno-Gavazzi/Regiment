@@ -16,7 +16,7 @@ class CompanionApp extends HTMLElement {
 			this.setAttribute('lang', State.getLanguage());
 		});
 	}
-	// je change le connectedCallback par un async pour attendre que le bundle soit chargé avant de faire le premier rendu
+	// Async because the first render has to wait for the bundle.
 	async connectedCallback() {
         try {
             await Regiment.init();
@@ -31,7 +31,7 @@ class CompanionApp extends HTMLElement {
 		if ('lang' === name) {
 			document.title = Regiment.gameTitle();
 		}
-		// On ne render que si le bundle est prêt pour éviter le crash au 1er attributeChanged)
+		// The first attribute change happens before the bundle is loaded, when rendering would crash.
         if (Regiment.gameData) {
             this.render();
         }
@@ -65,7 +65,6 @@ class CompanionApp extends HTMLElement {
 
     document.title = Regiment.gameTitle();
 
-    // pour quand ça charge, si jamais
     if (!Regiment.gameData) {
                 this.innerHTML = `<p>Chargement des données...</p>`;
                 return;

@@ -76,15 +76,15 @@ class ListBuilder extends HTMLElement {
 
   renderListBuilder() {
     const rows = this.army.listEntries.map(entry => {
-      const couts = Object.values(entry.profile.sizes)
+      const costs = Object.values(entry.profile.sizes)
         .map(s => s.points)
         .filter(p => p !== undefined);
-      const prix = couts.length ? couts.join(' / ') + ' pts' : '?';
+      const price = costs.length ? costs.join(' / ') + ' pts' : '?';
 
       return `<li>
             <strong>${Regiment.localized(entry.name)}</strong>
             <span style="color:#888; margin-left:0.5em;">${Regiment.localized(entry.type)}</span>
-            <span style="float:right; font-weight:bold;">${prix}</span>
+            <span style="float:right; font-weight:bold;">${price}</span>
         </li>`;
     }).join('');
 
