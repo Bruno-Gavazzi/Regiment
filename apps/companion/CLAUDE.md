@@ -43,7 +43,7 @@ L'app est destinée à être servie par GitHub Pages, donc comme de simples fich
 Points à connaître :
 
 - `CompanionApp.getInstance().navigateTo('<tag-de-l-écran>')` change d'écran **et vide** le screen state.
-- Un changement de langue re-rend toute l'app et recrée l'écran courant. Ce qui doit y survivre va dans `State.setScreenState()`, pas dans un champ du composant.
+- Un changement de langue re-rend toute l'app et recrée l'écran courant. Ce qui doit y survivre va dans `State.setScreenState()`, pas dans un champ du composant. Si cet état se lit à l'écran (position de lecture par exemple), l'écran définit `saveState()` : `CompanionApp` l'appelle juste avant de le recréer.
 - Pour ajouter un écran : créer le composant, l'ajouter dans `index.html`, puis dans `ACTIVITIES` et `ACTIVITIES_SCREENS` de `activity-selector.js`, avec son libellé dans `Regiment.i18n`.
 
 Prévu, pas encore implémenté : les listes d'armée de l'utilisateur seront sauvegardées dans `localStorage`, via `State`, séparément du screen state (qui reste jetable). Ne pas stocker une liste en cours uniquement dans le screen state.

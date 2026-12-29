@@ -28,15 +28,22 @@ class CompanionApp extends HTMLElement {
         this.render();
     }
 
-	// FIXME: changing the language recreates the whole screen, which loses the scroll position and the focus.
+	// FIXME: changing the language recreates the whole screen, which loses the focus.
 	attributeChangedCallback(name, oldValue, newValue) {
 		if ('lang' === name) {
 			document.title = Regiment.gameTitle();
+			// upon a lang change, we will re-render the same screen in a different language.
+			// We might need to keep some data about the current screen state to preserve user flow despite lang change.
+			this.#saveScreenState();
 		}
 		// The first attribute change happens before the bundle is loaded, when rendering would crash.
         if (Regiment.gameData) {
             this.render();
         }
+	}
+
+	#saveScreenState() {
+		this.querySelector('.screen')?.saveState?.();
 	}
 
 	static style = `

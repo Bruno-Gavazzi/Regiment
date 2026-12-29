@@ -7,8 +7,27 @@ class RuleBook extends HTMLElement {
         return State.getScreenState()['chapter'] || Regiment.chapters()[0]?.id;
     }
 
+    get #scrollContainer() {
+        return this.closest('main');
+    }
+
+    get #readingLine() {
+        return this.#scrollContainer.getBoundingClientRect().top;
+    }
+
+    get #blocks() {
+        return [...this.querySelector('.content').children];
+    }
+
     connectedCallback() {
         this.render();
+        if (this.#hasPreviousReadingPosition()) {
+            this.#restoreReadingPosition();
+        }
+    }
+
+    saveState() {
+        State.setScreenState('readingPosition', this.#readingPosition());
     }
 
     static style = `
@@ -187,6 +206,25 @@ class RuleBook extends HTMLElement {
 
     #scrollToChapterStart() {
         this.scrollIntoView();
+    }
+
+    #readingPosition() {
+        const blockIndex = this.#blocks.findIndex(block => block.getBoundingClientRect().bottom > this.#readingLine);
+        const { top, height } = this.#blocks[blockIndex].getBoundingClientRect();
+        return { blockIndex, progress: (this.#readingLine - top) / height };
+    }
+
+    #hasPreviousReadingPosition() {
+        return State.getScreenState().hasOwnProperty('readingPosition');
+    }
+
+    #restoreReadingPosition() {
+        const { blockIndex, progress } = State.getScreenState()['readingPosition'];
+        const block = this.#blocks[blockIndex];
+        if (!block) return;
+
+        const { top, height } = block.getBoundingClientRect();
+        this.#scrollContainer.scrollTop += top + progress * height - this.#readingLine;
     }
 
     static renderNodes(nodes) {
