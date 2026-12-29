@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-29T17:25:16Z",
+  "generated_at": "2026-12-29T23:03:06Z",
   "version_livre": "0.6.3",
   "formule_version": 3,
   "credits": {
@@ -283,6 +283,13 @@
         },
         "defense": 2
       },
+      "blindage": {
+        "nom": {
+          "fr": "Blindage d'acier",
+          "en": "Steel armour"
+        },
+        "defense": 4
+      },
       "lourde": {
         "nom": {
           "fr": "Armure lourde",
@@ -398,6 +405,15 @@
       }
     },
     "arme_tir": {
+      "arbalete_naine": {
+        "nom": {
+          "fr": "Arbalètes naines",
+          "en": "Dwarven crossbow"
+        },
+        "mains": 2,
+        "portee": 18,
+        "patch": {}
+      },
       "base": {
         "nom": {
           "fr": "Arme de tir",
@@ -16449,15 +16465,87 @@
     ],
     "royaumes_nains": [
       "briseurs_megalithes",
+      "canon_orgue_nain",
       "guerriers_clans",
+      "autogire",
       "auxiliaires_halfelins",
       "golems_runiques",
+      "arbaletriers_nains",
       "chevaucheurs_ours",
       "fusiliers",
-      "guarde_honneur"
+      "guarde_honneur",
+      "canon_nain",
+      "char_vapeur"
     ]
   },
   "unites": {
+    "arbaletriers_nains": {
+      "id": "arbaletriers_nains",
+      "faction": "royaumes_nains",
+      "type": "infanterie",
+      "taille": 1,
+      "nom": {
+        "fr": "Arbalétriers nains",
+        "en": "Dwarf crossbowmen"
+      },
+      "lore": {
+        "fr": "Fiable, précise et d'une portée sans équivalent sur le continent, l'arbalète naine ne cherche pas à impressionner : elle réduit les rangs adverses à un chiffre acceptable avant le contact.",
+        "en": "Reliable, accurate, and unmatched in range across the continent, the dwarven crossbow does not try to impress: it trims the enemy ranks down to a manageable number before contact."
+      },
+      "mouvement": 5,
+      "tir": 4,
+      "combat": 5,
+      "defense": 2,
+      "capacites": [
+        {
+          "id": "portee",
+          "val": 18,
+          "qual": null,
+          "nom": {
+            "fr": "Portée",
+            "en": "Range"
+          },
+          "texte": {
+            "fr": "Portée efficace de 18 pouces. L'unité peut tirer jusqu'à double portée (36\") avec un malus de -1 pour toucher. Si le jet requis dépasse 6+, le tir devient impossible.",
+            "en": "Effective range of 18 inches. The unit may fire up to double range (36\") at -1 to hit. If the required roll exceeds 6+, shooting is impossible."
+          }
+        }
+      ],
+      "formats": [
+        {
+          "id": "troupe",
+          "nom": {
+            "fr": "Troupe",
+            "en": "Troop"
+          },
+          "socle": "125 x 50",
+          "taille": 1,
+          "puissance": 1,
+          "attaques": 12,
+          "moral": 7,
+          "points": 105
+        },
+        {
+          "id": "regiment",
+          "nom": {
+            "fr": "Régiment",
+            "en": "Regiment"
+          },
+          "socle": "125 x 100",
+          "taille": 1,
+          "puissance": 3,
+          "attaques": 20,
+          "moral": 11,
+          "points": 145
+        }
+      ],
+      "options": [],
+      "equipement": {
+        "armure": "base",
+        "arme_melee": "arme_de_base",
+        "arme_tir": "arbalete_naine"
+      }
+    },
     "artilleurs": {
       "id": "artilleurs",
       "faction": "ligue",
@@ -16563,6 +16651,84 @@
         "arme_melee": "arme_de_base"
       }
     },
+    "autogire": {
+      "id": "autogire",
+      "faction": "royaumes_nains",
+      "type": "machine_de_guerre",
+      "taille": 1,
+      "nom": {
+        "fr": "Autogire",
+        "en": "Gyrocopter"
+      },
+      "lore": {
+        "fr": "La vapeur n'a plus de secret pour les nains, et l'autogire, démonstration volante des guildes d'ingénieurs, en est la preuve la plus insolente. Il cartographie les cols, surveille les routes commerciales et harcèle les colonnes ennemies.",
+        "en": "Steam has no secrets for the dwarves, and the gyrocopter, the engineers' guilds' flying demonstration, is its most insolent proof. It maps the passes, watches the trade roads and strafes enemy columns."
+      },
+      "mouvement": 8,
+      "tir": 4,
+      "combat": null,
+      "defense": 2,
+      "capacites": [
+        {
+          "id": "vol",
+          "val": null,
+          "qual": null,
+          "nom": {
+            "fr": "Vol",
+            "en": "Fly"
+          },
+          "texte": {
+            "fr": "L'unité peut se déplacer en ignorant tous les éléments de la table tant que sa position finale est libre et légale. Lignes de vue et couvert ne sont pas affectés par cette capacité.",
+            "en": "The unit can move ignoring all elements on the table as long as its final position is free. Lines of sight and cover are not affected by this ability."
+          }
+        },
+        {
+          "id": "puissant",
+          "val": 1,
+          "qual": null,
+          "nom": {
+            "fr": "Puissant",
+            "en": "Powerful"
+          },
+          "texte": {
+            "fr": "Réduit le seuil de Défense de la cible de 1 jusqu'à un minimum de 1.",
+            "en": "Reduces the target's Defense threshold by 1 to a minimum of 1."
+          }
+        },
+        {
+          "id": "portee",
+          "val": 9,
+          "qual": null,
+          "nom": {
+            "fr": "Portée",
+            "en": "Range"
+          },
+          "texte": {
+            "fr": "Portée efficace de 9 pouces. L'unité peut tirer jusqu'à double portée (18\") avec un malus de -1 pour toucher. Si le jet requis dépasse 6+, le tir devient impossible.",
+            "en": "Effective range of 9 inches. The unit may fire up to double range (18\") at -1 to hit. If the required roll exceeds 6+, shooting is impossible."
+          }
+        }
+      ],
+      "formats": [
+        {
+          "id": "large",
+          "nom": {
+            "fr": "Large",
+            "en": "Large"
+          },
+          "socle": "75 x 75",
+          "taille": 1,
+          "puissance": 1,
+          "attaques": 10,
+          "moral": 7,
+          "points": 100
+        }
+      ],
+      "options": [],
+      "equipement": {
+        "armure": "base"
+      }
+    },
     "auxiliaires_halfelins": {
       "id": "auxiliaires_halfelins",
       "faction": "royaumes_nains",
@@ -16573,8 +16739,8 @@
         "en": "Halfling auxiliaries"
       },
       "lore": {
-        "fr": "Descendants des halfelins ayant trouvé refuge et protection contre les pogroms auprès des nains durant la grande peste grise. On les retrouve le plus souvent dans des actions de renseignement et de harcélement de l'ennemi.",
-        "en": "Descendants of the halflings who found refuge and protection from the pogroms among the dwarves during the Great Gray Plague. They are most often found engaged in intelligence operations and harassing the enemy."
+        "fr": "Trouvant refuge auprès des nains pour éviter les pogroms lors de la grande peste grise, les halfelins servent aujourd'hui dans les domaines de basse montagne et sur les routes commerciales. Au combat, on les retrouve le plus souvent dans des actions de renseignement et de harcélement de l'ennemi.",
+        "en": "Having sought refuge amongst the dwarves to escape the pogroms during the Great Grey Plague, halflings now work on lowland estates and along trade routes. In battle, they are most often found carrying out reconnaissance missions and harassing the enemy."
       },
       "mouvement": 6,
       "tir": 4,
@@ -17003,8 +17169,8 @@
         "en": "Megalith breakers"
       },
       "lore": {
-        "fr": "Hantés par le chant brisé de la terre, ces berserkers se jettent au combat armes au poing, pour briser les lignes.",
-        "en": "Haunted by the earth's broken song, these berserkers charge weapons in hand to shatter enemy lines."
+        "fr": "Ils entendent encore la lamentation de la Terre, blessée par les rituels mégalithiques elfiques de la fin de l'Âge de l'Éclipse. Certains en ont fait une croisade : abattre les sites mégalithiques, pierre par pierre, pour soulager la douleur du monde. Au combat, ils se jettent en avant armes au poing, comme pour faire payer à la matière elle-même ce cri qui ne s'arrête pas.",
+        "en": "They can still hear the Earth’s lament, wounded by the elven megalithic rituals of the end of the Age of Eclipse. Some have made it their crusade: to tear down the megalithic sites, stone by stone, to ease the world’s pain. In battle, they throw themselves forward, weapons clenched in their fists, as if to make matter itself pay for this ceaseless cry."
       },
       "mouvement": 6,
       "tir": null,
@@ -17051,6 +17217,177 @@
           "attaques": 25,
           "moral": 11,
           "points": 120
+        }
+      ],
+      "options": [],
+      "equipement": {
+        "armure": "base",
+        "arme_melee": "arme_de_base"
+      }
+    },
+    "canon_nain": {
+      "id": "canon_nain",
+      "faction": "royaumes_nains",
+      "type": "machine_de_guerre",
+      "taille": 1,
+      "nom": {
+        "fr": "Canon nain",
+        "en": "Dwarven cannon"
+      },
+      "lore": {
+        "fr": "Chaque canon nain est une pièce unique, rayée et accordée comme un instrument : l'artilleur écoute le métal avant la bataille et sait, au son, si la charge est bonne. ",
+        "en": "Every dwarf cannon is a one-off piece, rifled and tuned like an instrument: the gunner listens to the metal before battle and knows, by its sound, whether the charge is true."
+      },
+      "mouvement": 4,
+      "tir": 4,
+      "combat": null,
+      "defense": 2,
+      "capacites": [
+        {
+          "id": "puissant",
+          "val": 3,
+          "qual": null,
+          "nom": {
+            "fr": "Puissant",
+            "en": "Powerful"
+          },
+          "texte": {
+            "fr": "Réduit le seuil de Défense de la cible de 3 jusqu'à un minimum de 1.",
+            "en": "Reduces the target's Defense threshold by 3 to a minimum of 1."
+          }
+        },
+        {
+          "id": "devastateur",
+          "val": null,
+          "qual": null,
+          "nom": {
+            "fr": "Dévastateur",
+            "en": "Devastating"
+          },
+          "texte": {
+            "fr": "Après avoir divisé les touches par la Défense adverse pour obtenir des blessures, gagnez une touche supplémentaire par blessure obtenue (à diviser ensuite par la Défense). N'affecte pas les nouvelles blessures. Intervient avant Coup précis.",
+            "en": "After dividing hits by the target's Defense to obtain wounds, gain one extra hit per wound obtained (to be divided again by Defense). Does not affect the new wounds. Applies before Precise strike."
+          }
+        },
+        {
+          "id": "rechargement",
+          "val": null,
+          "qual": null,
+          "nom": {
+            "fr": "Rechargement",
+            "en": "Reload"
+          },
+          "texte": {
+            "fr": "Ne peut utiliser sa capacité de Tir que si l'unité n'a reçu aucun ordre de mouvement.",
+            "en": "May only use its Shooting capability if the unit received no movement order."
+          }
+        },
+        {
+          "id": "portee",
+          "val": 30,
+          "qual": null,
+          "nom": {
+            "fr": "Portée",
+            "en": "Range"
+          },
+          "texte": {
+            "fr": "Portée efficace de 30 pouces. L'unité peut tirer jusqu'à double portée (60\") avec un malus de -1 pour toucher. Si le jet requis dépasse 6+, le tir devient impossible.",
+            "en": "Effective range of 30 inches. The unit may fire up to double range (60\") at -1 to hit. If the required roll exceeds 6+, shooting is impossible."
+          }
+        }
+      ],
+      "formats": [
+        {
+          "id": "large",
+          "nom": {
+            "fr": "Large",
+            "en": "Large"
+          },
+          "socle": "75 x 75",
+          "taille": 1,
+          "puissance": 1,
+          "attaques": 5,
+          "moral": 7,
+          "points": 155
+        }
+      ],
+      "options": [],
+      "equipement": {
+        "armure": "base",
+        "arme_melee": "arme_de_base"
+      }
+    },
+    "canon_orgue_nain": {
+      "id": "canon_orgue_nain",
+      "faction": "royaumes_nains",
+      "type": "machine_de_guerre",
+      "taille": 1,
+      "nom": {
+        "fr": "Canon orgue nain",
+        "en": "Dwarven organ gun"
+      },
+      "lore": {
+        "fr": "Les tubes sont accordés entre eux, et la volée d'un canon orgue résonne sur le champs de bataille. Les servants jurent qu'une salve bien accordée démoralise l'ennemi autant qu'elle le fauche.",
+        "en": "The barrels are tuned to one another, and an organ gun's volley resonates on the battlefield. Its crews swear that a well-tuned volley breaks enemy nerve as much as enemy ranks."
+      },
+      "mouvement": 4,
+      "tir": 4,
+      "combat": null,
+      "defense": 2,
+      "capacites": [
+        {
+          "id": "puissant",
+          "val": 1,
+          "qual": null,
+          "nom": {
+            "fr": "Puissant",
+            "en": "Powerful"
+          },
+          "texte": {
+            "fr": "Réduit le seuil de Défense de la cible de 1 jusqu'à un minimum de 1.",
+            "en": "Reduces the target's Defense threshold by 1 to a minimum of 1."
+          }
+        },
+        {
+          "id": "rechargement",
+          "val": null,
+          "qual": null,
+          "nom": {
+            "fr": "Rechargement",
+            "en": "Reload"
+          },
+          "texte": {
+            "fr": "Ne peut utiliser sa capacité de Tir que si l'unité n'a reçu aucun ordre de mouvement.",
+            "en": "May only use its Shooting capability if the unit received no movement order."
+          }
+        },
+        {
+          "id": "portee",
+          "val": 20,
+          "qual": null,
+          "nom": {
+            "fr": "Portée",
+            "en": "Range"
+          },
+          "texte": {
+            "fr": "Portée efficace de 20 pouces. L'unité peut tirer jusqu'à double portée (40\") avec un malus de -1 pour toucher. Si le jet requis dépasse 6+, le tir devient impossible.",
+            "en": "Effective range of 20 inches. The unit may fire up to double range (40\") at -1 to hit. If the required roll exceeds 6+, shooting is impossible."
+          }
+        }
+      ],
+      "formats": [
+        {
+          "id": "large",
+          "nom": {
+            "fr": "Large",
+            "en": "Large"
+          },
+          "socle": "75 x 75",
+          "taille": 1,
+          "puissance": 1,
+          "attaques": 10,
+          "moral": 7,
+          "points": 85
         }
       ],
       "options": [],
@@ -17963,6 +18300,73 @@
         "arme_melee": "arme_de_base"
       }
     },
+    "char_vapeur": {
+      "id": "char_vapeur",
+      "faction": "royaumes_nains",
+      "type": "titan",
+      "taille": 4,
+      "nom": {
+        "fr": "Char à vapeur",
+        "en": "Steam tank"
+      },
+      "lore": {
+        "fr": "L'aboutissement des guildes d'ingénieurs : une chaudière nourrie à la vapeur naine, des plaques d'alliage sur une armature de mine, et un canon rayé monté sur affût central. Le nom de ses serments est gravé sur la cabine. Son équipage ne connaît ni la peur ni la marche arrière : la première parce qu'il roule derrière des doigts de fer, la seconde parce que personne n'a jamais réussi à en graver une.",
+        "en": "The engineers' guilds' crowning work: a boiler fed on dwarven steam, alloy plating over a mine-frames hull, and a rifled gun on a central mount. Its oaths are engraved on the cabin. Its crew knows neither fear nor reverse gear: the first because they ride behind iron fists, the second because no one ever managed to engrave one."
+      },
+      "mouvement": 6,
+      "tir": null,
+      "combat": 4,
+      "defense": 4,
+      "capacites": [
+        {
+          "id": "puissant",
+          "val": 3,
+          "qual": null,
+          "nom": {
+            "fr": "Puissant",
+            "en": "Powerful"
+          },
+          "texte": {
+            "fr": "Réduit le seuil de Défense de la cible de 3 jusqu'à un minimum de 1.",
+            "en": "Reduces the target's Defense threshold by 3 to a minimum of 1."
+          }
+        },
+        {
+          "id": "devastateur",
+          "val": null,
+          "qual": null,
+          "nom": {
+            "fr": "Dévastateur",
+            "en": "Devastating"
+          },
+          "texte": {
+            "fr": "Après avoir divisé les touches par la Défense adverse pour obtenir des blessures, gagnez une touche supplémentaire par blessure obtenue (à diviser ensuite par la Défense). N'affecte pas les nouvelles blessures. Intervient avant Coup précis.",
+            "en": "After dividing hits by the target's Defense to obtain wounds, gain one extra hit per wound obtained (to be divided again by Defense). Does not affect the new wounds. Applies before Precise strike."
+          }
+        }
+      ],
+      "formats": [
+        {
+          "id": "large",
+          "nom": {
+            "fr": "Large",
+            "en": "Large"
+          },
+          "socle": "75 x 75",
+          "taille": 4,
+          "puissance": 2,
+          "attaques": 6,
+          "moral": 14,
+          "points": 185
+        }
+      ],
+      "options": [],
+      "equipement": {
+        "armure": "base",
+        "arme_melee": "arme_de_base",
+        "bonus_defense": 2
+      }
+    },
     "chevaucheurs_ours": {
       "id": "chevaucheurs_ours",
       "faction": "royaumes_nains",
@@ -18306,8 +18710,8 @@
         "en": "Dwarf fusiliers"
       },
       "lore": {
-        "fr": "Poudre sans fumée et canons rayés : des salves nettes sans immobiliser la ligne.",
-        "en": "Smokeless powder and rifled barrels: crisp volleys without pinning the line."
+        "fr": "Poudre sans fumée, balles en ogive et canons rayés, des améliorations que les nains gardent pour eux. Des salves nettes, tirées sans immobiliser la ligne.",
+        "en": "Smokeless powder, ogive-shaped bullets and rifled barrels, improvements that the dwarves keep to themselves. Precise volleys, fired without bringing the line to a standstill."
       },
       "mouvement": 5,
       "tir": 4,
@@ -18577,8 +18981,8 @@
         "en": "Honour guard"
       },
       "lore": {
-        "fr": "La garde rapprochée des seigneurs et des grandes familles : ces vétérans dotés des meilleures armures forment un rempart méthodique et implacable",
-        "en": "The close guard of lords and noble families: veterans in the finest armor forming a methodical, relentless bulwark."
+        "fr": "La garde rapprochée des seigneurs et des grandes familles, équipée des meilleurs armures fait dans les meilleurs alliages. Ces vétérans forment un rempart méthodique et implacable",
+        "en": "The close guard of lords and noble families, equipped with the finest armour forged from the finest alloys. These veterans form a methodical and relentless bulwark."
       },
       "mouvement": 5,
       "tir": null,

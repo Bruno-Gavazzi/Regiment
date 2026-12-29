@@ -1,0 +1,13 @@
+id = "arbaletriers_nains"
+faction = "royaumes_nains"
+archetype = "inf_tir"
+nom = { fr = "Arbalétriers nains", en = "Dwarf crossbowmen" }
+
+[equipement]
+arme_tir = "arbalete_naine"
+
+[lore]
+fr = "Fiable, précise et d'une portée sans équivalent sur le continent, l'arbalète naine ne cherche pas à impressionner : elle réduit les rangs adverses à un chiffre acceptable avant le contact."
+en = "Reliable, accurate, and unmatched in range across the continent, the dwarven crossbow does not try to impress: it trims the enemy ranks down to a manageable number before contact."
+[formats.troupe]
+[formats.regiment]

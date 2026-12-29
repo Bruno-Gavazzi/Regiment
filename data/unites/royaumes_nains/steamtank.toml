@@ -1,0 +1,17 @@
+id = "char_vapeur"
+faction = "royaumes_nains"
+archetype = "titan"
+nom = { fr = "Char à vapeur", en = "Steam tank" }
+
+
+[equipement]
+
+
+
+
+[formats.large]
+
+
+[lore]
+fr = "L'aboutissement des guildes d'ingénieurs : une chaudière nourrie à la vapeur naine, des plaques d'alliage sur une armature de mine, et un canon rayé monté sur affût central. Le nom de ses serments est gravé sur la cabine. Son équipage ne connaît ni la peur ni la marche arrière : la première parce qu'il roule derrière des doigts de fer, la seconde parce que personne n'a jamais réussi à en graver une."
+en = "The engineers' guilds' crowning work: a boiler fed on dwarven steam, alloy plating over a mine-frames hull, and a rifled gun on a central mount. Its oaths are engraved on the cabin. Its crew knows neither fear nor reverse gear: the first because they ride behind iron fists, the second because no one ever managed to engrave one."

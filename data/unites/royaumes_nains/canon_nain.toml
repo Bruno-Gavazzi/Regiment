@@ -1,0 +1,17 @@
+id = "canon_nain"
+faction = "royaumes_nains"
+archetype = "mach_canon"
+nom = { fr = "Canon nain", en = "Dwarven cannon" }
+
+
+[[capacites]]
+id = "portee"
+val = 30
+
+
+[formats.large]
+
+
+[lore]
+fr = "Chaque canon nain est une pièce unique, rayée et accordée comme un instrument : l'artilleur écoute le métal avant la bataille et sait, au son, si la charge est bonne. "
+en = "Every dwarf cannon is a one-off piece, rifled and tuned like an instrument: the gunner listens to the metal before battle and knows, by its sound, whether the charge is true."

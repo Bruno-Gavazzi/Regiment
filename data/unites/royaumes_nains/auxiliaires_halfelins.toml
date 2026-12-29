@@ -8,8 +8,8 @@ options = ["pistoles","tir"]
 arme_tir = "leger"
 
 [lore]
-fr = "Descendants des halfelins ayant trouvé refuge et protection contre les pogroms auprès des nains durant la grande peste grise. On les retrouve le plus souvent dans des actions de renseignement et de harcélement de l'ennemi."
-en = "Descendants of the halflings who found refuge and protection from the pogroms among the dwarves during the Great Gray Plague. They are most often found engaged in intelligence operations and harassing the enemy."
+fr = "Trouvant refuge auprès des nains pour éviter les pogroms lors de la grande peste grise, les halfelins servent aujourd'hui dans les domaines de basse montagne et sur les routes commerciales. Au combat, on les retrouve le plus souvent dans des actions de renseignement et de harcélement de l'ennemi."
+en = "Having sought refuge amongst the dwarves to escape the pogroms during the Great Grey Plague, halflings now work on lowland estates and along trade routes. In battle, they are most often found carrying out reconnaissance missions and harassing the enemy."
 
 [formats.troupe]
 [formats.regiment]

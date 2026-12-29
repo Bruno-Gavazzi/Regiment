@@ -1,0 +1,29 @@
+id = "autogire"
+faction = "royaumes_nains"
+type = "machine_de_guerre"
+nom = { fr = "Autogire", en = "Gyrocopter" }
+mouvement = 8
+tir = 4
+
+[equipement]
+armure = "base"
+
+[[capacites]]
+id = "vol"
+
+
+[[capacites]]
+id = "puissant"
+val = 1
+
+[[capacites]]
+id = "portee"
+val = 9
+
+[formats.large]
+attaques = 10
+
+
+[lore]
+fr = "La vapeur n'a plus de secret pour les nains, et l'autogire, démonstration volante des guildes d'ingénieurs, en est la preuve la plus insolente. Il cartographie les cols, surveille les routes commerciales et harcèle les colonnes ennemies."
+en = "Steam has no secrets for the dwarves, and the gyrocopter, the engineers' guilds' flying demonstration, is its most insolent proof. It maps the passes, watches the trade roads and strafes enemy columns."

@@ -6,8 +6,8 @@ nom = { fr = "Fusiliers nains", en = "Dwarf fusiliers" }
 armure = "lourde"
 arme_tir = "fusil_nain"
 [lore]
-fr = "Poudre sans fumée et canons rayés : des salves nettes sans immobiliser la ligne."
-en = "Smokeless powder and rifled barrels: crisp volleys without pinning the line."
+fr = "Poudre sans fumée, balles en ogive et canons rayés, des améliorations que les nains gardent pour eux. Des salves nettes, tirées sans immobiliser la ligne."
+en = "Smokeless powder, ogive-shaped bullets and rifled barrels, improvements that the dwarves keep to themselves. Precise volleys, fired without bringing the line to a standstill."
 
 
 [formats.troupe]

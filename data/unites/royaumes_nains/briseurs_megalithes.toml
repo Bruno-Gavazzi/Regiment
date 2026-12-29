@@ -5,8 +5,8 @@ nom = { fr = "Briseurs de mégalithes", en = "Megalith breakers" }
 
 
 [lore]
-fr = "Hantés par le chant brisé de la terre, ces berserkers se jettent au combat armes au poing, pour briser les lignes."
-en = "Haunted by the earth's broken song, these berserkers charge weapons in hand to shatter enemy lines."
+fr = "Ils entendent encore la lamentation de la Terre, blessée par les rituels mégalithiques elfiques de la fin de l'Âge de l'Éclipse. Certains en ont fait une croisade : abattre les sites mégalithiques, pierre par pierre, pour soulager la douleur du monde. Au combat, ils se jettent en avant armes au poing, comme pour faire payer à la matière elle-même ce cri qui ne s'arrête pas."
+en = "They can still hear the Earth’s lament, wounded by the elven megalithic rituals of the end of the Age of Eclipse. Some have made it their crusade: to tear down the megalithic sites, stone by stone, to ease the world’s pain. In battle, they throw themselves forward, weapons clenched in their fists, as if to make matter itself pay for this ceaseless cry."
 
 [formats.troupe]
 

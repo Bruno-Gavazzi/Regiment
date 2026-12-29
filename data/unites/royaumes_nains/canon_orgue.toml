@@ -1,0 +1,17 @@
+id = "canon_orgue_nain"
+faction = "royaumes_nains"
+archetype = "mach_orgue"
+nom = { fr = "Canon orgue nain", en = "Dwarven organ gun" }
+
+
+[[capacites]]
+id = "portee"
+val = 20
+
+
+[formats.large]
+
+
+[lore]
+fr = "Les tubes sont accordés entre eux, et la volée d'un canon orgue résonne sur le champs de bataille. Les servants jurent qu'une salve bien accordée démoralise l'ennemi autant qu'elle le fauche."
+en = "The barrels are tuned to one another, and an organ gun's volley resonates on the battlefield. Its crews swear that a well-tuned volley breaks enemy nerve as much as enemy ranks."

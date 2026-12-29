@@ -29,6 +29,10 @@ defense = 4
 nom = { fr = "Armure runique de maître", en = "Masterwork runic armor" }
 defense = 5
 
+[armure.blindage]
+nom = { fr = "Blindage d'acier", en = "Steel armour" }
+defense = 4
+
 # Boucliers (additif à l'armure)
 [bouclier.bouclier]
 nom = { fr = "Bouclier", en = "Shield" }
@@ -79,6 +83,11 @@ nom = { fr = "Arme de tir lourde", en = "Heavy ranged weapon" }
 mains = 2
 portee = 12
 patch = { capacites_ajoutees = [{ id = "puissant", val = 1, qual = "tir" },{ id = "rechargement"}] }
+
+[arme_tir.arbalete_naine]
+nom = { fr = "Arbalètes naines", en = "Dwarven crossbow" }
+mains = 2
+portee = 18
 
 [arme_tir.fusil_nain]
 nom = { fr = "Fusil nain", en = "Dwarven rifle" }
