@@ -74,12 +74,6 @@ class CompanionApp extends HTMLElement {
 
     document.title = Regiment.gameTitle();
 
-    if (!Regiment.gameData) {
-                // FIXME: hardcoded French, should go through Regiment.i18n.
-                this.innerHTML = `<p>Chargement des données...</p>`;
-                return;
-            }
-
 		this.innerHTML = CompanionApp.style + `
 			<div class="layout">
 				<header-line></header-line>
