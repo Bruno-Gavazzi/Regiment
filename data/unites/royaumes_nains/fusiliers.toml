@@ -1,0 +1,14 @@
+id = "fusiliers"
+faction = "royaumes_nains"
+archetype = "inf_tir"
+nom = { fr = "Fusiliers nains", en = "Dwarf fusiliers" }
+[equipement]
+armure = "lourde"
+arme_tir = "fusil_nain"
+[lore]
+fr = "Poudre sans fumée et canons rayés : des salves nettes sans immobiliser la ligne."
+en = "Smokeless powder and rifled barrels: crisp volleys without pinning the line."
+
+
+[formats.troupe]
+[formats.regiment]

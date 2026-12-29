@@ -474,6 +474,10 @@ pub struct Patch {
     pub attaques_bonus: BTreeMap<FormatId, i32>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub moral_bonus: BTreeMap<FormatId, i32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub attaques_bonus_tous: Option<i32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub moral_bonus_tous: Option<i32>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub capacites_ajoutees: Vec<CapaciteRef>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -836,6 +840,8 @@ pub struct Faction {
     pub lore: Option<Texte>,
     #[serde(default)]
     pub capacites_faction: Vec<CapaciteRef>,
+    #[serde(default)]
+    pub patch: Patch,
 }
 
 // L'arbre du livre (Noeud) vit aussi dans le modèle

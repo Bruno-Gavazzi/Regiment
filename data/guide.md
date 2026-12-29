@@ -1,6 +1,6 @@
 # Guide : créer et éditer des unités REGIMENT
 
-Ce guide explique comment éditer les fichiers de `data/` pour créer des unités, équipements, options et capacités. Il suppose que l'on connait les concepts du jeu (Mouvement, Combat, Tir, Défense, Attaques, Moral, capacités spéciales).
+Ce guide explique comment éditer les fichiers de `data/` pour créer des unités, équipements, options et capacités. Il suppose que les concepts du jeu sont connus (Mouvement, Combat, Tir, Défense, Attaques, Moral, capacités spéciales).
 
 ## Vue d'ensemble des fichiers
 
@@ -10,14 +10,14 @@ Ce guide explique comment éditer les fichiers de `data/` pour créer des unité
 | `data/libelles.toml` | Tous les textes localisés (FR/EN). Jamais de texte en dur dans le code |
 | `data/catalogue.toml` | **Capacités** (règles spéciales) et **options** (choix joueur) |
 | `data/equipement.toml` | **Équipements** : armures, boucliers, armes de mêlée, armes de tir |
-| `data/factions/*.toml` | Factions (nom, lore, capacités de faction) |
+| `data/factions/*.toml` | Factions (nom, lore, capacités, patch de faction) |
 | `data/unites/generique/*/*.toml` | Unités génériques - servent d'**archétypes** héritables |
 | `data/unites/<faction>/*.toml` | Unités de faction (peuvent hériter d'un archétype) |
 | `content/` | Prose du livre (Markdown) |
 | `bundle/regiment.json` | Sortie unique : tout est dans ce JSON |
 | `livre/` | Template Typst qui rend le livre à partir du JSON |
 
-Toutes les fiches d'unité sont lues avec `#[serde(deny_unknown_fields)]` - une typo dans un nom de champ **fait échouer le build avec un message clair**. Normalement, si le fichier ne compile pas, c'est une erreur, pas un bug silencieux.
+Toutes les fiches d'unité sont lues avec `#[serde(deny_unknown_fields)]` : une typo dans un nom de champ **fait échouer le build avec un message clair**. Si un fichier ne compile pas, c'est une erreur, pas un bug silencieux.
 
 ---
 
@@ -45,7 +45,7 @@ en = "Soldiers..."
 [formats.regiment]
 ```
 
-**Champs obligatoires** : `id`, `faction`, `type`, `nom`, `mouvement`. Le reste a des valeurs par défaut ou est hérité (voir §8).
+**Champs obligatoires** : `id`, `faction`, `type`, `nom`, `mouvement`. Le reste a des valeurs par défaut ou est hérité (§8).
 
 ### Fiche d'unité - tous les champs
 
@@ -76,7 +76,7 @@ pub struct UnitePartiel {
 
 Le `type` détermine :
 - Les **formats valides** (quels blocs `[formats.X]` sont autorisés)
-- La **taille** (utilisée pour le socle et l'affichage)
+- La **taille** (socle, affichage)
 - La **puissance d'unité** (PU)
 - Les **defaults de stats** (attaques/moral par format - voir `meta.toml`)
 
@@ -125,7 +125,7 @@ moral = 10
 
 ### Table vide
 
-Les valeurs par défaut dépendent du **type** × **format** (dans `meta.toml`, `[defaults_stats]`). Pour utiliser les défauts, on écrit simplement une table vide :
+Les valeurs par défaut dépendent du **type** × **format** (dans `meta.toml`, `[defaults_stats]`). Pour utiliser les défauts, une table vide suffit :
 
 ```toml
 [formats.troupe]
@@ -151,6 +151,17 @@ attaques_bonus = 5    # default + 5
 **Sémantique** : si `moral` (absolu) ET `moral_bonus` sont donnés sur la même table, l'absolu gagne. Sinon le bonus s'ajoute au **défaut** (pas à la valeur de l'archétype).
 
 Les `_bonus` sont effacés après calcul : la fiche finale dans le bundle n'a que des valeurs absolues.
+
+### Où vivent les bonus
+
+Deux mécanismes distincts, à ne pas confondre :
+
+| Mécanisme | Où | Portée | Exemple |
+|---|---|---|---|
+| `moral_bonus` / `attaques_bonus` **dans `[formats.X]`** | Fiche, par format | **Ce format seulement** | `[formats.regiment]` + `moral_bonus = 1` |
+| `moral_bonus_tous` / `attaques_bonus_tous` **dans `Patch`** | Options, factions, écarts | **Tous les formats présents** | `[patch]` + `moral_bonus_tous = 1` |
+
+Les `_bonus_tous` n'existent que sur `Patch` (donc utilisables via les **options**, les **factions** et les **écarts**). Pour un bonus sur un format précis via un patch, utiliser `[patch.moral_bonus]` avec une table `{ format = N }`.
 
 ### Déclaration obligatoire
 
@@ -214,16 +225,18 @@ Conséquences pratiques :
 
 ### Arme implicite
 
-Si `arme_melee` n'est pas déclarée, on considère implicitement `arme_de_base` (pour les calculs de mains et le coût). Pour ne rien afficher dans la ligne ÉQUIPEMENT pour l'arme, on laisse `arme_melee` vide - elle reste implicite mécaniquement mais n'apparaît pas à l'affichage.
+Si `arme_melee` n'est pas déclarée, `arme_de_base` est considérée implicitement (pour les calculs de mains et le coût). Pour ne rien afficher dans la ligne ÉQUIPEMENT pour l'arme, on laisse `arme_melee` vide : elle reste implicite mécaniquement, mais n'apparaît pas à l'affichage.
 
 ---
 
 ## 6. Capacités
 
-Deux emplacements sur une fiche :
+### Syntaxe
+
+Deux formes équivalentes en TOML :
 
 ```toml
-# Capacités directes : ÉCRASENT l'héritée (retire + push)
+# Forme 1 - array of tables (lisible pour 2+ entrées)
 [[capacites]]
 id = "portee"
 val = 6
@@ -232,16 +245,39 @@ val = 6
 id = "impact"
 val = 1
 
-# Capacités bonus : AJOUTENT à l'héritée (additif ou max)
-[[capacites_bonus]]
-id = "puissant"
-val = 1
+# Forme 2 - inline (compact pour 1 entrée)
+capacites = [{ id = "portee", val = 6 }]
 ```
+
+Idem pour `capacites_bonus` et `capacites_retirees`, et pour `capacites_faction` (§11).
 
 ### Sémantique
 
-- **`capacites`** (top-level) : **override absolu** - retire l'entrée (même `id` + `qual`), push la nouvelle.
-- **`capacites_bonus`** (top-level) : **fusion** - pour les **additives**, somme ; pour les autres, **max**.
+Trois mécanismes sur une fiche :
+
+```toml
+# 1. Capacités directes : ÉCRASENT l'héritée (retire + push)
+[[capacites]]
+id = "portee"
+val = 6
+
+# 2. Capacités bonus : AJOUTENT à l'héritée (additif ou max)
+[[capacites_bonus]]
+id = "puissant"
+val = 1
+
+# 3. Retrait pur : SUPPRIMENT une capacité héritée
+[[capacites_retirees]]
+id = "impact"
+```
+
+**Sémantique** :
+
+| Champ | Comportement |
+|---|---|
+| `capacites` | **Override absolu** - retire l'entrée (même `id` + `qual`), push la nouvelle |
+| `capacites_bonus` | **Fusion** - pour les additives, somme ; pour les autres, **max** |
+| `capacites_retirees` | **Suppression** - retire l'entrée (même `id` + `qual`) |
 
 ### Capacités additives
 
@@ -278,7 +314,7 @@ options = ["lances", "arme_deux_mains", "marteau_deux_mains"]
 ```
 
 Chaque option peut :
-- **patcher le profil** (`patch`) : mouvement, combat, tir, capacités
+- **patcher le profil** (`patch`) : mouvement, combat, tir, capacités, bonus par format
 - **patcher l'équipement** (`patch_equipement`) : override des slots
 - **retirer des slots** (`retire_equipement`) : ex. `["bouclier"]`
 - **grouper** (`groupe`) : deux options du même groupe sont exclusives
@@ -297,7 +333,7 @@ nom = { fr = "Armes tranchantes à deux mains", en = "Two-handed bladed weapons"
 groupe = "arme"
 exclut = ["boucliers"]
 patch_equipement = { arme_melee = "tranchant_deux_mains" }
-retire_equipement = ["bouclier"]      # retire le bouclier hérité
+retire_equipement = ["bouclier"]
 ```
 
 `arme_deux_mains` remplace l'arme de mêlée, **retire** le bouclier hérité (pour ne pas dépasser les 2 mains), et exclut l'option `boucliers` du menu.
@@ -315,7 +351,7 @@ Les `options_forcees` ne s'affichent **pas** dans le menu joueur (déjà appliqu
 ### Conflits
 
 - **Forcé + forcé** : `groupe` identique ou `exclut` mutuel → **erreur** à la fusion
-- **Choix + choix** : le bundle expose les `exclut` **filtrés aux options réellement proposées à l'unité**, l'UI du joueur peut empêcher les combos. Le code Rust ne valide pas encore les listes finales pour le joueur.
+- **Choix + choix** : le bundle expose les `exclut` **filtrés aux options réellement proposées à l'unité**, l'UI du joueur peut empêcher les combos. Le code Rust ne valide pas encore les listes finales.
 - **Choix + forcé** : si une option choisie exclut un forcé, il faut que l'option ait `retire_equipement` (retrait automatique) - sinon erreur mains/profil à la fusion
 
 ---
@@ -347,16 +383,9 @@ mouvement = 1     # +1 sur l'hérité
 combat = -1       # -1 (meilleur seuil)
 tir = 1           # +1 (moins bon seuil)
 
-[[ecarts.formats.regiment]]
+[ecarts.formats.regiment]
 attaques = 5      # +5 attaques au format regiment
 moral = -1        # -1 moral au format regiment
-
-[[ecarts.capacites_bonus]]
-id = "puissant"
-val = 1           # +1 Puissant (additif)
-
-[[ecarts.capacites_retirees]]
-id = "portee"     # retire la Portée héritée
 ```
 
 ### Override absolu
@@ -367,7 +396,7 @@ combat = 3        # au top-level de la fiche
 
 ### Interdiction override + écart
 
-Sur la même stat, tu ne peux pas avoir **à la fois** un override top-level ET un écart :
+Sur la même stat, on ne peut pas avoir **à la fois** un override top-level ET un écart :
 
 ```toml
 combat = 3        # override
@@ -375,7 +404,27 @@ combat = 3        # override
 combat = -1       # ERROR EcartEtOverride
 ```
 
-CHOIX : soit on part de l'archétype et on ajuste (`ecarts`), soit on fixe une valeur absolue (top-level).
+Il faut choisir : soit on part de l'archétype et on ajuste (`ecarts`), soit on fixe une valeur absolue (top-level).
+
+### Bonus et retrait de capacités à l'héritage
+
+Pour **ajouter** un bonus sur une capacité héritée, `capacites_bonus` (top-level) :
+
+```toml
+[[capacites_bonus]]
+id = "puissant"
+val = 1
+```
+
+Pour **écraser** une capacité héritée, `capacites` (top-level) :
+
+```toml
+[[capacites]]
+id = "portee"
+val = 6
+```
+
+Il n'y a **pas** de mécanisme dédié pour « retirer une capacité héritée » aujourd'hui. Un override avec une valeur qui n'a pas d'effet (ex. `val = 0` pour `Impact`) donne un résultat équivalent mécaniquement, mais la capacité reste affichée. Si le besoin est réel, ajouter `capacites_retirees` à `UnitePartiel` (symétrique à `capacites_bonus`).
 
 ### Exemple complet : `brise_lignes_montes`
 
@@ -393,10 +442,7 @@ armure = "lourde"
 [ecarts]
 mouvement = 1
 
-[[ecarts.capacites_retirees]]
-id = "portee"
-
-[[ecarts.capacites_bonus]]
+[[capacites_bonus]]
 id = "puissant"
 val = 1
 ```
@@ -405,7 +451,7 @@ val = 1
 
 ## 9. Ajouter un équipement
 
-Édition de `data/equipement.toml`.
+On édite `data/equipement.toml`.
 
 ### Arme de mêlée
 
@@ -447,12 +493,22 @@ Tout ce que `Patch` accepte (même format que les options) :
 
 ```toml
 patch = {
-  capacites_ajoutees = [{ id = "puissant", val = 1, qual = "tir" }],
-  capacites_retirees = [{ id = "vol" }],
+  # Modifs de profil
   mouvement = { delta = 1 },
   combat = { fixe = 4 },
+  tir = { delta = -1 },
+
+  # Capacités
+  capacites_ajoutees = [{ id = "puissant", val = 1, qual = "tir" }],
+  capacites_retirees = [{ id = "vol" }],
+
+  # Bonus par format
   attaques_bonus = { troupe = 3, regiment = 5 },
   moral_bonus = { troupe = 1 },
+
+  # Bonus sur TOUS les formats présents
+  attaques_bonus_tous = 2,
+  moral_bonus_tous = 1,
 }
 ```
 
@@ -462,7 +518,7 @@ Typiquement, un `patch` d'arme contient surtout des `capacites_ajoutees`.
 
 ## 10. Ajouter une option
 
-Édite `data/catalogue.toml`.
+On édite `data/catalogue.toml`.
 
 ```toml
 [options.epee_longue]
@@ -478,7 +534,7 @@ Prérequis : l'id `epee_longue` doit exister dans `equipement.toml`.
 ```rust
 pub struct DefOption {
     pub nom: Texte,
-    pub patch: Patch,                    // modif profil (stats, caps)
+    pub patch: Patch,                    // modif profil (stats, caps, bonus par format)
     pub patch_equipement: Equipement,    // override équipement
     pub retire_equipement: Vec<SlotEquipement>,   // ["armure", "bouclier", "arme_melee", "arme_tir"]
     pub groupe: Option<String>,          // exclusivité (radio)
@@ -489,7 +545,7 @@ pub struct DefOption {
 ### `groupe` vs `exclut`
 
 - **`groupe`** : sémantique « radio button » - deux options du même groupe sont exclusives. Utile pour un slot (ex. `arme` avec `lances`, `arme_deux_mains`, `marteau_deux_mains`).
-- **`exclut`** : liste explicite d'options incompatibles, sans partager de groupe. Utile pour les exclusions transverses (ex. `pistoles_cav` exclut `boucliers` et `lances_de_cavalerie`, qui ne sont pas dans le même groupe qu'elle).
+- **`exclut`** : liste explicite d'options incompatibles, sans partager de groupe. Utile pour les exclusions transverses (ex. `pistoles_cav` exclut `boucliers` et `lances_de_cavalerie`, qui ne sont pas dans le même groupe).
 
 **Convention** : écrire `exclut` d'un seul côté (celui qui exclut activement). Le code vérifie les deux sens pour l'affichage et la validation.
 
@@ -508,12 +564,34 @@ id = "ligue"
 nom = { fr = "Ligue", en = "League" }
 lore = { fr = "...", en = "..." }
 
+# Capacités de faction - fusionnées à toutes les unités (même sémantique que capacites_bonus)
 [[capacites_faction]]
 id = "inspiration"
 val = 6
+
+# Patch de faction - même structure que Patch (§9)
+[patch]
+mouvement = { delta = 1 }
+moral_bonus_tous = 1
+
+# Pour cibler un format précis (cumulé avec moral_bonus_tous)
+[patch.moral_bonus]
+large = 1
 ```
 
-Les `capacites_faction` sont **fusionnées** à toutes les unités de la faction (avant les options forcées et les écarts), comme si elles étaient sur la fiche.
+### Ce que le patch de faction peut faire
+
+Le `[patch]` de faction accepte **tous** les champs de `Patch` :
+- `mouvement` / `combat` / `tir` (deltas ou fixe)
+- `attaques_bonus` / `moral_bonus` (par format)
+- `attaques_bonus_tous` / `moral_bonus_tous` (tous formats)
+- `capacites_ajoutees` / `capacites_retirees`
+
+Ordre d'application : `capacites_faction` d'abord, puis `patch`. Les deux se cumulent.
+
+###Bonus de défense
+
+Il n'y a pas de `bonus_defense` sur `Patch` - la Défense vient de l'équipement (§5). Un bonus de défense pour toute une faction n'est pas supporté aujourd'hui.
 
 ---
 
@@ -523,7 +601,9 @@ Les `capacites_faction` sont **fusionnées** à toutes les unités de la faction
 1. Archétype (si présent) : type, mouvement, tir, combat, equipement, formats, capacites
    (ou la fiche elle-même si standalone)
 
-2. Faction : capacites_faction fusionnées (fusionner_capacite)
+2. Faction :
+   - capacites_faction : fusionner_capacite (additif pour Impact/Puissant, max sinon)
+   - patch de faction : Patch::appliquer + appliquer_bonus_formats
 
 3. Options forcées (dans l'ordre) :
    - merge_equipement(archétype < option.patch_equipement)

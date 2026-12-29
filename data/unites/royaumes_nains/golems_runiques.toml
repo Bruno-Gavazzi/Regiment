@@ -1,0 +1,19 @@
+id = "golems_runiques"
+faction = "royaumes_nains"
+archetype = "inf_monstre_base"
+nom = { fr = "Golems runiques", en = "Rune golems" }
+
+[equipement]
+armure = "naturelle"
+arme_melee = "arme_naturelle"
+bonus_defense = 3
+
+[ecarts]
+mouvement = -1
+
+[lore]
+fr = "Masses lentes et implacables de métal ou de roches, gravées de runes leur insufflant de l'Autem."
+en = "Slow, relentless masses of metal or stone, etched with runes infusing them with Autem."
+
+[formats.troupe]
+[formats.regiment]

@@ -185,7 +185,17 @@ pub fn fusionner(
         moral: None,
         capacites: archetype.capacites.clone(),
     };
-    let mut formats = archetype.formats.clone();
+    let mut formats: BTreeMap<FormatId, FormatStats> = if p.formats.is_empty() {
+        archetype.formats.clone()
+    } else {
+        p.formats
+            .keys()
+            .map(|fmt| {
+                let stats = archetype.formats.get(fmt).cloned().unwrap_or_default();
+                (*fmt, stats)
+            })
+            .collect()
+    };
 
     // Override des stats de format par la fiche
     for (fmt, stats) in &p.formats {
@@ -271,6 +281,18 @@ pub fn fusionner(
         for cap in &f.capacites_faction {
             fusionner_capacite(&mut profil, cap);
         }
+        // Patch de faction (stats + capacités + bonus par format)
+        if f.patch != Patch::default() {
+            profil = profil
+                .appliquer(&f.patch)
+                .map_err(|e| ErreurFusion::Equipement {
+                    unite: id.clone(),
+                    cause: ErreurEquipement::PatchHorsBornes {
+                        cause: e.to_string(),
+                    },
+                })?;
+            appliquer_bonus_formats(&mut formats, &f.patch, &id)?;
+        }
     }
 
     // ÉTAPE 2 : Options forcées (profile patch + equipment patch + retire)
@@ -347,6 +369,13 @@ pub fn fusionner(
             cause: c,
         }
     })?;
+    // Re-applique les écarts de retrait (les patches d'armes peuvent ré-ajouter
+    // des caps retirées, ex. rechargement ajouté par l'arme "lourd")
+    for retiree in &p.ecarts.capacites_retirees {
+        profil
+            .capacites
+            .retain(|c| !(c.id == retiree.id && c.qual == retiree.qual));
+    }
 
     let nom = p.nom.clone().ok_or_else(|| ErreurFusion::ChampRequis {
         unite: id.clone(),
@@ -422,6 +451,39 @@ fn appliquer_bonus_formats(
     patch: &Patch,
     unite: &str,
 ) -> Result<(), ErreurFusion> {
+    // Bonus "tous" — appliqué à tous les formats qui ont déjà la stat
+    if let Some(b) = patch.attaques_bonus_tous {
+        for stats in formats.values_mut() {
+            if let Some(base) = stats.attaques {
+                let v = base as i64 + b as i64;
+                if v < 0 {
+                    return Err(ErreurFusion::EcartHorsBornes {
+                        unite: unite.to_string(),
+                        champ: "attaques",
+                        delta: b,
+                    });
+                }
+                stats.attaques = Some(v as u32);
+            }
+        }
+    }
+    if let Some(b) = patch.moral_bonus_tous {
+        for stats in formats.values_mut() {
+            if let Some(base) = stats.moral {
+                let v = base as i64 + b as i64;
+                if v < 0 {
+                    return Err(ErreurFusion::EcartHorsBornes {
+                        unite: unite.to_string(),
+                        champ: "moral",
+                        delta: b,
+                    });
+                }
+                stats.moral = Some(v as u32);
+            }
+        }
+    }
+
+    // Bonus par format (spécifique, écrase "tous" pour ce format)
     for (format, bonus) in &patch.attaques_bonus {
         if let Some(stats) = formats.get_mut(format) {
             let base = stats.attaques.unwrap_or(0) as i64;
@@ -529,6 +591,7 @@ mod tests {
             },
             lore: None,
             capacites_faction: vec![],
+            patch: Patch::default(),
         }
     }
 

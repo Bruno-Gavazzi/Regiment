@@ -1,0 +1,9 @@
+id = "royaumes_nains"
+nom = { fr = "Royaumes nains", en = "Dwarven realms" }
+
+[patch]
+moral_bonus_tous = 1
+
+[lore]
+fr = "Peuple montagnard discipliné et traditionaliste, maîtres de la forge, des runes et de la poudre noire."
+en = "Disciplined and traditionalist mountain folk, masters of the forge, runes, and black powder."

@@ -1,0 +1,15 @@
+id = "auxiliaires_halfelins"
+faction = "royaumes_nains"
+archetype = "inf_rangers"
+nom = { fr = "Auxiliaires halfelins", en = "Halfling auxiliaries" }
+options = ["pistoles","tir"]
+
+[equipement]
+arme_tir = "leger"
+
+[lore]
+fr = "Descendants des halfelins ayant trouvé refuge et protection contre les pogroms auprès des nains durant la grande peste grise. On les retrouve le plus souvent dans des actions de renseignement et de harcélement de l'ennemi."
+en = "Descendants of the halflings who found refuge and protection from the pogroms among the dwarves during the Great Gray Plague. They are most often found engaged in intelligence operations and harassing the enemy."
+
+[formats.troupe]
+[formats.regiment]

@@ -236,7 +236,8 @@
         "fr": "Archétypes universels pour créer votre propre faction.",
         "en": "Universal archetypes for building your own faction."
       },
-      "capacites_faction": []
+      "capacites_faction": [],
+      "patch": {}
     },
     "ligue": {
       "id": "ligue",
@@ -252,7 +253,23 @@
         {
           "id": "inspiration"
         }
-      ]
+      ],
+      "patch": {}
+    },
+    "royaumes_nains": {
+      "id": "royaumes_nains",
+      "nom": {
+        "fr": "Royaumes nains",
+        "en": "Dwarven realms"
+      },
+      "lore": {
+        "fr": "Peuple montagnard discipliné et traditionaliste, maîtres de la forge, des runes et de la poudre noire.",
+        "en": "Disciplined and traditionalist mountain folk, masters of the forge, runes, and black powder."
+      },
+      "capacites_faction": [],
+      "patch": {
+        "moral_bonus_tous": 1
+      }
     }
   },
   "equipement": {
@@ -277,6 +294,20 @@
           "en": "Masterwork armor"
         },
         "defense": 4
+      },
+      "naturelle": {
+        "nom": {
+          "fr": "Armure naturelle",
+          "en": "Natural armor"
+        },
+        "defense": 2
+      },
+      "runique": {
+        "nom": {
+          "fr": "Armure runique de maître",
+          "en": "Masterwork runic armor"
+        },
+        "defense": 5
       }
     },
     "bouclier": {
@@ -374,6 +405,23 @@
         "portee": 12,
         "patch": {}
       },
+      "fusil_nain": {
+        "nom": {
+          "fr": "Fusil nain",
+          "en": "Dwarven rifle"
+        },
+        "mains": 2,
+        "portee": 12,
+        "patch": {
+          "capacites_ajoutees": [
+            {
+              "id": "puissant",
+              "val": 1,
+              "qual": "tir"
+            }
+          ]
+        }
+      },
       "leger": {
         "nom": {
           "fr": "Arme de tir légère",
@@ -385,7 +433,7 @@
       },
       "lourd": {
         "nom": {
-          "fr": "Arme de tir lourd",
+          "fr": "Arme de tir lourde",
           "en": "Heavy ranged weapon"
         },
         "mains": 2,
@@ -693,6 +741,17 @@
         "boucliers",
         "lances_de_cavalerie"
       ]
+    },
+    "tir": {
+      "nom": {
+        "fr": "Tir",
+        "en": "Shooting"
+      },
+      "patch": {},
+      "patch_equipement": {
+        "arme_tir": "base"
+      },
+      "groupe": "arme de tir"
     },
     "tir_lourd": {
       "nom": {
@@ -16385,6 +16444,14 @@
       "brise_lignes_montes",
       "foreuses_meca",
       "la_gde_foreuse"
+    ],
+    "royaumes_nains": [
+      "guerriers_clans",
+      "auxiliaires_halfelins",
+      "golems_runiques",
+      "chevaucheurs_ours",
+      "fusiliers",
+      "guarde_royale"
     ]
   },
   "unites": {
@@ -16491,6 +16558,159 @@
       "equipement": {
         "armure": "base",
         "arme_melee": "arme_de_base"
+      }
+    },
+    "auxiliaires_halfelins": {
+      "id": "auxiliaires_halfelins",
+      "faction": "royaumes_nains",
+      "type": "infanterie",
+      "taille": 1,
+      "nom": {
+        "fr": "Auxiliaires halfelins",
+        "en": "Halfling auxiliaries"
+      },
+      "lore": {
+        "fr": "Descendants des halfelins ayant trouvé refuge et protection contre les pogroms auprès des nains durant la grande peste grise. On les retrouve le plus souvent dans des actions de renseignement et de harcélement de l'ennemi.",
+        "en": "Descendants of the halflings who found refuge and protection from the pogroms among the dwarves during the Great Gray Plague. They are most often found engaged in intelligence operations and harassing the enemy."
+      },
+      "mouvement": 6,
+      "tir": 4,
+      "combat": 4,
+      "defense": 2,
+      "capacites": [
+        {
+          "id": "infiltration",
+          "val": null,
+          "qual": null,
+          "nom": {
+            "fr": "Infiltration",
+            "en": "Infiltrate"
+          },
+          "texte": {
+            "fr": "Au tour 2 ou 3, au lieu d'entrer par son bord, l'unité peut apparaître n'importe où à plus de 12\" de toute unité ennemie, orientée au choix.",
+            "en": "On turn 2 or 3, instead of entering from the edge, the unit may appear anywhere more than 12\" from any enemy unit, facing any direction."
+          }
+        },
+        {
+          "id": "portee",
+          "val": 6,
+          "qual": null,
+          "nom": {
+            "fr": "Portée",
+            "en": "Range"
+          },
+          "texte": {
+            "fr": "Portée efficace de 6 pouces. L'unité peut tirer jusqu'à double portée (12\") avec un malus de -1 pour toucher. Si le jet requis dépasse 6+, le tir devient impossible.",
+            "en": "Effective range of 6 inches. The unit may fire up to double range (12\") at -1 to hit. If the required roll exceeds 6+, shooting is impossible."
+          }
+        }
+      ],
+      "formats": [
+        {
+          "id": "troupe",
+          "nom": {
+            "fr": "Troupe",
+            "en": "Troop"
+          },
+          "socle": "125 x 50",
+          "taille": 1,
+          "puissance": 1,
+          "attaques": 12,
+          "moral": 7,
+          "points": 100
+        },
+        {
+          "id": "regiment",
+          "nom": {
+            "fr": "Régiment",
+            "en": "Regiment"
+          },
+          "socle": "125 x 100",
+          "taille": 1,
+          "puissance": 3,
+          "attaques": 20,
+          "moral": 11,
+          "points": 135
+        }
+      ],
+      "options": [
+        {
+          "id": "pistoles",
+          "nom": {
+            "fr": "Pistoles",
+            "en": "Pistols"
+          },
+          "libelle": {
+            "fr": "",
+            "en": ""
+          },
+          "couts": {
+            "troupe": 30,
+            "regiment": 45
+          },
+          "effets_equipement": {
+            "retire": [
+              {
+                "fr": "Arme de tir légère",
+                "en": "Light ranged weapon"
+              }
+            ],
+            "ajoute": [
+              {
+                "fr": "Pistole",
+                "en": "Pistol"
+              }
+            ],
+            "effets": [
+              {
+                "fr": "Puissant +1",
+                "en": "Powerful +1"
+              }
+            ]
+          },
+          "groupe": "arme de tir"
+        },
+        {
+          "id": "tir",
+          "nom": {
+            "fr": "Tir",
+            "en": "Shooting"
+          },
+          "libelle": {
+            "fr": "",
+            "en": ""
+          },
+          "couts": {
+            "troupe": 10,
+            "regiment": 20
+          },
+          "effets_equipement": {
+            "retire": [
+              {
+                "fr": "Arme de tir légère",
+                "en": "Light ranged weapon"
+              }
+            ],
+            "ajoute": [
+              {
+                "fr": "Arme de tir",
+                "en": "Ranged weapon"
+              }
+            ],
+            "effets": [
+              {
+                "fr": "Portée (12)",
+                "en": "Range (12)"
+              }
+            ]
+          },
+          "groupe": "arme de tir"
+        }
+      ],
+      "equipement": {
+        "armure": "base",
+        "arme_melee": "arme_de_base",
+        "arme_tir": "leger"
       }
     },
     "brigades": {
@@ -17674,6 +17894,86 @@
         "arme_melee": "arme_de_base"
       }
     },
+    "chevaucheurs_ours": {
+      "id": "chevaucheurs_ours",
+      "faction": "royaumes_nains",
+      "type": "cavalerie_monstrueuse",
+      "taille": 3,
+      "nom": {
+        "fr": "Chevaucheurs d'ours",
+        "en": "Bear riders"
+      },
+      "lore": {
+        "fr": "Choc lourd des hauts plateaux : des bêtes massives pour briser les formations adverses.",
+        "en": "Heavy plateau shock: massive mounts built to crack enemy formations."
+      },
+      "mouvement": 7,
+      "tir": null,
+      "combat": 4,
+      "defense": 5,
+      "capacites": [
+        {
+          "id": "puissant",
+          "val": 1,
+          "qual": null,
+          "nom": {
+            "fr": "Puissant",
+            "en": "Powerful"
+          },
+          "texte": {
+            "fr": "Réduit le seuil de Défense de la cible de 1 jusqu'à un minimum de 1.",
+            "en": "Reduces the target's Defense threshold by 1 to a minimum of 1."
+          }
+        },
+        {
+          "id": "impact",
+          "val": 2,
+          "qual": null,
+          "nom": {
+            "fr": "Impact",
+            "en": "Impact"
+          },
+          "texte": {
+            "fr": "En mêlée, réduisez la valeur de Défense de la cible de 2 jusqu'à un minimum de 1. Annulé si l'unité a une partie de son socle dans un terrain difficile ou a débuté son tour engagée.",
+            "en": "In melee, reduce the target's Defense by 2 to a minimum of 1. Cancelled if the unit has part of its base in difficult terrain or started the turn engaged."
+          }
+        }
+      ],
+      "formats": [
+        {
+          "id": "troupe",
+          "nom": {
+            "fr": "Troupe",
+            "en": "Troop"
+          },
+          "socle": "150 x 50",
+          "taille": 3,
+          "puissance": 1,
+          "attaques": 8,
+          "moral": 7,
+          "points": 130
+        },
+        {
+          "id": "regiment",
+          "nom": {
+            "fr": "Régiment",
+            "en": "Regiment"
+          },
+          "socle": "150 x 100",
+          "taille": 3,
+          "puissance": 3,
+          "attaques": 14,
+          "moral": 11,
+          "points": 190
+        }
+      ],
+      "options": [],
+      "equipement": {
+        "armure": "maitre",
+        "arme_melee": "arme_de_base",
+        "bonus_defense": 1
+      }
+    },
     "coureurs_cretes": {
       "id": "coureurs_cretes",
       "faction": "ligue",
@@ -17927,6 +18227,86 @@
         "arme_tir": "base"
       }
     },
+    "fusiliers": {
+      "id": "fusiliers",
+      "faction": "royaumes_nains",
+      "type": "infanterie",
+      "taille": 1,
+      "nom": {
+        "fr": "Fusiliers nains",
+        "en": "Dwarf fusiliers"
+      },
+      "lore": {
+        "fr": "Poudre sans fumée et canons rayés : des salves nettes sans immobiliser la ligne.",
+        "en": "Smokeless powder and rifled barrels: crisp volleys without pinning the line."
+      },
+      "mouvement": 5,
+      "tir": 4,
+      "combat": 5,
+      "defense": 3,
+      "capacites": [
+        {
+          "id": "portee",
+          "val": 12,
+          "qual": null,
+          "nom": {
+            "fr": "Portée",
+            "en": "Range"
+          },
+          "texte": {
+            "fr": "Portée efficace de 12 pouces. L'unité peut tirer jusqu'à double portée (24\") avec un malus de -1 pour toucher. Si le jet requis dépasse 6+, le tir devient impossible.",
+            "en": "Effective range of 12 inches. The unit may fire up to double range (24\") at -1 to hit. If the required roll exceeds 6+, shooting is impossible."
+          }
+        },
+        {
+          "id": "puissant",
+          "val": 1,
+          "qual": "tir",
+          "nom": {
+            "fr": "Puissant",
+            "en": "Powerful"
+          },
+          "texte": {
+            "fr": "Réduit le seuil de Défense de la cible de 1 jusqu'à un minimum de 1.",
+            "en": "Reduces the target's Defense threshold by 1 to a minimum of 1."
+          }
+        }
+      ],
+      "formats": [
+        {
+          "id": "troupe",
+          "nom": {
+            "fr": "Troupe",
+            "en": "Troop"
+          },
+          "socle": "125 x 50",
+          "taille": 1,
+          "puissance": 1,
+          "attaques": 12,
+          "moral": 7,
+          "points": 135
+        },
+        {
+          "id": "regiment",
+          "nom": {
+            "fr": "Régiment",
+            "en": "Regiment"
+          },
+          "socle": "125 x 100",
+          "taille": 1,
+          "puissance": 3,
+          "attaques": 20,
+          "moral": 11,
+          "points": 185
+        }
+      ],
+      "options": [],
+      "equipement": {
+        "armure": "lourde",
+        "arme_melee": "arme_de_base",
+        "arme_tir": "fusil_nain"
+      }
+    },
     "general": {
       "id": "general",
       "faction": "generique",
@@ -17989,6 +18369,73 @@
       ],
       "equipement": {}
     },
+    "golems_runiques": {
+      "id": "golems_runiques",
+      "faction": "royaumes_nains",
+      "type": "infanterie_monstrueuse",
+      "taille": 2,
+      "nom": {
+        "fr": "Golems runiques",
+        "en": "Rune golems"
+      },
+      "lore": {
+        "fr": "Masses lentes et implacables de métal ou de roches, gravées de runes leur insufflant de l'Autem.",
+        "en": "Slow, relentless masses of metal or stone, etched with runes infusing them with Autem."
+      },
+      "mouvement": 5,
+      "tir": null,
+      "combat": 4,
+      "defense": 5,
+      "capacites": [
+        {
+          "id": "puissant",
+          "val": 1,
+          "qual": null,
+          "nom": {
+            "fr": "Puissant",
+            "en": "Powerful"
+          },
+          "texte": {
+            "fr": "Réduit le seuil de Défense de la cible de 1 jusqu'à un minimum de 1.",
+            "en": "Reduces the target's Defense threshold by 1 to a minimum of 1."
+          }
+        }
+      ],
+      "formats": [
+        {
+          "id": "troupe",
+          "nom": {
+            "fr": "Troupe",
+            "en": "Troop"
+          },
+          "socle": "150 x 50",
+          "taille": 2,
+          "puissance": 1,
+          "attaques": 8,
+          "moral": 7,
+          "points": 100
+        },
+        {
+          "id": "regiment",
+          "nom": {
+            "fr": "Régiment",
+            "en": "Regiment"
+          },
+          "socle": "150 x 100",
+          "taille": 2,
+          "puissance": 3,
+          "attaques": 14,
+          "moral": 11,
+          "points": 145
+        }
+      ],
+      "options": [],
+      "equipement": {
+        "armure": "naturelle",
+        "arme_melee": "arme_naturelle",
+        "bonus_defense": 3
+      }
+    },
     "grd_banniere": {
       "id": "grd_banniere",
       "faction": "generique",
@@ -18050,6 +18497,230 @@
         }
       ],
       "equipement": {}
+    },
+    "guarde_royale": {
+      "id": "guarde_royale",
+      "faction": "royaumes_nains",
+      "type": "infanterie",
+      "taille": 1,
+      "nom": {
+        "fr": "Guarde royale",
+        "en": "Royal guard"
+      },
+      "lore": {
+        "fr": "Halls et bastions de Dol Kazad : les vétérans en armure de maître qui ne cèdent pas d'un pouce.",
+        "en": "Halls and bastions of Dol Kazad: master-armored veterans who yield not an inch."
+      },
+      "mouvement": 5,
+      "tir": null,
+      "combat": 3,
+      "defense": 6,
+      "capacites": [],
+      "formats": [
+        {
+          "id": "troupe",
+          "nom": {
+            "fr": "Troupe",
+            "en": "Troop"
+          },
+          "socle": "125 x 50",
+          "taille": 1,
+          "puissance": 1,
+          "attaques": 12,
+          "moral": 8,
+          "points": 140
+        },
+        {
+          "id": "regiment",
+          "nom": {
+            "fr": "Régiment",
+            "en": "Regiment"
+          },
+          "socle": "125 x 100",
+          "taille": 1,
+          "puissance": 3,
+          "attaques": 20,
+          "moral": 12,
+          "points": 195
+        }
+      ],
+      "options": [
+        {
+          "id": "lances",
+          "nom": {
+            "fr": "Lances",
+            "en": "Spears"
+          },
+          "libelle": {
+            "fr": "",
+            "en": ""
+          },
+          "couts": {
+            "troupe": 10,
+            "regiment": 10
+          },
+          "effets_equipement": {
+            "retire": [
+              {
+                "fr": "Arme de base",
+                "en": "Standard weapon"
+              }
+            ],
+            "ajoute": [
+              {
+                "fr": "Lance",
+                "en": "Spear"
+              }
+            ],
+            "effets": [
+              {
+                "fr": "Phalange",
+                "en": "Phalanx"
+              }
+            ]
+          },
+          "groupe": "arme"
+        },
+        {
+          "id": "marteau_deux_mains",
+          "nom": {
+            "fr": "Armes contondantes à deux mains",
+            "en": "Two-handed blunt weapons"
+          },
+          "libelle": {
+            "fr": "",
+            "en": ""
+          },
+          "couts": {
+            "troupe": 10,
+            "regiment": 10
+          },
+          "effets_equipement": {
+            "retire": [
+              {
+                "fr": "Bouclier",
+                "en": "Shield"
+              },
+              {
+                "fr": "Arme de base",
+                "en": "Standard weapon"
+              }
+            ],
+            "ajoute": [
+              {
+                "fr": "Arme contondante à deux mains",
+                "en": "Two-handed blunt weapon"
+              }
+            ],
+            "effets": [
+              {
+                "fr": "Défense -1",
+                "en": "Defense -1"
+              },
+              {
+                "fr": "Puissant +1",
+                "en": "Powerful +1"
+              }
+            ]
+          },
+          "groupe": "arme"
+        }
+      ],
+      "equipement": {
+        "armure": "runique",
+        "bouclier": "bouclier",
+        "arme_melee": "arme_de_base"
+      }
+    },
+    "guerriers_clans": {
+      "id": "guerriers_clans",
+      "faction": "royaumes_nains",
+      "type": "infanterie",
+      "taille": 1,
+      "nom": {
+        "fr": "Guerriers des clans",
+        "en": "Clan warriors"
+      },
+      "lore": {
+        "fr": "Le gros de la ligne naine : armure et discipline.",
+        "en": "The backbone of a dwarven line: armor and discipline."
+      },
+      "mouvement": 5,
+      "tir": null,
+      "combat": 4,
+      "defense": 4,
+      "capacites": [],
+      "formats": [
+        {
+          "id": "troupe",
+          "nom": {
+            "fr": "Troupe",
+            "en": "Troop"
+          },
+          "socle": "125 x 50",
+          "taille": 1,
+          "puissance": 1,
+          "attaques": 12,
+          "moral": 7,
+          "points": 90
+        },
+        {
+          "id": "regiment",
+          "nom": {
+            "fr": "Régiment",
+            "en": "Regiment"
+          },
+          "socle": "125 x 100",
+          "taille": 1,
+          "puissance": 3,
+          "attaques": 20,
+          "moral": 11,
+          "points": 125
+        }
+      ],
+      "options": [
+        {
+          "id": "lances",
+          "nom": {
+            "fr": "Lances",
+            "en": "Spears"
+          },
+          "libelle": {
+            "fr": "",
+            "en": ""
+          },
+          "couts": {
+            "troupe": 5,
+            "regiment": 10
+          },
+          "effets_equipement": {
+            "retire": [
+              {
+                "fr": "Arme de base",
+                "en": "Standard weapon"
+              }
+            ],
+            "ajoute": [
+              {
+                "fr": "Lance",
+                "en": "Spear"
+              }
+            ],
+            "effets": [
+              {
+                "fr": "Phalange",
+                "en": "Phalanx"
+              }
+            ]
+          },
+          "groupe": "arme"
+        }
+      ],
+      "equipement": {
+        "armure": "lourde",
+        "bouclier": "bouclier",
+        "arme_melee": "arme_de_base"
+      }
     },
     "hero_cav": {
       "id": "hero_cav",
@@ -19812,7 +20483,7 @@
             ],
             "ajoute": [
               {
-                "fr": "Arme de tir lourd",
+                "fr": "Arme de tir lourde",
                 "en": "Heavy ranged weapon"
               }
             ],

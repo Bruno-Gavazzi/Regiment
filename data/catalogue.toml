@@ -143,3 +143,8 @@ patch_equipement = { arme_tir = "pistole" }
 nom = { fr = "Tir lourd", en = "Heavy shooting" }
 groupe = "arme de tir"
 patch_equipement = { arme_tir = "lourd" }
+
+[options.tir]
+nom = { fr = "Tir", en = "Shooting" }
+groupe = "arme de tir"
+patch_equipement = { arme_tir = "base" }

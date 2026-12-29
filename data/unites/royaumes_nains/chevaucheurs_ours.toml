@@ -1,0 +1,16 @@
+id = "chevaucheurs_ours"
+faction = "royaumes_nains"
+archetype = "cav_monstrueuse"
+nom = { fr = "Chevaucheurs d'ours", en = "Bear riders" }
+[equipement]
+armure = "maitre"
+
+[ecarts]
+mouvement = -1
+
+[lore]
+fr = "Choc lourd des hauts plateaux : des bêtes massives pour briser les formations adverses."
+en = "Heavy plateau shock: massive mounts built to crack enemy formations."
+
+[formats.troupe]
+[formats.regiment]

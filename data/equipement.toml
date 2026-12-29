@@ -13,6 +13,10 @@
 nom = { fr = "Armure de base", en = "Standard armor" }
 defense = 2
 
+[armure.naturelle]
+nom = { fr = "Armure naturelle", en = "Natural armor" }
+defense = 2
+
 [armure.lourde]
 nom = { fr = "Armure lourde", en = "Heavy armor" }
 defense = 3
@@ -20,6 +24,10 @@ defense = 3
 [armure.maitre]
 nom = { fr = "Armure de maître", en = "Masterwork armor" }
 defense = 4
+
+[armure.runique]
+nom = { fr = "Armure runique de maître", en = "Masterwork runic armor" }
+defense = 5
 
 # Boucliers (additif à l'armure)
 [bouclier.bouclier]
@@ -67,10 +75,17 @@ mains = 2
 portee = 12
 
 [arme_tir.lourd]
-nom = { fr = "Arme de tir lourd", en = "Heavy ranged weapon" }
+nom = { fr = "Arme de tir lourde", en = "Heavy ranged weapon" }
 mains = 2
 portee = 12
 patch = { capacites_ajoutees = [{ id = "puissant", val = 1, qual = "tir" },{ id = "rechargement"}] }
+
+[arme_tir.fusil_nain]
+nom = { fr = "Fusil nain", en = "Dwarven rifle" }
+mains = 2
+portee = 12
+patch = { capacites_ajoutees = [{ id = "puissant", val = 1, qual = "tir" }] }
+
 
 [arme_tir.pistole]
 nom = { fr = "Pistole", en = "Pistol" }

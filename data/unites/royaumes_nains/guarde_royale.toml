@@ -1,0 +1,13 @@
+id = "guarde_royale"
+faction = "royaumes_nains"
+archetype = "inf_elite"
+nom = { fr = "Guarde royale", en = "Royal guard" }
+options = ["lances", "marteau_deux_mains"]
+[equipement]
+armure = "runique"
+
+[lore]
+fr = "Halls et bastions de Dol Kazad : les vétérans en armure de maître qui ne cèdent pas d'un pouce."
+en = "Halls and bastions of Dol Kazad: master-armored veterans who yield not an inch."
+[formats.troupe]
+[formats.regiment]

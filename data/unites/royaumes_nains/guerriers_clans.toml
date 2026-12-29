@@ -1,0 +1,14 @@
+id = "guerriers_clans"
+faction = "royaumes_nains"
+archetype = "inf_ligne"
+nom = { fr = "Guerriers des clans", en = "Clan warriors" }
+options = ["lances"]
+[equipement]
+armure = "lourde"
+
+[lore]
+fr = "Le gros de la ligne naine : armure et discipline."
+en = "The backbone of a dwarven line: armor and discipline."
+
+[formats.troupe]
+[formats.regiment]
