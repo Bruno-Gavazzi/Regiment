@@ -1,4 +1,4 @@
-# Action Phase {#manoeuvre}
+# Action Phase {#action}
 
 War is won through positioning. In **REGIMENT**, each unit has ***2 Actions*** to build its turn. Combine movement, reformation, ranged and close combat to impose your rhythm on the opponent.
 
@@ -48,7 +48,7 @@ Only a **Charge** action (see **The Charge**) can create an engagement. No other
 ## The Charge
 A **Charge** is a movement action declared against an enemy unit, called the **target**. It is resolved strictly in the following order: ***Declaration***, ***Validity***, ***Execution***, and ***Closing the door***.
 
-### Déclaration
+### Declaration
 Choose a ***target*** and its targeted facing. Your unit must either:
 1. have a valid **[[libelle:ligne_vue]]** to its target,
 2. already be ***engaged*** with it on one of its facing.
@@ -81,11 +81,11 @@ A unit may perform a ***Charge*** while already engaged at the start of its acti
 - against a unit it is already engaged with in order to realign and maximize contact,
 - or against another eligible target by leaving its existing contact(s). This counts as ***disengaging*** and triggers the associated ***opportunity attacks***.
 
-### Multi-charge
+## Multi-charge
 
 Multiple units may declare a charge against the same target, on the same facing or on different facings. These charges are simultaneous: chargers ignore one another during declaration, validity, and movement execution. Multi-charge follows the same steps as a standard Charge, except for ***Closing the door***, which is resolved simultaneously for all chargers on the same facing:
 
 - **Sliding**: Unlike a standard charge, units are not required to cover their own initial contact point. The active player aligns them front-facing against the targeted facing by sliding them along it as desired to make room for the other chargers, provided that each unit maintains at least some contact with the target, that the initial contact points are covered by at least one unit, and that the maximum available length of the targeted facing is occupied.
 - **Relative position**: Chargers on the same facing must keep the same relative positions to one another that they had before the charge was declared (from left to right facing the target). If they were perfectly aligned at the start, the active player chooses their order.
-- **Obstacles**: No charger may slide through another unit or impassable terrain (and the target cannot be moved).
+- **Obstacles**: No charger may slide through another unit or impassable terrain.
 - **Crowding**: if the cumulative width of the chargers exceeds that of the attacked face, some units only get a contact covering strictly less than half of the contacted face and suffer the -1 penalty to hit described in ***Modifiers, in Melee***.
