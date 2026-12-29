@@ -21,12 +21,14 @@ class CompanionApp extends HTMLElement {
         try {
             await Regiment.init();
         } catch (e) {
+            // FIXME: hardcoded French, should go through Regiment.i18n, like the error thrown by Regiment.init().
             this.innerHTML = `<p style="color:red;padding:1em">Erreur : ${e.message}</p>`;
             return;
         }
         this.render();
     }
 
+	// FIXME: changing the language recreates the whole screen, which loses the scroll position and the focus.
 	attributeChangedCallback(name, oldValue, newValue) {
 		if ('lang' === name) {
 			document.title = Regiment.gameTitle();
@@ -66,6 +68,7 @@ class CompanionApp extends HTMLElement {
     document.title = Regiment.gameTitle();
 
     if (!Regiment.gameData) {
+                // FIXME: hardcoded French, should go through Regiment.i18n.
                 this.innerHTML = `<p>Chargement des données...</p>`;
                 return;
             }

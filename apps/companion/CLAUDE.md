@@ -59,6 +59,8 @@ Prévu, pas encore implémenté : les listes d'armée de l'utilisateur seront sa
 
 - Écrire le code en anglais : classes, méthodes, variables, classes CSS, clés du screen state et commentaires. Seule exception, les noms issus du bundle (voir « Textes et langues ») restent en français.
 - Pas de commentaire par défaut. Un commentaire n'est utile que pour documenter une exception au design ou du code très complexe. Ne pas commenter du code qui suit simplement le design décrit ici.
+- Exception : chaque écran commence par un commentaire qui décrit l'activité qu'il permet à l'utilisateur, et ce qui n'en relève pas. Il décrit l'intention, pas l'implémentation.
+- Matérialiser sur place les défauts connus qu'on corrigera plus tard : `FIXME` pour un comportement incorrect, `TODO` pour un manque ou un travail à terminer. Décrire le défaut en une phrase, et retirer le marqueur avec la correction.
 - Ne pas utiliser l'opérateur `??` : préférer `||` ou un ternaire.
 
 ## Textes et langues

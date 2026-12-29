@@ -1,3 +1,7 @@
+/**
+ * Lets the user choose what to do with the app: this is the entry point, and where the menu button leads back to.
+ * Each activity is carried out by its own screen, this one only leads to them.
+ */
 class ActivitySelector extends HTMLElement {
     constructor() {
         super();

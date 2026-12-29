@@ -30,6 +30,7 @@ class LanguageSelector extends HTMLElement {
         }
     }
 
+    // FIXME: the unselected language is barely readable, black text on a dark blue background.
     static style = `
         <style>
             language-selector {

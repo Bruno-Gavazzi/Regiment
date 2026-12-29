@@ -1,3 +1,7 @@
+/**
+ * Lets the user read the rules of the game, chapter by chapter.
+ * It displays the book as written: the content and its order come from the bundle.
+ */
 class RuleBook extends HTMLElement {
     get #currentChapter() {
         return State.getScreenState()['chapter'] || Regiment.chapters()[0]?.id;
@@ -174,6 +178,7 @@ class RuleBook extends HTMLElement {
         this.querySelector('.chapter-select').addEventListener('change', e => this.#openChapter(e.target.value));
     }
 
+    // FIXME: render() replaces the element that had the focus, so keyboard navigation is interrupted at each chapter.
     #openChapter(id) {
         State.setScreenState('chapter', id);
         this.render();
@@ -222,6 +227,7 @@ class RuleBook extends HTMLElement {
                     <img src="../../${n.src}" alt="${n.legende}" />
                     ${n.legende ? `<figcaption>${n.legende}</figcaption>` : ''}
                 </figure>`;
+            // TODO: the definition only shows on hover, make it reachable on touch screens once chapters use glossary terms.
             case 'terme': {
                 const term = Regiment.glossaryTerm(n.id);
                 const name = term ? Regiment.localized({fr: term.fr, en: term.en}) : n.affiche;

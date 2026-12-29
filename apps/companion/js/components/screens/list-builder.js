@@ -1,3 +1,8 @@
+/**
+ * Lets the user build an army list: choose an army, then the units that compose it.
+ *
+ * TODO: work in progress, only army selection and the display of its units are implemented.
+ */
 class ListBuilder extends HTMLElement {
     static observedAttributes = ["army_id"];
 
@@ -81,6 +86,7 @@ class ListBuilder extends HTMLElement {
         .filter(p => p !== undefined);
       const price = costs.length ? costs.join(' / ') + ' pts' : '?';
 
+      // FIXME: the unit type is always blank, entry.type is an identifier whose label is in gameData.libelles.type.
       return `<li>
             <strong>${Regiment.localized(entry.name)}</strong>
             <span style="color:#888; margin-left:0.5em;">${Regiment.localized(entry.type)}</span>
