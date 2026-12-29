@@ -116,7 +116,7 @@ class RuleBook extends HTMLElement {
             border-bottom: 1px dotted #990000;
         }
 
-        @media (max-width: 768px) {
+        @media ${Screens.SMALL_SCREEN} {
             rule-book {
                 flex-direction: column;
                 gap: 8px;

@@ -26,6 +26,22 @@ class HeaderLine extends HTMLElement {
         header-line .gameTitle {
             font-size: xxx-large;
         }
+
+        @media ${Screens.SMALL_SCREEN} {
+            header-line .menu-button,
+            header-line .gameTitle {
+                font-size: x-large;
+            }
+
+            header-line .menu-button {
+                min-width: 44px;
+                min-height: 44px;
+            }
+
+            header-line .gameTitle {
+                align-self: center;
+            }
+        }
     </style>
     `;
 

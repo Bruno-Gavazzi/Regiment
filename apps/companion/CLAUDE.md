@@ -37,6 +37,7 @@ L'app est destinée à être servie par GitHub Pages, donc comme de simples fich
 - `js/Regiment.js` : seul accès aux données du bundle et aux traductions. Les nouveaux accès passent par une méthode statique ici, pas par `Regiment.gameData` dans un composant.
 - `js/State.js` : état de l'application, statique. Les événements applicatifs se déclarent dans `State.events`.
 - `js/components/companion-app.js` : composant racine et navigation.
+- `js/components/screens/Screens.js` : constantes, méthodes et composants communs à l'ensemble des écrans. Chargé avant les autres composants.
 - `js/components/screens/` : un écran par fichier. `js/components/building_blocks/` : composants réutilisables.
 
 Points à connaître :
@@ -51,10 +52,12 @@ Prévu, pas encore implémenté : les listes d'armée de l'utilisateur seront sa
 
 - Custom elements sans shadow DOM : `connectedCallback()` appelle `render()`, qui réécrit `innerHTML` puis rebranche les listeners.
 - CSS dans un `static style` injecté par `render()`. Sans shadow DOM, il est global : préfixer chaque sélecteur par le nom du tag.
+- Affichage sur petit écran : `@media ${Screens.SMALL_SCREEN}`, jamais de seuil en dur (une variable CSS ne fonctionne pas dans une media query).
 - Un listener posé sur `document` survit au composant : le retirer dans `disconnectedCallback()`.
 
 ## Préférences de code
 
+- Écrire le code en anglais : classes, méthodes, variables, classes CSS, clés du screen state et commentaires. Seule exception, les noms issus du bundle (voir « Textes et langues ») restent en français.
 - Pas de commentaire par défaut. Un commentaire n'est utile que pour documenter une exception au design ou du code très complexe. Ne pas commenter du code qui suit simplement le design décrit ici.
 - Ne pas utiliser l'opérateur `??` : préférer `||` ou un ternaire.
 
