@@ -8,11 +8,11 @@ class UnitProfile extends HTMLElement {
     <style>
         unit-profile {
             display: block;
+            container-type: inline-size;
             border: 2px solid black;
             background: white top / cover no-repeat;
             color: black;
             font-family: 'Times New Roman', Times, serif;
-            font-size: 22px;
         }
 
         unit-profile table {
@@ -20,6 +20,7 @@ class UnitProfile extends HTMLElement {
             table-layout: fixed;
             border-collapse: collapse;
             background-color: rgba(255, 255, 255, 0.7);
+            font-size: clamp(15px, 2.75cqi, 22px);
         }
 
         unit-profile th,
@@ -49,7 +50,7 @@ class UnitProfile extends HTMLElement {
         unit-profile tr > .name {
             border-bottom: 2px solid black;
             background-color: rgba(255, 255, 255, 0.6);
-            font-size: 2em;
+            font-size: clamp(24px, 5.5cqi, 44px);
             line-height: 1.1;
             text-align: center;
         }
@@ -92,16 +93,6 @@ class UnitProfile extends HTMLElement {
             overflow-wrap: anywhere;
             font-style: italic;
             text-align: justify;
-        }
-
-        @media ${Screens.SMALL_SCREEN} {
-            unit-profile {
-                font-size: 15px;
-            }
-
-            unit-profile tr > .name {
-                font-size: 1.6em;
-            }
         }
     </style>
     `;

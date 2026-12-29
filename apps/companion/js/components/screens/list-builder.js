@@ -16,16 +16,35 @@ class ListBuilder extends HTMLElement {
     <style>
         list-builder {
             display: flex;
-            flex-direction: column;
-            align-items: center;
+            gap: 16px;
+            height: 100%;
+            max-width: 1616px;
+            margin: 0 auto;
             overflow-anchor: none;
         }
 
-        list-builder .summary,
-        list-builder > ul {
-            box-sizing: border-box;
-            width: 100%;
-            max-width: 800px;
+        list-builder > section {
+            flex: 1;
+            min-width: 0;
+            overflow-y: auto;
+        }
+
+        /* A right-to-left box has its scrollbar on the left, its content stays left-to-right. */
+        list-builder > .catalogue {
+            direction: rtl;
+        }
+
+        list-builder > .catalogue > * {
+            direction: ltr;
+        }
+
+        list-builder h2,
+        list-builder .army {
+            text-align: center;
+        }
+
+        list-builder .selection,
+        list-builder .available {
             margin: 0;
             padding: 0 8px;
             list-style: none;
@@ -128,6 +147,24 @@ class ListBuilder extends HTMLElement {
         list-builder .available > li {
             margin-bottom: 16px;
         }
+
+        @media ${Screens.SMALL_SCREEN} {
+            list-builder {
+                flex-direction: column;
+                gap: 0;
+                height: auto;
+            }
+
+            /* Without a box of its own, the list lets its summary stick while the catalogue scrolls. */
+            list-builder > .list {
+                display: contents;
+            }
+
+            list-builder > .catalogue {
+                order: 1;
+                overflow-y: visible;
+            }
+        }
     </style>
     `;
 
@@ -136,12 +173,16 @@ class ListBuilder extends HTMLElement {
             .map(entry => `<li><unit-profile unit="${entry.id}"></unit-profile></li>`).join('');
 
         this.innerHTML = ListBuilder.style + `
-            <h2>${Screens.escapeHtml(this.list.name)}</h2>
-            <div>${Regiment.localized(this.army.name)}</div>
-            <div class="summary" role="status"></div>
-            <ul class="selection"></ul>
-            <h2>${Regiment.label('list-builder', 'AVAILABLE_UNITS')}</h2>
-            <ul class="available">${profiles}</ul>
+            <section class="catalogue">
+                <h2>${Regiment.label('list-builder', 'AVAILABLE_UNITS')}</h2>
+                <ul class="available">${profiles}</ul>
+            </section>
+            <section class="list">
+                <h2>${Screens.escapeHtml(this.list.name)}</h2>
+                <div class="army">${Regiment.localized(this.army.name)}</div>
+                <div class="summary" role="status"></div>
+                <ul class="selection"></ul>
+            </section>
         `;
         this.#renderSelection();
     }
@@ -218,14 +259,16 @@ class ListBuilder extends HTMLElement {
 
     #add(unitId) {
         const main = this.closest('main');
-        const catalogue = this.querySelector('.available');
+        const catalogue = this.querySelector('.catalogue');
+        const list = this.querySelector('.list');
         const previousTop = catalogue.getBoundingClientRect().top;
 
         this.list.units.push({ unitId, sizeId: Regiment.unit(unitId).profile.sizes[0].id, optionIds: [] });
         this.#update();
 
-        // The selection grows above the catalogue: keep the profile the user just tapped under their finger.
+        // On a small screen the list grows above the catalogue: keep the profile the user just tapped under their finger.
         main.scrollTop += catalogue.getBoundingClientRect().top - previousTop;
+        list.scrollTop = list.scrollHeight;
     }
 
     #update() {
