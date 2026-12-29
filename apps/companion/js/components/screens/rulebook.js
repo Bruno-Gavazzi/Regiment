@@ -23,6 +23,9 @@ class RuleBook extends HTMLElement {
             display: flex;
             flex-direction: column;
             gap: 4px;
+            position: sticky;
+            top: 16px;
+            align-self: flex-start;
         }
 
         rule-book .sidebar button {
@@ -133,7 +136,6 @@ class RuleBook extends HTMLElement {
             btn.addEventListener('click', () => {
                 State.setScreenState('chapitre', btn.dataset.chap);
                 this.render();
-                this.querySelector('.content').scrollIntoView({ behavior: 'smooth' });
             });
         });
     }

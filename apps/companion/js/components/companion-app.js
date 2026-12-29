@@ -37,6 +37,29 @@ class CompanionApp extends HTMLElement {
         }
 	}
 
+	static style = `
+		<style>
+			companion-app .layout {
+				position: fixed;
+				inset: 0;
+				display: flex;
+				flex-direction: column;
+				padding: 8px;
+			}
+
+			companion-app .layout > hr {
+				width: 100%;
+			}
+
+			companion-app .layout > main {
+				flex: 1;
+				min-height: 0;
+				margin-right: -8px;
+				overflow-y: auto;
+			}
+		</style>
+	`;
+
 	render() {
 		let screen = this.getAttribute('screen') || 'activity-selector';
 
@@ -48,11 +71,13 @@ class CompanionApp extends HTMLElement {
                 return;
             }
 
-		this.innerHTML = `
-			<div>
+		this.innerHTML = CompanionApp.style + `
+			<div class="layout">
 				<header-line></header-line>
 				<hr/>
-				<${screen} class="screen"></${screen}>
+				<main>
+					<${screen} class="screen"></${screen}>
+				</main>
 			</div>
 		`;
 	}
