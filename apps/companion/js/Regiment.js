@@ -28,8 +28,17 @@
              'BUILD_A_LIST': { 'fr': 'Construire une liste', 'en': 'Build a list' },
              'CONSULT_RULES': { 'fr': 'Consulter les règles', 'en': 'Consult Rules' },
          },
-         'new-army-selector': {
-             title: { 'fr': 'Sélectionnez une armée', 'en': 'Choose an Army' }
+         'list-selector': {
+             'MY_LISTS': { 'fr': 'Mes listes', 'en': 'My lists' },
+             'NO_LIST': { 'fr': 'Aucune liste enregistrée.', 'en': 'No saved list.' },
+             'NEW_LIST': { 'fr': 'Nouvelle liste', 'en': 'New list' },
+             'NAME': { 'fr': 'Nom de la liste', 'en': 'List name' },
+             'CHOOSE_ARMY': { 'fr': 'Choisir une armée', 'en': 'Choose an army' },
+             'CREATE': { 'fr': 'Créer', 'en': 'Create' },
+             'CANCEL': { 'fr': 'Annuler', 'en': 'Cancel' },
+             'EDIT': { 'fr': 'Modifier', 'en': 'Edit' },
+             'DELETE': { 'fr': 'Supprimer', 'en': 'Delete' },
+             'CONFIRM_DELETE': { 'fr': 'Supprimer définitivement cette liste ?', 'en': 'Permanently delete this list?' },
          },
          'rule-book': {
              'EMPTY_CHAPTER': { 'fr': 'Chapitre vide.', 'en': 'Empty chapter.' },
@@ -41,12 +50,13 @@
          return Regiment.label('game_title');
      }
 
-     static armyList() {
+     static armies() {
          if (!Regiment.gameData) return [];
-         return Object.entries(Regiment.gameData.factions).map(([id, faction]) => ({
-             id,
-             name: Regiment.localized(faction.nom),
-         }));
+         return Object.keys(Regiment.gameData.factions).map(id => ({ id, name: Regiment.armyName(id) }));
+     }
+
+     static armyName(id) {
+         return Regiment.localized(Regiment.gameData?.factions[id]?.nom) || id;
      }
 
      static army(id) {

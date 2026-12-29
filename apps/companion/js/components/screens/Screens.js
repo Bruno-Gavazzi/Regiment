@@ -3,4 +3,10 @@
  */
 class Screens {
     static SMALL_SCREEN = '(max-width: 768px)';
+
+    static escapeHtml(text) {
+        const element = document.createElement('div');
+        element.textContent = text;
+        return element.innerHTML;
+    }
 }

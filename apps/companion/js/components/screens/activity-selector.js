@@ -40,7 +40,7 @@ class ActivitySelector extends HTMLElement {
     /** Top level activities the user can perform. */
     static ACTIVITIES = ['BUILD_A_LIST', 'CONSULT_RULES'];
     static ACTIVITIES_SCREENS = {
-        'BUILD_A_LIST': 'list-builder',
+        'BUILD_A_LIST': 'list-selector',
         'CONSULT_RULES': 'rule-book',
     };
 

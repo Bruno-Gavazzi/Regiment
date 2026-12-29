@@ -1,34 +1,15 @@
 /**
- * Lets the user build an army list: choose an army, then the units that compose it.
+ * Lets the user edit one of their army lists: choose the units that compose it.
+ * Creating a list, or choosing which one to edit, belongs to the list selector.
  *
- * TODO: work in progress, only army selection and the display of its units are implemented.
+ * TODO: work in progress, only the units available to the army are displayed.
+ * TODO: once units can be added, save the list with its points through State.saveArmyList().
  */
 class ListBuilder extends HTMLElement {
-    static observedAttributes = ["army_id"];
-
-    constructor() {
-        super();
-        let armyId = State.getScreenState() && State.getScreenState().hasOwnProperty('selectedArmy') ? State.getScreenState()['selectedArmy'] : '';
-         if (armyId) this.#setArmy(armyId);
-    }
-
-    #setArmy(id) {
-        let army = Regiment.army(id);
-        this.army = army;
-        State.setScreenState('selectedArmy', army.id);
-    }
-
     connectedCallback() {
+        this.list = State.armyList(State.getScreenState()['listId']);
+        this.army = Regiment.army(this.list.armyId);
         this.render();
-    }
-
-    attributeChangedCallback(name, oldValue, newValue) {
-        if (name === 'army_id' && newValue !== oldValue) {
-            this.#setArmy(newValue);
-        }
-        if (oldValue !== newValue) {
-            this.render();
-        }
     }
 
     static style = `
@@ -38,48 +19,10 @@ class ListBuilder extends HTMLElement {
             flex-direction: column;
             align-items: center;
         }
-
-        list-builder button {
-            border-radius: 8px;
-            overflow: hidden;
-            font-size: large;
-            padding: 8px 16px;
-            border: none;
-            margin: 5px;
-            max-width: 800px;
-            width: stretch;
-            cursor: pointer;
-        }
-
-        list-builder button:hover {
-            background-color: lightgray;
-        }
     </style>
     `;
 
-    render() {
-        if (!this.army) {
-            this.renderArmySelector();
-        } else {
-            this.renderListBuilder();
-        }
-    }
-
-    renderArmySelector() {
-        let armyButtons = Regiment.armyList().sort((a, b) => a.name.localeCompare(b.name))
-            .map(army => `<button value="${army.id}">${army.name}</button>`).join('');
-
-        this.innerHTML = ListBuilder.style + `
-            <h2>${Regiment.label('new-army-selector', 'title')}</h2>
-            ${armyButtons}
-        `;
-
-        this.querySelectorAll('button').forEach(button => {
-            button.addEventListener('click', () => {this.setAttribute('army_id', button.value);});
-        })
-    }
-
-  renderListBuilder() {
+  render() {
     const rows = this.army.listEntries.map(entry => {
       const costs = Object.values(entry.profile.sizes)
         .map(s => s.points)
@@ -95,7 +38,8 @@ class ListBuilder extends HTMLElement {
     }).join('');
 
     this.innerHTML = ListBuilder.style + `
-        <h2>${Regiment.localized(this.army.name)}</h2>
+        <h2>${Screens.escapeHtml(this.list.name)}</h2>
+        <div>${Regiment.localized(this.army.name)}</div>
         <ul style="max-width:800px; width:100%; padding:0; list-style:none; text-align:left;">
                         ${rows}
                     </ul>

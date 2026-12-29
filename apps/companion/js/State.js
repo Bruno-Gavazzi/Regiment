@@ -33,9 +33,28 @@ class State {
         localStorage.setItem('selectedLanguage', langCode);
     }
 
+    static armyLists() {
+        return JSON.parse(localStorage.getItem('armyLists') || '[]');
+    }
+    static armyList(id) {
+        return State.armyLists().find(list => list.id === id) || null;
+    }
+    static createArmyList(name, armyId) {
+        return State.saveArmyList({ id: String(Date.now()), name, armyId, points: 0 });
+    }
+    static saveArmyList(list) {
+        const saved = { ...list, lastEdit: new Date().toISOString() };
+        const others = State.armyLists().filter(other => other.id !== list.id);
+        localStorage.setItem('armyLists', JSON.stringify([...others, saved]));
+        return saved;
+    }
+    static deleteArmyList(id) {
+        localStorage.setItem('armyLists', JSON.stringify(State.armyLists().filter(list => list.id !== id)));
+    }
+
     static #screenState = {};
     static getScreenState() { return this.#screenState }
-    static resetScreenState() { this.#screenState = {}}
+    static resetScreenState(initialState = {}) { this.#screenState = { ...initialState }; }
     static setScreenState(key, value) { this.#screenState[`${key}`] = value; }
 
 }

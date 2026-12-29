@@ -28,7 +28,6 @@ class CompanionApp extends HTMLElement {
         this.render();
     }
 
-	// FIXME: changing the language recreates the whole screen, which loses the focus.
 	attributeChangedCallback(name, oldValue, newValue) {
 		if ('lang' === name) {
 			document.title = Regiment.gameTitle();
@@ -85,8 +84,8 @@ class CompanionApp extends HTMLElement {
 		`;
 	}
 
-	navigateTo(screen) {
-		State.resetScreenState();
+	navigateTo(screen, screenState = {}) {
+		State.resetScreenState(screenState);
 		this.setAttribute('screen', screen);
 	}
 }
