@@ -1,6 +1,6 @@
 class RuleBook extends HTMLElement {
     get #chapitreCourant() {
-        return State.getScreenState()['chapitre'] ?? Regiment.chapitres()[0]?.id;
+        return State.getScreenState()['chapitre'] || Regiment.chapitres()[0]?.id;
     }
 
     connectedCallback() {
@@ -177,18 +177,15 @@ class RuleBook extends HTMLElement {
                     ${n.legende ? `<figcaption>${n.legende}</figcaption>` : ''}
                 </figure>`;
             case 'terme': {
-                const terme = Regiment.gameData.glossaire[n.id];
+                const terme = Regiment.terme(n.id);
                 const nom = terme ? Regiment.localized({fr: terme.fr, en: terme.en}) : n.affiche;
                 const def = terme ? Regiment.localized(terme.def) : '';
                 return `<span class="terme" title="${def.replace(/"/g, '&quot;')}">${nom}</span>`;
             }
-            case 'label': {
-                const lib = Regiment.gameData.libelles.stat[n.cle]
-                         || Regiment.gameData.libelles.livre?.[n.cle];
-                return lib ? Regiment.localized(lib) : n.cle;
-            }
+            case 'label':
+                return Regiment.libelle(n.cle);
             case 'capacites': {
-                const items = Object.entries(Regiment.gameData.capacites).map(([id, cap]) => {
+                const items = Regiment.capacites().map(cap => {
                     const nom = Regiment.localized(cap.nom);
                     const txt = Regiment.localized(cap.texte)
                         .replace(/\{val\}/g, 'X')

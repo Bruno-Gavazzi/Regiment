@@ -90,7 +90,7 @@
      static label(...path) {
          let current = Regiment.i18n;
          for (let elem of path) {
-             if (current !== undefined) current = current[`${elem}`] || undefined;
+             current = current?.[elem];
          }
          return current === undefined ? Regiment.#localizationKey(path) : Regiment.localized(current);
      }
@@ -127,5 +127,22 @@
          const chap = Regiment.gameData.livre.chapitres[`${lang}/${id}`]
                    || Regiment.gameData.livre.chapitres[`fr/${id}`];
          return chap ? chap.noeuds : [];
+     }
+
+     static terme(id) {
+         if (!Regiment.gameData) return null;
+         return Regiment.gameData.glossaire[id] || null;
+     }
+
+     static libelle(cle) {
+         if (!Regiment.gameData) return cle;
+         const { stat, livre } = Regiment.gameData.libelles;
+         const libelle = stat[cle] || livre?.[cle];
+         return libelle ? Regiment.localized(libelle) : cle;
+     }
+
+     static capacites() {
+         if (!Regiment.gameData) return [];
+         return Object.values(Regiment.gameData.capacites);
      }
  }

@@ -34,7 +34,7 @@ L'app est destinée à être servie par GitHub Pages, donc comme de simples fich
 
 ## Architecture
 
-- `js/Regiment.js` : seul accès aux données du bundle et aux traductions. Les nouveaux accès passent par une méthode statique ici, pas par `Regiment.gameData` dans un composant (`rulebook.js` le fait encore par endroits).
+- `js/Regiment.js` : seul accès aux données du bundle et aux traductions. Les nouveaux accès passent par une méthode statique ici, pas par `Regiment.gameData` dans un composant.
 - `js/State.js` : état de l'application, statique. Les événements applicatifs se déclarent dans `State.events`.
 - `js/components/companion-app.js` : composant racine et navigation.
 - `js/components/screens/` : un écran par fichier. `js/components/building_blocks/` : composants réutilisables.
@@ -56,6 +56,7 @@ Prévu, pas encore implémenté : les listes d'armée de l'utilisateur seront sa
 ## Préférences de code
 
 - Pas de commentaire par défaut. Un commentaire n'est utile que pour documenter une exception au design ou du code très complexe. Ne pas commenter du code qui suit simplement le design décrit ici.
+- Ne pas utiliser l'opérateur `??` : préférer `||` ou un ternaire.
 
 ## Textes et langues
 
