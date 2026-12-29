@@ -1,5 +1,7 @@
 class RuleBook extends HTMLElement {
-    #chapitreCourant = null;
+    get #chapitreCourant() {
+        return State.getScreenState()['chapitre'] ?? Regiment.chapitres()[0]?.id;
+    }
 
     constructor() {
         super();
@@ -7,10 +9,6 @@ class RuleBook extends HTMLElement {
     }
 
     connectedCallback() {
-        const chapitres = Regiment.chapitres();
-        if (chapitres.length > 0 && !this.#chapitreCourant) {
-            this.#chapitreCourant = chapitres[0].id;
-        }
         this.render();
     }
 
@@ -138,7 +136,7 @@ class RuleBook extends HTMLElement {
 
         this.querySelectorAll('[data-chap]').forEach(btn => {
             btn.addEventListener('click', () => {
-                this.#chapitreCourant = btn.dataset.chap;
+                State.setScreenState('chapitre', btn.dataset.chap);
                 this.render();
                 this.querySelector('.content').scrollIntoView({ behavior: 'smooth' });
             });

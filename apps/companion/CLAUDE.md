@@ -53,6 +53,10 @@ Prévu, pas encore implémenté : les listes d'armée de l'utilisateur seront sa
 - CSS dans un `static style` injecté par `render()`. Sans shadow DOM, il est global : préfixer chaque sélecteur par le nom du tag.
 - Un listener posé sur `document` survit au composant : le retirer dans `disconnectedCallback()`.
 
+## Préférences de code
+
+- Pas de commentaire par défaut. Un commentaire n'est utile que pour documenter une exception au design ou du code très complexe. Ne pas commenter du code qui suit simplement le design décrit ici.
+
 ## Textes et langues
 
 - Tout texte visible existe en `fr` et en `en`, avec repli sur `fr`.
