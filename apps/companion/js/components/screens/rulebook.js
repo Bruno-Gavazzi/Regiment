@@ -177,6 +177,11 @@ class RuleBook extends HTMLElement {
     #ouvrirChapitre(id) {
         State.setScreenState('chapitre', id);
         this.render();
+        this.#revenirAuDebutDuChapitre();
+    }
+
+    #revenirAuDebutDuChapitre() {
+        this.scrollIntoView();
     }
 
     static renderNoeuds(noeuds) {
