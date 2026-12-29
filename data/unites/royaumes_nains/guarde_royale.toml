@@ -1,13 +1,13 @@
-id = "guarde_royale"
+id = "guarde_honneur"
 faction = "royaumes_nains"
 archetype = "inf_elite"
-nom = { fr = "Guarde royale", en = "Royal guard" }
+nom = { fr = "Guarde d'honneur", en = "Honour guard" }
 options = ["lances", "marteau_deux_mains"]
 [equipement]
 armure = "runique"
 
 [lore]
-fr = "Halls et bastions de Dol Kazad : les vétérans en armure de maître qui ne cèdent pas d'un pouce."
-en = "Halls and bastions of Dol Kazad: master-armored veterans who yield not an inch."
+fr = "La garde rapprochée des seigneurs et des grandes familles : ces vétérans dotés des meilleures armures forment un rempart méthodique et implacable"
+en = "The close guard of lords and noble families: veterans in the finest armor forming a methodical, relentless bulwark."
 [formats.troupe]
 [formats.regiment]

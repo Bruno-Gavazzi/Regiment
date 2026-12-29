@@ -8,6 +8,11 @@ Le projet REGIMENT regroupe le moteur de règles, la génération des fiches d'u
 - **i18n dès le départ** : tout le texte est bilingue fr et en avec fallback FR si EN manquant (à peut être changer sur erreur) maj message d'erreur implémenté sur les pdf
 - **rien à générer** : mise à dispo du bundle `bundle/regiment.json` et des PDF `build/REGIMENT-*.pdf` qui sont versionnés dans le repo.
 
+## Licence & Crédits
+Licence principale du dépôt : **CC BY-NC-SA 4.0** (`LICENSE`).  
+Détails par périmètre (règles, application, univers/lore, crédits et tiers) : [`LICENSES.md`](LICENSES.md).
+
+
 ## Architecture
 
 - **`crates/`** : Le code source Rust (moteur de calcul, générateur, modèle).

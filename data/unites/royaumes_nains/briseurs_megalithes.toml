@@ -1,0 +1,13 @@
+id = "briseurs_megalithes"
+faction = "royaumes_nains"
+archetype = "inf_berserkers"
+nom = { fr = "Briseurs de mégalithes", en = "Megalith breakers" }
+
+
+[lore]
+fr = "Hantés par le chant brisé de la terre, ces berserkers se jettent au combat armes au poing, pour briser les lignes."
+en = "Haunted by the earth's broken song, these berserkers charge weapons in hand to shatter enemy lines."
+
+[formats.troupe]
+
+[formats.regiment]

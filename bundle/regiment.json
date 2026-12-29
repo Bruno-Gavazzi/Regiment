@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-29T12:15:00Z",
+  "generated_at": "2026-12-29T12:29:12Z",
   "version_livre": "0.6.2",
   "formule_version": 3,
   "credits": {
@@ -16448,12 +16448,13 @@
       "la_gde_foreuse"
     ],
     "royaumes_nains": [
+      "briseurs_megalithes",
       "guerriers_clans",
       "auxiliaires_halfelins",
       "golems_runiques",
       "chevaucheurs_ours",
       "fusiliers",
-      "guarde_royale"
+      "guarde_honneur"
     ]
   },
   "unites": {
@@ -16990,6 +16991,72 @@
       "equipement": {
         "armure": "lourde",
         "arme_melee": "contondant_deux_mains"
+      }
+    },
+    "briseurs_megalithes": {
+      "id": "briseurs_megalithes",
+      "faction": "royaumes_nains",
+      "type": "infanterie",
+      "taille": 1,
+      "nom": {
+        "fr": "Briseurs de mégalithes",
+        "en": "Megalith breakers"
+      },
+      "lore": {
+        "fr": "Hantés par le chant brisé de la terre, ces berserkers se jettent au combat armes au poing, pour briser les lignes.",
+        "en": "Haunted by the earth's broken song, these berserkers charge weapons in hand to shatter enemy lines."
+      },
+      "mouvement": 6,
+      "tir": null,
+      "combat": 4,
+      "defense": 2,
+      "capacites": [
+        {
+          "id": "impact",
+          "val": 1,
+          "qual": null,
+          "nom": {
+            "fr": "Impact",
+            "en": "Impact"
+          },
+          "texte": {
+            "fr": "En mêlée, réduisez la valeur de Défense de la cible de 1 jusqu'à un minimum de 1. Annulé si l'unité a une partie de son socle dans un terrain difficile ou a débuté son tour engagée.",
+            "en": "In melee, reduce the target's Defense by 1 to a minimum of 1. Cancelled if the unit has part of its base in difficult terrain or started the turn engaged."
+          }
+        }
+      ],
+      "formats": [
+        {
+          "id": "troupe",
+          "nom": {
+            "fr": "Troupe",
+            "en": "Troop"
+          },
+          "socle": "125 x 50",
+          "taille": 1,
+          "puissance": 1,
+          "attaques": 15,
+          "moral": 7,
+          "points": 85
+        },
+        {
+          "id": "regiment",
+          "nom": {
+            "fr": "Régiment",
+            "en": "Regiment"
+          },
+          "socle": "125 x 100",
+          "taille": 1,
+          "puissance": 3,
+          "attaques": 25,
+          "moral": 11,
+          "points": 120
+        }
+      ],
+      "options": [],
+      "equipement": {
+        "armure": "base",
+        "arme_melee": "arme_de_base"
       }
     },
     "capitaine": {
@@ -18500,18 +18567,18 @@
       ],
       "equipement": {}
     },
-    "guarde_royale": {
-      "id": "guarde_royale",
+    "guarde_honneur": {
+      "id": "guarde_honneur",
       "faction": "royaumes_nains",
       "type": "infanterie",
       "taille": 1,
       "nom": {
-        "fr": "Guarde royale",
-        "en": "Royal guard"
+        "fr": "Guarde d'honneur",
+        "en": "Honour guard"
       },
       "lore": {
-        "fr": "Halls et bastions de Dol Kazad : les vétérans en armure de maître qui ne cèdent pas d'un pouce.",
-        "en": "Halls and bastions of Dol Kazad: master-armored veterans who yield not an inch."
+        "fr": "La garde rapprochée des seigneurs et des grandes familles : ces vétérans dotés des meilleures armures forment un rempart méthodique et implacable",
+        "en": "The close guard of lords and noble families: veterans in the finest armor forming a methodical, relentless bulwark."
       },
       "mouvement": 5,
       "tir": null,
