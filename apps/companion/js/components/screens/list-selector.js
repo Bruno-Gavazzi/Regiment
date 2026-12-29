@@ -101,6 +101,8 @@ class ListSelector extends HTMLElement {
             width: calc(100% - 16px);
             max-width: 784px;
             margin-top: 16px;
+            border-radius: 8px;
+            background-color: #efefef;
         }
     </style>
     `;
@@ -167,7 +169,7 @@ class ListSelector extends HTMLElement {
     }
 
     #renderNewButton() {
-        return Screens.iconButton('new', 'plus', Regiment.label('list-selector', 'NEW_LIST'));
+        return `<plus-button class="new" label="${Regiment.label('list-selector', 'NEW_LIST')}"></plus-button>`;
     }
 
     #renderForm() {

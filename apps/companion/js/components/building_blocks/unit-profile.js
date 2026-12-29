@@ -63,20 +63,9 @@ class UnitProfile extends HTMLElement {
             padding: 0 48px;
         }
 
-        unit-profile .add {
+        unit-profile plus-button {
             position: absolute;
             right: 0;
-            width: 44px;
-            height: 44px;
-            padding: 0;
-            border: none;
-            border-radius: 8px;
-            font-size: 22px;
-            cursor: pointer;
-        }
-
-        unit-profile .add:hover {
-            background-color: lightgray;
         }
 
         unit-profile tbody + tbody {
@@ -129,7 +118,7 @@ class UnitProfile extends HTMLElement {
                     <tr><th class="name" colspan="5">
                         <div class="title">
                             ${Regiment.localized(name)}
-                            ${Screens.iconButton('add', 'plus', Regiment.label('unit-profile', 'ADD'))}
+                            <plus-button label="${Regiment.label('unit-profile', 'ADD')}"></plus-button>
                         </div>
                     </th></tr>
                 </thead>
@@ -171,7 +160,7 @@ class UnitProfile extends HTMLElement {
             </table>
         `;
 
-        this.querySelector('.add').addEventListener('click', () => {
+        this.querySelector('plus-button').addEventListener('click', () => {
             this.dispatchEvent(new CustomEvent(State.events.ADDED_UNIT.name, {
                 bubbles: true,
                 detail: { unitId: this.unit.id },
