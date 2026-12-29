@@ -25,7 +25,7 @@ Les contenus narratifs publiés sont une réécriture et une interprétation por
 
 Les profils, valeurs, coûts et règles des listes d'armée restent sous **CC BY-NC-SA 4.0**. Dans un cadre non commercial, la mention des contenus nécessaires à l'identification de ces profils est tolérée, sans ouvrir l'exploitation commerciale de l'univers. Chaque contributeur de l'univers reste libre de réutiliser textes, créations, noms ou apports dans d'autres projets.
 
-Auteurs / co-contributeurs de l'univers : Bruno Gavazzi, Fabien Hildwein 
+Auteurs / co-contributeurs de l'univers : **Liste non définitive, en cours de validation** Bruno Gavazzi, Fabien Hildwein 
 
 ## Marques de tiers
 Régiment est un projet indépendant, sans lien avec les éditeurs des jeux ou figurines cités. Leurs noms et marques appartiennent à leurs propriétaires.
