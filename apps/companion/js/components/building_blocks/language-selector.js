@@ -30,7 +30,6 @@ class LanguageSelector extends HTMLElement {
         }
     }
 
-    // FIXME: the unselected language is barely readable, black text on a dark blue background.
     static style = `
         <style>
             language-selector {
@@ -45,16 +44,18 @@ class LanguageSelector extends HTMLElement {
             }
             
             language-selector button.selected {
-                background-color: lightgray;
+                background-color: #555;
+                color: white;
             }
             
             language-selector button.unselected {
                 cursor: pointer;
-                background-color: #2a2a3e;
+                background-color: #f0f0f0;
+                color: black;
             }
             
             language-selector button.unselected:hover {
-                background-color: white;
+                background-color: lightgray;
             }
         </style>
     `
