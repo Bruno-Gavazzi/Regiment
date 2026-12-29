@@ -125,7 +125,7 @@ class RuleBook extends HTMLElement {
                 ${chapitresHtml}
             </div>
             <div class="content">
-                ${contenuHtml || '<p><em>Chapitre vide.</em></p>'}
+                ${contenuHtml || `<p><em>${Regiment.label('rule-book', 'EMPTY_CHAPTER')}</em></p>`}
             </div>
         `;
 

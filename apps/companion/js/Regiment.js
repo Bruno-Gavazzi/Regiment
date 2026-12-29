@@ -32,6 +32,9 @@
          'new-army-selector': {
              title: { 'fr': 'Sélectionnez une armée', 'en': 'Choose an Army' }
          },
+         'rule-book': {
+             'EMPTY_CHAPTER': { 'fr': 'Chapitre vide.', 'en': 'Empty chapter.' },
+         },
      }
 
      static gameTitle() {
