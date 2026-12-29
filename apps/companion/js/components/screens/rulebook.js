@@ -3,11 +3,6 @@ class RuleBook extends HTMLElement {
         return State.getScreenState()['chapitre'] ?? Regiment.chapitres()[0]?.id;
     }
 
-    constructor() {
-        super();
-        document.addEventListener(State.events.SELECTED_LANGUAGE.name, () => this.render());
-    }
-
     connectedCallback() {
         this.render();
     }
