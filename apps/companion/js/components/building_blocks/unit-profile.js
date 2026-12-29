@@ -54,6 +54,31 @@ class UnitProfile extends HTMLElement {
             text-align: center;
         }
 
+        unit-profile .title {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 0 48px;
+        }
+
+        unit-profile .add {
+            position: absolute;
+            right: 0;
+            width: 44px;
+            height: 44px;
+            padding: 0;
+            border: none;
+            border-radius: 8px;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        unit-profile .add:hover {
+            background-color: lightgray;
+        }
+
         unit-profile tbody + tbody {
             border-top: 2px solid rgba(102, 102, 102, 0.46);
         }
@@ -84,6 +109,10 @@ class UnitProfile extends HTMLElement {
             unit-profile {
                 font-size: 15px;
             }
+
+            unit-profile tr > .name {
+                font-size: 1.6em;
+            }
         }
     </style>
     `;
@@ -97,7 +126,12 @@ class UnitProfile extends HTMLElement {
             <table>
                 <colgroup><col><col span="4"></colgroup>
                 <thead>
-                    <tr><th class="name" colspan="5">${Regiment.localized(name)}</th></tr>
+                    <tr><th class="name" colspan="5">
+                        <div class="title">
+                            ${Regiment.localized(name)}
+                            ${Screens.iconButton('add', 'plus', Regiment.label('unit-profile', 'ADD'))}
+                        </div>
+                    </th></tr>
                 </thead>
                 <tbody>
                     ${this.#renderRow('th', [
@@ -136,6 +170,13 @@ class UnitProfile extends HTMLElement {
                 ${lore ? `<tbody class="description"><tr><td class="lore" colspan="5">${lore}</td></tr></tbody>` : ''}
             </table>
         `;
+
+        this.querySelector('.add').addEventListener('click', () => {
+            this.dispatchEvent(new CustomEvent(State.events.ADDED_UNIT.name, {
+                bubbles: true,
+                detail: { unitId: this.unit.id },
+            }));
+        });
     }
 
     #renderRow(tag, cells) {
@@ -155,11 +196,8 @@ class UnitProfile extends HTMLElement {
         return Regiment.localized(name) + (details.length ? ` (${details.join(', ')})` : '');
     }
 
-    #optionText({ name, label, effects, costs }) {
-        const optionName = Regiment.localized(name);
-        const effect = Regiment.localized(label) || effects.map(e => Regiment.localized(e)).join(', ');
-        const details = effect && effect !== optionName ? ` (${effect})` : '';
-
+    #optionText(option) {
+        const { costs } = option;
         const { sizes } = this.unit.profile;
         const pricedSizes = sizes.filter(size => costs[size.id] !== undefined);
         const price = pricedSizes.map(size => costs[size.id]).join('/');
@@ -167,7 +205,7 @@ class UnitProfile extends HTMLElement {
             ? ` (${pricedSizes.map(size => Regiment.localized(size.name)).join('/')})`
             : '';
 
-        return `${optionName}${details} ${Regiment.bundleLabel('pour')} +${price} pts${sizeNames}`;
+        return `${Regiment.optionLabel(option)} ${Regiment.bundleLabel('pour')} +${price} pts${sizeNames}`;
     }
 }
 

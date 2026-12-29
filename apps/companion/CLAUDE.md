@@ -46,6 +46,7 @@ Points à connaître :
 - Un changement de langue re-rend toute l'app et recrée l'écran courant. Ce qui doit y survivre va dans `State.setScreenState()`, pas dans un champ du composant. Si cet état se lit à l'écran (position de lecture par exemple), l'écran définit `saveState()` : `CompanionApp` l'appelle juste avant de le recréer.
 - Pour ajouter un écran : créer le composant et l'ajouter dans `index.html`. S'il est accessible depuis le menu, l'ajouter aussi dans `ACTIVITIES` et `ACTIVITIES_SCREENS` de `activity-selector.js`, avec son libellé dans `Regiment.i18n`.
 - Les listes d'armée de l'utilisateur sont sauvegardées dans `localStorage`, via `State` (`armyLists()`, `armyList(id)`, `createArmyList()`, `saveArmyList()`, `deleteArmyList(id)`), séparément du screen state (qui reste jetable). `saveArmyList()` met à jour la date de dernière modification. Ne pas stocker une liste en cours uniquement dans le screen state.
+- Illustrations d'unités : `images/units/*.jpg` est généré, ne pas l'éditer à la main. Pour en ajouter ou en remplacer une, déposer le PNG source dans `apps/companion-illustrations/units/<id de l'unité>.png`, ajouter l'id à `#illustratedUnits` dans `Regiment.js`, puis lancer depuis la racine du dépôt `powershell -ExecutionPolicy Bypass -File apps/companion-illustrations/build.ps1`. Les sources restent hors de `apps/companion/`, qui est publié en entier.
 - Un texte saisi par l'utilisateur passe par `Screens.escapeHtml()` avant d'être inséré dans `innerHTML`.
 
 ## Conventions des composants

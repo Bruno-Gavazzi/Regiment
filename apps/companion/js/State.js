@@ -21,6 +21,7 @@ class State {
     /** List application events that user might trigger. */
     static events = {
         SELECTED_LANGUAGE: { name: 'selectedLanguage'},
+        ADDED_UNIT: { name: 'addedUnit' },
     }
 
     static #supportedLanguages = ['fr', 'en'];
@@ -40,7 +41,7 @@ class State {
         return State.armyLists().find(list => list.id === id) || null;
     }
     static createArmyList(name, armyId) {
-        return State.saveArmyList({ id: String(Date.now()), name, armyId, points: 0 });
+        return State.saveArmyList({ id: String(Date.now()), name, armyId, units: [] });
     }
     static saveArmyList(list) {
         const saved = { ...list, lastEdit: new Date().toISOString() };

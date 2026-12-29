@@ -43,7 +43,14 @@
              'DELETE': { 'fr': 'Supprimer', 'en': 'Delete' },
              'CONFIRM_DELETE': { 'fr': 'Supprimer définitivement cette liste ?', 'en': 'Permanently delete this list?' },
          },
+         'list-builder': {
+             'UNITS': { 'fr': 'Unités', 'en': 'Units' },
+             'NO_UNIT': { 'fr': 'Aucune unité sélectionnée.', 'en': 'No unit selected.' },
+             'AVAILABLE_UNITS': { 'fr': 'Unités disponibles', 'en': 'Available units' },
+             'REMOVE': { 'fr': 'Retirer de la liste', 'en': 'Remove from the list' },
+         },
          'unit-profile': {
+             'ADD': { 'fr': 'Ajouter à la liste', 'en': 'Add to the list' },
              'TYPE': { 'fr': 'Type', 'en': 'Type' },
              'MOVEMENT': { 'fr': 'Mvt.', 'en': 'Mvt.' },
              'FORMAT': { 'fr': 'Format', 'en': 'Format' },
@@ -113,13 +120,61 @@
              },
              abilities: u.capacites.map(c => ({ name: c.nom, value: c.val, qualifier: c.qual })),
              options: u.options.map(o => ({
+                 id: o.id,
                  name: o.nom,
                  label: o.libelle,
                  effects: o.effets_equipement?.effets || [],
                  costs: o.couts,
+                 conflicts: u.options.filter(other => Regiment.#areExclusive(o.id, other.id)).map(other => other.id),
              })),
              description: u.lore,
          };
+     }
+
+     // The bundle may declare an exclusion on only one of the two options.
+     static #areExclusive(id, otherId) {
+         if (id === otherId) return false;
+         const option = Regiment.gameData.options[id];
+         const other = Regiment.gameData.options[otherId];
+         return option.groupe && option.groupe === other.groupe
+             || option.exclut?.includes(otherId)
+             || other.exclut?.includes(id);
+     }
+
+     // Lists live longer than the bundle: a unit, a format or an option they refer to may no longer exist.
+     static validUnits(list) {
+         return (list.units || [])
+             .filter(unit => Regiment.#size(unit))
+             .map(unit => ({ ...unit, optionIds: Regiment.validOptionIds(unit) }));
+     }
+
+     static validOptionIds(unit) {
+         const available = Regiment.availableOptions(unit).map(option => option.id);
+         return (unit.optionIds || []).filter(id => available.includes(id));
+     }
+
+     static availableOptions({ unitId, sizeId }) {
+         return Regiment.unit(unitId).options.filter(option => option.costs[sizeId] !== undefined);
+     }
+
+     static unitPoints(unit) {
+         return Regiment.availableOptions(unit)
+             .filter(option => unit.optionIds.includes(option.id))
+             .reduce((total, option) => total + option.costs[unit.sizeId], Regiment.#size(unit).points || 0);
+     }
+
+     static listPoints(list) {
+         return Regiment.validUnits(list).reduce((total, unit) => total + Regiment.unitPoints(unit), 0);
+     }
+
+     static #size({ unitId, sizeId }) {
+         return Regiment.unit(unitId)?.profile.sizes.find(size => size.id === sizeId);
+     }
+
+     static optionLabel({ name, label, effects }) {
+         const optionName = Regiment.localized(name);
+         const effect = Regiment.localized(label) || effects.map(e => Regiment.localized(e)).join(', ');
+         return effect && effect !== optionName ? `${optionName} (${effect})` : optionName;
      }
 
      static label(...path) {

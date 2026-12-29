@@ -84,7 +84,7 @@ class CompanionApp extends HTMLElement {
 		`;
 	}
 
-	navigateTo(screen, screenState = {}) {
+	navigateTo(screen, screenState) {
 		State.resetScreenState(screenState);
 		this.setAttribute('screen', screen);
 	}

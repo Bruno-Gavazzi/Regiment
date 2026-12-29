@@ -150,22 +150,16 @@ class ListSelector extends HTMLElement {
         const lists = State.armyLists().sort((a, b) => b.lastEdit.localeCompare(a.lastEdit));
         if (!lists.length) return `<p>${Regiment.label('list-selector', 'NO_LIST')}</p>`;
 
-        const editLabel = Regiment.label('list-selector', 'EDIT');
-        const deleteLabel = Regiment.label('list-selector', 'DELETE');
         const rows = lists.map(list => {
             const lastEdit = new Date(list.lastEdit).toLocaleDateString(State.getLanguage(), { dateStyle: 'medium' });
             return `<li>
                 <div class="summary">
                     <div class="name">${Screens.escapeHtml(list.name)}</div>
-                    <div class="metadata">${Regiment.armyName(list.armyId)} · ${list.points} pts · ${lastEdit}</div>
+                    <div class="metadata">${Regiment.armyName(list.armyId)} · ${Regiment.listPoints(list)} pts · ${lastEdit}</div>
                 </div>
                 <div class="actions">
-                    <button class="edit" value="${list.id}" title="${editLabel}" aria-label="${editLabel}">
-                        <i class="fa-solid fa-pencil"></i>
-                    </button>
-                    <button class="delete" value="${list.id}" title="${deleteLabel}" aria-label="${deleteLabel}">
-                        <i class="fa-solid fa-trash"></i>
-                    </button>
+                    ${Screens.iconButton('edit', 'pencil', Regiment.label('list-selector', 'EDIT'), list.id)}
+                    ${Screens.iconButton('delete', 'trash', Regiment.label('list-selector', 'DELETE'), list.id)}
                 </div>
             </li>`;
         }).join('');
@@ -173,8 +167,7 @@ class ListSelector extends HTMLElement {
     }
 
     #renderNewButton() {
-        const label = Regiment.label('list-selector', 'NEW_LIST');
-        return `<button class="new" title="${label}" aria-label="${label}"><i class="fa-solid fa-plus"></i></button>`;
+        return Screens.iconButton('new', 'plus', Regiment.label('list-selector', 'NEW_LIST'));
     }
 
     #renderForm() {
