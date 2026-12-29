@@ -25,6 +25,8 @@ pub struct OptionEffets {
 
 #[derive(Serialize)]
 pub struct Bundle {
+    pub schema_version: u32,
+    pub generated_at: String,
     pub version_livre: String,
     pub formule_version: u32,
     pub credits: Credits,
@@ -452,6 +454,8 @@ pub fn ecrire_bundle(
         .collect();
 
     let bundle = Bundle {
+        schema_version: 2,
+        generated_at: chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Secs, true),
         version_livre: version_livre.to_string(),
         formule_version: meta.formule_version,
         credits: credits.clone(),
