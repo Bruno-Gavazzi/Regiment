@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-29T14:53:52Z",
+  "generated_at": "2026-12-29T17:25:16Z",
   "version_livre": "0.6.3",
   "formule_version": 3,
   "credits": {
@@ -819,7 +819,7 @@
         "noeuds": [
           {
             "t": "titre",
-            "id": "manoeuvre",
+            "id": "action",
             "niveau": 1,
             "texte": "Action Phase"
           },
@@ -1745,7 +1745,7 @@
             "t": "titre",
             "id": "",
             "niveau": 3,
-            "texte": "Déclaration"
+            "texte": "Declaration"
           },
           {
             "t": "para",
@@ -2255,7 +2255,7 @@
           {
             "t": "titre",
             "id": "",
-            "niveau": 3,
+            "niveau": 2,
             "texte": "Multi-charge"
           },
           {
@@ -2344,7 +2344,7 @@
                     },
                     {
                       "t": "texte",
-                      "v": ": No charger may slide through another unit or impassable terrain (and the target cannot be moved)."
+                      "v": ": No charger may slide through another unit or impassable terrain."
                     }
                   ]
                 }
