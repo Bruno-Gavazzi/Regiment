@@ -49,6 +49,10 @@ class RuleBook extends HTMLElement {
             font-weight: bold;
         }
 
+        rule-book .chapter-select {
+            display: none;
+        }
+
         rule-book .content {
             flex: 1;
             min-width: 0;
@@ -111,6 +115,32 @@ class RuleBook extends HTMLElement {
             cursor: help;
             border-bottom: 1px dotted #990000;
         }
+
+        @media (max-width: 768px) {
+            rule-book {
+                flex-direction: column;
+                gap: 8px;
+                padding: 0 8px 8px;
+            }
+
+            rule-book .sidebar {
+                display: none;
+            }
+
+            rule-book .chapter-select {
+                display: block;
+                position: sticky;
+                top: 0;
+                width: 100%;
+                padding: 10px 12px;
+                border: 1px solid #990000;
+                border-radius: 4px;
+                background: white;
+                color: #990000;
+                font-size: 16px;
+                font-weight: bold;
+            }
+        }
     </style>
     `;
 
@@ -118,6 +148,9 @@ class RuleBook extends HTMLElement {
         const chapitres = Regiment.chapitres();
         const chapitresHtml = chapitres.map(c =>
             `<button data-chap="${c.id}" class="${c.id === this.#chapitreCourant ? 'active' : ''}">${c.titre}</button>`
+        ).join('');
+        const optionsHtml = chapitres.map(c =>
+            `<option value="${c.id}" ${c.id === this.#chapitreCourant ? 'selected' : ''}>${c.titre}</option>`
         ).join('');
 
         const noeuds = this.#chapitreCourant ? Regiment.chapitre(this.#chapitreCourant) : [];
@@ -127,17 +160,23 @@ class RuleBook extends HTMLElement {
             <div class="sidebar">
                 ${chapitresHtml}
             </div>
+            <select class="chapter-select" aria-label="${Regiment.label('rule-book', 'CHAPTER_SELECT')}">
+                ${optionsHtml}
+            </select>
             <div class="content">
                 ${contenuHtml || `<p><em>${Regiment.label('rule-book', 'EMPTY_CHAPTER')}</em></p>`}
             </div>
         `;
 
         this.querySelectorAll('[data-chap]').forEach(btn => {
-            btn.addEventListener('click', () => {
-                State.setScreenState('chapitre', btn.dataset.chap);
-                this.render();
-            });
+            btn.addEventListener('click', () => this.#ouvrirChapitre(btn.dataset.chap));
         });
+        this.querySelector('.chapter-select').addEventListener('change', e => this.#ouvrirChapitre(e.target.value));
+    }
+
+    #ouvrirChapitre(id) {
+        State.setScreenState('chapitre', id);
+        this.render();
     }
 
     static renderNoeuds(noeuds) {

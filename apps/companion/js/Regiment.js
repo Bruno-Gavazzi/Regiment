@@ -34,6 +34,7 @@
          },
          'rule-book': {
              'EMPTY_CHAPTER': { 'fr': 'Chapitre vide.', 'en': 'Empty chapter.' },
+             'CHAPTER_SELECT': { 'fr': 'Choisir un chapitre', 'en': 'Choose a chapter' },
          },
      }
 
