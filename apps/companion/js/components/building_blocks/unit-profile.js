@@ -12,7 +12,7 @@ class UnitProfile extends HTMLElement {
             border: 2px solid black;
             background: white top / cover no-repeat;
             color: black;
-            font-family: 'Times New Roman', Times, serif;
+            font-family: Tinos, 'Times New Roman', serif;
         }
 
         unit-profile table {
@@ -30,7 +30,7 @@ class UnitProfile extends HTMLElement {
         }
 
         unit-profile th {
-            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            font-family: Anton, Impact, sans-serif;
             font-weight: normal;
         }
 
