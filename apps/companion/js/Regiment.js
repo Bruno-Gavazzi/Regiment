@@ -47,6 +47,8 @@
              'UNITS': { 'fr': 'Unités', 'en': 'Units' },
              'NO_UNIT': { 'fr': 'Aucune unité sélectionnée.', 'en': 'No unit selected.' },
              'AVAILABLE_UNITS': { 'fr': 'Unités disponibles', 'en': 'Available units' },
+         },
+         'selected-unit': {
              'REMOVE': { 'fr': 'Retirer de la liste', 'en': 'Remove from the list' },
          },
          'unit-profile': {
@@ -95,14 +97,115 @@
 
      static unit(id) {
          const u = Regiment.gameData?.unites[id];
-         if (!u) return null;
+         return u ? Regiment.#describeUnit(u) : null;
+     }
 
+     // The unit as it is played with its options: the same shape as unit(), with the resulting characteristics.
+     static selectedUnit({ unitId, optionIds }) {
+         const u = Regiment.gameData.unites[unitId];
+         const options = optionIds.map(id => Regiment.gameData.options[id]);
+         const equipment = options.reduce(Regiment.#equip, u.equipement);
+         const equipped = {
+             ...u,
+             defense: Regiment.#defense(equipment),
+             capacites: Regiment.#replaceWeapons(u.capacites, u.equipement, equipment),
+         };
+         return Regiment.#describeUnit(options.reduce((unit, option) => Regiment.#applyPatch(unit, option.patch), equipped));
+     }
+
+     // The bundle only describes the effects of an option as text. Its rules are those of regiment-model
+     // (avec_equipement, calculer_defense, appliquer_armes and Profil::appliquer): keep both in line.
+     // TODO: remove this copy once the bundle provides the resulting profiles.
+     static #equip(equipment, option) {
+         const equipped = { ...equipment, ...option.patch_equipement };
+         (option.retire_equipement || []).forEach(slot => delete equipped[slot]);
+         return equipped;
+     }
+
+     static #defense({ armure, bouclier, bonus_defense }) {
+         const catalogue = Regiment.gameData.equipement;
+         return (armure ? catalogue.armure[armure].defense : 1)
+             + (bouclier ? catalogue.bouclier[bouclier].defense : 0)
+             + (bonus_defense || 0);
+     }
+
+     static #replaceWeapons(abilities, before, after) {
+         return ['arme_melee', 'arme_tir']
+             .filter(slot => before[slot] !== after[slot])
+             .reduce((result, slot) => {
+                 const remaining = Regiment.#weaponAbilities(slot, before[slot]).reduce(Regiment.#withoutWeaponAbility, result);
+                 return Regiment.#weaponAbilities(slot, after[slot]).reduce(Regiment.#withAbility, remaining);
+             }, abilities);
+     }
+
+     static #weaponAbilities(slot, id) {
+         const weapon = Regiment.gameData.equipement[slot][id];
+         if (!weapon) return [];
+         const range = weapon.portee ? [{ id: 'portee', val: weapon.portee }] : [];
+         return [...range, ...(weapon.patch.capacites_ajoutees || [])];
+     }
+
+     static #applyPatch(unit, patch) {
+         const modified = (value, change) => {
+             if (!change) return value;
+             return change.fixe !== undefined ? change.fixe : value + change.delta;
+         };
+         const withBonus = (value, bonusForAll, bonus) => (value ? value + (bonusForAll || 0) : 0) + (bonus || 0);
+         const kept = unit.capacites.filter(ability =>
+             !(patch.capacites_retirees || []).some(removed => Regiment.#isSameAbility(ability, removed)));
+
+         return {
+             ...unit,
+             mouvement: modified(unit.mouvement, patch.mouvement),
+             tir: modified(unit.tir, patch.tir),
+             combat: modified(unit.combat, patch.combat),
+             capacites: (patch.capacites_ajoutees || []).reduce(Regiment.#withAbility, kept),
+             formats: unit.formats.map(f => ({
+                 ...f,
+                 attaques: withBonus(f.attaques, patch.attaques_bonus_tous, patch.attaques_bonus?.[f.id]),
+                 moral: withBonus(f.moral, patch.moral_bonus_tous, patch.moral_bonus?.[f.id]),
+             })),
+         };
+     }
+
+     // The values of these abilities add up, the others keep the highest one.
+     static #additiveAbilities = ['impact', 'puissant'];
+
+     static #isSameAbility(ability, other) {
+         return ability.id === other.id && (ability.qual || null) === (other.qual || null);
+     }
+
+     static #withAbility(abilities, added) {
+         const existing = abilities.find(ability => Regiment.#isSameAbility(ability, added));
+         if (!existing) return [...abilities, { ...added, nom: Regiment.#abilityName(added.id) }];
+
+         const values = [existing.val || 0, added.val || 0];
+         const val = Regiment.#additiveAbilities.includes(added.id) ? values[0] + values[1] : Math.max(...values);
+         return abilities.map(ability => ability === existing ? { ...ability, val: val || null } : ability);
+     }
+
+     static #withoutWeaponAbility(abilities, removed) {
+         return abilities.flatMap(ability => {
+             if (!Regiment.#isSameAbility(ability, removed)) return [ability];
+             if (!Regiment.#additiveAbilities.includes(ability.id)) return ability.val > removed.val ? [ability] : [];
+             const val = ability.val - removed.val;
+             return val > 0 ? [{ ...ability, val }] : [];
+         });
+     }
+
+     // The reference names end with their parameters, like "Impact (X)".
+     static #abilityName(id) {
+         const { nom } = Regiment.gameData.capacites[id];
+         return Object.fromEntries(Object.entries(nom).map(([lang, name]) => [lang, name.replace(/ \(.*\)$/, '')]));
+     }
+
+     static #describeUnit(u) {
          return {
              id: u.id,
              name: u.nom,
              type: Regiment.gameData.libelles.type[u.type],
              height: u.taille,
-             illustration: Regiment.#illustratedUnits.includes(id) ? `images/units/${id}.jpg` : null,
+             illustration: Regiment.#illustratedUnits.includes(u.id) ? `images/units/${u.id}.jpg` : null,
              profile: {
                  speed: String(u.mouvement),
                  shoot: u.tir ? `${u.tir}+` : '-',
@@ -145,12 +248,23 @@
      static validUnits(list) {
          return (list.units || [])
              .filter(unit => Regiment.#size(unit))
-             .map(unit => ({ ...unit, optionIds: Regiment.validOptionIds(unit) }));
+             .map(unit => ({ ...unit, optionIds: Regiment.#validOptionIds(unit) }));
      }
 
-     static validOptionIds(unit) {
+     static #validOptionIds(unit) {
          const available = Regiment.availableOptions(unit).map(option => option.id);
          return (unit.optionIds || []).filter(id => available.includes(id));
+     }
+
+     static withSize(unit, sizeId) {
+         const resized = { ...unit, sizeId };
+         return { ...resized, optionIds: Regiment.#validOptionIds(resized) };
+     }
+
+     static withOption(unit, optionId, isSelected) {
+         const { conflicts } = Regiment.unit(unit.unitId).options.find(option => option.id === optionId);
+         const others = unit.optionIds.filter(id => id !== optionId && !(isSelected && conflicts.includes(id)));
+         return { ...unit, optionIds: isSelected ? [...others, optionId] : others };
      }
 
      static availableOptions({ unitId, sizeId }) {

@@ -22,6 +22,8 @@ class State {
     static events = {
         SELECTED_LANGUAGE: { name: 'selectedLanguage'},
         ADDED_UNIT: { name: 'addedUnit' },
+        CHANGED_UNIT: { name: 'changedUnit' },
+        REMOVED_UNIT: { name: 'removedUnit' },
     }
 
     static #supportedLanguages = ['fr', 'en'];

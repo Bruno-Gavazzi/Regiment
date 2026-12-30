@@ -4,9 +4,10 @@ class UnitProfile extends HTMLElement {
         this.render();
     }
 
+    // Scoped to a class rather than to the tag: the components extending this one share its look.
     static style = `
     <style>
-        unit-profile {
+        .unit-profile {
             display: block;
             container-type: inline-size;
             border: 2px solid black;
@@ -15,7 +16,7 @@ class UnitProfile extends HTMLElement {
             font-family: Tinos, 'Times New Roman', serif;
         }
 
-        unit-profile table {
+        .unit-profile table {
             width: 100%;
             table-layout: fixed;
             border-collapse: collapse;
@@ -23,31 +24,31 @@ class UnitProfile extends HTMLElement {
             font-size: clamp(15px, 2.75cqi, 22px);
         }
 
-        unit-profile th,
-        unit-profile td {
+        .unit-profile th,
+        .unit-profile td {
             padding: 4px 0;
             text-align: center;
         }
 
-        unit-profile th {
+        .unit-profile th {
             font-family: Anton, Impact, sans-serif;
             font-weight: normal;
         }
 
-        unit-profile col:first-child {
+        .unit-profile col:first-child {
             width: 34%;
         }
 
-        unit-profile tr > :first-child {
+        .unit-profile tr > :first-child {
             padding-left: 8px;
             text-align: left;
         }
 
-        unit-profile tr > :last-child {
+        .unit-profile tr > :last-child {
             padding-right: 8px;
         }
 
-        unit-profile tr > .name {
+        .unit-profile tr > .name {
             border-bottom: 2px solid black;
             background-color: rgba(255, 255, 255, 0.6);
             font-size: clamp(24px, 5.5cqi, 44px);
@@ -55,7 +56,7 @@ class UnitProfile extends HTMLElement {
             text-align: center;
         }
 
-        unit-profile .title {
+        .unit-profile .title {
             position: relative;
             display: flex;
             align-items: center;
@@ -64,31 +65,31 @@ class UnitProfile extends HTMLElement {
             padding: 0 48px;
         }
 
-        unit-profile plus-button {
+        .unit-profile plus-button {
             position: absolute;
             right: 0;
         }
 
-        unit-profile tbody + tbody {
+        .unit-profile tbody + tbody {
             border-top: 2px solid rgba(102, 102, 102, 0.46);
         }
 
-        unit-profile tbody.description {
+        .unit-profile tbody.description {
             border-top: none;
         }
 
-        unit-profile ul {
+        .unit-profile ul {
             margin: 0;
             padding: 0 8px;
             list-style: none;
             font-style: italic;
         }
 
-        unit-profile ul li::before {
+        .unit-profile ul li::before {
             content: '· ';
         }
 
-        unit-profile tr > .lore {
+        .unit-profile tr > .lore {
             padding-top: 24px;
             overflow-wrap: anywhere;
             font-style: italic;
@@ -98,18 +99,18 @@ class UnitProfile extends HTMLElement {
     `;
 
     render() {
-        const { name, type, height, illustration, profile, abilities, options, description } = this.unit;
-        const lore = Regiment.localized(description);
+        const { name, type, height, illustration, profile } = this.unit;
 
+        this.classList.add('unit-profile');
         this.style.backgroundImage = illustration ? `url("${illustration}")` : '';
-        this.innerHTML = UnitProfile.style + `
+        this.innerHTML = this.constructor.style + `
             <table>
                 <colgroup><col><col span="4"></colgroup>
                 <thead>
                     <tr><th class="name" colspan="5">
                         <div class="title">
                             ${Regiment.localized(name)}
-                            <plus-button label="${Regiment.label('unit-profile', 'ADD')}"></plus-button>
+                            ${this.renderAction()}
                         </div>
                     </th></tr>
                 </thead>
@@ -137,20 +138,16 @@ class UnitProfile extends HTMLElement {
                         Regiment.bundleLabel('pu_court'),
                         Regiment.label('unit-profile', 'COST'),
                     ])}
-                    ${profile.sizes.map(size => this.#renderRow('td', [
-                        `${Regiment.localized(size.name)} (${size.base.replaceAll(' ', '')})`,
-                        size.attacks,
-                        size.nerve,
-                        size.strength,
-                        size.points ? `${size.points} pts` : '?',
-                    ])).join('')}
+                    ${this.renderSizes()}
                 </tbody>
-                ${this.#renderSection('capacites', abilities.map(ability => this.#abilityText(ability)))}
-                ${this.#renderSection('options', options.map(option => this.#optionText(option)))}
-                ${lore ? `<tbody class="description"><tr><td class="lore" colspan="5">${lore}</td></tr></tbody>` : ''}
+                ${this.renderDetails()}
             </table>
         `;
 
+        this.bindEvents();
+    }
+
+    bindEvents() {
         this.querySelector('plus-button').addEventListener('click', () => {
             this.dispatchEvent(new CustomEvent(State.events.ADDED_UNIT.name, {
                 bubbles: true,
@@ -159,15 +156,54 @@ class UnitProfile extends HTMLElement {
         });
     }
 
+    renderAction() {
+        return `<plus-button label="${Regiment.label('unit-profile', 'ADD')}"></plus-button>`;
+    }
+
+    renderSizes() {
+        return this.unit.profile.sizes.map(size => this.renderSize(size, this.sizeName(size), size.points)).join('');
+    }
+
+    renderSize(size, name, points) {
+        return this.#renderRow('td', [name, size.attacks, size.nerve, size.strength, points ? `${points} pts` : '?']);
+    }
+
+    sizeName(size) {
+        return `${Regiment.localized(size.name)} ${this.sizeBase(size)}`;
+    }
+
+    sizeBase({ base }) {
+        return `(${base.replaceAll(' ', '')})`;
+    }
+
+    renderDetails() {
+        return this.renderAbilities()
+            + this.renderSection('options', this.#renderItems(this.unit.options.map(option => this.#optionText(option))))
+            + this.#renderLore();
+    }
+
+    renderAbilities() {
+        return this.renderSection('capacites', this.#renderItems(this.unit.abilities.map(ability => this.#abilityText(ability))));
+    }
+
+    #renderLore() {
+        const lore = Regiment.localized(this.unit.description);
+        return lore ? `<tbody class="description"><tr><td class="lore" colspan="5">${lore}</td></tr></tbody>` : '';
+    }
+
     #renderRow(tag, cells) {
         return `<tr>${cells.map(cell => `<${tag}>${cell}</${tag}>`).join('')}</tr>`;
     }
 
-    #renderSection(titleKey, items) {
-        if (!items.length) return '';
+    #renderItems(items) {
+        return items.length ? `<ul>${items.map(item => `<li>${item}</li>`).join('')}</ul>` : '';
+    }
+
+    renderSection(titleKey, content) {
+        if (!content) return '';
         return `<tbody>
             <tr><th colspan="5">${Regiment.bundleLabel(titleKey)}</th></tr>
-            <tr><td colspan="5"><ul>${items.map(item => `<li>${item}</li>`).join('')}</ul></td></tr>
+            <tr><td colspan="5">${content}</td></tr>
         </tbody>`;
     }
 
