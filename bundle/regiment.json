@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-29T23:03:06Z",
+  "generated_at": "2026-12-30T11:02:06Z",
   "version_livre": "0.6.3",
   "formule_version": 3,
   "credits": {
@@ -1857,7 +1857,7 @@
                 "c": [
                   {
                     "t": "texte",
-                    "v": "Target Facing"
+                    "v": "Targeted Facing"
                   }
                 ]
               },
@@ -1964,7 +1964,43 @@
                   "c": [
                     {
                       "t": "texte",
-                      "v": "the target is already engaged,"
+                      "v": "the "
+                    },
+                    {
+                      "t": "emph",
+                      "c": [
+                        {
+                          "t": "gras",
+                          "c": [
+                            {
+                              "t": "texte",
+                              "v": "target"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "t": "texte",
+                      "v": " is already "
+                    },
+                    {
+                      "t": "emph",
+                      "c": [
+                        {
+                          "t": "gras",
+                          "c": [
+                            {
+                              "t": "texte",
+                              "v": "engaged"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "t": "texte",
+                      "v": ","
                     }
                   ]
                 }
@@ -1975,7 +2011,43 @@
                   "c": [
                     {
                       "t": "texte",
-                      "v": "the distance between the units is less than or equal to 2 x M inches and it is possible to make contact with the targeted facing of the target unit using a straight path,"
+                      "v": "the "
+                    },
+                    {
+                      "t": "emph",
+                      "c": [
+                        {
+                          "t": "gras",
+                          "c": [
+                            {
+                              "t": "texte",
+                              "v": "target"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "t": "texte",
+                      "v": " is at least partially within your unit’s "
+                    },
+                    {
+                      "t": "emph",
+                      "c": [
+                        {
+                          "t": "gras",
+                          "c": [
+                            {
+                              "t": "texte",
+                              "v": "front axis"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "t": "texte",
+                      "v": " and the distance between the units is 2 x M inches or less,"
                     }
                   ]
                 }
@@ -1986,7 +2058,61 @@
                   "c": [
                     {
                       "t": "texte",
-                      "v": "the distance between the units is less than or equal to M inches and it is possible to make contact with the targeted facing of the target unit using an initial maneuver (a wheel of up to 90 degrees) followed by a straight line."
+                      "v": "the "
+                    },
+                    {
+                      "t": "emph",
+                      "c": [
+                        {
+                          "t": "gras",
+                          "c": [
+                            {
+                              "t": "texte",
+                              "v": "target"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "t": "texte",
+                      "v": " is at least partially within the "
+                    },
+                    {
+                      "t": "emph",
+                      "c": [
+                        {
+                          "t": "gras",
+                          "c": [
+                            {
+                              "t": "texte",
+                              "v": "front arc"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "t": "texte",
+                      "v": " but completely outside the "
+                    },
+                    {
+                      "t": "emph",
+                      "c": [
+                        {
+                          "t": "gras",
+                          "c": [
+                            {
+                              "t": "texte",
+                              "v": "front axis"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "t": "texte",
+                      "v": " of your unit, and the distance between the units is less than or equal to M inches."
                     }
                   ]
                 }
@@ -2004,7 +2130,97 @@
             "c": [
               {
                 "t": "texte",
-                "v": "The charger performs the announced movement until it contacts the targeted facing of the target. No measurements are taken during execution."
+                "v": "If the units are already "
+              },
+              {
+                "t": "emph",
+                "c": [
+                  {
+                    "t": "gras",
+                    "c": [
+                      {
+                        "t": "texte",
+                        "v": "engaged"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "texte",
+                "v": ", proceed directly to the "
+              },
+              {
+                "t": "emph",
+                "c": [
+                  {
+                    "t": "gras",
+                    "c": [
+                      {
+                        "t": "texte",
+                        "v": "Closing the door"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "texte",
+                "v": " step. Otherwise, your unit may carry out an initial "
+              },
+              {
+                "t": "emph",
+                "c": [
+                  {
+                    "t": "gras",
+                    "c": [
+                      {
+                        "t": "texte",
+                        "v": "maneuvre"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "texte",
+                "v": " (wheel up to 90 degrees) followed by a straight line to make contact with the "
+              },
+              {
+                "t": "emph",
+                "c": [
+                  {
+                    "t": "gras",
+                    "c": [
+                      {
+                        "t": "texte",
+                        "v": "targeted facing"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "texte",
+                "v": " of the "
+              },
+              {
+                "t": "emph",
+                "c": [
+                  {
+                    "t": "gras",
+                    "c": [
+                      {
+                        "t": "texte",
+                        "v": "target"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "texte",
+                "v": ". No measurements are taken during the execution."
               }
             ]
           },
@@ -2039,136 +2255,6 @@
                 "t": "texte",
                 "v": "."
               }
-            ]
-          },
-          {
-            "t": "titre",
-            "id": "",
-            "niveau": 3,
-            "texte": "Charge Bonus (Flank / Rear)"
-          },
-          {
-            "t": "para",
-            "c": [
-              {
-                "t": "texte",
-                "v": "The target's arc containing your reference point at the start of your activation may grant a charge bonus."
-              }
-            ]
-          },
-          {
-            "t": "liste",
-            "ordonnee": false,
-            "items": [
-              [
-                {
-                  "t": "para",
-                  "c": [
-                    {
-                      "t": "gras",
-                      "c": [
-                        {
-                          "t": "texte",
-                          "v": "Frontal Charge"
-                        }
-                      ]
-                    },
-                    {
-                      "t": "texte",
-                      "v": " : If your reference point started in the target's front arc, you receive no bonus, even if you end up contacting its flank (this is referred to as an "
-                    },
-                    {
-                      "t": "gras",
-                      "c": [
-                        {
-                          "t": "texte",
-                          "v": "outflank"
-                        }
-                      ]
-                    },
-                    {
-                      "t": "texte",
-                      "v": "*)."
-                    }
-                  ]
-                }
-              ],
-              [
-                {
-                  "t": "para",
-                  "c": [
-                    {
-                      "t": "gras",
-                      "c": [
-                        {
-                          "t": "texte",
-                          "v": "Flank/rear charge"
-                        }
-                      ]
-                    },
-                    {
-                      "t": "texte",
-                      "v": " : If your reference point started in the target's flank or rear arc, you receive the corresponding bonus (see "
-                    },
-                    {
-                      "t": "emph",
-                      "c": [
-                        {
-                          "t": "gras",
-                          "c": [
-                            {
-                              "t": "texte",
-                              "v": "Resolution Phase"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "t": "texte",
-                      "v": ")."
-                    }
-                  ]
-                }
-              ],
-              [
-                {
-                  "t": "para",
-                  "c": [
-                    {
-                      "t": "gras",
-                      "c": [
-                        {
-                          "t": "texte",
-                          "v": "Marker"
-                        }
-                      ]
-                    },
-                    {
-                      "t": "texte",
-                      "v": " : Since combats are resolved after all actions have been declared, it is recommended to place a marker next to your unit to indicate the bonus gained (Flank or Rear) until the "
-                    },
-                    {
-                      "t": "emph",
-                      "c": [
-                        {
-                          "t": "gras",
-                          "c": [
-                            {
-                              "t": "texte",
-                              "v": "Resolution Phase"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "t": "texte",
-                      "v": "."
-                    }
-                  ]
-                }
-              ]
             ]
           },
           {
@@ -4617,7 +4703,7 @@
                     },
                     {
                       "t": "texte",
-                      "v": ": Any unit whose base touches or crosses difficult terrain has its movement value reduced to a fixed value of 4."
+                      "v": ": Any unit whose base touches or crosses difficult terrain has its movement value reduced to a fixed value of 5."
                     }
                   ]
                 }
@@ -9800,7 +9886,43 @@
                   "c": [
                     {
                       "t": "texte",
-                      "v": "la cible est déjà engagée,"
+                      "v": "la "
+                    },
+                    {
+                      "t": "emph",
+                      "c": [
+                        {
+                          "t": "gras",
+                          "c": [
+                            {
+                              "t": "texte",
+                              "v": "cible"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "t": "texte",
+                      "v": " est déjà "
+                    },
+                    {
+                      "t": "emph",
+                      "c": [
+                        {
+                          "t": "gras",
+                          "c": [
+                            {
+                              "t": "texte",
+                              "v": "engagée"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "t": "texte",
+                      "v": ","
                     }
                   ]
                 }
@@ -9811,7 +9933,43 @@
                   "c": [
                     {
                       "t": "texte",
-                      "v": "la distance entre les unités est inférieure ou égale à 2 x M pouces et il est possible de venir contacter la face visée de l'unité cible à l'aide d'un trajet droit,"
+                      "v": "la "
+                    },
+                    {
+                      "t": "emph",
+                      "c": [
+                        {
+                          "t": "gras",
+                          "c": [
+                            {
+                              "t": "texte",
+                              "v": "cible"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "t": "texte",
+                      "v": " se trouve au moins partiellement dans l'"
+                    },
+                    {
+                      "t": "emph",
+                      "c": [
+                        {
+                          "t": "gras",
+                          "c": [
+                            {
+                              "t": "texte",
+                              "v": "axe avant"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "t": "texte",
+                      "v": " de votre unité et la distance entre les unités est inférieure ou égale à 2 x M pouces,"
                     }
                   ]
                 }
@@ -9822,7 +9980,61 @@
                   "c": [
                     {
                       "t": "texte",
-                      "v": "la distance entre les unités est inférieure ou égale à M pouces et il est possible de venir contacter la face visée de l'unité cible à l'aide d'une manoeuvre initiale (roue jusqu'à 90 degrés) puis d'une ligne droite."
+                      "v": "la "
+                    },
+                    {
+                      "t": "emph",
+                      "c": [
+                        {
+                          "t": "gras",
+                          "c": [
+                            {
+                              "t": "texte",
+                              "v": "cible"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "t": "texte",
+                      "v": " se trouve au moins partiellement dans l'"
+                    },
+                    {
+                      "t": "emph",
+                      "c": [
+                        {
+                          "t": "gras",
+                          "c": [
+                            {
+                              "t": "texte",
+                              "v": "arc avant"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "t": "texte",
+                      "v": " mais complétement hors de l'"
+                    },
+                    {
+                      "t": "emph",
+                      "c": [
+                        {
+                          "t": "gras",
+                          "c": [
+                            {
+                              "t": "texte",
+                              "v": "axe avant"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "t": "texte",
+                      "v": " de votre unité et la distance entre les unités est inférieure ou égale à M pouces."
                     }
                   ]
                 }
@@ -9840,7 +10052,61 @@
             "c": [
               {
                 "t": "texte",
-                "v": "Le chargeur effectue le mouvement annoncé jusqu'au contact avec la face visée de la cible. Aucune mesure n'est effectuée pendant l'exécution."
+                "v": "Si les unités sont déjà "
+              },
+              {
+                "t": "emph",
+                "c": [
+                  {
+                    "t": "gras",
+                    "c": [
+                      {
+                        "t": "texte",
+                        "v": "engagées"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "texte",
+                "v": ", passez directement à l'étape de "
+              },
+              {
+                "t": "emph",
+                "c": [
+                  {
+                    "t": "gras",
+                    "c": [
+                      {
+                        "t": "texte",
+                        "v": "Fermeture de porte"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "texte",
+                "v": ". Sinon, le chargeur peut effectuer une "
+              },
+              {
+                "t": "emph",
+                "c": [
+                  {
+                    "t": "gras",
+                    "c": [
+                      {
+                        "t": "texte",
+                        "v": "manoeuvre"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "texte",
+                "v": " initiale (roue jusqu'à 90 degrés) puis d'une ligne droite pour venir contacter la face visée de la cible. Aucune mesure n'est effectuée pendant l'exécution."
               }
             ]
           },
@@ -9875,123 +10141,6 @@
                 "t": "texte",
                 "v": "."
               }
-            ]
-          },
-          {
-            "t": "titre",
-            "id": "",
-            "niveau": 3,
-            "texte": "Bonus de Charge (Flanc / Arrière)"
-          },
-          {
-            "t": "para",
-            "c": [
-              {
-                "t": "texte",
-                "v": "L'arc de la cible où se trouve votre point de référence au début de votre activation peut procurer un bonus de charge."
-              }
-            ]
-          },
-          {
-            "t": "liste",
-            "ordonnee": false,
-            "items": [
-              [
-                {
-                  "t": "para",
-                  "c": [
-                    {
-                      "t": "gras",
-                      "c": [
-                        {
-                          "t": "texte",
-                          "v": "Charge frontale"
-                        }
-                      ]
-                    },
-                    {
-                      "t": "texte",
-                      "v": " : Si votre point de référence a commencé dans l'arc avant de la cible, vous ne bénéficiez d'aucun bonus, même si vous contactez finalement son flanc (on parle alors de débordement)."
-                    }
-                  ]
-                }
-              ],
-              [
-                {
-                  "t": "para",
-                  "c": [
-                    {
-                      "t": "gras",
-                      "c": [
-                        {
-                          "t": "texte",
-                          "v": "Charge de flanc/arrière"
-                        }
-                      ]
-                    },
-                    {
-                      "t": "texte",
-                      "v": " : Si votre point de référence a commencé dans l'arc de flanc ou arrière de la cible, vous bénéficiez du bonus correspondant (voir "
-                    },
-                    {
-                      "t": "emph",
-                      "c": [
-                        {
-                          "t": "gras",
-                          "c": [
-                            {
-                              "t": "texte",
-                              "v": "Phase de Résolution"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "t": "texte",
-                      "v": " )."
-                    }
-                  ]
-                }
-              ],
-              [
-                {
-                  "t": "para",
-                  "c": [
-                    {
-                      "t": "gras",
-                      "c": [
-                        {
-                          "t": "texte",
-                          "v": "Marqueur"
-                        }
-                      ]
-                    },
-                    {
-                      "t": "texte",
-                      "v": " : Puisque les combats sont résolus après que toutes les actions aient été annoncées, il est recommandé de placer un marqueur à côté de votre unité pour indiquer le bonus acquis (Flanc ou Arrière) jusqu'à la "
-                    },
-                    {
-                      "t": "emph",
-                      "c": [
-                        {
-                          "t": "gras",
-                          "c": [
-                            {
-                              "t": "texte",
-                              "v": "Phase de Résolution"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "t": "texte",
-                      "v": "."
-                    }
-                  ]
-                }
-              ]
             ]
           },
           {
@@ -12410,7 +12559,7 @@
                     },
                     {
                       "t": "texte",
-                      "v": " : Toute unité dont le socle touche ou traverse un terrain difficile voit sa valeur de mouvement réduite à une valeur fixe de 4."
+                      "v": " : Toute unité dont le socle touche ou traverse un terrain difficile voit sa valeur de mouvement réduite à une valeur fixe de 5."
                     }
                   ]
                 }

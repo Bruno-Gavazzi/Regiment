@@ -10,17 +10,18 @@ La guerre se gagne par le positionnement. Dans **REGIMENT**, chaque unité dispo
 ## Listes des Actions
 
 ### Actions de Mouvement
-Toutes les actions de mouvement peuvent être utilisées plusieurs fois par une même unité durant son tour.
+Toutes les ***actions de mouvement*** peuvent être utilisées **plusieurs fois** par une même unité durant son tour.
 - **Avance** : l'unité se déplace tout droit vers l'avant jusqu'à M pouces
 - **Manoeuvre** : l'unité peut réaliser une roue sur l'un de ses coins avant, jusqu'à un maximum de 90 degrés. Ne peut pas être effectué sur deux coins différents durant un même tour. 
 - **Pas de côté** : l'unité se déplace vers la droite ou la gauche jusqu'à M/2 pouces.
 - **Repli** : l'unité se déplace vers l'arrière jusqu'à M/2 pouces. L'unité subit également un malus de -1 pour toucher au [[libelle:tir]] pendant ce tour.
 
 ### Action de Charge
+L'***action de charge** ne peut être utilisées qu'en **première action** d'une unité durant son tour.
 - **Charge** : l'unité se jette sur une unité ennemie pour l'engager (procédure complète dans la section **La Charge**). Ne peut être combinée qu'avec l'action de [[libelle:combat]] ***Mêlée***.
 
 ### Actions de Combat
-Toutes les actions de ***[[libelle:combat]]*** ne peuvent être utilisées que comme deuxième (ou unique) action de l'unité pendant le tour.
+Toutes les actions de ***[[libelle:combat]]*** ne peuvent être utilisées qu'**une seule fois** par une même unité durant son tour.
 - **[[libelle:tir]]** : L'unité effectue une attaque à distance contre une unité cible valide
 - **Mêlée** : L'unité effectue une attaque au contact contre une unité cible valide
 
@@ -57,24 +58,16 @@ Choisissez une **cible** et sa face visée. Votre unité doit soit :
 
 ### Validité
 Trois cas de figure :
-1. la cible est déjà engagée,
-2. la distance entre les unités est inférieure ou égale à 2 x M pouces et il est possible de venir contacter la face visée de l'unité cible à l'aide d'un trajet droit,
-3. la distance entre les unités est inférieure ou égale à M pouces et il est possible de venir contacter la face visée de l'unité cible à l'aide d'une manoeuvre initiale (roue jusqu'à 90 degrés) puis d'une ligne droite.
+1. la ***cible*** est déjà ***engagée***,
+2. la ***cible*** se trouve au moins partiellement dans l'***axe avant*** de votre unité et la distance entre les unités est inférieure ou égale à 2 x M pouces,
+3. la ***cible*** se trouve au moins partiellement dans l'***arc avant*** mais complétement hors de l'***axe avant*** de votre unité et la distance entre les unités est inférieure ou égale à M pouces.
 
 ### Exécution
-Le chargeur effectue le mouvement annoncé jusqu'au contact avec la face visée de la cible. Aucune mesure n'est effectuée pendant l'exécution.
+Si les unités sont déjà ***engagées***, passez directement à l'étape de ***Fermeture de porte***. Sinon, le chargeur peut effectuer une ***manoeuvre*** initiale (roue jusqu'à 90 degrés) puis d'une ligne droite pour venir contacter la face visée de la cible. Aucune mesure n'est effectuée pendant l'exécution.
 
 ### Fermeture de porte
 Le chargeur aligne la face avant de son socle avec la face visée de la cible pour maximiser la longueur de contact avec celle ci, tout en recouvrant le point de contact initial, sans déplacer la cible et sans traverser d'autre unité ou terrain infranchissable. La face attaquée est ensuite ***verrouillée***.
 
-### Bonus de Charge (Flanc / Arrière)
-L'arc de la cible où se trouve votre point de référence au début de votre activation peut procurer un bonus de charge.
-
-- **Charge frontale** : Si votre point de référence a commencé dans l'arc avant de la cible, vous ne bénéficiez d'aucun bonus, même si vous contactez finalement son flanc (on parle alors de débordement).
-
-- **Charge de flanc/arrière** : Si votre point de référence a commencé dans l'arc de flanc ou arrière de la cible, vous bénéficiez du bonus correspondant (voir ***Phase de Résolution*** ).
-
-- **Marqueur** : Puisque les combats sont résolus après que toutes les actions aient été annoncées, il est recommandé de placer un marqueur à côté de votre unité pour indiquer le bonus acquis (Flanc ou Arrière) jusqu'à la ***Phase de Résolution***.
 
 ### Charge d'une unité déjà engagée
 Une unité peut effectuer une **Charge** alors qu'elle est engagée au début de son activation : 

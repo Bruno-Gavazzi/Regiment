@@ -75,7 +75,7 @@ Terrain influences strategy by modifying lines of sight, movement, and combat. *
 
 ### Difficult
 Forests ([[libelle:taille]] 6), ruins/crops ([[libelle:taille]] 1), or swamps/plowed fields ([[libelle:taille]] 0). These areas slow down armies and offer protection.
-- ***[[libelle:mouvement]]***: Any unit whose base touches or crosses difficult terrain has its movement value reduced to a fixed value of 4.
+- ***[[libelle:mouvement]]***: Any unit whose base touches or crosses difficult terrain has its movement value reduced to a fixed value of 5.
 - ***Lines of sight***: A unit whose reference point is in difficult terrain can ignore this terrain when drawing a line of sight (it sees through it), but not for determining cover.
 - ***Cover***: They grant cover to all units with a size less than or equal to the cover's size +1, provided the majority of their base is within it.
 - ***[[libelle:combat]]***: Any unit performing a ***[[libelle:combat]]*** action with at least part of its base in difficult terrain loses all ***Impact*** ability (see ***Abilities*** section).

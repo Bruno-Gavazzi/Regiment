@@ -10,17 +10,18 @@ War is won through positioning. In **REGIMENT**, each unit has ***2 Actions*** t
 ## Action List
 
 ### Movement Actions
-All movement actions can be used multiple times by the same unit during its turn.
+All ***movement actions*** can be performed **multiple times** by the same unit during its turn.
 - **Advance**: the unit moves straight forward up to M inches.
 - **Maneuver**: the unit can perform a wheel on one of its front corners, up to a maximum of 90 degrees. Cannot be performed on two different corners during the same turn.
 - **Sidestep**: the unit moves to the right or left up to M/2 inches.
 - **Retreat**: the unit moves backward up to M/2 inches. 
 
 ### Charge Action
+The ***charge action*** can only be performed as the **first action** of a unit during its turn.
 - **Charge**: the unit rushes toward an enemy unit to engage it (complete procedure in the **Charge** section). It can only be combined with the ***Melee*** [[libelle:combat]] action.
 
 ### Combat Actions
-All ***[[libelle:combat]]*** actions can only be used as the second (or only) action of the unit during the turn.
+All ***[[libelle:combat]]*** actions can be performed only **one time** by the same unit during its turn.
 - **[[libelle:tir]]**: The unit performs a ranged attack against a valid target unit.
 - **Melee**: The unit performs a close combat attack against a valid target unit.
 
@@ -53,28 +54,20 @@ Choose a ***target*** and its targeted facing. Your unit must either:
 1. have a valid **[[libelle:ligne_vue]]** to its target,
 2. already be ***engaged*** with it on one of its facing.
 
-**Target Facing**: If your unit's ***reference point*** lies within one of the target's ***axes***, only the corresponding face can be targeted. If it lies between two ***axes***, both faces of the adjacent ***axes*** can be targeted.
+**Targeted Facing**: If your unit's ***reference point*** lies within one of the target's ***axes***, only the corresponding face can be targeted. If it lies between two ***axes***, both faces of the adjacent ***axes*** can be targeted.
 
 ### Validity
 Three cases apply:
-1. the target is already engaged,
-2. the distance between the units is less than or equal to 2 x M inches and it is possible to make contact with the targeted facing of the target unit using a straight path,
-3. the distance between the units is less than or equal to M inches and it is possible to make contact with the targeted facing of the target unit using an initial maneuver (a wheel of up to 90 degrees) followed by a straight line.
+1. the ***target*** is already ***engaged***,
+2. the ***target*** is at least partially within your unit’s ***front axis*** and the distance between the units is 2 x M inches or less,
+3. the ***target*** is at least partially within the ***front arc*** but completely outside the ***front axis*** of your unit, and the distance between the units is less than or equal to M inches.
 
 ### Execution
-The charger performs the announced movement until it contacts the targeted facing of the target. No measurements are taken during execution.
+If the units are already ***engaged***, proceed directly to the ***Closing the door*** step. Otherwise, your unit may carry out an initial ***maneuvre*** (wheel up to 90 degrees) followed by a straight line to make contact with the ***targeted facing*** of the ***target***. No measurements are taken during the execution.
 
 ### Closing the door
 The charger aligns the front facing of its base with the targeted facing of the target to maximize the contact length with it, while covering the initial contact point, without moving the target and without passing through another unit or impassable terrain. The attacked facing is then ***locked***.
 
-### Charge Bonus (Flank / Rear)
-The target's arc containing your reference point at the start of your activation may grant a charge bonus.
-
-- **Frontal Charge** : If your reference point started in the target's front arc, you receive no bonus, even if you end up contacting its flank (this is referred to as an **outflank***).
-
-- **Flank/rear charge** : If your reference point started in the target's flank or rear arc, you receive the corresponding bonus (see ***Resolution Phase***).
-
-- **Marker** : Since combats are resolved after all actions have been declared, it is recommended to place a marker next to your unit to indicate the bonus gained (Flank or Rear) until the ***Resolution Phase***.
 
 ### Charging While Already Engaged
 A unit may perform a ***Charge*** while already engaged at the start of its activation: 
