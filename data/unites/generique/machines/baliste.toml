@@ -2,7 +2,7 @@ id = "mach_baliste"
 faction = "generique"
 type = "machine_de_guerre"
 nom = { fr = "Baliste", en = "Ballista" }
-mouvement = 4
+mouvement = 5
 tir = 4
 
 [equipement]

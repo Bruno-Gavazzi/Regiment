@@ -7,18 +7,12 @@ tir = 4
 
 [equipement]
 armure = "base"
+arme_tir = "fusil_nain"
 
 [[capacites]]
 id = "vol"
 
 
-[[capacites]]
-id = "puissant"
-val = 1
-
-[[capacites]]
-id = "portee"
-val = 9
 
 [formats.large]
 attaques = 10

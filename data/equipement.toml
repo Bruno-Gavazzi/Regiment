@@ -29,8 +29,8 @@ defense = 4
 nom = { fr = "Armure runique de maître", en = "Masterwork runic armor" }
 defense = 5
 
-[armure.blindage]
-nom = { fr = "Blindage d'acier", en = "Steel armour" }
+[armure.blindage_nain]
+nom = { fr = "Blindage d'acier nain", en = "Dwarven steel armour" }
 defense = 4
 
 # Boucliers (additif à l'armure)
@@ -94,6 +94,12 @@ nom = { fr = "Fusil nain", en = "Dwarven rifle" }
 mains = 2
 portee = 12
 patch = { capacites_ajoutees = [{ id = "puissant", val = 1, qual = "tir" }] }
+
+[arme_tir.canon_char_nain]
+nom = { fr = "Canon de char nain", en = "Dwarven tank canon" }
+mains = 2
+portee = 12
+patch = { capacites_ajoutees = [{ id = "puissant", val = 2, qual = "tir" }] }
 
 
 [arme_tir.pistole]

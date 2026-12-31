@@ -176,6 +176,16 @@ pub fn fusionner(
     // === ÉQUIPEMENT : merge archétype < fiche, puis calcul de la défense ===
     let mut eq = merge_equipement(&archetype.equipement, &p.equipement);
 
+    // Retraits explicites (fiche): même sémantique que retire_equipement des options
+    for slot in &p.retire_equipement {
+        match slot {
+            SlotEquipement::Armure => eq.armure = None,
+            SlotEquipement::Bouclier => eq.bouclier = None,
+            SlotEquipement::ArmeMelee => eq.arme_melee = None,
+            SlotEquipement::ArmeTir => eq.arme_tir = None,
+        }
+    }
+
     let mut profil = Profil {
         mouvement,
         tir: p.tir.or(archetype.tir),

@@ -1,0 +1,9 @@
+id = "thane"
+faction = "royaumes_nains"
+archetype = "general"
+nom = { fr = "Thane", en = "Thane" }
+
+
+[lore]
+fr = "Officier de haut lignage."
+en = "High-born officer."

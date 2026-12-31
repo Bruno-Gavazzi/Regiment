@@ -1,0 +1,15 @@
+id = "seigneur_nain"
+faction = "royaumes_nains"
+archetype = "hero_pied"
+nom = { fr = "Seigneur nain", en = "Dwarf lord" }
+tir = 3
+options = ["arme_deux_mains","marteau_deux_mains","boucliers","pistoles"]
+
+[equipement]
+armure = "runique"
+
+[lore]
+fr = ""
+en = ""
+
+[formats.unique]

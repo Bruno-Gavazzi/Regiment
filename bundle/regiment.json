@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-30T11:02:06Z",
+  "generated_at": "2026-12-31T12:05:45Z",
   "version_livre": "0.6.3",
   "formule_version": 3,
   "credits": {
@@ -283,10 +283,10 @@
         },
         "defense": 2
       },
-      "blindage": {
+      "blindage_nain": {
         "nom": {
-          "fr": "Blindage d'acier",
-          "en": "Steel armour"
+          "fr": "Blindage d'acier nain",
+          "en": "Dwarven steel armour"
         },
         "defense": 4
       },
@@ -422,6 +422,23 @@
         "mains": 2,
         "portee": 12,
         "patch": {}
+      },
+      "canon_char_nain": {
+        "nom": {
+          "fr": "Canon de char nain",
+          "en": "Dwarven tank canon"
+        },
+        "mains": 2,
+        "portee": 12,
+        "patch": {
+          "capacites_ajoutees": [
+            {
+              "id": "puissant",
+              "val": 2,
+              "qual": "tir"
+            }
+          ]
+        }
       },
       "fusil_nain": {
         "nom": {
@@ -1015,7 +1032,38 @@
             "c": [
               {
                 "t": "texte",
-                "v": "All movement actions can be used multiple times by the same unit during its turn."
+                "v": "All "
+              },
+              {
+                "t": "emph",
+                "c": [
+                  {
+                    "t": "gras",
+                    "c": [
+                      {
+                        "t": "texte",
+                        "v": "movement actions"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "texte",
+                "v": " can be performed "
+              },
+              {
+                "t": "gras",
+                "c": [
+                  {
+                    "t": "texte",
+                    "v": "multiple times"
+                  }
+                ]
+              },
+              {
+                "t": "texte",
+                "v": " by the same unit during its turn."
               }
             ]
           },
@@ -1112,6 +1160,46 @@
             "texte": "Charge Action"
           },
           {
+            "t": "para",
+            "c": [
+              {
+                "t": "texte",
+                "v": "The "
+              },
+              {
+                "t": "emph",
+                "c": [
+                  {
+                    "t": "gras",
+                    "c": [
+                      {
+                        "t": "texte",
+                        "v": "charge action"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "texte",
+                "v": " can only be performed as the "
+              },
+              {
+                "t": "gras",
+                "c": [
+                  {
+                    "t": "texte",
+                    "v": "first action"
+                  }
+                ]
+              },
+              {
+                "t": "texte",
+                "v": " of a unit during its turn."
+              }
+            ]
+          },
+          {
             "t": "liste",
             "ordonnee": false,
             "items": [
@@ -1205,7 +1293,20 @@
               },
               {
                 "t": "texte",
-                "v": " actions can only be used as the second (or only) action of the unit during the turn."
+                "v": " actions can be performed only "
+              },
+              {
+                "t": "gras",
+                "c": [
+                  {
+                    "t": "texte",
+                    "v": "one time"
+                  }
+                ]
+              },
+              {
+                "t": "texte",
+                "v": " by the same unit during its turn."
               }
             ]
           },
@@ -8934,7 +9035,38 @@
             "c": [
               {
                 "t": "texte",
-                "v": "Toutes les actions de mouvement peuvent être utilisées plusieurs fois par une même unité durant son tour."
+                "v": "Toutes les "
+              },
+              {
+                "t": "emph",
+                "c": [
+                  {
+                    "t": "gras",
+                    "c": [
+                      {
+                        "t": "texte",
+                        "v": "actions de mouvement"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "texte",
+                "v": " peuvent être utilisées "
+              },
+              {
+                "t": "gras",
+                "c": [
+                  {
+                    "t": "texte",
+                    "v": "plusieurs fois"
+                  }
+                ]
+              },
+              {
+                "t": "texte",
+                "v": " par une même unité durant son tour."
               }
             ]
           },
@@ -9039,6 +9171,41 @@
             "texte": "Action de Charge"
           },
           {
+            "t": "para",
+            "c": [
+              {
+                "t": "texte",
+                "v": "L'*"
+              },
+              {
+                "t": "gras",
+                "c": [
+                  {
+                    "t": "texte",
+                    "v": "action de charge"
+                  }
+                ]
+              },
+              {
+                "t": "texte",
+                "v": " ne peut être utilisées qu'en "
+              },
+              {
+                "t": "gras",
+                "c": [
+                  {
+                    "t": "texte",
+                    "v": "première action"
+                  }
+                ]
+              },
+              {
+                "t": "texte",
+                "v": " d'une unité durant son tour."
+              }
+            ]
+          },
+          {
             "t": "liste",
             "ordonnee": false,
             "items": [
@@ -9132,7 +9299,20 @@
               },
               {
                 "t": "texte",
-                "v": " ne peuvent être utilisées que comme deuxième (ou unique) action de l'unité pendant le tour."
+                "v": " ne peuvent être utilisées qu'"
+              },
+              {
+                "t": "gras",
+                "c": [
+                  {
+                    "t": "texte",
+                    "v": "une seule fois"
+                  }
+                ]
+              },
+              {
+                "t": "texte",
+                "v": " par une même unité durant son tour."
               }
             ]
           },
@@ -16597,8 +16777,8 @@
       "hero_cav",
       "hero_monstre",
       "cav_monstrueuse_elite_vol",
-      "mach_mortier",
       "hero_cav_monstre",
+      "mach_mortier",
       "titan",
       "titan_volant"
     ],
@@ -16613,17 +16793,22 @@
       "la_gde_foreuse"
     ],
     "royaumes_nains": [
+      "sergent_nain",
+      "thane",
       "briseurs_megalithes",
       "canon_orgue_nain",
+      "grd_baniere_naine",
       "guerriers_clans",
-      "autogire",
       "auxiliaires_halfelins",
       "golems_runiques",
       "arbaletriers_nains",
+      "autogire",
       "chevaucheurs_ours",
       "fusiliers",
       "guarde_honneur",
+      "seigneur_nain",
       "canon_nain",
+      "seigneur_ours",
       "char_vapeur"
     ]
   },
@@ -16832,9 +17017,22 @@
           }
         },
         {
+          "id": "portee",
+          "val": 12,
+          "qual": null,
+          "nom": {
+            "fr": "Portée",
+            "en": "Range"
+          },
+          "texte": {
+            "fr": "Portée efficace de 12 pouces. L'unité peut tirer jusqu'à double portée (24\") avec un malus de -1 pour toucher. Si le jet requis dépasse 6+, le tir devient impossible.",
+            "en": "Effective range of 12 inches. The unit may fire up to double range (24\") at -1 to hit. If the required roll exceeds 6+, shooting is impossible."
+          }
+        },
+        {
           "id": "puissant",
           "val": 1,
-          "qual": null,
+          "qual": "tir",
           "nom": {
             "fr": "Puissant",
             "en": "Powerful"
@@ -16842,19 +17040,6 @@
           "texte": {
             "fr": "Réduit le seuil de Défense de la cible de 1 jusqu'à un minimum de 1.",
             "en": "Reduces the target's Defense threshold by 1 to a minimum of 1."
-          }
-        },
-        {
-          "id": "portee",
-          "val": 9,
-          "qual": null,
-          "nom": {
-            "fr": "Portée",
-            "en": "Range"
-          },
-          "texte": {
-            "fr": "Portée efficace de 9 pouces. L'unité peut tirer jusqu'à double portée (18\") avec un malus de -1 pour toucher. Si le jet requis dépasse 6+, le tir devient impossible.",
-            "en": "Effective range of 9 inches. The unit may fire up to double range (18\") at -1 to hit. If the required roll exceeds 6+, shooting is impossible."
           }
         }
       ],
@@ -16870,12 +17055,13 @@
           "puissance": 1,
           "attaques": 10,
           "moral": 7,
-          "points": 100
+          "points": 110
         }
       ],
       "options": [],
       "equipement": {
-        "armure": "base"
+        "armure": "base",
+        "arme_tir": "fusil_nain"
       }
     },
     "auxiliaires_halfelins": {
@@ -17387,7 +17573,7 @@
         "fr": "Chaque canon nain est une pièce unique, rayée et accordée comme un instrument : l'artilleur écoute le métal avant la bataille et sait, au son, si la charge est bonne. ",
         "en": "Every dwarf cannon is a one-off piece, rifled and tuned like an instrument: the gunner listens to the metal before battle and knows, by its sound, whether the charge is true."
       },
-      "mouvement": 4,
+      "mouvement": 5,
       "tir": 4,
       "combat": null,
       "defense": 2,
@@ -17457,7 +17643,7 @@
           "puissance": 1,
           "attaques": 5,
           "moral": 7,
-          "points": 155
+          "points": 160
         }
       ],
       "options": [],
@@ -17476,10 +17662,10 @@
         "en": "Dwarven organ gun"
       },
       "lore": {
-        "fr": "Les tubes sont accordés entre eux, et la volée d'un canon orgue résonne sur le champs de bataille. Les servants jurent qu'une salve bien accordée démoralise l'ennemi autant qu'elle le fauche.",
+        "fr": "Les tubes sont accordés entre eux, et la volée d'un canon orgue résonne sur le champ de bataille. Les servants jurent qu'une salve bien accordée démoralise l'ennemi autant qu'elle le fauche.",
         "en": "The barrels are tuned to one another, and an organ gun's volley resonates on the battlefield. Its crews swear that a well-tuned volley breaks enemy nerve as much as enemy ranks."
       },
-      "mouvement": 4,
+      "mouvement": 5,
       "tir": 4,
       "combat": null,
       "defense": 2,
@@ -17558,7 +17744,7 @@
       "mouvement": 5,
       "tir": null,
       "combat": null,
-      "defense": 1,
+      "defense": null,
       "capacites": [
         {
           "id": "inspiration",
@@ -18459,27 +18645,14 @@
         "en": "Steam tank"
       },
       "lore": {
-        "fr": "L'aboutissement des guildes d'ingénieurs : une chaudière nourrie à la vapeur naine, des plaques d'alliage sur une armature de mine, et un canon rayé monté sur affût central. Le nom de ses serments est gravé sur la cabine. Son équipage ne connaît ni la peur ni la marche arrière : la première parce qu'il roule derrière des doigts de fer, la seconde parce que personne n'a jamais réussi à en graver une.",
-        "en": "The engineers' guilds' crowning work: a boiler fed on dwarven steam, alloy plating over a mine-frames hull, and a rifled gun on a central mount. Its oaths are engraved on the cabin. Its crew knows neither fear nor reverse gear: the first because they ride behind iron fists, the second because no one ever managed to engrave one."
+        "fr": "L'aboutissement des guildes d'ingénieurs : une chaudière nourrie à la vapeur, des plaques d'alliage épaisses et un canon rayé monté sur affût central.",
+        "en": "The engineers' guilds' crowning work: a boiler fed on steam, thick alloy plating, and a rifled gun on a central mount."
       },
       "mouvement": 6,
-      "tir": null,
+      "tir": 4,
       "combat": 4,
-      "defense": 4,
+      "defense": 6,
       "capacites": [
-        {
-          "id": "puissant",
-          "val": 3,
-          "qual": null,
-          "nom": {
-            "fr": "Puissant",
-            "en": "Powerful"
-          },
-          "texte": {
-            "fr": "Réduit le seuil de Défense de la cible de 3 jusqu'à un minimum de 1.",
-            "en": "Reduces the target's Defense threshold by 3 to a minimum of 1."
-          }
-        },
         {
           "id": "devastateur",
           "val": null,
@@ -18491,6 +18664,45 @@
           "texte": {
             "fr": "Après avoir divisé les touches par la Défense adverse pour obtenir des blessures, gagnez une touche supplémentaire par blessure obtenue (à diviser ensuite par la Défense). N'affecte pas les nouvelles blessures. Intervient avant Coup précis.",
             "en": "After dividing hits by the target's Defense to obtain wounds, gain one extra hit per wound obtained (to be divided again by Defense). Does not affect the new wounds. Applies before Precise strike."
+          }
+        },
+        {
+          "id": "impact",
+          "val": 3,
+          "qual": null,
+          "nom": {
+            "fr": "Impact",
+            "en": "Impact"
+          },
+          "texte": {
+            "fr": "En mêlée, réduisez la valeur de Défense de la cible de 3 jusqu'à un minimum de 1. Annulé si l'unité a une partie de son socle dans un terrain difficile ou a débuté son tour engagée.",
+            "en": "In melee, reduce the target's Defense by 3 to a minimum of 1. Cancelled if the unit has part of its base in difficult terrain or started the turn engaged."
+          }
+        },
+        {
+          "id": "portee",
+          "val": 12,
+          "qual": null,
+          "nom": {
+            "fr": "Portée",
+            "en": "Range"
+          },
+          "texte": {
+            "fr": "Portée efficace de 12 pouces. L'unité peut tirer jusqu'à double portée (24\") avec un malus de -1 pour toucher. Si le jet requis dépasse 6+, le tir devient impossible.",
+            "en": "Effective range of 12 inches. The unit may fire up to double range (24\") at -1 to hit. If the required roll exceeds 6+, shooting is impossible."
+          }
+        },
+        {
+          "id": "puissant",
+          "val": 2,
+          "qual": "tir",
+          "nom": {
+            "fr": "Puissant",
+            "en": "Powerful"
+          },
+          "texte": {
+            "fr": "Réduit le seuil de Défense de la cible de 2 jusqu'à un minimum de 1.",
+            "en": "Reduces the target's Defense threshold by 2 to a minimum of 1."
           }
         }
       ],
@@ -18506,13 +18718,13 @@
           "puissance": 2,
           "attaques": 6,
           "moral": 14,
-          "points": 185
+          "points": 285
         }
       ],
       "options": [],
       "equipement": {
-        "armure": "base",
-        "arme_melee": "arme_de_base",
+        "armure": "blindage_nain",
+        "arme_tir": "canon_char_nain",
         "bonus_defense": 2
       }
     },
@@ -18942,7 +19154,7 @@
       "mouvement": 5,
       "tir": null,
       "combat": null,
-      "defense": 1,
+      "defense": null,
       "capacites": [
         {
           "id": "inspiration",
@@ -19058,6 +19270,56 @@
         "bonus_defense": 3
       }
     },
+    "grd_baniere_naine": {
+      "id": "grd_baniere_naine",
+      "faction": "royaumes_nains",
+      "type": "individuel",
+      "taille": 0,
+      "nom": {
+        "fr": "Grande bannière naine",
+        "en": "Dwarf great banner"
+      },
+      "lore": {
+        "fr": "",
+        "en": ""
+      },
+      "mouvement": 5,
+      "tir": null,
+      "combat": null,
+      "defense": null,
+      "capacites": [
+        {
+          "id": "inspiration",
+          "val": 12,
+          "qual": null,
+          "nom": {
+            "fr": "Inspiration",
+            "en": "Inspiration"
+          },
+          "texte": {
+            "fr": "Chaque test de moral contre cette unité et de celles alliées à 12\" ou moins est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian).",
+            "en": "Each morale test against this unit and allied units within 12\" or less is rolled with disadvantage (keep the lowest die instead of the median)."
+          }
+        }
+      ],
+      "formats": [
+        {
+          "id": "individuel",
+          "nom": {
+            "fr": "Individuel",
+            "en": "Individual"
+          },
+          "socle": "variable",
+          "taille": 0,
+          "puissance": 1,
+          "attaques": null,
+          "moral": null,
+          "points": 90
+        }
+      ],
+      "options": [],
+      "equipement": {}
+    },
     "grd_banniere": {
       "id": "grd_banniere",
       "faction": "generique",
@@ -19071,7 +19333,7 @@
       "mouvement": 5,
       "tir": null,
       "combat": null,
-      "defense": 1,
+      "defense": null,
       "capacites": [
         {
           "id": "inspiration",
@@ -19130,7 +19392,7 @@
         "en": "Honour guard"
       },
       "lore": {
-        "fr": "La garde rapprochée des seigneurs et des grandes familles, équipée des meilleurs armures fait dans les meilleurs alliages. Ces vétérans forment un rempart méthodique et implacable",
+        "fr": "La garde rapprochée des seigneurs et des grandes familles, équipée des meilleurs armures forgées dans les meilleurs alliages. Ces vétérans forment un rempart méthodique et implacable",
         "en": "The close guard of lords and noble families, equipped with the finest armour forged from the finest alloys. These veterans form a methodical and relentless bulwark."
       },
       "mouvement": 5,
@@ -21312,7 +21574,7 @@
         "fr": "Une arme de siège montée sur affût, précise et mortelle contre les grosses cibles. Moins destructrice qu’un canon, mais également moins coûteuse et plus simple à produire",
         "en": "A siege weapon mounted on a carriage, accurate and deadly against large targets. Less destructive than a cannon, but also less expensive and easier to produce"
       },
-      "mouvement": 4,
+      "mouvement": 5,
       "tir": 4,
       "combat": null,
       "defense": 2,
@@ -21391,7 +21653,7 @@
         "fr": "BOOM!",
         "en": "BOOM!"
       },
-      "mouvement": 4,
+      "mouvement": 5,
       "tir": 4,
       "combat": null,
       "defense": 2,
@@ -21461,7 +21723,7 @@
           "puissance": 1,
           "attaques": 5,
           "moral": 6,
-          "points": 135
+          "points": 140
         }
       ],
       "options": [],
@@ -21483,7 +21745,7 @@
         "fr": "Une pièce d'artillerie lourde à tir en cloche, idéale pour déloger l'infanterie retranchée derrière des murets ou terrée dans des terrains difficiles en faisant pleuvoir des grosses pierres ou charges explosifs",
         "en": "A heavy artillery piece capable of firing at a high arc, ideal for dislodging infantry entrenched behind low walls or holed up in difficult terrain by raining down large rocks or explosive charges"
       },
-      "mouvement": 4,
+      "mouvement": 5,
       "tir": 4,
       "combat": null,
       "defense": 2,
@@ -21566,7 +21828,7 @@
           "puissance": 1,
           "attaques": 5,
           "moral": 6,
-          "points": 170
+          "points": 175
         }
       ],
       "options": [],
@@ -21588,7 +21850,7 @@
         "fr": "Une batterie de tubes ou de petits canons qui crache un déluge de projectiles à courte portée. Redoutable contre les cibles peu armorées",
         "en": "A battery of tubes or small cannons that fires a barrage of projectiles at close range. Highly effective against lightly armored targets"
       },
-      "mouvement": 4,
+      "mouvement": 5,
       "tir": 4,
       "combat": null,
       "defense": 2,
@@ -21653,6 +21915,456 @@
         "armure": "base",
         "arme_melee": "arme_de_base"
       }
+    },
+    "seigneur_nain": {
+      "id": "seigneur_nain",
+      "faction": "royaumes_nains",
+      "type": "infanterie",
+      "taille": 1,
+      "nom": {
+        "fr": "Seigneur nain",
+        "en": "Dwarf lord"
+      },
+      "lore": {
+        "fr": "",
+        "en": ""
+      },
+      "mouvement": 5,
+      "tir": 3,
+      "combat": 3,
+      "defense": 5,
+      "capacites": [
+        {
+          "id": "coup_precis",
+          "val": null,
+          "qual": null,
+          "nom": {
+            "fr": "Coup précis",
+            "en": "Precise strike"
+          },
+          "texte": {
+            "fr": "Lors de la résolution des blessures, s'il reste au moins une touche résiduelle, ajoute 1 blessure.",
+            "en": "During wound resolution, if at least one residual hit remains, add 1 wound."
+          }
+        },
+        {
+          "id": "inspiration",
+          "val": 6,
+          "qual": null,
+          "nom": {
+            "fr": "Inspiration",
+            "en": "Inspiration"
+          },
+          "texte": {
+            "fr": "Chaque test de moral contre cette unité et de celles alliées à 6\" ou moins est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian).",
+            "en": "Each morale test against this unit and allied units within 6\" or less is rolled with disadvantage (keep the lowest die instead of the median)."
+          }
+        }
+      ],
+      "formats": [
+        {
+          "id": "unique",
+          "nom": {
+            "fr": "Unique",
+            "en": "Single"
+          },
+          "socle": "50 x 50",
+          "taille": 1,
+          "puissance": 1,
+          "attaques": 5,
+          "moral": 8,
+          "points": 145
+        }
+      ],
+      "options": [
+        {
+          "id": "arme_deux_mains",
+          "nom": {
+            "fr": "Armes tranchantes à deux mains",
+            "en": "Two-handed bladed weapons"
+          },
+          "libelle": {
+            "fr": "",
+            "en": ""
+          },
+          "couts": {
+            "unique": 10
+          },
+          "effets_equipement": {
+            "retire": [
+              {
+                "fr": "Arme de base",
+                "en": "Standard weapon"
+              }
+            ],
+            "ajoute": [
+              {
+                "fr": "Arme tranchante à deux mains",
+                "en": "Two-handed bladed weapon"
+              }
+            ],
+            "effets": [
+              {
+                "fr": "Dévastateur",
+                "en": "Devastating"
+              }
+            ]
+          },
+          "groupe": "arme",
+          "exclut": [
+            {
+              "fr": "Boucliers",
+              "en": "Shields"
+            }
+          ]
+        },
+        {
+          "id": "marteau_deux_mains",
+          "nom": {
+            "fr": "Armes contondantes à deux mains",
+            "en": "Two-handed blunt weapons"
+          },
+          "libelle": {
+            "fr": "",
+            "en": ""
+          },
+          "couts": {
+            "unique": 10
+          },
+          "effets_equipement": {
+            "retire": [
+              {
+                "fr": "Arme de base",
+                "en": "Standard weapon"
+              }
+            ],
+            "ajoute": [
+              {
+                "fr": "Arme contondante à deux mains",
+                "en": "Two-handed blunt weapon"
+              }
+            ],
+            "effets": [
+              {
+                "fr": "Puissant +1",
+                "en": "Powerful +1"
+              }
+            ]
+          },
+          "groupe": "arme",
+          "exclut": [
+            {
+              "fr": "Boucliers",
+              "en": "Shields"
+            }
+          ]
+        },
+        {
+          "id": "boucliers",
+          "nom": {
+            "fr": "Boucliers",
+            "en": "Shields"
+          },
+          "libelle": {
+            "fr": "",
+            "en": ""
+          },
+          "couts": {
+            "unique": 15
+          },
+          "effets_equipement": {
+            "retire": [],
+            "ajoute": [
+              {
+                "fr": "Bouclier",
+                "en": "Shield"
+              }
+            ],
+            "effets": [
+              {
+                "fr": "Défense +1",
+                "en": "Defense +1"
+              }
+            ]
+          },
+          "exclut": [
+            {
+              "fr": "Armes tranchantes à deux mains",
+              "en": "Two-handed bladed weapons"
+            },
+            {
+              "fr": "Armes contondantes à deux mains",
+              "en": "Two-handed blunt weapons"
+            }
+          ]
+        },
+        {
+          "id": "pistoles",
+          "nom": {
+            "fr": "Pistoles",
+            "en": "Pistols"
+          },
+          "libelle": {
+            "fr": "",
+            "en": ""
+          },
+          "couts": {
+            "unique": 25
+          },
+          "effets_equipement": {
+            "retire": [],
+            "ajoute": [
+              {
+                "fr": "Pistole",
+                "en": "Pistol"
+              }
+            ],
+            "effets": [
+              {
+                "fr": "Portée (6)",
+                "en": "Range (6)"
+              },
+              {
+                "fr": "Puissant +1",
+                "en": "Powerful +1"
+              }
+            ]
+          },
+          "groupe": "arme de tir"
+        }
+      ],
+      "equipement": {
+        "armure": "runique",
+        "arme_melee": "arme_de_base"
+      }
+    },
+    "seigneur_ours": {
+      "id": "seigneur_ours",
+      "faction": "royaumes_nains",
+      "type": "cavalerie_monstrueuse",
+      "taille": 3,
+      "nom": {
+        "fr": "Seigneur sur ours",
+        "en": "Lord on bear"
+      },
+      "lore": {
+        "fr": "",
+        "en": ""
+      },
+      "mouvement": 7,
+      "tir": 3,
+      "combat": 3,
+      "defense": 6,
+      "capacites": [
+        {
+          "id": "coup_precis",
+          "val": null,
+          "qual": null,
+          "nom": {
+            "fr": "Coup précis",
+            "en": "Precise strike"
+          },
+          "texte": {
+            "fr": "Lors de la résolution des blessures, s'il reste au moins une touche résiduelle, ajoute 1 blessure.",
+            "en": "During wound resolution, if at least one residual hit remains, add 1 wound."
+          }
+        },
+        {
+          "id": "impact",
+          "val": 2,
+          "qual": null,
+          "nom": {
+            "fr": "Impact",
+            "en": "Impact"
+          },
+          "texte": {
+            "fr": "En mêlée, réduisez la valeur de Défense de la cible de 2 jusqu'à un minimum de 1. Annulé si l'unité a une partie de son socle dans un terrain difficile ou a débuté son tour engagée.",
+            "en": "In melee, reduce the target's Defense by 2 to a minimum of 1. Cancelled if the unit has part of its base in difficult terrain or started the turn engaged."
+          }
+        },
+        {
+          "id": "inspiration",
+          "val": 6,
+          "qual": null,
+          "nom": {
+            "fr": "Inspiration",
+            "en": "Inspiration"
+          },
+          "texte": {
+            "fr": "Chaque test de moral contre cette unité et de celles alliées à 6\" ou moins est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian).",
+            "en": "Each morale test against this unit and allied units within 6\" or less is rolled with disadvantage (keep the lowest die instead of the median)."
+          }
+        },
+        {
+          "id": "puissant",
+          "val": 1,
+          "qual": null,
+          "nom": {
+            "fr": "Puissant",
+            "en": "Powerful"
+          },
+          "texte": {
+            "fr": "Réduit le seuil de Défense de la cible de 1 jusqu'à un minimum de 1.",
+            "en": "Reduces the target's Defense threshold by 1 to a minimum of 1."
+          }
+        }
+      ],
+      "formats": [
+        {
+          "id": "unique",
+          "nom": {
+            "fr": "Unique",
+            "en": "Single"
+          },
+          "socle": "50 x 50",
+          "taille": 3,
+          "puissance": 1,
+          "attaques": 5,
+          "moral": 8,
+          "points": 190
+        }
+      ],
+      "options": [
+        {
+          "id": "pistoles",
+          "nom": {
+            "fr": "Pistoles",
+            "en": "Pistols"
+          },
+          "libelle": {
+            "fr": "",
+            "en": ""
+          },
+          "couts": {
+            "unique": 30
+          },
+          "effets_equipement": {
+            "retire": [],
+            "ajoute": [
+              {
+                "fr": "Pistole",
+                "en": "Pistol"
+              }
+            ],
+            "effets": [
+              {
+                "fr": "Puissant +1",
+                "en": "Powerful +1"
+              },
+              {
+                "fr": "Portée (6)",
+                "en": "Range (6)"
+              }
+            ]
+          },
+          "groupe": "arme de tir"
+        }
+      ],
+      "equipement": {
+        "armure": "runique",
+        "arme_melee": "arme_de_base",
+        "bonus_defense": 1
+      }
+    },
+    "sergent_nain": {
+      "id": "sergent_nain",
+      "faction": "royaumes_nains",
+      "type": "individuel",
+      "taille": 0,
+      "nom": {
+        "fr": "Sergent de clan",
+        "en": "Clan sergeant"
+      },
+      "lore": {
+        "fr": "Ancien du rang, sans titre ronflant, mais capable de coller une Troupe au cordeau sous la mitraille.",
+        "en": "A veteran of the ranks with no fancy title, yet able to dress a Troop straight under fire."
+      },
+      "mouvement": 5,
+      "tir": null,
+      "combat": null,
+      "defense": null,
+      "capacites": [
+        {
+          "id": "inspiration",
+          "val": 6,
+          "qual": null,
+          "nom": {
+            "fr": "Inspiration",
+            "en": "Inspiration"
+          },
+          "texte": {
+            "fr": "Chaque test de moral contre cette unité et de celles alliées à 6\" ou moins est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian).",
+            "en": "Each morale test against this unit and allied units within 6\" or less is rolled with disadvantage (keep the lowest die instead of the median)."
+          }
+        }
+      ],
+      "formats": [
+        {
+          "id": "individuel",
+          "nom": {
+            "fr": "Individuel",
+            "en": "Individual"
+          },
+          "socle": "variable",
+          "taille": 0,
+          "puissance": 1,
+          "attaques": null,
+          "moral": null,
+          "points": 60
+        }
+      ],
+      "options": [],
+      "equipement": {}
+    },
+    "thane": {
+      "id": "thane",
+      "faction": "royaumes_nains",
+      "type": "individuel",
+      "taille": 0,
+      "nom": {
+        "fr": "Thane",
+        "en": "Thane"
+      },
+      "lore": {
+        "fr": "Officier de haut lignage.",
+        "en": "High-born officer."
+      },
+      "mouvement": 5,
+      "tir": null,
+      "combat": null,
+      "defense": null,
+      "capacites": [
+        {
+          "id": "inspiration",
+          "val": 9,
+          "qual": null,
+          "nom": {
+            "fr": "Inspiration",
+            "en": "Inspiration"
+          },
+          "texte": {
+            "fr": "Chaque test de moral contre cette unité et de celles alliées à 9\" ou moins est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian).",
+            "en": "Each morale test against this unit and allied units within 9\" or less is rolled with disadvantage (keep the lowest die instead of the median)."
+          }
+        }
+      ],
+      "formats": [
+        {
+          "id": "individuel",
+          "nom": {
+            "fr": "Individuel",
+            "en": "Individual"
+          },
+          "socle": "variable",
+          "taille": 0,
+          "puissance": 1,
+          "attaques": null,
+          "moral": null,
+          "points": 75
+        }
+      ],
+      "options": [],
+      "equipement": {}
     },
     "titan": {
       "id": "titan",

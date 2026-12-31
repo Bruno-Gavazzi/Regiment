@@ -147,7 +147,7 @@ pub fn cout_brut(p: &Profil, meta: &Meta) -> Result<f64, ErreurPoints> {
     }
 
     let mut letalite_tir = 0.0;
-    if p.tir.is_some() {
+    if p.tir.is_some() && p.capacites.iter().any(|c| c.id == CapaciteId::Portee) {
         let touches = att * chance_toucher(p.tir);
         let mod_seuil = puissant(Phase::Tir); // pas d'Impact au tir
         let mut blesser_tir = 0.0;

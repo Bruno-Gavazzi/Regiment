@@ -1,0 +1,9 @@
+id = "grd_baniere_naine"
+faction = "royaumes_nains"
+archetype = "grd_banniere"
+nom = { fr = "Grande bannière naine", en = "Dwarf great banner" }
+
+
+[lore]
+fr = ""
+en = ""

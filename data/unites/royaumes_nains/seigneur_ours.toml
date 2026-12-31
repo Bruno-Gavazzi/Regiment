@@ -1,0 +1,18 @@
+id = "seigneur_ours"
+faction = "royaumes_nains"
+archetype = "hero_cav_monstre"
+nom = { fr = "Seigneur sur ours", en = "Lord on bear" }
+tir = 3
+options = ["pistoles"]
+[ecarts]
+mouvement = -1
+
+
+[equipement]
+armure = "runique"
+
+[lore]
+fr = ""
+en = ""
+
+[formats.unique]

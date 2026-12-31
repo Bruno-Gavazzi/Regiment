@@ -7,7 +7,7 @@ options = ["lances", "marteau_deux_mains"]
 armure = "runique"
 
 [lore]
-fr = "La garde rapprochée des seigneurs et des grandes familles, équipée des meilleurs armures fait dans les meilleurs alliages. Ces vétérans forment un rempart méthodique et implacable"
+fr = "La garde rapprochée des seigneurs et des grandes familles, équipée des meilleurs armures forgées dans les meilleurs alliages. Ces vétérans forment un rempart méthodique et implacable"
 en = "The close guard of lords and noble families, equipped with the finest armour forged from the finest alloys. These veterans form a methodical and relentless bulwark."
 [formats.troupe]
 [formats.regiment]

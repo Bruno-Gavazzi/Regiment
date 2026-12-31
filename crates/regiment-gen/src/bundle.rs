@@ -439,7 +439,11 @@ pub fn ecrire_bundle(
                 mouvement: u.mouvement,
                 tir: u.tir,
                 combat: u.combat,
-                defense: Some(u.defense),
+                defense: if u.r#type == TypeUnite::Individuel {
+                    None
+                } else {
+                    Some(u.defense)
+                },
                 equipement: u.equipement.clone(),
                 capacites,
                 formats,

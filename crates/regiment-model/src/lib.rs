@@ -312,6 +312,8 @@ pub struct UnitePartiel {
     pub capacites: Vec<CapaciteRef>,
     #[serde(default)]
     pub equipement: Equipement,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub retire_equipement: Vec<SlotEquipement>,
     #[serde(default)]
     pub options: Vec<String>,
     #[serde(default)]
@@ -400,13 +402,26 @@ impl Unite {
     /// Le profil d'un format donné : la seule pièce d'entrée de la formule.
     pub fn profil(&self, format: FormatId) -> Profil {
         let f = self.formats.get(&format);
+        let est_individuel = self.r#type == TypeUnite::Individuel;
         Profil {
             mouvement: self.mouvement,
-            tir: self.tir,
-            combat: self.combat,
-            defense: Some(self.defense),
-            attaques: f.and_then(|f| f.attaques),
-            moral: f.and_then(|f| f.moral),
+            tir: if est_individuel { None } else { self.tir },
+            combat: if est_individuel { None } else { self.combat },
+            defense: if est_individuel {
+                None
+            } else {
+                Some(self.defense)
+            },
+            attaques: if est_individuel {
+                None
+            } else {
+                f.and_then(|f| f.attaques)
+            },
+            moral: if est_individuel {
+                None
+            } else {
+                f.and_then(|f| f.moral)
+            },
             capacites: self.capacites.clone(),
         }
     }

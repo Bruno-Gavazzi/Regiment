@@ -2,7 +2,7 @@ id = "mach_orgue"
 faction = "generique"
 type = "machine_de_guerre"
 nom = { fr = "Canon Orgue", en = "Organ gun" }
-mouvement = 4
+mouvement = 5
 tir = 4
 
 [equipement]

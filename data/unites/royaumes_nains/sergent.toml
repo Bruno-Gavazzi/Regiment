@@ -1,0 +1,8 @@
+id = "sergent_nain"
+faction = "royaumes_nains"
+archetype = "capitaine"
+nom = { fr = "Sergent de clan", en = "Clan sergeant" }
+
+[lore]
+fr = "Ancien du rang, sans titre ronflant, mais capable de coller une Troupe au cordeau sous la mitraille."
+en = "A veteran of the ranks with no fancy title, yet able to dress a Troop straight under fire."
