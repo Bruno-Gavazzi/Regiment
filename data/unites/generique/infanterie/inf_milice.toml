@@ -8,6 +8,7 @@ options = ["boucliers"]
 
 [equipement]
 armure = "base"
+arme_melee = "arme_de_base"
 
 [lore]
 fr = "Les milices sont levées en temps de crise pour grossir les rangs, et manque l'expérience des soldats de métier"

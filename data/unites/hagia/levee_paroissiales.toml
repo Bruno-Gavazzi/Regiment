@@ -1,0 +1,13 @@
+id = "levee_paroissiales"
+faction = "hagia"
+archetype = "inf_milice"
+nom = { fr = "Levées paroissiales", en = "Parish levies" }
+
+[equipement]
+
+
+[lore]
+fr = "Conscrits levés dans les paroisses du Saint-Royaume."
+en = "Conscripts raised from the parishes of the Holy Kingdom."
+[formats.troupe]
+[formats.regiment]

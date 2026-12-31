@@ -1,0 +1,9 @@
+id = "hagia"
+nom = { fr = "Saint-Royaume de Hagia", en = "Holy Kingdom of Hagia" }
+
+[patch]
+
+
+[lore]
+fr = "Théocratie née sur les ruines de l'Empire hagéen, structurée autour des Prédicateurs, des Paladins et des Veilleurs."
+en = "A theocracy born from the ruins of the Hagean Empire, structured around Preachers, Paladins, and Watchers."

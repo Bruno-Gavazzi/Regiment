@@ -1,0 +1,20 @@
+id = "anges"
+faction = "hagia"
+archetype = "inf_monstre_elite"
+nom = { fr = "Anges", en = "Angels" }
+mouvement = 7
+options = ["arme_deux_mains","marteau_deux_mains"]
+[equipement]
+armure = "maitre"
+
+[[capacites]]
+id = "vol"
+
+[[capacites]]
+id = "inspiration"
+
+[lore]
+fr = "Nés de la ferveur de tout un peuple, ils descendent là où la foi vacille, ou là où elle doit frapper"
+en = "Born of a whole people's fervour, they descend where faith falters, or where it must strike."
+[formats.troupe]
+[formats.regiment]

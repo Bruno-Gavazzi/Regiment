@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-31T12:05:45Z",
-  "version_livre": "0.6.3",
+  "generated_at": "2026-12-31T18:51:21Z",
+  "version_livre": "0.6.4",
   "formule_version": 3,
   "credits": {
     "auteur": "Bruno Gavazzi",
@@ -237,6 +237,19 @@
       "lore": {
         "fr": "Archétypes universels pour créer votre propre faction.",
         "en": "Universal archetypes for building your own faction."
+      },
+      "capacites_faction": [],
+      "patch": {}
+    },
+    "hagia": {
+      "id": "hagia",
+      "nom": {
+        "fr": "Saint-Royaume de Hagia",
+        "en": "Holy Kingdom of Hagia"
+      },
+      "lore": {
+        "fr": "Théocratie née sur les ruines de l'Empire hagéen, structurée autour des Prédicateurs, des Paladins et des Veilleurs.",
+        "en": "A theocracy born from the ruins of the Hagean Empire, structured around Preachers, Paladins, and Watchers."
       },
       "capacites_faction": [],
       "patch": {}
@@ -16782,6 +16795,10 @@
       "titan",
       "titan_volant"
     ],
+    "hagia": [
+      "levee_paroissiales",
+      "anges"
+    ],
     "ligue": [
       "brigades",
       "coureurs_cretes",
@@ -16813,6 +16830,172 @@
     ]
   },
   "unites": {
+    "anges": {
+      "id": "anges",
+      "faction": "hagia",
+      "type": "infanterie_monstrueuse",
+      "taille": 2,
+      "nom": {
+        "fr": "Anges",
+        "en": "Angels"
+      },
+      "lore": {
+        "fr": "Nés de la ferveur de tout un peuple, ils descendent là où la foi vacille, ou là où elle doit frapper",
+        "en": "Born of a whole people's fervour, they descend where faith falters, or where it must strike."
+      },
+      "mouvement": 7,
+      "tir": null,
+      "combat": 3,
+      "defense": 5,
+      "capacites": [
+        {
+          "id": "puissant",
+          "val": 1,
+          "qual": null,
+          "nom": {
+            "fr": "Puissant",
+            "en": "Powerful"
+          },
+          "texte": {
+            "fr": "Réduit le seuil de Défense de la cible de 1 jusqu'à un minimum de 1.",
+            "en": "Reduces the target's Defense threshold by 1 to a minimum of 1."
+          }
+        },
+        {
+          "id": "vol",
+          "val": null,
+          "qual": null,
+          "nom": {
+            "fr": "Vol",
+            "en": "Fly"
+          },
+          "texte": {
+            "fr": "L'unité peut se déplacer en ignorant tous les éléments de la table tant que sa position finale est libre et légale. Lignes de vue et couvert ne sont pas affectés par cette capacité.",
+            "en": "The unit can move ignoring all elements on the table as long as its final position is free. Lines of sight and cover are not affected by this ability."
+          }
+        },
+        {
+          "id": "inspiration",
+          "val": null,
+          "qual": null,
+          "nom": {
+            "fr": "Inspiration",
+            "en": "Inspiration"
+          },
+          "texte": {
+            "fr": "Chaque test de moral contre cette unité est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian).",
+            "en": "Each morale test against this unit is rolled with disadvantage (keep the lowest die instead of the median)."
+          }
+        }
+      ],
+      "formats": [
+        {
+          "id": "troupe",
+          "nom": {
+            "fr": "Troupe",
+            "en": "Troop"
+          },
+          "socle": "150 x 50",
+          "taille": 2,
+          "puissance": 1,
+          "attaques": 8,
+          "moral": 6,
+          "points": 150
+        },
+        {
+          "id": "regiment",
+          "nom": {
+            "fr": "Régiment",
+            "en": "Regiment"
+          },
+          "socle": "150 x 100",
+          "taille": 2,
+          "puissance": 3,
+          "attaques": 14,
+          "moral": 10,
+          "points": 220
+        }
+      ],
+      "options": [
+        {
+          "id": "arme_deux_mains",
+          "nom": {
+            "fr": "Armes tranchantes à deux mains",
+            "en": "Two-handed bladed weapons"
+          },
+          "libelle": {
+            "fr": "",
+            "en": ""
+          },
+          "couts": {
+            "troupe": 45,
+            "regiment": 60
+          },
+          "effets_equipement": {
+            "retire": [
+              {
+                "fr": "Arme de base",
+                "en": "Standard weapon"
+              }
+            ],
+            "ajoute": [
+              {
+                "fr": "Arme tranchante à deux mains",
+                "en": "Two-handed bladed weapon"
+              }
+            ],
+            "effets": [
+              {
+                "fr": "Dévastateur",
+                "en": "Devastating"
+              }
+            ]
+          },
+          "groupe": "arme"
+        },
+        {
+          "id": "marteau_deux_mains",
+          "nom": {
+            "fr": "Armes contondantes à deux mains",
+            "en": "Two-handed blunt weapons"
+          },
+          "libelle": {
+            "fr": "",
+            "en": ""
+          },
+          "couts": {
+            "troupe": 35,
+            "regiment": 45
+          },
+          "effets_equipement": {
+            "retire": [
+              {
+                "fr": "Arme de base",
+                "en": "Standard weapon"
+              }
+            ],
+            "ajoute": [
+              {
+                "fr": "Arme contondante à deux mains",
+                "en": "Two-handed blunt weapon"
+              }
+            ],
+            "effets": [
+              {
+                "fr": "Puissant +1",
+                "en": "Powerful +1"
+              }
+            ]
+          },
+          "groupe": "arme"
+        }
+      ],
+      "equipement": {
+        "armure": "maitre",
+        "arme_melee": "arme_de_base",
+        "bonus_defense": 1
+      }
+    },
     "arbaletriers_nains": {
       "id": "arbaletriers_nains",
       "faction": "royaumes_nains",
@@ -20816,7 +20999,8 @@
         }
       ],
       "equipement": {
-        "armure": "base"
+        "armure": "base",
+        "arme_melee": "arme_de_base"
       }
     },
     "inf_monstre_base": {
@@ -21559,6 +21743,58 @@
         "armure": "maitre",
         "arme_melee": "arme_de_base",
         "bonus_defense": 2
+      }
+    },
+    "levee_paroissiales": {
+      "id": "levee_paroissiales",
+      "faction": "hagia",
+      "type": "infanterie",
+      "taille": 1,
+      "nom": {
+        "fr": "Levées paroissiales",
+        "en": "Parish levies"
+      },
+      "lore": {
+        "fr": "Conscrits levés dans les paroisses du Saint-Royaume.",
+        "en": "Conscripts raised from the parishes of the Holy Kingdom."
+      },
+      "mouvement": 5,
+      "tir": null,
+      "combat": 5,
+      "defense": 2,
+      "capacites": [],
+      "formats": [
+        {
+          "id": "troupe",
+          "nom": {
+            "fr": "Troupe",
+            "en": "Troop"
+          },
+          "socle": "125 x 50",
+          "taille": 1,
+          "puissance": 1,
+          "attaques": 12,
+          "moral": 6,
+          "points": 45
+        },
+        {
+          "id": "regiment",
+          "nom": {
+            "fr": "Régiment",
+            "en": "Regiment"
+          },
+          "socle": "125 x 100",
+          "taille": 1,
+          "puissance": 3,
+          "attaques": 20,
+          "moral": 10,
+          "points": 65
+        }
+      ],
+      "options": [],
+      "equipement": {
+        "armure": "base",
+        "arme_melee": "arme_de_base"
       }
     },
     "mach_baliste": {
