@@ -10,8 +10,6 @@ armure = "maitre"
 [[capacites]]
 id = "vol"
 
-[[capacites]]
-id = "inspiration"
 
 [lore]
 fr = "Nés de la ferveur de tout un peuple, ils descendent là où la foi vacille, ou là où elle doit frapper"

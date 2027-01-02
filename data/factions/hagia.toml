@@ -1,6 +1,7 @@
 id = "hagia"
 nom = { fr = "Saint-Royaume de Hagia", en = "Holy Kingdom of Hagia" }
 
+capacites_faction = [{id = "zele"}]
 [patch]
 
 

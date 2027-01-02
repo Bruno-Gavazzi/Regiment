@@ -5,6 +5,8 @@ nom = { fr = "Levées paroissiales", en = "Parish levies" }
 
 [equipement]
 
+[[capacites]]
+id = "zele"
 
 [lore]
 fr = "Conscrits levés dans les paroisses du Saint-Royaume."

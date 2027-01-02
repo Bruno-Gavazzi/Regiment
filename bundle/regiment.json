@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2027-01-02T11:01:25Z",
+  "generated_at": "2027-01-02T12:14:40Z",
   "version_livre": "0.6.4",
   "formule_version": 4,
   "credits": {
@@ -251,7 +251,11 @@
         "fr": "Théocratie née sur les ruines de l'Empire hagéen, structurée autour des Prédicateurs, des Paladins et des Veilleurs.",
         "en": "A theocracy born from the ruins of the Hagean Empire, structured around Preachers, Paladins, and Watchers."
       },
-      "capacites_faction": [],
+      "capacites_faction": [
+        {
+          "id": "zele"
+        }
+      ],
       "patch": {}
     },
     "ligue": {
@@ -667,6 +671,17 @@
       "texte": {
         "fr": "L'unité peut se déplacer en ignorant tous les éléments de la table tant que sa position finale est libre et légale. Lignes de vue et couvert ne sont pas affectés par cette capacité.",
         "en": "The unit can move ignoring all elements on the table as long as its final position is free. Lines of sight and cover are not affected by this ability."
+      }
+    },
+    "zele": {
+      "id": "zele",
+      "nom": {
+        "fr": "Zélé",
+        "en": "Zealous"
+      },
+      "texte": {
+        "fr": "L'unité ignore les effets de l'état Choqué. Les tests de moral et les effets de destruction s'appliquent normalement.",
+        "en": "The unit ignores the effects of the Shaken state. Morale tests and destruction effects apply normally."
       }
     }
   },
@@ -16774,9 +16789,9 @@
       "inf_monstre_base",
       "inf_tirailleurs",
       "inf_tir",
-      "inf_berserkers",
       "mach_orgue",
       "cav_lourde",
+      "inf_berserkers",
       "grd_banniere",
       "inf_rangers",
       "inf_monstre_elite",
@@ -16813,11 +16828,11 @@
       "sergent_nain",
       "thane",
       "auxiliaires_halfelins",
-      "briseurs_megalithes",
       "canon_orgue_nain",
       "grd_baniere_naine",
       "guerriers_clans",
       "arbaletriers_nains",
+      "briseurs_megalithes",
       "golems_runiques",
       "autogire",
       "chevaucheurs_ours",
@@ -16862,6 +16877,19 @@
           }
         },
         {
+          "id": "zele",
+          "val": null,
+          "qual": null,
+          "nom": {
+            "fr": "Zélé",
+            "en": "Zealous"
+          },
+          "texte": {
+            "fr": "L'unité ignore les effets de l'état Choqué. Les tests de moral et les effets de destruction s'appliquent normalement.",
+            "en": "The unit ignores the effects of the Shaken state. Morale tests and destruction effects apply normally."
+          }
+        },
+        {
           "id": "vol",
           "val": null,
           "qual": null,
@@ -16872,19 +16900,6 @@
           "texte": {
             "fr": "L'unité peut se déplacer en ignorant tous les éléments de la table tant que sa position finale est libre et légale. Lignes de vue et couvert ne sont pas affectés par cette capacité.",
             "en": "The unit can move ignoring all elements on the table as long as its final position is free. Lines of sight and cover are not affected by this ability."
-          }
-        },
-        {
-          "id": "inspiration",
-          "val": null,
-          "qual": null,
-          "nom": {
-            "fr": "Inspiration",
-            "en": "Inspiration"
-          },
-          "texte": {
-            "fr": "Chaque test de moral contre cette unité est effectué avec désavantage (retenez le dé le plus bas à la place du dé médian).",
-            "en": "Each morale test against this unit is rolled with disadvantage (keep the lowest die instead of the median)."
           }
         }
       ],
@@ -16900,7 +16915,7 @@
           "puissance": 1,
           "attaques": 8,
           "moral": 6,
-          "points": 170
+          "points": 155
         },
         {
           "id": "regiment",
@@ -16913,7 +16928,7 @@
           "puissance": 3,
           "attaques": 14,
           "moral": 10,
-          "points": 245
+          "points": 235
         }
       ],
       "options": [
@@ -17707,6 +17722,19 @@
             "fr": "En mêlée, réduisez la valeur de Défense de la cible de 1 jusqu'à un minimum de 1. Annulé si l'unité a une partie de son socle dans un terrain difficile ou a débuté son tour engagée.",
             "en": "In melee, reduce the target's Defense by 1 to a minimum of 1. Cancelled if the unit has part of its base in difficult terrain or started the turn engaged."
           }
+        },
+        {
+          "id": "zele",
+          "val": null,
+          "qual": null,
+          "nom": {
+            "fr": "Zélé",
+            "en": "Zealous"
+          },
+          "texte": {
+            "fr": "L'unité ignore les effets de l'état Choqué. Les tests de moral et les effets de destruction s'appliquent normalement.",
+            "en": "The unit ignores the effects of the Shaken state. Morale tests and destruction effects apply normally."
+          }
         }
       ],
       "formats": [
@@ -17721,7 +17749,7 @@
           "puissance": 1,
           "attaques": 15,
           "moral": 7,
-          "points": 90
+          "points": 95
         },
         {
           "id": "regiment",
@@ -20464,6 +20492,19 @@
             "fr": "En mêlée, réduisez la valeur de Défense de la cible de 1 jusqu'à un minimum de 1. Annulé si l'unité a une partie de son socle dans un terrain difficile ou a débuté son tour engagée.",
             "en": "In melee, reduce the target's Defense by 1 to a minimum of 1. Cancelled if the unit has part of its base in difficult terrain or started the turn engaged."
           }
+        },
+        {
+          "id": "zele",
+          "val": null,
+          "qual": null,
+          "nom": {
+            "fr": "Zélé",
+            "en": "Zealous"
+          },
+          "texte": {
+            "fr": "L'unité ignore les effets de l'état Choqué. Les tests de moral et les effets de destruction s'appliquent normalement.",
+            "en": "The unit ignores the effects of the Shaken state. Morale tests and destruction effects apply normally."
+          }
         }
       ],
       "formats": [
@@ -20478,7 +20519,7 @@
           "puissance": 1,
           "attaques": 15,
           "moral": 6,
-          "points": 85
+          "points": 90
         },
         {
           "id": "regiment",
@@ -21762,7 +21803,21 @@
       "tir": null,
       "combat": 5,
       "defense": 2,
-      "capacites": [],
+      "capacites": [
+        {
+          "id": "zele",
+          "val": null,
+          "qual": null,
+          "nom": {
+            "fr": "Zélé",
+            "en": "Zealous"
+          },
+          "texte": {
+            "fr": "L'unité ignore les effets de l'état Choqué. Les tests de moral et les effets de destruction s'appliquent normalement.",
+            "en": "The unit ignores the effects of the Shaken state. Morale tests and destruction effects apply normally."
+          }
+        }
+      ],
       "formats": [
         {
           "id": "troupe",

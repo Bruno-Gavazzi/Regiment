@@ -17,6 +17,9 @@ en ="Assault forces/berserkers charging into the fray, sacrificing defense for r
 id = "impact"
 val = 1
 
+[[capacites]]
+id = "zele"
+
 [formats.regiment]
 attaques_bonus = 5
 

@@ -55,6 +55,7 @@ pub enum CapaciteId {
     Rechargement,
     TirIndirect,
     Vol,
+    Zele,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]

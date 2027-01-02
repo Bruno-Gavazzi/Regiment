@@ -223,6 +223,13 @@ pub fn cout_brut(p: &Profil, meta: &Meta) -> Result<f64, ErreurPoints> {
         let f_d_brut = esperance_blessures_moral(moral, meta) * def_eff;
         let f_d_etalon = esperance_blessures_moral(meta.etalon.moral, meta) * d0;
         f_d = (50.0 / f_d_etalon) * f_d_brut;
+        // Zélé : équivalent ~0.5x (+1 Moral) sur la composante défensive, borné sous +1 Moral
+        if caps.iter().any(|c| c.id == CapaciteId::Zele) {
+            let f_d_moral_plus_1 =
+                (50.0 / f_d_etalon) * (esperance_blessures_moral(moral + 1, meta) * def_eff);
+            let gain_moral = (f_d_moral_plus_1 - f_d).max(0.0);
+            f_d += 0.5 * gain_moral;
+        }
     }
 
     // 4. Inspiration (val = portée en pouces ; absent = unité seule)

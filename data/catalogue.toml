@@ -77,6 +77,12 @@ nom = { fr = "Tir indirect", en = "Indirect fire" }
 fr = "L'unité ignore le malus de couvert lorsqu'elle tire. Les autres modificateurs au tir (arc, portée, repli) s'appliquent normalement."
 en = "The unit ignores the cover penalty when shooting. Other shooting modifiers (arc, range, retreat) apply normally."
 
+[capacites.zele]
+nom = { fr = "Zélé", en = "Zealous" }
+[capacites.zele.texte]
+fr = "L'unité ignore les effets de l'état Choqué. Les tests de moral et les effets de destruction s'appliquent normalement."
+en = "The unit ignores the effects of the Shaken state. Morale tests and destruction effects apply normally."
+
 
 # ---- Options : patches déclaratifs ----
 # patch = modifie le Profil (combat, mouvement, capacités...)
