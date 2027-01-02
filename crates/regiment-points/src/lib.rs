@@ -92,23 +92,6 @@ fn blessures(att: u32, p: f64, def: f64, devastateur: bool, coup_precis: bool) -
     (1.0 - frac) * entier(d.floor() as u32) + frac * entier(d.ceil() as u32)
 }
 
-fn esperance_blessures_par_touche(
-    def_effective: f64,
-    devastateur: bool,
-    coup_precis: bool,
-    touches_moyennes: f64,
-) -> f64 {
-    let mut mult = 1.0;
-    if devastateur {
-        mult += 1.0 / def_effective;
-    }
-    let mut b = (1.0 / def_effective) * mult;
-    if coup_precis && def_effective > 1.0 && touches_moyennes > 0.0 {
-        b += ((def_effective - 1.0) / def_effective) / touches_moyennes;
-    }
-    b
-}
-
 /// Coût BRUT (non arrondi). L'arrondi et la taxe de format se font à l'appel (ptain j'en ai chier à trouver mes pb d'arrondi)
 pub fn cout_brut(p: &Profil, meta: &Meta) -> Result<f64, ErreurPoints> {
     // Bornes : erreur explicite plutôt que panic
@@ -162,37 +145,37 @@ pub fn cout_brut(p: &Profil, meta: &Meta) -> Result<f64, ErreurPoints> {
         .map(|v| v as f64)
         .sum();
     let coup_precis = caps.iter().any(|c| c.id == CapaciteId::CoupPrecis);
-    let att = p.attaques.unwrap_or(0) as f64;
+    let att = p.attaques.unwrap_or(0); // u32 pour blessures()
 
     let mut letalite_melee = 0.0;
     if p.combat.is_some() {
-        let touches = att * chance_toucher(p.combat);
+        let p_melee = chance_toucher(p.combat);
         let mod_seuil = puissant(Phase::Melee) + impact * 0.5;
         let mut blesser_melee = 0.0;
         for (i, def) in (1..=6).enumerate() {
-            let def_eff = (def as f64 - mod_seuil).max(1.0);
-            blesser_melee += esperance_blessures_par_touche(
-                def_eff,
+            blesser_melee += blessures(
+                att,
+                p_melee,
+                def as f64 - mod_seuil,
                 devastateur(Phase::Melee),
                 coup_precis,
-                touches,
             ) * meta.poids_meta_defense[i];
         }
-        letalite_melee = touches * blesser_melee;
+        letalite_melee = blesser_melee;
     }
 
     let mut letalite_tir = 0.0;
     if p.tir.is_some() && p.capacites.iter().any(|c| c.id == CapaciteId::Portee) {
-        let touches = att * chance_toucher(p.tir);
+        let p_tir = chance_toucher(p.tir);
         let mod_seuil = puissant(Phase::Tir); // pas d'Impact au tir
         let mut blesser_tir = 0.0;
         for (i, def) in (1..=6).enumerate() {
-            let def_eff = (def as f64 - mod_seuil).max(1.0);
-            blesser_tir += esperance_blessures_par_touche(
-                def_eff,
+            blesser_tir += blessures(
+                att,
+                p_tir,
+                def as f64 - mod_seuil,
                 devastateur(Phase::Tir),
                 coup_precis,
-                touches,
             ) * meta.poids_meta_defense[i];
         }
         // Portée : sans Rechargement, l'unité tire en avançant (M en bonus)
@@ -205,7 +188,7 @@ pub fn cout_brut(p: &Profil, meta: &Meta) -> Result<f64, ErreurPoints> {
         };
         let ecart = (portee_efficace - p.mouvement as f64).max(0.0);
         let mult_portee = 1.0 + ecart * 0.05;
-        letalite_tir = touches * blesser_tir * mult_portee;
+        letalite_tir = blesser_tir * mult_portee;
         let tir_indirect = caps.iter().any(|c| c.id == CapaciteId::TirIndirect);
         if tir_indirect {
             letalite_tir *= 1.15;
@@ -213,12 +196,12 @@ pub fn cout_brut(p: &Profil, meta: &Meta) -> Result<f64, ErreurPoints> {
     }
 
     // Étalonnage offensif (20 att, C4+ sur la même distribution de Défense)
-    let mut blesser_etalon = 0.0;
+    let p_etalon = (7.0 - meta.etalon.combat as f64) / 6.0;
+    let volee_etalon = |d: f64| blessures(meta.etalon.attaques, p_etalon, d, false, false);
+    let mut letalite_etalon = 0.0;
     for (i, def) in (1..=6).enumerate() {
-        blesser_etalon += (1.0 / def as f64) * meta.poids_meta_defense[i];
+        letalite_etalon += volee_etalon(def as f64) * meta.poids_meta_defense[i];
     }
-    let letalite_etalon =
-        meta.etalon.attaques as f64 * ((7.0 - meta.etalon.combat as f64) / 6.0) * blesser_etalon;
 
     // j'introduit la notion de att principal et att secondaire et facteur de flexibilité
 
@@ -234,8 +217,6 @@ pub fn cout_brut(p: &Profil, meta: &Meta) -> Result<f64, ErreurPoints> {
     let mut f_d = 0.0;
     if let (Some(def), Some(moral)) = (p.defense, p.moral) {
         let phalange = caps.iter().filter(|c| c.id == CapaciteId::Phalange).count() as f64 * 0.5;
-        let p_etalon = (7.0 - meta.etalon.combat as f64) / 6.0;
-        let volee_etalon = |d: f64| blessures(meta.etalon.attaques, p_etalon, d, false, false);
         let d0 = meta.etalon.defense as f64;
         let denom = volee_etalon(def as f64 + phalange).max(f64::EPSILON);
         let def_eff = d0 * volee_etalon(d0) / denom;
@@ -332,7 +313,7 @@ mod tests {
         let m = meta_test();
         let trp = infanterie_ligne(10, 6, 4);
         let reg = infanterie_ligne(20, 10, 4);
-        assert_eq!(cout_format(&trp, FormatId::Troupe, &m).unwrap(), 65);
+        assert_eq!(cout_format(&trp, FormatId::Troupe, &m).unwrap(), 60);
         assert_eq!(cout_format(&reg, FormatId::Regiment, &m).unwrap(), 100);
     }
 
@@ -340,8 +321,8 @@ mod tests {
     fn golden_option_veterans() {
         let m = meta_test();
         for (att, mrl, format, attendu) in [
-            (10, 6, FormatId::Troupe, 10),
-            (20, 10, FormatId::Regiment, 15),
+            (10, 6, FormatId::Troupe, 15),
+            (20, 10, FormatId::Regiment, 20),
         ] {
             let base = infanterie_ligne(att, mrl, 4);
             let avec = infanterie_ligne(att, mrl, 3); // -1 Combat
