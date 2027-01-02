@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-31T18:51:21Z",
+  "generated_at": "2027-01-02T10:37:20Z",
   "version_livre": "0.6.4",
   "formule_version": 3,
   "credits": {
@@ -16769,19 +16769,19 @@
       "inf_ligne",
       "mach_baliste",
       "cav_standard",
-      "inf_monstre_base",
-      "mach_orgue",
       "general",
       "inf_meute",
+      "inf_monstre_base",
       "inf_berserkers",
-      "cav_lourde",
+      "mach_orgue",
       "inf_tirailleurs",
+      "cav_lourde",
       "inf_tir",
       "grd_banniere",
-      "inf_monstre_elite",
-      "cav_lourde_elite",
       "cav_monstrueuse",
+      "inf_monstre_elite",
       "inf_rangers",
+      "cav_lourde_elite",
       "cav_monstrueuse_volante",
       "inf_elite",
       "hero_pied",
@@ -16789,9 +16789,9 @@
       "cav_monstrueuse_elite",
       "hero_cav",
       "hero_monstre",
+      "mach_mortier",
       "cav_monstrueuse_elite_vol",
       "hero_cav_monstre",
-      "mach_mortier",
       "titan",
       "titan_volant"
     ],
@@ -16817,13 +16817,13 @@
       "grd_baniere_naine",
       "guerriers_clans",
       "auxiliaires_halfelins",
-      "golems_runiques",
       "arbaletriers_nains",
+      "golems_runiques",
       "autogire",
       "chevaucheurs_ours",
       "fusiliers",
-      "guarde_honneur",
       "seigneur_nain",
+      "guarde_honneur",
       "canon_nain",
       "seigneur_ours",
       "char_vapeur"
@@ -16900,7 +16900,7 @@
           "puissance": 1,
           "attaques": 8,
           "moral": 6,
-          "points": 150
+          "points": 165
         },
         {
           "id": "regiment",
@@ -16913,7 +16913,7 @@
           "puissance": 3,
           "attaques": 14,
           "moral": 10,
-          "points": 220
+          "points": 240
         }
       ],
       "options": [
@@ -16928,8 +16928,8 @@
             "en": ""
           },
           "couts": {
-            "troupe": 45,
-            "regiment": 60
+            "troupe": 50,
+            "regiment": 70
           },
           "effets_equipement": {
             "retire": [
@@ -16964,8 +16964,8 @@
             "en": ""
           },
           "couts": {
-            "troupe": 35,
-            "regiment": 45
+            "troupe": 30,
+            "regiment": 40
           },
           "effets_equipement": {
             "retire": [
@@ -17040,7 +17040,7 @@
           "puissance": 1,
           "attaques": 12,
           "moral": 7,
-          "points": 105
+          "points": 100
         },
         {
           "id": "regiment",
@@ -17053,7 +17053,7 @@
           "puissance": 3,
           "attaques": 20,
           "moral": 11,
-          "points": 145
+          "points": 140
         }
       ],
       "options": [],
@@ -17238,7 +17238,7 @@
           "puissance": 1,
           "attaques": 10,
           "moral": 7,
-          "points": 110
+          "points": 115
         }
       ],
       "options": [],
@@ -17304,7 +17304,7 @@
           "puissance": 1,
           "attaques": 12,
           "moral": 7,
-          "points": 100
+          "points": 95
         },
         {
           "id": "regiment",
@@ -17332,8 +17332,8 @@
             "en": ""
           },
           "couts": {
-            "troupe": 30,
-            "regiment": 45
+            "troupe": 45,
+            "regiment": 55
           },
           "effets_equipement": {
             "retire": [
@@ -17368,8 +17368,8 @@
             "en": ""
           },
           "couts": {
-            "troupe": 10,
-            "regiment": 20
+            "troupe": 15,
+            "regiment": 15
           },
           "effets_equipement": {
             "retire": [
@@ -17550,7 +17550,7 @@
           "puissance": 1,
           "attaques": 12,
           "moral": 7,
-          "points": 145
+          "points": 150
         },
         {
           "id": "regiment",
@@ -17563,7 +17563,7 @@
           "puissance": 3,
           "attaques": 20,
           "moral": 11,
-          "points": 190
+          "points": 200
         }
       ],
       "options": [],
@@ -17655,7 +17655,7 @@
           "puissance": 1,
           "attaques": 9,
           "moral": 6,
-          "points": 145
+          "points": 150
         },
         {
           "id": "regiment",
@@ -17668,7 +17668,7 @@
           "puissance": 3,
           "attaques": 16,
           "moral": 10,
-          "points": 200
+          "points": 205
         }
       ],
       "options": [],
@@ -17826,7 +17826,7 @@
           "puissance": 1,
           "attaques": 5,
           "moral": 7,
-          "points": 160
+          "points": 165
         }
       ],
       "options": [],
@@ -17905,7 +17905,7 @@
           "puissance": 1,
           "attaques": 10,
           "moral": 7,
-          "points": 85
+          "points": 90
         }
       ],
       "options": [],
@@ -18049,7 +18049,7 @@
           },
           "couts": {
             "troupe": 10,
-            "regiment": 20
+            "regiment": 25
           },
           "effets_equipement": {
             "retire": [],
@@ -18085,7 +18085,7 @@
           },
           "couts": {
             "troupe": 10,
-            "regiment": 15
+            "regiment": 20
           },
           "effets_equipement": {
             "retire": [
@@ -18121,7 +18121,7 @@
           },
           "couts": {
             "troupe": 20,
-            "regiment": 30
+            "regiment": 35
           },
           "effets_equipement": {
             "retire": [],
@@ -18204,7 +18204,7 @@
           "puissance": 1,
           "attaques": 9,
           "moral": 6,
-          "points": 80
+          "points": 85
         },
         {
           "id": "regiment",
@@ -18217,7 +18217,7 @@
           "puissance": 3,
           "attaques": 16,
           "moral": 10,
-          "points": 125
+          "points": 130
         }
       ],
       "options": [
@@ -18233,7 +18233,7 @@
           },
           "couts": {
             "troupe": 10,
-            "regiment": 15
+            "regiment": 20
           },
           "effets_equipement": {
             "retire": [
@@ -18308,7 +18308,7 @@
           "puissance": 1,
           "attaques": 9,
           "moral": 6,
-          "points": 100
+          "points": 110
         },
         {
           "id": "regiment",
@@ -18321,7 +18321,7 @@
           "puissance": 3,
           "attaques": 16,
           "moral": 10,
-          "points": 160
+          "points": 175
         }
       ],
       "options": [
@@ -18337,7 +18337,7 @@
           },
           "couts": {
             "troupe": 15,
-            "regiment": 20
+            "regiment": 25
           },
           "effets_equipement": {
             "retire": [
@@ -18505,7 +18505,7 @@
           "puissance": 1,
           "attaques": 8,
           "moral": 6,
-          "points": 145
+          "points": 150
         },
         {
           "id": "regiment",
@@ -18518,7 +18518,7 @@
           "puissance": 3,
           "attaques": 14,
           "moral": 10,
-          "points": 220
+          "points": 230
         }
       ],
       "options": [],
@@ -18598,7 +18598,7 @@
           "puissance": 1,
           "attaques": 8,
           "moral": 6,
-          "points": 170
+          "points": 180
         },
         {
           "id": "regiment",
@@ -18611,7 +18611,7 @@
           "puissance": 3,
           "attaques": 14,
           "moral": 10,
-          "points": 255
+          "points": 270
         }
       ],
       "options": [],
@@ -18758,7 +18758,7 @@
           "puissance": 1,
           "attaques": 9,
           "moral": 6,
-          "points": 70
+          "points": 75
         },
         {
           "id": "regiment",
@@ -18771,7 +18771,7 @@
           "puissance": 3,
           "attaques": 16,
           "moral": 10,
-          "points": 110
+          "points": 115
         }
       ],
       "options": [
@@ -18787,7 +18787,7 @@
           },
           "couts": {
             "troupe": 10,
-            "regiment": 15
+            "regiment": 20
           },
           "effets_equipement": {
             "retire": [
@@ -18901,7 +18901,7 @@
           "puissance": 2,
           "attaques": 6,
           "moral": 14,
-          "points": 285
+          "points": 320
         }
       ],
       "options": [],
@@ -18968,7 +18968,7 @@
           "puissance": 1,
           "attaques": 8,
           "moral": 7,
-          "points": 130
+          "points": 140
         },
         {
           "id": "regiment",
@@ -18981,7 +18981,7 @@
           "puissance": 3,
           "attaques": 14,
           "moral": 11,
-          "points": 190
+          "points": 205
         }
       ],
       "options": [],
@@ -19048,7 +19048,7 @@
           "puissance": 1,
           "attaques": 9,
           "moral": 6,
-          "points": 110
+          "points": 115
         },
         {
           "id": "regiment",
@@ -19061,7 +19061,7 @@
           "puissance": 3,
           "attaques": 16,
           "moral": 10,
-          "points": 150
+          "points": 155
         }
       ],
       "options": [],
@@ -19128,7 +19128,7 @@
           "puissance": 1,
           "attaques": 8,
           "moral": 6,
-          "points": 150
+          "points": 160
         },
         {
           "id": "regiment",
@@ -19141,7 +19141,7 @@
           "puissance": 3,
           "attaques": 14,
           "moral": 10,
-          "points": 215
+          "points": 225
         }
       ],
       "options": [],
@@ -19301,7 +19301,7 @@
           "puissance": 1,
           "attaques": 12,
           "moral": 7,
-          "points": 135
+          "points": 145
         },
         {
           "id": "regiment",
@@ -19314,7 +19314,7 @@
           "puissance": 3,
           "attaques": 20,
           "moral": 11,
-          "points": 185
+          "points": 195
         }
       ],
       "options": [],
@@ -19430,7 +19430,7 @@
           "puissance": 1,
           "attaques": 8,
           "moral": 7,
-          "points": 100
+          "points": 110
         },
         {
           "id": "regiment",
@@ -19443,7 +19443,7 @@
           "puissance": 3,
           "attaques": 14,
           "moral": 11,
-          "points": 145
+          "points": 165
         }
       ],
       "options": [],
@@ -19595,7 +19595,7 @@
           "puissance": 1,
           "attaques": 12,
           "moral": 8,
-          "points": 140
+          "points": 160
         },
         {
           "id": "regiment",
@@ -19608,7 +19608,7 @@
           "puissance": 3,
           "attaques": 20,
           "moral": 12,
-          "points": 195
+          "points": 220
         }
       ],
       "options": [
@@ -19623,8 +19623,8 @@
             "en": ""
           },
           "couts": {
-            "troupe": 10,
-            "regiment": 10
+            "troupe": 15,
+            "regiment": 15
           },
           "effets_equipement": {
             "retire": [
@@ -19659,8 +19659,8 @@
             "en": ""
           },
           "couts": {
-            "troupe": 10,
-            "regiment": 10
+            "troupe": 5,
+            "regiment": 5
           },
           "effets_equipement": {
             "retire": [
@@ -19742,7 +19742,7 @@
           "puissance": 3,
           "attaques": 20,
           "moral": 11,
-          "points": 125
+          "points": 130
         }
       ],
       "options": [
@@ -19757,7 +19757,7 @@
             "en": ""
           },
           "couts": {
-            "troupe": 5,
+            "troupe": 10,
             "regiment": 10
           },
           "effets_equipement": {
@@ -19856,7 +19856,7 @@
           "puissance": 1,
           "attaques": 5,
           "moral": 7,
-          "points": 145
+          "points": 150
         }
       ],
       "options": [
@@ -19871,7 +19871,7 @@
             "en": ""
           },
           "couts": {
-            "unique": 15
+            "unique": 20
           },
           "effets_equipement": {
             "retire": [],
@@ -20010,7 +20010,7 @@
           "puissance": 1,
           "attaques": 5,
           "moral": 7,
-          "points": 175
+          "points": 180
         }
       ],
       "options": [
@@ -20025,7 +20025,7 @@
             "en": ""
           },
           "couts": {
-            "unique": 10
+            "unique": 20
           },
           "effets_equipement": {
             "retire": [],
@@ -20117,7 +20117,7 @@
           "puissance": 1,
           "attaques": 5,
           "moral": 7,
-          "points": 150
+          "points": 160
         }
       ],
       "options": [
@@ -20132,7 +20132,7 @@
             "en": ""
           },
           "couts": {
-            "unique": 10
+            "unique": 15
           },
           "effets_equipement": {
             "retire": [],
@@ -20171,7 +20171,7 @@
             "en": ""
           },
           "couts": {
-            "unique": 15
+            "unique": 20
           },
           "effets_equipement": {
             "retire": [
@@ -20212,7 +20212,7 @@
             "en": ""
           },
           "couts": {
-            "unique": 10
+            "unique": 5
           },
           "effets_equipement": {
             "retire": [
@@ -20303,7 +20303,7 @@
           "puissance": 1,
           "attaques": 5,
           "moral": 7,
-          "points": 125
+          "points": 130
         }
       ],
       "options": [
@@ -20318,7 +20318,7 @@
             "en": ""
           },
           "couts": {
-            "unique": 10
+            "unique": 15
           },
           "effets_equipement": {
             "retire": [],
@@ -20357,7 +20357,7 @@
             "en": ""
           },
           "couts": {
-            "unique": 10
+            "unique": 5
           },
           "effets_equipement": {
             "retire": [
@@ -20530,7 +20530,7 @@
           "puissance": 1,
           "attaques": 12,
           "moral": 7,
-          "points": 115
+          "points": 120
         },
         {
           "id": "regiment",
@@ -20543,7 +20543,7 @@
           "puissance": 3,
           "attaques": 20,
           "moral": 11,
-          "points": 160
+          "points": 175
         }
       ],
       "options": [
@@ -20558,7 +20558,7 @@
             "en": ""
           },
           "couts": {
-            "troupe": 5,
+            "troupe": 10,
             "regiment": 10
           },
           "effets_equipement": {
@@ -20594,8 +20594,8 @@
             "en": ""
           },
           "couts": {
-            "troupe": 5,
-            "regiment": 10
+            "troupe": 0,
+            "regiment": -5
           },
           "effets_equipement": {
             "retire": [
@@ -20638,7 +20638,7 @@
             "en": ""
           },
           "couts": {
-            "troupe": 10,
+            "troupe": 15,
             "regiment": 15
           },
           "effets_equipement": {
@@ -20772,8 +20772,8 @@
             "en": ""
           },
           "couts": {
-            "troupe": 10,
-            "regiment": 5
+            "troupe": 5,
+            "regiment": 0
           },
           "effets_equipement": {
             "retire": [
@@ -20816,8 +20816,8 @@
             "en": ""
           },
           "couts": {
-            "troupe": 10,
-            "regiment": 10
+            "troupe": 15,
+            "regiment": 15
           },
           "effets_equipement": {
             "retire": [
@@ -21047,7 +21047,7 @@
           "puissance": 1,
           "attaques": 8,
           "moral": 6,
-          "points": 70
+          "points": 75
         },
         {
           "id": "regiment",
@@ -21060,7 +21060,7 @@
           "puissance": 3,
           "attaques": 14,
           "moral": 10,
-          "points": 105
+          "points": 115
         }
       ],
       "options": [
@@ -21075,7 +21075,7 @@
             "en": ""
           },
           "couts": {
-            "troupe": 25,
+            "troupe": 30,
             "regiment": 40
           },
           "effets_equipement": {
@@ -21117,8 +21117,8 @@
             "en": ""
           },
           "couts": {
-            "troupe": 20,
-            "regiment": 30
+            "troupe": 15,
+            "regiment": 20
           },
           "effets_equipement": {
             "retire": [
@@ -21239,7 +21239,7 @@
           "puissance": 1,
           "attaques": 8,
           "moral": 6,
-          "points": 95
+          "points": 100
         },
         {
           "id": "regiment",
@@ -21252,7 +21252,7 @@
           "puissance": 3,
           "attaques": 14,
           "moral": 10,
-          "points": 145
+          "points": 155
         }
       ],
       "options": [
@@ -21267,8 +21267,8 @@
             "en": ""
           },
           "couts": {
-            "troupe": 30,
-            "regiment": 45
+            "troupe": 40,
+            "regiment": 55
           },
           "effets_equipement": {
             "retire": [
@@ -21310,7 +21310,7 @@
           },
           "couts": {
             "troupe": 25,
-            "regiment": 40
+            "regiment": 30
           },
           "effets_equipement": {
             "retire": [
@@ -21351,8 +21351,8 @@
             "en": ""
           },
           "couts": {
-            "troupe": 10,
-            "regiment": 15
+            "troupe": 15,
+            "regiment": 25
           },
           "effets_equipement": {
             "retire": [],
@@ -21457,7 +21457,7 @@
           "puissance": 3,
           "attaques": 20,
           "moral": 10,
-          "points": 150
+          "points": 145
         }
       ],
       "options": [],
@@ -21524,7 +21524,7 @@
           "puissance": 3,
           "attaques": 20,
           "moral": 10,
-          "points": 125
+          "points": 120
         }
       ],
       "options": [
@@ -21539,8 +21539,8 @@
             "en": ""
           },
           "couts": {
-            "troupe": 20,
-            "regiment": 20
+            "troupe": 25,
+            "regiment": 30
           },
           "effets_equipement": {
             "retire": [
@@ -21634,7 +21634,7 @@
             "en": ""
           },
           "couts": {
-            "troupe": 30
+            "troupe": 35
           },
           "effets_equipement": {
             "retire": [
@@ -21735,7 +21735,7 @@
           "puissance": 2,
           "attaques": 6,
           "moral": 13,
-          "points": 240
+          "points": 280
         }
       ],
       "options": [],
@@ -21959,7 +21959,7 @@
           "puissance": 1,
           "attaques": 5,
           "moral": 6,
-          "points": 140
+          "points": 145
         }
       ],
       "options": [],
@@ -22143,7 +22143,7 @@
           "puissance": 1,
           "attaques": 10,
           "moral": 6,
-          "points": 75
+          "points": 80
         }
       ],
       "options": [],
@@ -22209,7 +22209,7 @@
           "puissance": 1,
           "attaques": 5,
           "moral": 8,
-          "points": 145
+          "points": 155
         }
       ],
       "options": [
@@ -22224,7 +22224,7 @@
             "en": ""
           },
           "couts": {
-            "unique": 10
+            "unique": 5
           },
           "effets_equipement": {
             "retire": [
@@ -22306,7 +22306,7 @@
             "en": ""
           },
           "couts": {
-            "unique": 15
+            "unique": 20
           },
           "effets_equipement": {
             "retire": [],
@@ -22345,7 +22345,7 @@
             "en": ""
           },
           "couts": {
-            "unique": 25
+            "unique": 30
           },
           "effets_equipement": {
             "retire": [],
@@ -22457,7 +22457,7 @@
           "puissance": 1,
           "attaques": 5,
           "moral": 8,
-          "points": 190
+          "points": 210
         }
       ],
       "options": [
@@ -22659,7 +22659,7 @@
           "puissance": 2,
           "attaques": 6,
           "moral": 13,
-          "points": 175
+          "points": 185
         }
       ],
       "options": [
@@ -22674,7 +22674,7 @@
             "en": ""
           },
           "couts": {
-            "large": 25
+            "large": 35
           },
           "effets_equipement": {
             "retire": [
@@ -22774,7 +22774,7 @@
           "puissance": 2,
           "attaques": 6,
           "moral": 13,
-          "points": 230
+          "points": 240
         }
       ],
       "options": [
@@ -22789,7 +22789,7 @@
             "en": ""
           },
           "couts": {
-            "large": 30
+            "large": 45
           },
           "effets_equipement": {
             "retire": [

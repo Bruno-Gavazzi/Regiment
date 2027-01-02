@@ -1,8 +1,9 @@
 version_livre = "0.6.4"
-formule_version = 3
+formule_version = 4
 taxe_troupe = 1.25
 
-poids_meta_defense = [0.05, 0.15, 0.50, 0.15, 0.10, 0.05]
+# poids_meta_defense = [0.05, 0.15, 0.50, 0.15, 0.10, 0.05]
+poids_meta_defense = [0.00, 0.25, 0.35, 0.20, 0.15, 0.05]
 occurrences_medians = [0.0, 16.0, 40.0, 52.0, 52.0, 40.0, 16.0]   # médian 3d6 / 216
 
 [etalon]

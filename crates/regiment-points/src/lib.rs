@@ -57,6 +57,41 @@ fn esperance_blessures_moral(moral: u32, meta: &Meta) -> f64 {
     e
 }
 
+/// Blessures moyennes d'une volée, touches perdues et arrondis compris.
+fn blessures(att: u32, p: f64, def: f64, devastateur: bool, coup_precis: bool) -> f64 {
+    if att == 0 || p <= 0.0 {
+        return 0.0;
+    }
+
+    let entier = |d: u32| {
+        let d = d.max(1);
+        if p >= 1.0 {
+            let touches = if devastateur { att + att / d } else { att };
+            let bonus = u32::from(coup_precis && touches % d > 0);
+            return (touches / d + bonus) as f64;
+        }
+
+        let mut total = 0.0;
+        let mut proba = (1.0 - p).powi(att as i32); // P(0 touche)
+        let ratio = p / (1.0 - p);
+
+        for h in 0..=att {
+            let touches = if devastateur { h + h / d } else { h };
+            let bonus = u32::from(coup_precis && touches % d > 0);
+            total += proba * (touches / d + bonus) as f64;
+            if h < att {
+                proba *= (att - h) as f64 / (h + 1) as f64 * ratio;
+            }
+        }
+        total
+    };
+
+    // Défense fractionnaire (Impact à 0,5, Phalange) : entre les deux voisines
+    let d = def.max(1.0);
+    let frac = d.fract();
+    (1.0 - frac) * entier(d.floor() as u32) + frac * entier(d.ceil() as u32)
+}
+
 fn esperance_blessures_par_touche(
     def_effective: f64,
     devastateur: bool,
@@ -199,10 +234,13 @@ pub fn cout_brut(p: &Profil, meta: &Meta) -> Result<f64, ErreurPoints> {
     let mut f_d = 0.0;
     if let (Some(def), Some(moral)) = (p.defense, p.moral) {
         let phalange = caps.iter().filter(|c| c.id == CapaciteId::Phalange).count() as f64 * 0.5;
-        let def_eff = def as f64 + phalange;
+        let p_etalon = (7.0 - meta.etalon.combat as f64) / 6.0;
+        let volee_etalon = |d: f64| blessures(meta.etalon.attaques, p_etalon, d, false, false);
+        let d0 = meta.etalon.defense as f64;
+        let denom = volee_etalon(def as f64 + phalange).max(f64::EPSILON);
+        let def_eff = d0 * volee_etalon(d0) / denom;
         let f_d_brut = esperance_blessures_moral(moral, meta) * def_eff;
-        let f_d_etalon =
-            esperance_blessures_moral(meta.etalon.moral, meta) * meta.etalon.defense as f64;
+        let f_d_etalon = esperance_blessures_moral(meta.etalon.moral, meta) * d0;
         f_d = (50.0 / f_d_etalon) * f_d_brut;
     }
 
